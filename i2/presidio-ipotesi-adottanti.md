@@ -219,8 +219,8 @@ e l'ipotesi **si rafforza**.
   custode presente, non un giro autonomo. Il caso misura che la pratica
   corrente fa emergere un'ipotesi **già scritta con data e criterio**; non
   misura se un giro riconosce un'ipotesi **non dichiarata** (cfr. il caso
-  `bi` del 19–20/10 in
-  `i1/giri-ipotesi-implicite-e-prossimo-task-2026-10-20.md`).
+  `bi` del 19–20/10, conservato nella cattura
+  `i1/giri-ipotesi-implicite-e-prossimo-task-2026-10-20.md` a `b57a8f4`).
 
 Chiusa l'osservazione, cade il vincolo di non sollecitare `danea-auto`: può
 recepire `presidio-ipotesi` e il resto del canone col suo `/method`.
