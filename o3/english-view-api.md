@@ -5,7 +5,8 @@ cycle: runtime
 # English view API
 
 The last Italian names in the Python interface of `o3/view/sources.py` are
-English, completing [english-only](english-only.md) for the adopters whose
+English, completing the `english-only` prescription (closed on 2026-11-29,
+in Git; the key mapping is in `kb/language.md`) for the adopters whose
 domain builders or tests import the module. Nothing changes in the output: the
 same contracts, errors and pages; only the names a local script reads.
 
@@ -21,7 +22,7 @@ same contracts, errors and pages; only the names a local script reads.
      `_check_objectives`, `_check_legenda` → `_check_legend`,
      `_check_ricorrenze` → `_check_recurrences`.
 2. If the repository launches `canon.py`, use `log|distance --from` (was
-   `log|distanza --da`), as `english-only` now lists.
+   `log|distanza --da`).
 3. Check with the canon's builders and the repository's own tests:
    `view/build.py --root . --check` and the local test suite.
 4. Record the adoption in the marker according to `/method`.

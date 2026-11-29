@@ -195,7 +195,7 @@ Custodian decisions that day:
 - **Keys and lifecycle** (1 and 2): `kb_tools` reads maturity field, values and
   connection label from profile; an ADR lifecycle such as `status` can replace
   `stato` when fulfilling its role (`kb/node.md`). The home-repo prescription
-  is `o3/published-canon-in-readme.md`. Inline links in `sdr` records
+  is `o3/published-canon-in-readme.md` (closed on 2026-11-29, in Git). Inline links in `sdr` records
   remained open, a declared deviation still flagged by audit.
 
 Adoption in `sdr` (`925fb8b`, `9ffbf42`, `568efc3`): clean audit except inline

@@ -11,7 +11,7 @@ On 2026-11-29 the custodian decided that the canon is English only: no parallel
 Italian translations or Italian fallbacks in code, nodes, collections or
 skills. Adopters keep their own content language and use English structural
 keys. The rule and key mapping are in [language](../kb/language.md); the
-adoption procedure is [english-only](../o3/english-only.md). Git preserves the
+adoption procedure was the `english-only` prescription. Git preserves the
 earlier Italian canon and the previous bilingual approach.
 
 Review of 2026-11-29 at `7b23aa8` (47 commits after `v0.7.0`; 177 tests and
@@ -84,7 +84,14 @@ which also carries the `canon.py` command line. Known consumers: `salute`'s
 `build_presentazioni.py` (`row.obiettivo`) and the plan contract tests of
 `salute` and `nixos`, which read `main` and were told at once. The work group
 receives it with `v0.9.0`, a minor version; its coordinator is asked first
-which of its repositories import these names.
+which of its repositories import these names. It answered the same day: only
+`nixos-lavoro`'s plan tests use the checks (`_check_direzione`,
+`_check_legenda`, `_check_ricorrenze`); `bi`, `baserow`, `abbinatore` and
+`danea-auto` import nothing, and no script launches `canon.py` (`danea-auto`
+only allows `python ~/method/o3/canon.py *`, which still matches).
+
+With `danea-auto` on `v0.8.1` too, all nine adopters had adopted `english-only`
+and `published-canon-in-readme`, and both were closed on 2026-11-29.
 
 ## Internal code, as patches
 
