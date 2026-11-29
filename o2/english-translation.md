@@ -41,9 +41,11 @@ Settled before tagging, so that adopters on `v0.7.0` adopt once. Done on
 English (`.github/ISSUE_TEMPLATE/signal.md`, the PR template, labels `signal`
 and `proposal`); the prescription `canone-pubblicato-nel-readme` is now
 `published-canon-in-readme`, and `english-only` asks adopters to rename its
-marker entry; the procedure is `o3/adopter-entry.md`. The home adopters that
-already adopted `english-only` must rename the entry with their next
-`/method` review.
+marker entry; the procedure is `o3/adopter-entry.md`. The four home adopters
+renamed it the same evening (`prescriptions.py check` passes for both
+prescriptions, with clean audits and view checks). The work group retested its
+candidates on `v0.8.1` and has yet to move its shared checkout from `v0.7.0`;
+both prescriptions stay in the index until it does.
 
 `v0.8.0` was tagged on `cb39aac` the same day, with the custodian's
 authorization and English release notes: `english-only` is the prescription
