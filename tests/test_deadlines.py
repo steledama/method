@@ -1,4 +1,4 @@
-"""Contratto del controllo di scadenze e ricorrenze (`kb/plan.md`)."""
+"""Contract of the check of deadlines and recurrences (`kb/plan.md`)."""
 
 import contextlib
 import importlib.util
@@ -16,295 +16,277 @@ sys.path.insert(0, str(ROOT / "o3" / "view"))
 
 import sources
 
-SPEC = importlib.util.spec_from_file_location("scadenze", ROOT / "o3" / "deadlines.py")
+SPEC = importlib.util.spec_from_file_location("deadlines", ROOT / "o3" / "deadlines.py")
 MODULE = importlib.util.module_from_spec(SPEC)
 sys.modules[SPEC.name] = MODULE
 SPEC.loader.exec_module(MODULE)
 
-ISO = MODULE.Profilo()
-IT = MODULE.Profilo(formati=("iso", "it"))
-OGGI = date(2026, 11, 8)
+PROFILE = MODULE.Profile()
+TODAY = date(2026, 11, 8)
 
 
-def ricorrenze(*righe):
-    corpo = "\n".join(righe)
+def recurrences(*rows):
+    body = "\n".join(rows)
     return (
-        "## Ricorrenze\n\n"
-        "| Prossima | Cadenza | Esecutore | Ob. | Ricorrenza |\n"
-        "| -------- | ------- | --------- | --- | ---------- |\n"
-        f"{corpo}\n"
+        "## Recurrences\n\n"
+        "| Next | Cadence | Executor | Obj. | Recurrence |\n"
+        "| ---- | ------- | -------- | ---- | ---------- |\n"
+        f"{body}\n"
     )
 
 
-class GrammaticaCondivisaTests(unittest.TestCase):
-    def test_cadenze_e_legenda_coincidono_con_le_viste(self):
-        self.assertEqual(set(MODULE.CADENZE), sources._CADENZE)
-        self.assertEqual(MODULE.LEGENDA.pattern, sources._LEGEND_ENTRY.pattern)
+class SharedGrammarTests(unittest.TestCase):
+    def test_cadences_and_legend_match_the_views(self):
+        self.assertEqual(set(MODULE.CADENCES), sources._CADENCES)
+        self.assertEqual(MODULE.LEGEND.pattern, sources._LEGEND_ENTRY.pattern)
 
-    def test_prossima_coincide_con_le_viste(self):
-        for caso in ["2027-11", "2026-12-01", "entro 2027-08-10", "config", "2027-1", "~2027-01"]:
-            with self.subTest(caso):
+    def test_next_matches_the_views(self):
+        for case in ["2027-11", "2026-12-01", "by 2027-08-10", "config", "2027-1", "~2027-01"]:
+            with self.subTest(case):
                 self.assertEqual(
-                    bool(MODULE.PROSSIMA.fullmatch(caso)),
-                    bool(sources._PROSSIMA.fullmatch(caso)),
+                    bool(MODULE.NEXT.fullmatch(case)),
+                    bool(sources._NEXT.fullmatch(case)),
                 )
 
 
-class ScadenzeTests(unittest.TestCase):
-    def test_ogni_voce_e_una_data_o_un_rilievo(self):
-        testo = (
-            "## Scadenze\n\n"
-            "Introduzione in prosa, che non è una voce.\n\n"
-            "- **2026-11-01** — data piena.\n"
-            "- **entro 2026-11-02** — con entro.\n"
-            "- **2 novembre 2026** — illeggibile.\n"
-            "- 2026-11-03 — senza grassetto.\n"
-            "- 2026-11-04 → con la freccia.\n"
-            "- **~2026-11-05** — col marcatore che il canone esclude.\n"
-            "- **2027-13** — mese impossibile.\n"
-            "- **2028-03-1** — giorno troncato.\n"
-            "- export giornaliero senza data\n"
+class DeadlineTests(unittest.TestCase):
+    def test_every_entry_is_a_date_or_a_finding(self):
+        text = (
+            "## Deadlines\n\n"
+            "Introduction in prose, which is not an entry.\n\n"
+            "- **2026-11-01** — full date.\n"
+            "- **by 2026-11-02** — with by.\n"
+            "- **2 November 2026** — unreadable.\n"
+            "- 2026-11-03 — without bold.\n"
+            "- 2026-11-04 → with the arrow.\n"
+            "- **~2026-11-05** — with the marker the canon excludes.\n"
+            "- **2027-13** — impossible month.\n"
+            "- **2028-03-1** — truncated day.\n"
+            "- daily export without a date\n"
         )
-        voci, rilievi = MODULE.leggi_scadenze(testo, ISO)
+        entries, findings = MODULE.read_deadlines(text, PROFILE)
         self.assertEqual(
-            [voce.data for voce in voci],
+            [entry.date for entry in entries],
             [date(2026, 11, 1), date(2026, 11, 2), date(2026, 11, 3), date(2026, 11, 4)],
         )
-        self.assertEqual(len(voci) + len(rilievi), 9)
-        self.assertTrue(all(tipo == "RIGA_NON_RICONOSCIUTA" for tipo, _ in rilievi))
-        self.assertIn("- **2 novembre 2026** — illeggibile.", [riga for _, riga in rilievi])
+        self.assertEqual(len(entries) + len(findings), 9)
+        self.assertTrue(all(kind == "UNRECOGNIZED_ROW" for kind, _ in findings))
+        self.assertIn("- **2 November 2026** — unreadable.", [line for _, line in findings])
 
-    def test_continuazioni_e_nota_nel_grassetto(self):
-        testo = "## Scadenze\n\n- **2027-08-02 (annuale)** — Rinnovo\n  della polizza.\n"
-        voci, rilievi = MODULE.leggi_scadenze(testo, ISO)
-        self.assertEqual(voci[0].testo, "Rinnovo della polizza.")
-        self.assertEqual(rilievi, [])
+    def test_continuations_and_note_in_bold(self):
+        text = "## Deadlines\n\n- **2027-08-02 (yearly)** — Renewal\n  of the policy.\n"
+        entries, findings = MODULE.read_deadlines(text, PROFILE)
+        self.assertEqual(entries[0].text, "Renewal of the policy.")
+        self.assertEqual(findings, [])
 
-    def test_solo_mese_vale_il_suo_ultimo_giorno(self):
-        voci, _ = MODULE.leggi_scadenze("## Scadenze\n\n- **2028-02** — Bollo.\n", ISO)
-        self.assertEqual(voci[0].data, date(2028, 2, 29))
-        self.assertEqual(voci[0].stato(date(2028, 2, 15), 45), "14 giorni")
-        self.assertFalse(voci[0].scaduta(date(2028, 2, 29), 45))
-        self.assertTrue(voci[0].scaduta(date(2028, 3, 1), 45))
+    def test_month_only_counts_as_its_last_day(self):
+        entries, _ = MODULE.read_deadlines("## Deadlines\n\n- **2028-02** — Tax.\n", PROFILE)
+        self.assertEqual(entries[0].date, date(2028, 2, 29))
+        self.assertEqual(entries[0].state(date(2028, 2, 15), 45), "14 days")
+        self.assertFalse(entries[0].expired(date(2028, 2, 29), 45))
+        self.assertTrue(entries[0].expired(date(2028, 3, 1), 45))
 
-    def test_ogni_data_passata_e_scaduta_anche_senza_entro(self):
-        voci, _ = MODULE.leggi_scadenze("## Scadenze\n\n- **2026-11-01** — Appuntamento.\n", ISO)
-        self.assertEqual(voci[0].stato(OGGI, 45), "SCADUTA")
-        self.assertTrue(voci[0].scaduta(OGGI, 45))
+    def test_every_past_date_is_expired_even_without_by(self):
+        entries, _ = MODULE.read_deadlines("## Deadlines\n\n- **2026-11-01** — Meeting.\n", PROFILE)
+        self.assertEqual(entries[0].state(TODAY, 45), "EXPIRED")
+        self.assertTrue(entries[0].expired(TODAY, 45))
 
-    def test_fuori_ordine_e_un_rilievo_e_la_voce_resta(self):
-        testo = "## Scadenze\n\n- **2026-12-01** — Dopo.\n- **2026-11-20** — Prima.\n"
-        voci, rilievi = MODULE.leggi_scadenze(testo, ISO)
-        self.assertEqual(len(voci), 2)
-        self.assertEqual([tipo for tipo, _ in rilievi], ["FUORI_ORDINE"])
+    def test_out_of_order_is_a_finding_and_the_entry_stays(self):
+        text = "## Deadlines\n\n- **2026-12-01** — After.\n- **2026-11-20** — Before.\n"
+        entries, findings = MODULE.read_deadlines(text, PROFILE)
+        self.assertEqual(len(entries), 2)
+        self.assertEqual([kind for kind, _ in findings], ["OUT_OF_ORDER"])
 
-    def test_formato_it_solo_col_profilo(self):
-        testo = (
-            "## Scadenze\n\n"
-            "- mer 9/12/26 9:00 — Ecografia.\n"
-            "- entro 15/12/26 ⚠️ — Prelievi.\n"
-            "- mar 12/1/27 15:30 — Visita.\n"
-            "- entro nov 2027 — Controllo annuale.\n"
+    def test_closing_markers_of_the_profile(self):
+        profile = MODULE.Profile(closing_markers=("done",))
+        entries, _ = MODULE.read_deadlines(
+            "## Deadlines\n\n- **2026-11-01** — Finished: **Done**.\n", profile
         )
-        voci, rilievi = MODULE.leggi_scadenze(testo, IT)
-        self.assertEqual(
-            [voce.data for voce in voci],
-            [date(2026, 12, 9), date(2026, 12, 15), date(2027, 1, 12), date(2027, 11, 30)],
+        self.assertEqual(entries[0].state(TODAY, 45), "CLOSED_TO_ARCHIVE")
+
+
+class RecurrenceTests(unittest.TestCase):
+    def entry(self, row):
+        entries, findings, _ = MODULE.read_recurrences(recurrences(row))
+        self.assertEqual(findings, [])
+        return entries[0]
+
+    def test_config_counted_without_date(self):
+        entries, findings, config = MODULE.read_recurrences(
+            recurrences("| config | daily | scheduler | S | [Cycle](a) |")
         )
-        self.assertEqual(rilievi, [])
-        voci, rilievi = MODULE.leggi_scadenze(testo, ISO)
-        self.assertEqual((len(voci), len(rilievi)), (0, 4))
+        self.assertEqual((entries, findings, config), ([], [], 1))
 
-    def test_marcatori_di_chiusura_del_profilo(self):
-        profilo = MODULE.Profilo(marcatori_chiusura=("eseguito",))
-        voci, _ = MODULE.leggi_scadenze(
-            "## Scadenze\n\n- **2026-11-01** — Fatto: **Eseguito**.\n", profilo
-        )
-        self.assertEqual(voci[0].stato(OGGI, 45), "CHIUSA_DA_ARCHIVIARE")
-
-
-class RicorrenzeTests(unittest.TestCase):
-    def voce(self, riga):
-        voci, rilievi, _ = MODULE.leggi_ricorrenze(ricorrenze(riga))
-        self.assertEqual(rilievi, [])
-        return voci[0]
-
-    def test_config_contata_senza_data(self):
-        voci, rilievi, config = MODULE.leggi_ricorrenze(
-            ricorrenze("| config | quotidiano | scheduler | S | [Ciclo](a) |")
-        )
-        self.assertEqual((voci, rilievi, config), ([], [], 1))
-
-    def test_righe_illeggibili_sono_rilievi(self):
-        _, rilievi, _ = MODULE.leggi_ricorrenze(
-            ricorrenze(
-                "| quando capita | annuale | sessione | 4 | [Vaga](a) |",
-                "| 2027-05 | ogni tanto | sessione | 4 | [Cadenza](a) |",
-                "| 2027-13 | annuale | sessione | 4 | [Mese](a) |",
-                "| 2027-05 | annuale | sessione |",
+    def test_unreadable_rows_are_findings(self):
+        _, findings, _ = MODULE.read_recurrences(
+            recurrences(
+                "| whenever | yearly | session | 4 | [Vague](a) |",
+                "| 2027-05 | now and then | session | 4 | [Cadence](a) |",
+                "| 2027-13 | yearly | session | 4 | [Month](a) |",
+                "| 2027-05 | yearly | session |",
             )
         )
-        self.assertEqual(len(rilievi), 4)
+        self.assertEqual(len(findings), 4)
 
-    def test_dovuta_poi_saltata_senza_toccare_l_uscita(self):
-        voce = self.voce("| 2026-12-05 | mensile | sessione | 3 | [Finanze](a) |")
-        self.assertEqual(voce.testo, "Finanze (mensile, sessione)")
-        self.assertEqual(voce.stato(date(2026, 12, 1), 45), "4 giorni")
-        self.assertEqual(voce.stato(date(2026, 12, 5), 45), "dovuta")
-        self.assertEqual(voce.stato(date(2027, 1, 5), 45), "dovuta")
-        self.assertEqual(voce.stato(date(2027, 1, 6), 45), "saltata (1)")
-        self.assertEqual(voce.stato(date(2027, 2, 6), 45), "saltata (2)")
-        self.assertFalse(voce.scaduta(date(2027, 2, 6), 45))
+    def test_due_then_skipped_without_touching_the_exit(self):
+        entry = self.entry("| 2026-12-05 | monthly | session | 3 | [Finances](a) |")
+        self.assertEqual(entry.text, "Finances (monthly, session)")
+        self.assertEqual(entry.state(date(2026, 12, 1), 45), "4 days")
+        self.assertEqual(entry.state(date(2026, 12, 5), 45), "due")
+        self.assertEqual(entry.state(date(2027, 1, 5), 45), "due")
+        self.assertEqual(entry.state(date(2027, 1, 6), 45), "skipped (1)")
+        self.assertEqual(entry.state(date(2027, 2, 6), 45), "skipped (2)")
+        self.assertFalse(entry.expired(date(2027, 2, 6), 45))
 
-    def test_entro_passato_e_scaduto(self):
-        voce = self.voce("| entro 2027-01 | annuale | sessione | 1 | [Bollo](a) |")
-        self.assertFalse(voce.scaduta(date(2027, 1, 31), 45))
-        self.assertEqual(voce.stato(date(2027, 2, 1), 45), "SCADUTA; dovuta")
-        self.assertTrue(voce.scaduta(date(2027, 2, 1), 45))
+    def test_past_by_is_expired(self):
+        entry = self.entry("| by 2027-01 | yearly | session | 1 | [Tax](a) |")
+        self.assertFalse(entry.expired(date(2027, 1, 31), 45))
+        self.assertEqual(entry.state(date(2027, 2, 1), 45), "EXPIRED; due")
+        self.assertTrue(entry.expired(date(2027, 2, 1), 45))
 
-    def test_solo_mese_resta_a_fine_mese_lungo_la_cadenza(self):
-        voce = self.voce("| 2026-11 | mensile | sessione | 1 | [Giro](a) |")
-        self.assertEqual(voce.stato(date(2026, 12, 31), 45), "dovuta")
-        self.assertEqual(voce.stato(date(2027, 1, 1), 45), "saltata (1)")
+    def test_month_only_stays_at_month_end_along_the_cadence(self):
+        entry = self.entry("| 2026-11 | monthly | session | 1 | [Round](a) |")
+        self.assertEqual(entry.state(date(2026, 12, 31), 45), "due")
+        self.assertEqual(entry.state(date(2027, 1, 1), 45), "skipped (1)")
 
-    def test_giorno_limitato_al_mese_di_arrivo(self):
-        voce = self.voce("| 2027-01-31 | mensile | sessione | 1 | [Giro](a) |")
-        self.assertEqual(voce.stato(date(2027, 2, 28), 45), "dovuta")
-        self.assertEqual(voce.stato(date(2027, 3, 1), 45), "saltata (1)")
+    def test_day_capped_to_the_month_of_arrival(self):
+        entry = self.entry("| 2027-01-31 | monthly | session | 1 | [Round](a) |")
+        self.assertEqual(entry.state(date(2027, 2, 28), 45), "due")
+        self.assertEqual(entry.state(date(2027, 3, 1), 45), "skipped (1)")
 
 
-class AtteseTests(unittest.TestCase):
+class WaitTests(unittest.TestCase):
     PLAN = (
-        "## Task\n\n"
-        "| Ciclo | Ob. | Task    | Dip. |\n"
-        "| ----- | --- | ------- | ---- |\n"
-        "| dev   | S   | Primo   | w1!  |\n"
-        "| dev   | S   | Secondo | p2   |\n"
-        "| dev   | S   | Terzo   | —    |\n\n"
-        "- `w<n>` — attesa del mondo, definizione della legenda.\n"
-        "- `w1` — causa. Risveglio: arrival: esito, via email; by:\n"
+        "## Tasks\n\n"
+        "| Cycle | Obj. | Task   | Dep. |\n"
+        "| ----- | ---- | ------ | ---- |\n"
+        "| dev   | S    | First  | w1!  |\n"
+        "| dev   | S    | Second | p2   |\n"
+        "| dev   | S    | Third  | —    |\n\n"
+        "- `w<n>` — wait of the world, definition of the legend.\n"
+        "- `w1` — cause. Wake-up: arrival: outcome, via email; by:\n"
         "  2026-11-07.\n"
-        "- **p2 · Secondo** — pausa; by: 2026-11.\n"
-        "- `w3` — senza risveglio; by: 2027-01.\n"
-        "- `p4` — senza termine.\n"
-        "- `p5` — termine rotto; by: 2026-13.\n"
+        "- **p2 · Second** — pause; by: 2026-11.\n"
+        "- `w3` — without wake-up; by: 2027-01.\n"
+        "- `p4` — without term.\n"
+        "- `p5` — broken term; by: 2026-13.\n"
     )
 
-    def test_finestre_leggono_le_colonne_per_nome(self):
-        self.assertEqual(MODULE.finestre(self.PLAN), [("w1!", "Primo")])
+    def test_windows_read_the_columns_by_name(self):
+        self.assertEqual(MODULE.windows(self.PLAN), [("w1!", "First")])
 
-    def test_entrambe_le_forme_di_legenda_e_le_continuazioni(self):
-        trovate = {attesa.indice: attesa for attesa in MODULE.attese(self.PLAN)}
-        self.assertEqual(set(trovate), {"w1", "p2", "w3", "p4", "p5"})
-        self.assertEqual(trovate["w1"].by, date(2026, 11, 7))
-        self.assertEqual(trovate["w1"].task, "Primo")
+    def test_both_legend_forms_and_continuations(self):
+        found = {wait.index: wait for wait in MODULE.waits(self.PLAN)}
+        self.assertEqual(set(found), {"w1", "p2", "w3", "p4", "p5"})
+        self.assertEqual(found["w1"].by, date(2026, 11, 7))
+        self.assertEqual(found["w1"].task, "First")
 
-    def test_by_in_grassetto_e_valido(self):
-        trovate = MODULE.attese("- p1 → causa. **by:**\n  2026-11-12 → `o2/a.md`.\n")
-        self.assertEqual(trovate[0].by, date(2026, 11, 12))
-        self.assertIsNone(trovate[0].rilievo())
+    def test_by_in_bold_is_valid(self):
+        found = MODULE.waits("- p1 → cause. **by:**\n  2026-11-12 → `o2/a.md`.\n")
+        self.assertEqual(found[0].by, date(2026, 11, 12))
+        self.assertIsNone(found[0].finding())
 
-    def test_by_col_solo_mese_vale_l_ultimo_giorno(self):
-        trovate = {attesa.indice: attesa for attesa in MODULE.attese(self.PLAN)}
-        self.assertEqual(trovate["p2"].by, date(2026, 11, 30))
+    def test_by_with_month_only_counts_as_the_last_day(self):
+        found = {wait.index: wait for wait in MODULE.waits(self.PLAN)}
+        self.assertEqual(found["p2"].by, date(2026, 11, 30))
 
-    def test_rilievi_di_chiosa(self):
-        trovate = {attesa.indice: attesa for attesa in MODULE.attese(self.PLAN)}
-        self.assertEqual(trovate["w3"].rilievo(), "SENZA_PROBE_NE_ARRIVAL")
-        self.assertEqual(trovate["p4"].rilievo(), "SENZA_BY")
-        self.assertEqual(trovate["p5"].rilievo(), "BY_NON_VALIDO")
+    def test_gloss_findings(self):
+        found = {wait.index: wait for wait in MODULE.waits(self.PLAN)}
+        self.assertEqual(found["w3"].finding(), "NO_PROBE_OR_ARRIVAL")
+        self.assertEqual(found["p4"].finding(), "NO_BY")
+        self.assertEqual(found["p5"].finding(), "INVALID_BY")
 
-    def test_riesame_solo_a_termine_passato_e_senza_scaduta(self):
-        uscita, scaduta = MODULE.rapporto(self.PLAN, ISO, date(2026, 11, 7), 45)
-        self.assertNotIn("RIESAME", uscita)
-        uscita, scaduta = MODULE.rapporto(self.PLAN, ISO, OGGI, 45)
-        self.assertIn("RIESAME — w1 — by 2026-11-07 — Primo", uscita)
-        self.assertNotIn("RIESAME — p2", uscita)
-        self.assertFalse(scaduta)
+    def test_review_only_past_the_term_and_never_expired(self):
+        output, expired = MODULE.report(self.PLAN, PROFILE, date(2026, 11, 7), 45)
+        self.assertNotIn("REVIEW", output)
+        output, expired = MODULE.report(self.PLAN, PROFILE, TODAY, 45)
+        self.assertIn("REVIEW — w1 — by 2026-11-07 — First", output)
+        self.assertNotIn("REVIEW — p2", output)
+        self.assertFalse(expired)
 
-    def test_by_in_arrivo_entra_nella_catena_senza_scaduta(self):
-        uscita, scaduta = MODULE.rapporto(self.PLAN, ISO, date(2026, 11, 5), 45)
-        self.assertIn("- riesame fra 2 giorni — 2026-11-07 — w1 · Primo", uscita)
-        self.assertIn("- riesame fra 25 giorni — 2026-11-30 — p2 · Secondo", uscita)
-        self.assertNotIn("2027-01-31", uscita)
-        self.assertFalse(scaduta)
+    def test_upcoming_by_enters_the_chain_without_expiring(self):
+        output, expired = MODULE.report(self.PLAN, PROFILE, date(2026, 11, 5), 45)
+        self.assertIn("- review in 2 days — 2026-11-07 — w1 · First", output)
+        self.assertIn("- review in 25 days — 2026-11-30 — p2 · Second", output)
+        self.assertNotIn("2027-01-31", output)
+        self.assertFalse(expired)
 
-    def test_by_di_oggi_e_in_catena_e_non_ancora_riesame_passato(self):
-        uscita, _ = MODULE.rapporto(self.PLAN, ISO, date(2026, 11, 7), 45)
-        self.assertIn("- riesame oggi — 2026-11-07 — w1 · Primo", uscita)
-        self.assertNotIn("RIESAME — w1", uscita)
+    def test_by_of_today_is_in_the_chain_and_not_yet_a_past_review(self):
+        output, _ = MODULE.report(self.PLAN, PROFILE, date(2026, 11, 7), 45)
+        self.assertIn("- review today — 2026-11-07 — w1 · First", output)
+        self.assertNotIn("REVIEW — w1", output)
 
-    def test_by_in_arrivo_segue_l_ordine_cronologico(self):
-        plan = self.PLAN + "\n## Scadenze\n\n- **2026-11-20** — Mondo.\n"
-        uscita, _ = MODULE.rapporto(plan, ISO, date(2026, 11, 5), 45)
-        self.assertLess(uscita.index("w1 · Primo"), uscita.index("Mondo"))
-        self.assertLess(uscita.index("Mondo"), uscita.index("p2 · Secondo"))
+    def test_upcoming_by_follows_the_chronological_order(self):
+        plan = self.PLAN + "\n## Deadlines\n\n- **2026-11-20** — World.\n"
+        output, _ = MODULE.report(plan, PROFILE, date(2026, 11, 5), 45)
+        self.assertLess(output.index("w1 · First"), output.index("World"))
+        self.assertLess(output.index("World"), output.index("p2 · Second"))
 
-    def test_finestre_stampate_senza_condizione_di_distanza(self):
-        uscita, _ = MODULE.rapporto(self.PLAN, ISO, date(2030, 1, 1), 1)
-        self.assertIn("- w1! — Primo", uscita)
+    def test_windows_printed_without_a_distance_condition(self):
+        output, _ = MODULE.report(self.PLAN, PROFILE, date(2030, 1, 1), 1)
+        self.assertIn("- w1! — First", output)
 
 
 class MainTests(unittest.TestCase):
-    def lancia(self, plan, profilo=None):
-        with tempfile.TemporaryDirectory() as cartella:
-            root = Path(cartella)
+    def run_main(self, plan, profile=None):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
             (root / "plan.md").write_text(plan, encoding="utf-8")
-            (root / "deadlines.toml").write_text(profilo or "", encoding="utf-8")
-            uscita, errori = io.StringIO(), io.StringIO()
-            with contextlib.redirect_stdout(uscita), contextlib.redirect_stderr(errori):
-                codice = MODULE.main(
+            (root / "deadlines.toml").write_text(profile or "", encoding="utf-8")
+            output, errors = io.StringIO(), io.StringIO()
+            with contextlib.redirect_stdout(output), contextlib.redirect_stderr(errors):
+                code = MODULE.main(
                     [
                         "--plan",
                         str(root / "plan.md"),
-                        "--profilo",
+                        "--profile",
                         str(root / "deadlines.toml"),
                         "--today",
                         "2026-11-08",
                     ]
                 )
-            return codice, uscita.getvalue()
+            return code, output.getvalue()
 
-    def test_uscita_zero_e_conteggio_anche_senza_voci_in_finestra(self):
-        codice, uscita = self.lancia(ricorrenze("| 2027-11 | annuale | sessione | 2 | [Seed](a) |"))
-        self.assertEqual(codice, 0)
-        self.assertIn("Nessuna voce entro 45 giorni", uscita)
-        self.assertIn("Lette: 1 voci datate, 0 config, 0 non riconosciute.", uscita)
+    def test_exit_zero_and_count_even_without_entries_in_the_window(self):
+        code, output = self.run_main(recurrences("| 2027-11 | yearly | session | 2 | [Seed](a) |"))
+        self.assertEqual(code, 0)
+        self.assertIn("No entry within 45 days", output)
+        self.assertIn("Read: 1 dated entries, 0 config, 0 unrecognized.", output)
 
-    def test_uscita_uno_solo_per_le_scadute(self):
-        codice, _ = self.lancia("## Scadenze\n\n- **2026-11-01** — Passata.\n")
-        self.assertEqual(codice, 1)
-        codice, uscita = self.lancia("## Scadenze\n\n- boh — illeggibile.\n")
-        self.assertEqual(codice, 0)
-        self.assertIn("RIGA_NON_RICONOSCIUTA — - boh — illeggibile.", uscita)
+    def test_exit_one_only_for_the_expired(self):
+        code, _ = self.run_main("## Deadlines\n\n- **2026-11-01** — Past.\n")
+        self.assertEqual(code, 1)
+        code, output = self.run_main("## Deadlines\n\n- what — unreadable.\n")
+        self.assertEqual(code, 0)
+        self.assertIn("UNRECOGNIZED_ROW — - what — unreadable.", output)
 
-    def test_catena_cronologica_unisce_le_sezioni(self):
-        plan = "## Scadenze\n\n- **2026-11-20** — Mondo.\n\n" + ricorrenze(
-            "| 2026-11-10 | mensile | sessione | 1 | [Nostra](a) |"
+    def test_chronological_chain_merges_the_sections(self):
+        plan = "## Deadlines\n\n- **2026-11-20** — World.\n\n" + recurrences(
+            "| 2026-11-10 | monthly | session | 1 | [Ours](a) |"
         )
-        _, uscita = self.lancia(plan)
-        self.assertLess(uscita.index("Nostra"), uscita.index("Mondo"))
+        _, output = self.run_main(plan)
+        self.assertLess(output.index("Ours"), output.index("World"))
 
-    def test_output_con_le_frecce_regge_uno_stdout_non_utf8(self):
-        with tempfile.TemporaryDirectory() as cartella:
-            plan = Path(cartella) / "plan.md"
-            plan.write_text("## Scadenze\n\n- boh → testo.\n", encoding="utf-8")
-            esito = subprocess.run(
+    def test_output_with_arrows_survives_a_non_utf8_stdout(self):
+        with tempfile.TemporaryDirectory() as folder:
+            plan = Path(folder) / "plan.md"
+            plan.write_text("## Deadlines\n\n- what → text.\n", encoding="utf-8")
+            result = subprocess.run(
                 [sys.executable, str(ROOT / "o3" / "deadlines.py"), "--plan", str(plan)],
                 capture_output=True,
                 env={**os.environ, "PYTHONIOENCODING": "cp1252", "PYTHONUTF8": "0"},
-                cwd=cartella,
+                cwd=folder,
                 check=False,
             )
-        self.assertEqual(esito.returncode, 0, esito.stderr)
-        self.assertIn("boh → testo.", esito.stdout.decode("utf-8"))
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("what → text.", result.stdout.decode("utf-8"))
 
-    def test_uscita_due_per_profilo_invalido_o_plan_assente(self):
-        for profilo in ["ignota = 1\n", 'formati_data = ["klingon"]\n', "= rotto"]:
-            with self.subTest(profilo):
-                self.assertEqual(self.lancia("## Scadenze\n", profilo)[0], 2)
+    def test_exit_two_for_invalid_profile_or_missing_plan(self):
+        for profile in ["unknown = 1\n", "= broken"]:
+            with self.subTest(profile):
+                self.assertEqual(self.run_main("## Deadlines\n", profile)[0], 2)
         with contextlib.redirect_stderr(io.StringIO()):
-            self.assertEqual(MODULE.main(["--plan", "/inesistente/plan.md"]), 2)
+            self.assertEqual(MODULE.main(["--plan", "/missing/plan.md"]), 2)
 
 
 if __name__ == "__main__":

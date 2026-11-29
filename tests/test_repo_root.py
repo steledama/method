@@ -28,7 +28,7 @@ FILES = {
     "README.md": "# Repo di prova\n",
     "goal.md": "# Goal\n\nIntro.\n\n## Obiettivi runtime\n\n### 1. Primo\n\nTesto.\n",
     "world.md": "# World\n\nIntro.\n",
-    "o1/plan.md": "# Plan\n\n| Ciclo | Ob. | Task | Dip. |\n| --- | --- | --- | --- |\n",
+    "o1/plan.md": "# Plan\n\n## Direction\n\nToward the goal.\n\n## Tasks\n\n| Cycle | Obj. | Task | Dep. |\n| --- | --- | --- | --- |\n",
     "o2/tasks.md": "# Task\n",
     "o3/prescriptions.md": "# Prescriptions\n",
     "o3/view/project.py": PROJECT,

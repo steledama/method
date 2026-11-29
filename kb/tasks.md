@@ -51,7 +51,7 @@ The `exec specify` skill assesses the internal quality of the tasks;
 The recurring round administers the artifact: it runs the runtime, works
 through the recurring queues of the domain, perceives and gives the verdicts.
 What repeats belongs to the round, not to a task, and in the plan it lives in
-the `## Ricorrenze` section (`plan`, «Recurrences»). The task is
+the `## Recurrences` section (`plan`, «Recurrences»). The task is
 extraordinary: one-off, it improves the artifact or brings a matter of the
 domain to completion, and asks for decisions, deep dives or clarifications that
 are taken with the custodian.

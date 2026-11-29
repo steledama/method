@@ -61,7 +61,7 @@ lives:
 
 The **provenance** of the signal from which a thread arises is not its
 objective: a thread born from a perception does not for this measure the
-channel of perceptions. The key is checked against the register like the `Ob.`
+channel of perceptions. The key is checked against the register like the `Obj.`
 column of the plan, and an empty or missing key breaks the build of the view.
 
 Every thread treats a single tension and has `cycle: dev|runtime` and

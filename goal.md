@@ -37,7 +37,7 @@ i2/i3 invece di incidere il canone di straforo.
   [i1/perceptions.md](i1/perceptions.md) e le pull request degli adottanti
   mantenuti da terzi.
 
-## Goal di sviluppo
+## Development goal
 
 Posizione auspicata lungo le dimensioni candidate comuni
 ([development-goal](kb/development-goal.md)): ciclo **event-driven** sul segnale

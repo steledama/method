@@ -28,7 +28,7 @@ measures stay in their source, for example logs or exports; a view derives
 them when possible. The decisions taken on those measures stay versioned, with
 enough provenance to rebuild them (`verdict`).
 
-The task→objective direction lives in the `Ob.` column of `o1/plan.md`: the
+The task→objective direction lives in the `Obj.` column of `o1/plan.md`: the
 stable number of the runtime objective or `S` for the development Goal. The
 development Goal section declares the desired position along the common
 dimensions (`development-goal`); the current snapshot and the gap from the

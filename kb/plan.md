@@ -28,7 +28,7 @@ from the plan and from `o2/`; Git and the threads keep what deserves history.
 
 ## Form
 
-The plan opens with `## Direzione`, before `## Task`: two or three sentences
+The plan opens with `## Direction`, before `## Tasks`: two or three sentences
 that declare the operational phase of the repository and the route toward the
 goal. In a repository under development they name the goal that organizes the
 tasks; in one at steady state they declare the prevailing weight of the
@@ -44,15 +44,14 @@ Status dates, percentages, next steps and reports belong to the table, to
 `o2/` or to the `i3/` threads. The generator can check its form and position;
 the freshness of the meaning stays with the round.
 
-The canonical table uses `Ciclo · Ob. · Task · Dip.` (in an English
-repository `Cycle · Obj. · Task · Dep.`):
+The canonical table uses `Cycle · Obj. · Task · Dep.`:
 
-- `Ciclo`: `dev` or `runtime`, according to the world the task acts on;
-- `Ob.`: number of the objective served in `goal.md`, or `S` for the
+- `Cycle`: `dev` or `runtime`, according to the world the task acts on;
+- `Obj.`: number of the objective served in `goal.md`, or `S` for the
   development Goal; it cannot be empty;
 - `Task`: unique title also used in references and in the `o2/tasks.md`
   index;
-- `Dip.`: `—` if ready, `↳ <title>` if sequenced after another task, `w<n>` if
+- `Dep.`: `—` if ready, `↳ <title>` if sequenced after another task, `w<n>` if
   the next move is external, `p<n>` if we hold it.
 
 The order of the rows, together with the dependencies, expresses priority: no
@@ -70,7 +69,7 @@ new one. So a reference in a commit or between sessions stays true as long as
 the wait is open, while renumbering in table order would rename intact rows.
 The legend follows the order of the numbers, declares cause and wake-up
 condition and does not become a second journal. Indexes and glosses
-correspond: a gloss without the row that carries its index in `Dip.` is the
+correspond: a gloss without the row that carries its index in `Dep.` is the
 remainder of a closed wait or of a task that left the plan, and must be
 removed. An index without a gloss is a wait without a cause. `build.py
 --check` flags both.
@@ -133,7 +132,7 @@ without a reason is the ritual postponement the term serves to prevent. The
 reminder is an outward act and asks for the authority for that act: the
 delegation of the cycle alone does not give it.
 
-Terms are not deadlines: they are not in `## Scadenze` and do not count as
+Terms are not deadlines: they are not in `## Deadlines` and do not count as
 expired, but they enter the deadline check as review rows. The `!` stays
 orthogonal: it says how much the wait costs, not how the wake-up is
 recognized.
@@ -156,14 +155,14 @@ gloss.
 
 ## Window waits
 
-`Dip.` says what a task depends on, not how the cost of delay behaves, and
+`Dep.` says what a task depends on, not how the cost of delay behaves, and
 there are three different behaviors. The **flat** wait costs nothing: the
 option stays identical. The **costly** wait costs increasingly but stays open
 and can be recovered by paying — interest, penalties, voluntary corrections.
 The **window** wait does not make the thing more expensive: it can make it
 impossible.
 
-The first two are already governed, because `## Scadenze` and `## Ricorrenze`
+The first two are already governed, because `## Deadlines` and `## Recurrences`
 hold everything that has a date. The third is invisible by construction: its
 characteristic is precisely not having one — a capacity to act that can fail, a
 counterpart that can leave the scene, someone else's fact that cannot be
@@ -177,7 +176,7 @@ legitimately stay waiting.
 
 One marks what has a closure **without a calculable date** and on which there is
 not yet a move on the agenda. If a date exists — a statute of limitations, a
-forfeiture term — the place is `## Scadenze`, and marking it here would dilute
+forfeiture term — the place is `## Deadlines`, and marking it here would dilute
 the signal: rarity is what makes it work.
 
 The opposite direction holds too, and it is the outcome the marker must
@@ -201,7 +200,7 @@ condition, without counting them as expired.
 
 A task closes and disappears, a completed recurrence is rewritten with the next
 date. This is the criterion: the row that, once the thing is done, would come
-back is neither a task nor a deadline and goes in `## Ricorrenze`, the section
+back is neither a task nor a deadline and goes in `## Recurrences`, the section
 of the plan that follows the task table. It holds for a daily timer, a monthly
 check or a yearly obligation, with our clock or the World's.
 
@@ -212,37 +211,37 @@ a task redone at every occurrence it disappears between one and the next
 recall the next one).
 
 ```markdown
-| Prossima         | Cadenza    | Esecutore | Ob. | Ricorrenza                  |
-| ---------------- | ---------- | --------- | --- | --------------------------- |
-| config           | quotidiano | scheduler | 1   | [Controllo](procedura)      |
-| 2027-11          | annuale    | sessione  | 2   | [Prova del seed](procedura) |
-| 2027-03          | annuale    | task      | 1   | [Redditi](procedura)        |
-| entro 2027-08-10 | annuale    | sessione  | 1   | [RC auto](procedura)        |
+| Next          | Cadence | Executor  | Obj. | Recurrence                 |
+| ------------- | ------- | --------- | ---- | -------------------------- |
+| config        | daily   | scheduler | 1    | [Check](procedure)         |
+| 2027-11       | yearly  | session   | 2    | [Seed test](procedure)     |
+| 2027-03       | yearly  | task      | 1    | [Tax return](procedure)    |
+| by 2027-08-10 | yearly  | session   | 1    | [Car insurance](procedure) |
 ```
 
 A scheduled recurrence points to the configuration, the source of the time,
 without duplicating it in the plan. Actual execution is checked in the logs.
 
-- `Prossima` is the next move, not the event: a day or the month alone, which
-  counts as its last day. The bare date is our clock, `entro` a term imposed by
+- `Next` is the next move, not the event: a day or the month alone, which
+  counts as its last day. The bare date is our clock, `by` a term imposed by
   the World, `config` says that the clock belongs to a scheduler: the source of
   truth is the versioned config and the row does not replicate every next
   date. A marker of indicative date is not needed, and must not be introduced:
   the `~` spelling in `economia`, rewritten as `\~` in the file, hid from the
   check the rows that carried it;
-- `Cadenza` is one of `quotidiano`, `settimanale`, `mensile`, `trimestrale`,
-  `semestrale`, `annuale`, `biennale`. A new one enters when the case
+- `Cadence` is one of `daily`, `weekly`, `monthly`, `quarterly`,
+  `semiannual`, `yearly`, `biennial`. A new one enters when the case
   presents itself, because the check must know how to convert it into an
   interval;
-- `Esecutore` says who closes the occurrence: `scheduler`, `giro`, `sessione`
+- `Executor` says who closes the occurrence: `scheduler`, `round`, `session`
   (the «us» of the `p`, custodian with agent) or `task`. It describes and does
   not authorize: the permission lives in the autonomy register, and a row of
   the plan never becomes a command. If the round performs only a part of the
   occurrence, the executor stays whoever closes it;
-- `Ob.` holds as in the task table and cannot be empty: a recurrence never ends
+- `Obj.` holds as in the task table and cannot be empty: a recurrence never ends
   by itself, so it is the one that most needs to declare what it serves;
-- `Ricorrenza` is the title with the link to the procedure: a row without a
-  procedure is a finding, like an `entro` without a task.
+- `Recurrence` is the title with the link to the procedure: a row without a
+  procedure is a finding, like an `by` without a task.
 
 The table does not take prose. The procedure lives where it would live anyway,
 in a skill, in `o3/` or in a `kb/` node, never in `o2/`, which is made of work
@@ -252,21 +251,21 @@ portions of the World multiply, like the branches of a maintenance, the
 cadences per entity live in declarative configuration next to the skill and the
 plan keeps a single row.
 
-Advancing `Prossima` is the act that closes the occurrence, in the same commit
+Advancing `Next` is the act that closes the occurrence, in the same commit
 as its trace. The last outcome therefore is not needed in the row: a past date
 means not done, without having to tell a skipped thing from a forgotten row.
 
-`Esecutore` also distinguishes the recurrences that are exhausted in one
+`Executor` also distinguishes the recurrences that are exhausted in one
 session from those with preparatory moves. If the occurrence asks for waits or
-decisions beyond one session, like the tax return, it is `task`: `Prossima` is
+decisions beyond one session, like the tax return, it is `task`: `Next` is
 the day one starts and at that date `exec plan` opens an ordinary task, which
 closes and disappears like any other. The term of that occurrence goes in
-`## Scadenze` with its task, like every appointment set for an occurrence. The
+`## Deadlines` with its task, like every appointment set for an occurrence. The
 row advances when the task is opened, because from then on the task and the
-deadline are what to watch. A `task` row therefore carries no `entro`.
+deadline are what to watch. A `task` row therefore carries no `by`.
 
 `exec plan` opens the tasks of the `task` rows and signals to the custodian in
-the report the `sessione` rows that are due. The `giro` rows are performed by
+the report the `session` rows that are due. The `round` rows are performed by
 `exec perform`, if the autonomy register assigns them. A recurrence is not a
 candidate for `Prossimo:`, which stays for the tasks. `eval compare` judges
 those skipped several times and those that for many occurrences produce
@@ -284,23 +283,23 @@ from its own repository with the `method` checkout, like the `/commit` gate: a
 tool per repository would end up reading the same grammar in different ways,
 as happened to the `by:` with the month alone. The local profile
 `o3/deadlines.toml` is optional and concerns only the form of the
-`## Scadenze` rows: date formats beyond ISO and markers of closed rows. States,
+`## Deadlines` rows: markers of closed rows; dates are ISO. States,
 exit code and the ban on silent discards are not configurable. Local tools
 stay with the domain entries, like the branches of a maintenance.
 
 The check merges the two sections into a single chronological chain and gives
-every row of `## Ricorrenze` a state: `dovuta` (due) from the date reached,
-`saltata` (skipped) when the date plus one cadence has also passed, that is
+every row of `## Recurrences` a state: `due` from the date reached,
+`skipped` when the date plus one cadence has also passed, that is
 when a whole occurrence has been lost, with the number of lost occurrences.
-There only a past `entro` counts as expired: our past clock is printed without
-touching the exit code, like a `by:`. In `## Scadenze` every past date counts
+There only a past `by` counts as expired: our past clock is printed without
+touching the exit code, like a `by:`. In `## Deadlines` every past date counts
 as expired, because the section holds only dates imposed by the World; a past
 appointment is removed from the plan. The `config` rows have no date to
 compare: if a round is missing the scheduler's logs say so, and they are a
 channel of `perceive`.
 
 A date of ours that must stay visible lives in the `by:`, not in
-`## Scadenze`: a `by:` within the 45-day window enters the chain as an
+`## Deadlines`: a `by:` within the 45-day window enters the chain as an
 upcoming review, without counting as a deadline and without touching the exit
 code. If the day matters, the `by:` carries it written: with the month alone
 the last day counts.
@@ -309,27 +308,27 @@ It is a signal, not a gate: it exits with 1 if there is an expired item, with 2
 if it cannot read plan or profile, and it does not enter the commit checks.
 `exec plan` and `eval compare` launch it.
 
-The check never discards silently. Every entry of `## Scadenze` or of
-`## Ricorrenze` is an interpreted date or a form finding, with the text of the
+The check never discards silently. Every entry of `## Deadlines` or of
+`## Recurrences` is an interpreted date or a form finding, with the text of the
 row, which like the other findings does not touch the exit code. It is the
 class of the `economia` failure, where 8 rows were invisible without any
-signal (2026-11-08). An entry of `## Scadenze` starts with the date, ISO with
-the day or the month alone, possibly in bold and preceded by `entro`, and a
+signal (2026-11-08). An entry of `## Deadlines` starts with the date, ISO with
+the day or the month alone, possibly in bold and preceded by `by`, and a
 `—` or a `→` separates it from the text.
 
 ## Time and sources
 
-`## Scadenze` holds only one-off dates that can change the order of the queue.
+`## Deadlines` holds only one-off dates that can change the order of the queue.
 If the World imposes the date it goes here, and the queue adapts to it. If the
 clock is ours the date does not go here but in the `by:` of a `p`. If the date
-recurs it is a recurrence, and goes in `## Ricorrenze`. Calendars that do not
+recurs it is a recurrence, and goes in `## Recurrences`. Calendars that do not
 move the queue stay in the domain, recurring or not.
 
 A deadline that asks for a move of ours before the date, such as booking,
 obtaining or renewing a document or preparing a submission, has a task that
-prepares it. An «entro…» row of `## Scadenze` without a task is untracked work.
+prepares it. A «by…» row of `## Deadlines` without a task is untracked work.
 Nearby deadlines are read as a chain: every step must receive in time what it
-needs from the previous one. If the domain mirrors `## Scadenze` on another
+needs from the previous one. If the domain mirrors `## Deadlines` on another
 surface, such as a calendar, the comparison goes both ways: every event has its
 row and every dated row has its event. The comparison also tells the fixed
 commitment apart from the target date or the reminder. Comparing in one
@@ -343,7 +342,7 @@ of the artifact, and a still queue does not prove by itself a problem: a
 equilibrium the telos of the invisible artifact looks for
 (`development-goal`, `tasks`).
 
-A simple ingest can stay a row of the plan; `## Fonti da elaborare` keeps any
+A simple ingest can stay a row of the plan; `## Sources to process` keeps any
 long paths. When decisions, constraints or several steps are needed, an `o2/`
 file is born.
 

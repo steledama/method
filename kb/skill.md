@@ -109,7 +109,7 @@ stays autonomous: the name must not force the caller to declare a false arc.
 Domain scopes do not automatically enter the `all` sweep.
 
 The name indicates the capability or the object maintained, not the cadence.
-The rhythm lives in the `## Ricorrenze` of the plan or in declarative
+The rhythm lives in the `## Recurrences` of the plan or in declarative
 configuration: the same skill can serve several portions of the World with
 different cadences, or be triggered by an event. Different rhythms are not
 enough to split a capability; different procedures or judgments are.

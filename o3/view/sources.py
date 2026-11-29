@@ -177,117 +177,77 @@ def _index_titles(root: Path) -> dict[str, str]:
     return titles
 
 
-# La sezione delle ricorrenze ha una tabella propria (`kb/plan.md`, «Ricorrenze»).
-_RICORRENZE = "## Ricorrenze"
-_RICORRENZE_COLONNE = ["Prossima", "Cadenza", "Esecutore", "Ob.", "Ricorrenza"]
-_CADENZE = {
-    "quotidiano",
-    "settimanale",
-    "mensile",
-    "trimestrale",
-    "semestrale",
-    "annuale",
-    "biennale",
-}
-_ESECUTORI = {"scheduler", "giro", "sessione", "task"}
-_PROSSIMA = re.compile(r"(?:entro )?\d{4}-\d{2}(?:-\d{2})?")
-_LINK_PROCEDURA = re.compile(r"\[[^\]]+\]\(([^)#]+)(?:#[^)]*)?\)")
+# The recurrences section has a table of its own (`kb/plan.md`, «Recurrences»).
+_RECURRENCES = "## Recurrences"
+_RECURRENCE_COLUMNS = ["Next", "Cadence", "Executor", "Obj.", "Recurrence"]
+_CADENCES = {"daily", "weekly", "monthly", "quarterly", "semiannual", "yearly", "biennial"}
+_EXECUTORS = {"scheduler", "round", "session", "task"}
+_NEXT = re.compile(r"(?:by )?\d{4}-\d{2}(?:-\d{2})?")
+_PROCEDURE_LINK = re.compile(r"\[[^\]]+\]\(([^)#]+)(?:#[^)]*)?\)")
 
 
 def parse_plan(root: Path) -> list[PlanRow]:
-    plan = root / "o1" / "plan.md"
-    text = plan.read_text(encoding="utf-8")
-    # L'indice unico `o2/tasks.md` è la chiave canonica; i bullet `- [x](o2/…)`
-    # nel plan sono la forma precedente, ancora in uso negli adottanti.
+    """The task table of the plan: `Cycle · Obj. · Task · Dep.` (`kb/plan.md`)."""
+    text = (root / "o1" / "plan.md").read_text(encoding="utf-8")
     detail_links = _index_titles(root)
-    detail_links.update(
-        {
-            match.group(1).strip(): match.group(2).removeprefix("../")
-            for match in re.finditer(r"- \[([^\]]+)\]\(((?:\.\./)?o2/[^)]+\.md)\)", text)
-        }
-    )
     rows: list[PlanRow] = []
-    position = 0
     section = ""
     for line in text.splitlines():
         if line.startswith("## "):
             section = line.strip()
-        if not line.startswith("|") or section == _RICORRENZE:
+        if not line.startswith("|") or section == _RECURRENCES:
             continue
         cells = [
             cell.strip().replace("<<PIPE>>", "|")
             for cell in line.replace(r"\|", "<<PIPE>>").strip().strip("|").split("|")
         ]
-        # Intestazione in italiano o in inglese, la lingua del repo.
-        if cells[0] in {"#", "Task", "Ciclo", "Cycle"} or set(cells[0]) == {"-"}:
+        if cells[0] == "Cycle" or set(cells[0]) <= {"-", ":"}:
             continue
-        if len(cells) not in {2, 3, 4}:
-            # Una riga di tabella che il parser non sa leggere non si salta in
-            # silenzio: sarebbe un task invisibile alla vista mentre il plan lo
-            # dichiara (`kb/view.md`, «Derivata implica verificata»).
+        if len(cells) != 4:
+            # A table row the parser cannot read is not skipped silently: it would
+            # be a task invisible to the view while the plan declares it
+            # (`kb/view.md`, «Derived implies verified»).
             raise SystemExit(
-                f"o1/plan.md: riga di tabella con {len(cells)} colonne, "
-                f"forma non riconosciuta — «{line.strip()}»"
+                f"o1/plan.md: table row with {len(cells)} columns, expected "
+                f"Cycle · Obj. · Task · Dep. — «{line.strip()}»"
             )
-        ciclo: str | None = None
-        obiettivo: str | None = None
-        if len(cells) == 4:
-            # Forma canonica: Ciclo · Ob. · Task · Dip.
-            position += 1
-            position_value, task_cell, dependency = str(position), cells[2], cells[3]
-            ciclo, obiettivo = cells[0], cells[1]
-        elif len(cells) == 3 and cells[0] in {"dev", "runtime"}:
-            # Forma precedente (Ciclo · Task · Dip.), ancora in uso negli adottanti.
-            position += 1
-            position_value, task_cell, dependency = str(position), cells[1], cells[2]
-            ciclo = cells[0]
-        elif len(cells) == 3 and cells[1] in {"dev", "runtime"}:
-            # Forma precedente (Task · Ciclo · Dip.), ancora in uso negli adottanti.
-            position += 1
-            position_value, task_cell, dependency = str(position), cells[0], cells[2]
-            ciclo = cells[1]
-        elif len(cells) == 3:
-            position_value, task_cell, dependency = cells
-        else:
-            position += 1
-            position_value, task_cell, dependency = str(position), cells[0], cells[1]
+        cycle, objective, task_cell, dependency = cells
         link = re.search(r"\[([^\]]+)\]\(((?:\.\./)?o2/[^)]+\.md)\)", task_cell)
         task = link.group(1) if link else task_cell
         source = link.group(2).removeprefix("../") if link else _detail_source(detail_links, task)
         rows.append(
             PlanRow(
-                position=position_value,
+                position=str(len(rows) + 1),
                 task=task,
                 dependency=dependency,
                 source=source,
-                ciclo=ciclo,
-                obiettivo=obiettivo,
+                ciclo=cycle,
+                obiettivo=objective,
             )
         )
     return rows
 
 
 def _check_direzione(root: Path) -> list[str]:
-    """Verifica la forma della direzione quando il repo l'ha adottata."""
+    """Checks the form of the direction section of the plan."""
     lines = (root / "o1" / "plan.md").read_text(encoding="utf-8").splitlines()
     headings = [(index, line) for index, line in enumerate(lines) if line.startswith("## ")]
-    directions = [index for index, heading in headings if heading == "## Direzione"]
+    directions = [index for index, heading in headings if heading == "## Direction"]
     if not directions:
-        return []  # I plan degli adottanti recepiscono il canone localmente.
+        return ["o1/plan.md: `## Direction` missing"]
     if len(directions) != 1:
-        return ["o1/plan.md: `## Direzione` deve comparire una sola volta"]
-    if not headings or headings[0] != (directions[0], "## Direzione"):
-        return ["o1/plan.md: `## Direzione` deve precedere le altre sezioni"]
+        return ["o1/plan.md: `## Direction` must appear only once"]
+    if not headings or headings[0] != (directions[0], "## Direction"):
+        return ["o1/plan.md: `## Direction` must precede the other sections"]
     end = next((index for index, _ in headings if index > directions[0]), len(lines))
     body = [line.strip() for line in lines[directions[0] + 1 : end] if line.strip()]
     if not body or any(line.startswith(("|", "- ", "* ")) for line in body):
-        return ["o1/plan.md: `## Direzione` richiede una breve sintesi in prosa"]
+        return ["o1/plan.md: `## Direction` requires a short synthesis in prose"]
     return []
 
 
 _GOAL_HEADING = re.compile(r"^#{2,4}\s+((\d+)[.)]\s.*?)\s*$", re.MULTILINE)
-# Il Goal di sviluppo nella lingua del repo: italiano o inglese.
-DEV_GOAL_TITLES = ("Goal di sviluppo", "Development goal")
+DEV_GOAL_TITLES = ("Development goal",)
 _DEV_GOAL_HEADING = re.compile(
     r"^##\s+(" + "|".join(map(re.escape, DEV_GOAL_TITLES)) + r")\s*$", re.MULTILINE
 )
@@ -359,18 +319,18 @@ def _check_obiettivi(root: Path, rows: list[PlanRow]) -> list[str]:
         return []
     keys = goal_keys(root)
     if not keys:
-        return ["goal.md: nessun obiettivo numerato, ma o1/plan.md dichiara la colonna Ob."]
+        return ["goal.md: no numbered objective, but o1/plan.md declares the Obj. column"]
     errors: list[str] = []
     for row in rows:
         if row.obiettivo is None:
             continue
         if not row.obiettivo:
-            errors.append(f"o1/plan.md: «{row.task}» senza obiettivo (colonna Ob. vuota)")
+            errors.append(f"o1/plan.md: «{row.task}» without objective (empty Obj. column)")
             continue
         unknown = [key for key in row.obiettivo.split(",") if key.strip() not in keys]
         if unknown:
             errors.append(
-                f"o1/plan.md: «{row.task}» punta a obiettivi assenti dal register "
+                f"o1/plan.md: «{row.task}» points to objectives missing from the register "
                 f"({', '.join(key.strip() for key in unknown)})"
             )
     return errors
@@ -393,69 +353,69 @@ def _check_legenda(root: Path, rows: list[PlanRow]) -> list[str]:
         for index in _DEPENDENCY_INDEX.findall(row.dependency):
             used.setdefault(index, row.task)
     errors = [
-        f"legenda del plan: {index} senza riga che lo porti in Dip. "
-        "(chiosa di un'attesa chiusa o di un task uscito dal plan)"
+        f"plan legend: {index} without a row that carries it in Dep. "
+        "(gloss of a closed wait or of a task that left the plan)"
         for index in sorted(legend - used.keys())
     ]
     errors += [
-        f"legenda del plan: {index} in Dip. di «{used[index]}» senza chiosa"
+        f"plan legend: {index} in Dep. of «{used[index]}» without gloss"
         for index in sorted(used.keys() - legend)
     ]
     return errors
 
 
-def _righe_ricorrenze(text: str) -> list[list[str]]:
-    """Le righe di tabella della sezione `## Ricorrenze`, intestazione compresa."""
-    righe: list[list[str]] = []
+def _recurrence_rows(text: str) -> list[list[str]]:
+    """The table rows of the `## Recurrences` section, header included."""
+    rows: list[list[str]] = []
     section = ""
     for line in text.splitlines():
         if line.startswith("## "):
             section = line.strip()
-        if section == _RICORRENZE and line.startswith("|"):
-            righe.append([cell.strip() for cell in line.strip().strip("|").split("|")])
-    return [riga for riga in righe if set("".join(riga)) - set("-: ")]
+        if section == _RECURRENCES and line.startswith("|"):
+            rows.append([cell.strip() for cell in line.strip().strip("|").split("|")])
+    return [row for row in rows if set("".join(row)) - set("-: ")]
 
 
-def _check_riga_ricorrenza(root: Path, riga: list[str], keys: set[str]) -> list[str]:
-    prossima, cadenza, esecutore, obiettivo, ricorrenza = riga
+def _check_recurrence_row(root: Path, row: list[str], keys: set[str]) -> list[str]:
+    next_, cadence, executor, objective, recurrence = row
     errors: list[str] = []
-    prefix = f"ricorrenze del plan: «{ricorrenza}»"
-    if esecutore not in _ESECUTORI:
-        errors.append(f"{prefix}: esecutore «{esecutore}» sconosciuto")
-    if (prossima == "config") != (esecutore == "scheduler"):
-        errors.append(f"{prefix}: `config` e `scheduler` vanno insieme")
-    elif prossima != "config" and not _PROSSIMA.fullmatch(prossima):
-        errors.append(f"{prefix}: Prossima «{prossima}» non riconosciuta")
-    if esecutore == "task" and prossima.startswith("entro "):
-        errors.append(f"{prefix}: una riga `task` non porta `entro`")
-    if cadenza not in _CADENZE:
-        errors.append(f"{prefix}: cadenza «{cadenza}» sconosciuta")
-    unknown = [key.strip() for key in obiettivo.split(",") if key.strip() not in keys]
-    if not obiettivo or unknown:
-        errors.append(f"{prefix}: Ob. «{obiettivo}» vuoto o assente dal register")
-    link = _LINK_PROCEDURA.search(ricorrenza)
+    prefix = f"plan recurrences: «{recurrence}»"
+    if executor not in _EXECUTORS:
+        errors.append(f"{prefix}: unknown executor «{executor}»")
+    if (next_ == "config") != (executor == "scheduler"):
+        errors.append(f"{prefix}: `config` and `scheduler` go together")
+    elif next_ != "config" and not _NEXT.fullmatch(next_):
+        errors.append(f"{prefix}: Next «{next_}» not recognized")
+    if executor == "task" and next_.startswith("by "):
+        errors.append(f"{prefix}: a `task` row does not carry `by`")
+    if cadence not in _CADENCES:
+        errors.append(f"{prefix}: unknown cadence «{cadence}»")
+    unknown = [key.strip() for key in objective.split(",") if key.strip() not in keys]
+    if not objective or unknown:
+        errors.append(f"{prefix}: Obj. «{objective}» empty or missing from the register")
+    link = _PROCEDURE_LINK.search(recurrence)
     if link is None:
-        errors.append(f"{prefix}: senza link alla procedura")
+        errors.append(f"{prefix}: without a link to the procedure")
     elif not (root / "o1" / link.group(1)).exists():
-        errors.append(f"{prefix}: procedura {link.group(1)} inesistente")
+        errors.append(f"{prefix}: procedure {link.group(1)} does not exist")
     return errors
 
 
 def _check_ricorrenze(root: Path) -> list[str]:
-    """La forma della sezione `## Ricorrenze` (`kb/plan.md`); lo stato delle
-    date no: una ricorrenza dovuta è un fatto del giro, non un errore di forma."""
-    righe = _righe_ricorrenze((root / "o1" / "plan.md").read_text(encoding="utf-8"))
-    if not righe:
+    """The form of the `## Recurrences` section (`kb/plan.md`); not the state of
+    the dates: a due recurrence is a fact of the round, not a form error."""
+    rows = _recurrence_rows((root / "o1" / "plan.md").read_text(encoding="utf-8"))
+    if not rows:
         return []
-    if righe[0] != _RICORRENZE_COLONNE:
-        return [f"ricorrenze del plan: colonne attese {' · '.join(_RICORRENZE_COLONNE)}"]
+    if rows[0] != _RECURRENCE_COLUMNS:
+        return [f"plan recurrences: expected columns {' · '.join(_RECURRENCE_COLUMNS)}"]
     keys = goal_keys(root)
     errors: list[str] = []
-    for riga in righe[1:]:
-        if len(riga) != len(_RICORRENZE_COLONNE):
-            errors.append(f"ricorrenze del plan: riga con {len(riga)} colonne — {riga}")
+    for row in rows[1:]:
+        if len(row) != len(_RECURRENCE_COLUMNS):
+            errors.append(f"plan recurrences: row with {len(row)} columns — {row}")
             continue
-        errors += _check_riga_ricorrenza(root, riga, keys)
+        errors += _check_recurrence_row(root, row, keys)
     return errors
 
 

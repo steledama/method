@@ -93,7 +93,7 @@ dipendenza che resta `world` anche se l'attesa puntuale è sciolta).
 Il contratto plan×`o2/` lo verifica il generatore: esegui
 `python3 o3/view/build.py --check` e interpretane l'esito — a contratto violato esce
 con l'elenco degli errori (file `o2/` senza riga del plan, voce di
-`o2/tasks.md` senza file, file non indicizzato, colonna `Ob.` vuota,
+`o2/tasks.md` senza file, file non indicizzato, colonna `Obj.` vuota,
 frontmatter senza `summary`). Una riga semplice del plan può non avere un
 dettaglio `o2/`: il file serve quando occorre contesto. Non reimplementare il
 matching a mano. Resta al giudizio ciò che il generatore non copre:
@@ -112,7 +112,7 @@ matching a mano. Resta al giudizio ciò che il generatore non copre:
 - `o1/plan.md` resta povero: `method` non è una backlog board per gli
   adottanti (cfr. `kb/plan.md`), i suoi task sono rari e riguardano solo
   questo repo
-- `## Direzione` si confronta con Goal, fili e coda a ogni giro: si riscrive
+- `## Direction` si confronta con Goal, fili e coda a ogni giro: si riscrive
   solo se cambiano traguardo, fase operativa o rotta; avanzamenti e prossimi
   passi restano nei task. La fase dichiarata non si deduce dal numero di righe
   della tabella: quantità di task e ricorrenze sono indizi, non una prova
@@ -125,11 +125,11 @@ matching a mano. Resta al giudizio ciò che il generatore non copre:
   giorni, attese a finestra, `by:` passati e rilievi di forma. Non rifare a mano
   il confronto delle date. L'uscita 1 dice che c'è una scaduta: si tratta qui e
   non ferma il commit. Un rilievo di forma si corregge nel plan
-- `## Ricorrenze` (`kb/plan.md`, «Ricorrenze»): una riga `task` arrivata alla
+- `## Recurrences` (`kb/plan.md`, «Ricorrenze»): una riga `task` arrivata alla
   data apre il task ordinario e avanza; una riga `sessione` dovuta si segnala
   al custode nel resoconto; una riga senza procedura è un rilievo.
   Non sono candidate al `Prossimo:`
-- `## Scadenze` e finestre tattiche: righe scadute o
+- `## Deadlines` e finestre tattiche: righe scadute o
   consumate. Una scadenza che chiede una mossa nostra prima della data ha il
   task che la prepara: la riga «entro…» senza task è un rilievo, e il giro
   crea il task perché la pianificazione è delegata. Dove il dominio rispecchia
@@ -224,7 +224,7 @@ con azione (aggiungi/modifica/rimuovi), priorità e motivo:
 - **<task>** — <azione>; priorità <…>; <motivo>
 
 Se non ci sono modifiche da proporre, dillo esplicitamente. Chiudi indicando
-il task consigliato. Di norma è la prima riga pronta del plan (`Dip.` a `—`),
+il task consigliato. Di norma è la prima riga pronta del plan (`Dep.` a `—`),
 perché l'ordine delle righe è l'ordine di esecuzione: il riesame parte dalla
 coda, non dal giro precedente. Una sessione può aver messo una riga in testa
 senza toccare il trailer. Se consigli un'altra riga, il corpo del commit
@@ -321,7 +321,7 @@ atti stanno qui, dopo `compare` e `plan` (`cycle`, «Stadi»).
 ## Note operative
 
 - Mantieni i titoli brevi e coerenti con la tabella esistente
-- La colonna `Dip.` deve riflettere dipendenze reali, non preferenze d'ordine
+- La colonna `Dep.` deve riflettere dipendenze reali, non preferenze d'ordine
 - I task completati si rimuovono da `o1/plan.md` e `o2/`; lo storico resta in
   git, nei fili `i3/` e nei nodi aggiornati
 - La chiusura di un task coordina l'eventuale prescrizione `o3/` con i documenti

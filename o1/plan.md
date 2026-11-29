@@ -9,7 +9,7 @@ con priorità e dipendenze. La conoscenza stabile vive in `kb/`, i verdetti nei
 fili di `i3/`, la storia in git; qui restano solo i task e il loro stato di
 pianificazione.
 
-## Direzione
+## Direction
 
 Questo repository custodisce il metodo portabile, da distribuire a chi il
 custode non conosce, con i gruppi di repo coordinati da un loro membro. Gli
@@ -19,18 +19,18 @@ rese canone in inglese in una sola tornata per gli adottanti, e accanto la
 traduzione dei nodi; poi identità e distribuzione, cioè nome e pacchetto
 versionato.
 
-## Task
+## Tasks
 
-| Ciclo   | Ob. | Task                                     | Dip.                                       |
-| ------- | --- | ---------------------------------------- | ------------------------------------------ |
-| dev     | S   | Snellimento delle skill `eval` ed `exec` | —                                          |
-| dev     | S   | Traduzione in inglese                    | —                                          |
-| dev     | S   | Skill dal canone                         | ↳ Snellimento delle skill `eval` ed `exec` |
-| dev     | S   | Chat del coordinatore                    | ↳ Skill dal canone                         |
-| dev     | S   | Ricordo del gruppo                       | ↳ Chat del coordinatore                    |
-| dev     | S   | Nome del progetto                        | —                                          |
-| dev     | S   | Diffusione oltre il custode unico        | ↳ Nome del progetto                        |
-| runtime | 3   | Canale in entrata                        | w1                                         |
+| Cycle   | Obj. | Task                                     | Dep.                                       |
+| ------- | ---- | ---------------------------------------- | ------------------------------------------ |
+| dev     | S    | Snellimento delle skill `eval` ed `exec` | —                                          |
+| dev     | S    | Traduzione in inglese                    | —                                          |
+| dev     | S    | Skill dal canone                         | ↳ Snellimento delle skill `eval` ed `exec` |
+| dev     | S    | Chat del coordinatore                    | ↳ Skill dal canone                         |
+| dev     | S    | Ricordo del gruppo                       | ↳ Chat del coordinatore                    |
+| dev     | S    | Nome del progetto                        | —                                          |
+| dev     | S    | Diffusione oltre il custode unico        | ↳ Nome del progetto                        |
+| runtime | 3    | Canale in entrata                        | w1                                         |
 
 Legenda delle attese (`w`) e delle pause (`p`), con risveglio e termine di
 riesame (`kb/plan.md`, «Risveglio»):
@@ -49,7 +49,7 @@ snellimento, mentre le skill nascono in inglese quando diventano canone. Il
 nome non blocca la lingua, solo il pacchetto: la diffusione aspetta entrambi.
 La scelta del canone condiviso è presa; la migrazione segue i tagli.
 
-## Ricorrenze
+## Recurrences
 
 Nessuna dal 2026-11-23: l'audit mensile `/adottanti` è ritirato
 ([diffusione-oltre-custode-unico](../o2/diffusione-oltre-custode-unico.md),

@@ -26,13 +26,13 @@ Intro.
 
 Testo.
 
-## Goal di sviluppo
+## Development goal
 
 Testo.
 """
 
 INDEXES = {
-    "o1/plan.md": "# Plan\n\n| Ciclo | Ob. | Task | Dip. |\n| --- | --- | --- | --- |\n"
+    "o1/plan.md": "# Plan\n\n## Direction\n\nToward the goal.\n\n## Tasks\n\n| Cycle | Obj. | Task | Dep. |\n| --- | --- | --- | --- |\n"
     "| dev | 1 | Primo task | — |\n",
     "o2/tasks.md": "# Task\n\n- [primo.md](primo.md) — dettaglio.\n",
     "o3/prescriptions.md": "# Prescriptions\n",

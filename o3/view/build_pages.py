@@ -298,8 +298,8 @@ def _link_plan(blocks: list, rows: list[PlanRow]) -> None:
     body_rows = [row for body in table["c"][4] for row in body[3]]
     for row, plan_row in zip(body_rows, rows):
         cells = row[1]
-        if "Ob." in column and plan_row.obiettivo:
-            cells[column["Ob."]][4] = _goal_cell(plan_row.obiettivo, "o1")
+        if "Obj." in column and plan_row.obiettivo:
+            cells[column["Obj."]][4] = _goal_cell(plan_row.obiettivo, "o1")
         if "Task" in column and plan_row.source:
             cell = cells[column["Task"]]
             content = cell[4][0]["c"] if cell[4] else []

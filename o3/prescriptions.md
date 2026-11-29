@@ -125,8 +125,8 @@ code-based sono gli `scripts/` di dominio. Vivono qui in `o3/` perché il Perfor
   - `sources.py` — libreria condivisa: parsing di plan, task e register,
     contratti plan × o2 e i3 × goal, Pandoc e resa del deck; non si invoca
     direttamente. Test dei contratti del plan: `test_direzione.py` (la
-    `## Direzione`), `test_legenda.py` (indici `w`/`p` contro le chiose) e
-    `test_ricorrenze.py` (la sezione `## Ricorrenze`); `test_uscita_deck.py`
+    `## Direction`), `test_legenda.py` (indici `w`/`p` contro le chiose) e
+    `test_ricorrenze.py` (la sezione `## Recurrences`); `test_uscita_deck.py`
     l'uscita dal deck, frammento comune e controllo della build;
   - `build_pages.py` — le pagine 1:1 di `goal.md`, `world.md` e delle sei
     collezioni, allo stesso path del repo, con la navigazione comune, i link
