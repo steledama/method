@@ -1,137 +1,148 @@
-# Indice dei nodi
+# Node index
 
-Catalogo statico della KB — l'indice interno omonimo di `kb/`, letto on-demand.
-I conteggi e i segnali si rigenerano con `o3/kb_tools.py audit`.
+Static catalog of the KB — the homonymous internal index of `kb/`, read on
+demand. Counts and signals are regenerated with `o3/kb_tools.py audit`.
+[Indice in italiano](kb.it.md).
 
-## Metodo generale
+## General method
 
-### Artefatto, conoscenza e manutenzione
+### Artifact, knowledge and maintenance
 
-- [cognitive-artifact-design](cognitive-artifact-design.md) — Hub del metodo:
-  design dell'artefatto cognitivo completo per la cognizione condivisa umano-LLM
-- [node](node.md) — Unità atomica della KB: struttura, naming, frontmatter,
-  footer Connessioni
-- [knowledge-base](knowledge-base.md) — Memoria stabile del progetto e
-  interfaccia cognitiva per umano e agente
-- [kb-content-typology](kb-content-typology.md) — Di cosa parla la KB (≠ a cosa
-  serve): quattro regioni — ought/is/macchina/norma della macchina — e il
-  baricentro per repo come diagnosi
-- [project-structure](project-structure.md) — Struttura della root: componenti,
-  collocazione, convenzioni e bootstrap
-- [adoption](adoption.md) — Adottare il metodo in un repo esistente: la
-  lettura per funzione nei sei stadi e la tavola di collocazione decisa col
-  custode
-- [kb-tools](kb-tools.md) — Controlli deterministici portabili e confine con il
-  giudizio interpretativo
-- [method-observatory](method-observatory.md) — Meta-analisi dei
-  progetti adottanti, da contributi e coordinatori: componenti, strumenti, skill, nodi, salute e task locali
-- [cognitive-fidelity](cognitive-fidelity.md) — Verifica strutturale, fattuale e
-  semantica dell'aderenza al progetto reale
-- [translation](translation.md) — Lingua canonica e copia gemella derivata:
-  perimetro tradotto, impronta `fonte:` e ritardo dichiarato
-- [design-principles](design-principles.md) — Principi guida: universali,
-  code-based e specifici di progetto
+- [cognitive-artifact-design](cognitive-artifact-design.md) — Hub of the
+  method: design of the complete cognitive artifact for shared human-LLM
+  cognition
+- [node](node.md) — Atomic unit of the KB: structure, naming, frontmatter,
+  Connections footer
+- [knowledge-base](knowledge-base.md) — Stable memory of the project and
+  cognitive interface for human and agent
+- [kb-content-typology](kb-content-typology.md) — What the KB is about (≠ what
+  it is for): four regions — ought/is/machine/machine norm — and the center of
+  gravity per repository as a diagnosis
+- [project-structure](project-structure.md) — Structure of the root:
+  components, placement, conventions and bootstrap
+- [adoption](adoption.md) — Adopting the method in an existing repository: the
+  reading by function across the six stages and the placement table decided
+  with the custodian
+- [kb-tools](kb-tools.md) — Portable deterministic checks and the boundary with
+  interpretive judgment
+- [method-observatory](method-observatory.md) — Meta-analysis of the adopting
+  projects, from contributions and coordinators: components, tools, skills,
+  nodes, health and local tasks
+- [cognitive-fidelity](cognitive-fidelity.md) — Structural, factual and
+  semantic verification of the adherence to the real project
+- [translation](translation.md) — Canonical language and derived twin copy:
+  translated perimeter, `fonte:` fingerprint, declared delay and glossary
+- [design-principles](design-principles.md) — Guiding principles: universal,
+  code-based and project-specific
 
-### Fondamenti teorici
+### Theoretical foundations
 
-- [augmentation-system](augmentation-system.md) — La cornice di sistema di
-  Engelbart (H-LAM/T) che contiene i giganti: synergism, i quattro means, il
-  bootstrap come antenato di dogfooding e meta-ciclo di sviluppo
-- [zettelkasten](zettelkasten.md) — Metodo Zettelkasten: nodi atomici
-  interconnessi, struttura emergente; affinità funzionale con le schede
-  edge-notched di Engelbart, senza inferirne una genealogia
-- [karpathy-pattern](karpathy-pattern.md) — Istanza contemporanea (era LLM)
-  della gamba di manutenzione, non pilastro: ingest, query, lint e filing back
-- [action-cycle](action-cycle.md) — Sei atti tra Goal e Mondo: esecuzione,
-  valutazione e prodotti versionati
-- [affordance-signifier](affordance-signifier.md) — Distinzione di Norman tra
-  azione possibile e segnale di dove agire; il metodo applica la distinzione
-  alle rese per il lettore umano e per l'agente
-- [constraint](constraint.md) — La limitazione progettata (guardrail): tipi di
-  Norman, presidio strutturale sotto il check riflessivo, l'errore reso
-  impossibile o rumoroso
-- [agent](agent.md) — L'attore che agisce nell'artefatto: dal binomio umano/LLM
-  alla popolazione di agenti
-- [agent-as-user](agent-as-user.md) — L'agente come utilizzatore a pieno
-  titolo di skill, prompt, permessi e script: specificità, diniego come
-  percezione (vincolo o lacuna), divieto del cartello, criteri di revisione
-- [system-image](system-image.md) — Triangolo di Norman: l'intero artefatto
-  sostiene la comprensione degli agenti; la KB ne è il nucleo formalizzato
-- [processing-layers](processing-layers.md) — Livelli visceral, behavioral e
-  reflective come lente sul ciclo
-- [cognitive-artifact](cognitive-artifact.md) — Strumento cognitivo esterno
-  (Norman/Hutchins): cognizione esperienziale vs riflessiva; naturalezza come
-  criterio dell'output
-- [cognitive-system](cognitive-system.md) — Accoppiamento dinamico (Hutchins)
-  tra artefatto, umano e LLM; tripartizione artefatto/sistema/metodo; asimmetria
-  degli agenti
+- [augmentation-system](augmentation-system.md) — Engelbart's system frame
+  (H-LAM/T) that holds the giants: synergism, the four means, the bootstrap as
+  the ancestor of dogfooding and of the development meta-cycle
+- [zettelkasten](zettelkasten.md) — The Zettelkasten method: interconnected
+  atomic nodes, emergent structure; functional affinity with Engelbart's
+  edge-notched cards, without inferring a genealogy
+- [karpathy-pattern](karpathy-pattern.md) — Contemporary (LLM-era) instance of
+  the maintenance leg, not a pillar: ingest, query, lint and filing back
+- [action-cycle](action-cycle.md) — Six acts between Goal and World:
+  execution, evaluation and versioned products
+- [affordance-signifier](affordance-signifier.md) — Norman's distinction
+  between possible action and signal of where to act; the method applies it to
+  the renderings for the human reader and for the agent
+- [constraint](constraint.md) — The designed limitation (guardrail): Norman's
+  types, structural safeguard below the reflective check, the error made
+  impossible or noisy
+- [agent](agent.md) — The actor that acts in the artifact: from the human/LLM
+  pair to the population of agents
+- [agent-as-user](agent-as-user.md) — The agent as a full user of skills,
+  prompts, permissions and scripts: specifics, denial as perception
+  (constraint or gap), the ban on signs, review criteria
+- [system-image](system-image.md) — Norman's triangle: the whole artifact
+  supports the agents' understanding; the KB is its formalized core
+- [processing-layers](processing-layers.md) — Visceral, behavioral and
+  reflective levels as a lens on the cycle
+- [cognitive-artifact](cognitive-artifact.md) — External cognitive tool
+  (Norman/Hutchins): experiential vs. reflective cognition; naturalness as a
+  criterion of the output
+- [cognitive-system](cognitive-system.md) — Dynamic coupling (Hutchins) of
+  artifact, human and LLM; the artifact/system/method tripartition; asymmetry
+  of the agents
 
-### Poli, archi e rappresentazioni
+### Poles, arcs and representations
 
-- [goal](goal.md) — Gerarchia motivo/goal/operazione (Leontiev): il goal come
-  confine aperto di Norman e la KB che lo informa senza generarlo
-- [goal-register](goal-register.md) — Contratto del polo Goal in root:
-  obiettivi, puntatori ai segnali, custodia umana e direzione
-  task→obiettivo
-- [development-goal](development-goal.md) — Il polo Goal del ciclo di sviluppo:
-  dimensioni candidate comuni (attrito, autonomia, temporalità) e posizione
-  auspicata; il dominio sceglie la gradualità, l'uso verifica le dimensioni
-- [world](world.md) — Polo su cui il ciclo agisce, distinto dal versionamento
-  del supporto; membrana, riflessi i1/o3 e confine fra asset runtime e substrato
-- [world-register](world-register.md) — Contratto del polo World in root:
-  territorio, superfici, provenienza, disponibilità e limiti delle fonti
-- [development-meta-cycle](development-meta-cycle.md) — Il meta-ciclo che
-  modifica la macchina usata dal runtime
-- [action-cycle-matrix](action-cycle-matrix.md) — Protocollo falsificabile per
-  verificare il ciclo negli artefatti
-- [output](output.md) — Arco di esecuzione dal Goal al Mondo
-- [input](input.md) — Arco di valutazione dal Mondo al Goal
-- [perceive](perceive.md) — Cattura i1 rilevante e valenza-neutra del segnale
-- [interpret](interpret.md) — Interpretazione i2 prima del giudizio di stabilità
-- [specify](specify.md) — Specifica o2 che rende azioni e vincoli controllabili
-- [perform](perform.md) — Atto o prescrizione o3 alla membrana del Mondo
-- [compare](compare.md) — Giudizio i3 rispetto al Goal o triage di un Goal nuovo
-- [view](view.md) — Disciplina della derivazione: la vista non è una seconda
-  fonte, il generatore verifica il contratto tra le sorgenti, l'output non si
-  versiona; pagine 1:1, perimetro e compartimento stagno
-- [view-publishing](view-publishing.md) — Come le viste raggiungono un
-  lettore: build minima e deterministica, servizio sulle reti private,
-  pubblicazione da commit pulito, sito di gruppo
-- [presentation](presentation.md) — Il racconto curato dell'artefatto: un
-  deck scritto e non derivato, distinto da viste e interpretazioni, fedele
-  alle fonti
-- [connection](connection.md) — Strategie di collegamento tra nodi: inline vs
-  footer, motivazioni della scelta
-- [pace-layering](pace-layering.md) — Strati a frequenza di cambiamento diversa
-  (Duffy, Brand): disaccoppiare ritmi senza confonderli con la funzione
+- [goal](goal.md) — Motive/goal/operation hierarchy (Leontiev): the goal as
+  Norman's open boundary and the KB that informs it without generating it
+- [goal-register](goal-register.md) — Contract of the Goal pole in the root:
+  objectives, pointers to signals, human custody and task→objective direction
+- [development-goal](development-goal.md) — The Goal pole of the development
+  cycle: common candidate dimensions (friction, autonomy, temporality) and
+  desired position; the domain chooses the gradation, use tests the
+  dimensions
+- [world](world.md) — The pole the cycle acts on, distinct from the versioning
+  of the medium; membrane, i1/o3 reflexes and the boundary between runtime
+  assets and substrate
+- [world-register](world-register.md) — Contract of the World pole in the
+  root: territory, surfaces, provenance, availability and limits of the
+  sources
+- [development-meta-cycle](development-meta-cycle.md) — The meta-cycle that
+  changes the machine used by the runtime
+- [action-cycle-matrix](action-cycle-matrix.md) — Falsifiable protocol to test
+  the cycle in the artifacts
+- [output](output.md) — Execution arc from the Goal to the World
+- [input](input.md) — Evaluation arc from the World to the Goal
+- [perceive](perceive.md) — Relevant and valence-neutral i1 capture of the
+  signal
+- [interpret](interpret.md) — i2 interpretation before the judgment of
+  stability
+- [specify](specify.md) — o2 specification that makes actions and constraints
+  controllable
+- [perform](perform.md) — o3 act or prescription at the membrane of the World
+- [compare](compare.md) — i3 judgment against the Goal or triage of a new Goal
+- [view](view.md) — Discipline of derivation: the view is not a second source,
+  the generator checks the contract between the sources, the output is not
+  versioned; 1:1 pages, perimeter and watertight compartment
+- [view-publishing](view-publishing.md) — How views reach a reader: minimal and
+  deterministic build, service on the private networks, publishing from a
+  clean commit, group site
+- [presentation](presentation.md) — The curated account of the artifact: a
+  deck written and not derived, distinct from views and interpretations,
+  faithful to the sources
+- [connection](connection.md) — Linking strategies between nodes: footer
+  always, inline when deliberate, and the reasons for the choice
+- [pace-layering](pace-layering.md) — Layers with different frequencies of
+  change (Duffy, Brand): decoupling rhythms without confusing them with
+  function
 
-### Sviluppo e governo
+### Development and governance
 
-- [method-development](method-development.md) — I due movimenti (bottom-up e
-  top-down) in alternanza e contraddittorio
-- [session-messaging](session-messaging.md) — Canale fra sessioni d'agente
-  agnostico rispetto a harness e modello: Herdr, protocollo d'invio e confini
-  della delega
-- [consent](consent.md) — Riconoscere l'autorità già concessa, chiedere consenso
-  quando manca e rispettarne lo scope; gemello sul lato verifica
+- [method-development](method-development.md) — The two movements (bottom-up
+  and top-down) in alternation and cross-examination; versions and
+  contributions
+- [session-messaging](session-messaging.md) — Channel between agent sessions
+  agnostic to harness and model: Herdr, sending protocol and limits of the
+  delegation
+- [consent](consent.md) — Recognizing the authority already granted, asking
+  for consent when it is missing and respecting its scope; twin on the
+  verification side
 
-## Componenti della ricetta
+## Components of the recipe
 
-- [claude](claude.md) — Costituzione operativa per agenti: regole d'azione,
-  vincoli e bootstrap
-- [readme](readme.md) — La bussola dell'artefatto: orienta e punta, non
-  immagazzina; ingresso per umano e LLM
-- [plan](plan.md) — Coda supervisionabile del lavoro futuro: ordine, obiettivi e
-  dipendenze
-- [tasks](tasks.md) — Specifiche operative temporanee dei task sostanziali
-  aperti
-- [verdict](verdict.md) — Giudizio corrente sulle tensioni aperte rispetto ai
-  goal
-- [git-history](git-history.md) — Storia verificabile dei cambiamenti e dei diff
-- [skill](skill.md) — Capacità ricorrenti invocabili e loro confini rispetto a
-  task, nodi e cadenze
-- [skill-composition](skill-composition.md) — Due livelli di composizione
-  delle skill: composta, base e ramo; due regole senza eccezioni, costo
-  dell'elenco e misura
-- [source-of-truth](source-of-truth.md) — Fonti contro cui verificare ciò che la
-  KB dice
+- [claude](claude.md) — Operational constitution for agents: rules of action,
+  constraints and bootstrap
+- [readme](readme.md) — The compass of the artifact: it orients and points,
+  it does not store; entry for human and LLM
+- [plan](plan.md) — Supervisable queue of future work: order, objectives and
+  dependencies
+- [tasks](tasks.md) — Temporary operational specifications of the substantial
+  open tasks
+- [verdict](verdict.md) — Current judgment on the tensions open with respect
+  to the goals
+- [git-history](git-history.md) — Verifiable history of changes and diffs
+- [skill](skill.md) — Recurring invocable capabilities and their boundaries
+  with respect to tasks, nodes and cadences
+- [skill-composition](skill-composition.md) — Two levels of skill
+  composition: composite, base and branch; two rules without exceptions, cost
+  of the list and measure
+- [source-of-truth](source-of-truth.md) — Sources against which to check what
+  the KB says

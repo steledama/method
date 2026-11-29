@@ -1,44 +1,43 @@
 ---
-title: "Cognizione condivisa"
-subtitle:
-  "Framework metodologico e osservatorio cross-repo per la progettazione di
-  artefatti di supporto alla cognizione condivisa tra umano e modelli di
-  intelligenza artificiale tramite knowledge base (KB) e superfici versionate
-  del ciclo d'azione"
+title: "Shared cognition"
+subtitle: "Methodological framework and cross-repo observatory for designing
+  artifacts that support shared cognition between humans and artificial
+  intelligence models through a knowledge base (KB) and versioned surfaces of
+  the action cycle"
 author: "Stefano Pompa · stefano.pompa@gmail.com · github.com/steledama/method"
 date: "2026.07.05"
 ciclo: dev
 ---
 
-## LLM, harness, artefatto {.img data-background-image="assets/llm-harness-method.png" data-background-size="contain" data-background-color="#fef9e6"}
+## LLM, harness, artifact {.img data-background-image="assets/llm-harness-method.png" data-background-size="contain" data-background-color="#fef9e6"}
 
-## Artefatto, sistema, metodo {.img data-background-image="assets/artifact-system-method.png" data-background-size="contain" data-background-color="#fef9e6"}
+## Artifact, system, method {.img data-background-image="assets/artifact-system-method.png" data-background-size="contain" data-background-color="#fef9e6"}
 
-## Il ciclo dell'azione (Norman) {.img data-background-image="assets/action-cycle-norman.png" data-background-size="contain" data-background-color="#fefaea"}
+## The action cycle (Norman) {.img data-background-image="assets/action-cycle-norman.png" data-background-size="contain" data-background-color="#fefaea"}
 
-## Dal ciclo di Norman al metodo
+## From Norman's cycle to the method
 
-- i poli non si eseguono: lo **scopo** motiva, il **mondo** è ritagliato per
-  rilevanza guidata dallo scopo
-- sei atti, sei superfici versionate: piani, compiti, prescrizioni · percezioni,
-  interpretazioni, confronti
-- a ogni stadio l'umano ispeziona e l'LLM rientra senza ricostruire: più
-  trasparenza, più controllo
-- il riflessivo da solo non muove, il viscerale da solo è cieco: i livelli si
-  servono a vicenda
+- the poles are not executed: the **goal** motivates, the **world** is cut out
+  by relevance guided by the goal
+- six acts, six versioned surfaces: plans, tasks, prescriptions · perceptions,
+  interpretations, comparisons
+- at every stage the human inspects and the LLM comes back in without
+  rebuilding: more transparency, more control
+- the reflective alone does not move, the visceral alone is blind: the levels
+  serve each other
 
-## La rilettura del metodo {.img data-background-image="assets/action-cycle-method.png" data-background-size="contain" data-background-color="#fefbea"}
+## The method's rereading {.img data-background-image="assets/action-cycle-method.png" data-background-size="contain" data-background-color="#fefbea"}
 
-## Leggere il ciclo
+## Reading the cycle
 
-- i1 cattura, i2 interpreta, i3 giudica rispetto al Goal: la valenza entra nel
-  confronto
-- il Mondo dipende dal ciclo: dominio nel runtime, artefatto nello sviluppo; può
-  avere una propria storia Git
-- un compito ha risultato e condizioni concrete; non coincide automaticamente
-  con un'operazione di Leontiev
-- la KB informa la comprensione insieme a richiesta, strumenti e segnali; il
-  system image comprende l'intero artefatto
+- i1 captures, i2 interprets, i3 judges against the Goal: valence enters in
+  the comparison
+- the World depends on the cycle: the domain in the runtime, the artifact in
+  development; it can have its own Git history
+- a task has a result and concrete conditions; it does not automatically
+  coincide with an operation in Leontiev's sense
+- the KB informs understanding together with request, tools and signals; the
+  system image comprises the whole artifact
 
 ## Runtime cycle and development meta-cycle
 
@@ -51,72 +50,71 @@ ciclo: dev
 
 ## Runtime cycle / development meta-cycle {.img data-background-image="assets/development-meta-cycle.png" data-background-size="contain" data-background-color="#fcf6e3"}
 
-## Sviluppo del metodo {.img data-background-image="assets/method-development-loop.png" data-background-size="contain" data-background-color="#fdf8e5"}
+## Development of the method {.img data-background-image="assets/method-development-loop.png" data-background-size="contain" data-background-color="#fdf8e5"}
 
-## Artefatto, KB, mondo {.img data-background-image="assets/artifact-kb-world.png" data-background-size="contain" data-background-color="#fef9e6"}
+## Artifact, KB, world {.img data-background-image="assets/artifact-kb-world.png" data-background-size="contain" data-background-color="#fef9e6"}
 
-## Una lente sul livello viscerale: `o3 <-> i1` {.hero}
+## A lens on the visceral level: `o3 <-> i1` {.hero}
 
-Le prescrizioni preparano l'azione.
+Prescriptions prepare the action.
 
-Le percezioni catturano il segnale del mondo.
+Perceptions capture the signal of the world.
 
-Qui il ciclo aggancia il reale.
+Here the cycle hooks into reality.
 
-## Una lente sul livello comportamentale: `o2 <-> i2` {.hero}
+## A lens on the behavioral level: `o2 <-> i2` {.hero}
 
-Le interpretazioni **rivelano**, i compiti **risolvono**.
+Interpretations **reveal**, tasks **resolve**.
 
-Quando una soluzione diventa stabile, sedimenta nei nodi della KB.
+When a solution becomes stable, it settles into the nodes of the KB.
 
-La KB, insieme ai dati del mondo, orienta nuove interpretazioni.
+The KB, together with the data of the world, orients new interpretations.
 
-## Una lente sul livello riflessivo: `o1 <-> i3` {.hero}
+## A lens on the reflective level: `o1 <-> i3` {.hero}
 
-I confronti rivelano tensioni, priorità e drift.
+Comparisons reveal tensions, priorities and drift.
 
-I piani risolvono orientando il lavoro futuro.
+Plans resolve by orienting future work.
 
-Qui il ciclo decide che cosa conta e dove andare.
+Here the cycle decides what matters and where to go.
 
-## Tre livelli, una KB {.hero}
+## Three levels, one KB {.hero}
 
-Il viscerale aggancia il mondo.
+The visceral hooks into the world.
 
-Il comportamentale trasforma segnali in lavoro.
+The behavioral turns signals into work.
 
-Il riflessivo governa senso e direzione.
+The reflective governs meaning and direction.
 
-La KB trattiene ciò che deve sopravvivere al singolo giro.
+The KB holds what must survive the single round.
 
-## Verificare la maturità
+## Checking maturity
 
-- una coda vuota e attività ricorrenti sono indizi: servono esiti runtime e
-  segnali aggiornati
-- attendere o rinunciare può essere una decisione informata; l'inazione da sola
-  non prova un difetto
-- funzione e contenuto guidano la collocazione; ritmi diversi aiutano a separare
-  responsabilità
-- le fonti sostengono le attribuzioni; analogie e ipotesi del metodo restano
-  dichiarate come tali
+- an empty queue and recurring activities are clues: runtime outcomes and
+  updated signals are needed
+- waiting or giving up can be an informed decision; inaction alone does not
+  prove a defect
+- function and content guide placement; different rhythms help to separate
+  responsibilities
+- sources support attributions; analogies and hypotheses of the method stay
+  declared as such
 
-## Separazioni utili
+## Useful separations
 
-- conoscenza stabile nella **KB**
-- segnali, interpretazioni e verdetti distinti
-- piano sintetico e specifiche operative separate
-- task consumabili distinti dalle skill permanenti
-- storia affidata a **Git**, non accumulata nei documenti
-- strumenti deterministici separati dal giudizio
-- **Goal** e **Mondo** espliciti come confini
-- sviluppo dell’artefatto distinto dal suo uso nel dominio
+- stable knowledge in the **KB**
+- signals, interpretations and verdicts kept distinct
+- synthetic plan and operational specifications kept separate
+- consumable tasks distinct from permanent skills
+- history entrusted to **Git**, not accumulated in the documents
+- deterministic tools separate from judgment
+- **Goal** and **World** explicit as boundaries
+- development of the artifact distinct from its use in the domain
 
-## Conclusioni {.hero}
+## Conclusions {.hero}
 
-Umano e agente collaborano attraverso un **artefatto persistente** che conserva
-conoscenza, lavoro, giudizi e capacità in forme diverse, permettendo al ciclo di
-continuare tra sessioni senza affidarsi alla memoria della chat.
+Human and agent collaborate through a **persistent artifact** that keeps
+knowledge, work, judgments and capabilities in different forms, allowing the
+cycle to continue across sessions without relying on the memory of the chat.
 
-Questo metodo è la mia risposta attuale a questa esigenza: non l’unica
-possibile, ma quella che sto mettendo alla prova e che propongo alla
-discussione.
+This method is my current answer to this need: not the only possible one, but
+the one I am putting to the test and that I offer for discussion.

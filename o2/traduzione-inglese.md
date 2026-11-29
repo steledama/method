@@ -86,7 +86,13 @@ Settimo lotto, stesso giorno: «Componenti della ricetta» (`claude`,
 `skill-composition`, `source-of-truth`). Con questo tutti i nodi `kb/` hanno
 sorgente inglese e gemello italiano.
 
-Restano: il catalogo `kb/kb.md`, il deck `presentation/`, poi le chiavi
+Ottavo lotto, stesso giorno: il catalogo `kb/kb.md` col gemello
+`kb/kb.it.md`, che linka i gemelli dei nodi, e il testo del deck
+`presentation/presentation.md` col gemello `presentation.it.md`. Le sette
+tavole PNG del deck sono disegni con testo italiano incorporato: vanno
+ridisegnate in inglese, con l'italiano come variante, ed è lavoro a parte.
+
+Restano: le tavole del deck, poi le chiavi
 strutturali del canone (`stato` → `status`, `Connessioni` → `Connections`,
 le sezioni del plan) e le parti in sola lingua: collezioni, register,
 `CLAUDE.md`, `AGENTS.md`, `autonomy.md`.
