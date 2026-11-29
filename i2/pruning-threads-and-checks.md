@@ -21,7 +21,7 @@ addition, three promotions orphaned a check.
   `toolchain-builder-presentazione` and `verdetto-piu-sicuro-del-materiale`
   retain their tensions. The hypothesis about assembling domain scopes was
   already a rule in `kb/skill.md`; the watchpoint on `economia` retractions is
-  now documented in the [safeguard test](presidio-ipotesi-adottanti.md). Only
+  now documented in the [safeguard test](adopter-hypothesis-safeguards.md). Only
   a note about discoverability cost in `bi` is lost, with no dependent reading.
 - **Rightly closed** (2): `home-minimalista`, with decisions inscribed, the
   mini-server's «outside horizon» surpassed by permanent presentations and the
@@ -70,5 +70,5 @@ duplication here.
 
 Reconstruction and destinations are recorded in `method` commit `da41329`; the
 state before pruning is `5ea8204^`. The measurement is distinct from the
-[arms outcome](presidio-ipotesi-adottanti.md), which led to the minimum rule in
+[arms outcome](adopter-hypothesis-safeguards.md), which led to the minimum rule in
 [interpret](../kb/interpret.md) and [verdict](../kb/verdict.md).
