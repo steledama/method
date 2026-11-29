@@ -59,14 +59,18 @@ prohibitions and call verbs in English as well as Italian, and
 existing nodes. Both have tests in both languages; adopters keep their
 language. `skill_tools.py` was then translated whole (names, docstrings,
 report, CLI help) with the same findings on method and the four home
-adopters; this also fixed `rank`, broken since the `adopters.py` rename.
+adopters; this also fixed `rank`, broken since the `adopters.py` rename. `kb_tools.py` and its tests followed, with
+identical output on the same repositories; only the profile errors and the
+facet violations (`missing`, `outside the domain`) read differently. Its
+default `DOC_DIRS` still includes `metodo`, from the July layout: whether any
+adopter still relies on it is for the custodian to confirm before removing it.
 
 ## Internal code, as patches
 
 No adopter action. Measured on 2026-11-29 by counting Italian identifiers and
 lines per file, largest first:
 
-- `o3/kb_tools.py`, `o3/view/sources.py`, `o3/view/publish.py`,
+- `o3/view/sources.py`, `o3/view/publish.py`,
   `o3/view/build.py`, `o3/view/build_pages.py`, `o3/view/build_system_image.py`
 - `o3/chat/acp.py`, `o3/chat/serve.py`, `o3/chat/chat.html` (identifiers,
   comments and the page title)

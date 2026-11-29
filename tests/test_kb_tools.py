@@ -1,7 +1,7 @@
-"""Il nucleo dell'audit KB lanciato dal canone su un altro repo.
+"""The KB audit core launched from the canon on another repo.
 
-Il repo di prova non copia `kb_tools.py`: dichiara un profilo
-(`o3/kb_tools.toml`) e i controlli di dominio (`o3/kb_domain.py`).
+The test repo does not copy `kb_tools.py`: it declares a profile
+(`o3/kb_tools.toml`) and domain checks (`o3/kb_domain.py`).
 """
 
 import json
@@ -22,16 +22,16 @@ NODE = "---\nstatus: mature\nmondo: {mondo}\n---\n\n# {name}\n\nConnections:\n\n
 
 DOMAIN = '''
 def facts(root, core):
-    """Un controllo che è codice: usa il nucleo col profilo applicato."""
-    return {"nodi": len(core.doc_files(root)), "catalogo": core.CATALOG_NAME}
+    """A check that is code: it uses the core with the profile applied."""
+    return {"nodes": len(core.doc_files(root)), "catalog": core.CATALOG_NAME}
 
 
 def inventory(root, core):
-    return {"dominio": True}
+    return {"domain": True}
 
 
 def audit(root, core):
-    return {"fatti": ["modulo senza nodo: rete"]}
+    return {"facts": ["module without a node: network"]}
 
 
 COMMANDS = {"facts": facts, "inventory": inventory}
@@ -49,30 +49,30 @@ def run(root: Path, *args: str) -> subprocess.CompletedProcess:
 
 
 class MarkdownLinksTest(unittest.TestCase):
-    def test_esempi_fenced_e_blocco_non_chiuso(self):
-        text = """[Prima](prima.md)
+    def test_fenced_examples_and_unclosed_block(self):
+        text = """[Before](before.md)
 ````markdown
-[Esempio](esempio.md)
+[Example](example.md)
 ```
-[Ancora nel blocco](interno.md)
+[Still in the block](inner.md)
 ~~~~
 ````
    ~~~ markdown
-[Altro esempio](altro.md)
+[Another example](another.md)
    ~~~~
-[Dopo](dopo.md)
+[After](after.md)
 ```
-[Blocco non chiuso](incompleto.md)
+[Unclosed block](unclosed.md)
 """
-        self.assertEqual(CORE["markdown_links"](text), ["prima.md", "dopo.md"])
+        self.assertEqual(CORE["markdown_links"](text), ["before.md", "after.md"])
 
-    def test_chiusura_con_testo_non_chiude(self):
-        text = "~~~\n[Uno](uno.md)\n~~~ testo\n[Due](due.md)\n~~~\n[Reale](reale.md)"
-        self.assertEqual(CORE["markdown_links"](text), ["reale.md"])
+    def test_closing_fence_with_text_does_not_close(self):
+        text = "~~~\n[One](one.md)\n~~~ text\n[Two](two.md)\n~~~\n[Real](real.md)"
+        self.assertEqual(CORE["markdown_links"](text), ["real.md"])
 
-    def test_backtick_nella_info_non_apre_un_blocco(self):
-        text = "``` info ` non valida\n[Reale](reale.md)"
-        self.assertEqual(CORE["markdown_links"](text), ["reale.md"])
+    def test_backtick_in_info_string_opens_no_block(self):
+        text = "``` info ` invalid\n[Real](real.md)"
+        self.assertEqual(CORE["markdown_links"](text), ["real.md"])
 
 
 class KbToolsRootTest(unittest.TestCase):
@@ -85,8 +85,8 @@ class KbToolsRootTest(unittest.TestCase):
             (self.root / "kb" / f"{name}.md").write_text(
                 NODE.format(name=name, other=other, mondo=mondo), encoding="utf-8"
             )
-        (self.root / "kb" / "indice.md").write_text(
-            "# Indice\n\n- [alfa](alfa.md)\n- [beta](beta.md)\n", encoding="utf-8"
+        (self.root / "kb" / "catalog.md").write_text(
+            "# Catalog\n\n- [alfa](alfa.md)\n- [beta](beta.md)\n", encoding="utf-8"
         )
 
     def tearDown(self) -> None:
@@ -100,8 +100,8 @@ class KbToolsRootTest(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         return json.loads(result.stdout)
 
-    def test_audit_distingue_esempi_da_link_veri(self):
-        self.profile('catalog = "kb/indice.md"\n')
+    def test_audit_tells_examples_from_real_links(self):
+        self.profile('catalog = "kb/catalog.md"\n')
         (self.root / "CLAUDE.md").write_text(
             "```markdown\n[Esempio](esempio.md)\n```\n[Rotto](mancante.md)\n"
         )
@@ -113,7 +113,7 @@ class KbToolsRootTest(unittest.TestCase):
         self.assertEqual(data["total_links"], 2)
 
     def test_gate_detects_the_audit_report_for_a_real_broken_link(self):
-        self.profile('catalog = "kb/indice.md"\n')
+        self.profile('catalog = "kb/catalog.md"\n')
         (self.root / "CLAUDE.md").write_text("[Broken](missing.md)\n", encoding="utf-8")
         report = run(self.root, "audit")
         self.assertEqual(report.returncode, 0, report.stderr)
@@ -125,7 +125,7 @@ class KbToolsRootTest(unittest.TestCase):
             self.assertIsNone(re.search(pattern, "- 0 structural problems", re.MULTILINE))
 
     def test_terms_ignore_configured_footer_and_use_english_keys(self):
-        self.profile('catalog = "kb/indice.md"\nconnections = "Links"\n')
+        self.profile('catalog = "kb/catalog.md"\nconnections = "Links"\n')
         for name in ("alfa", "beta", "gamma"):
             (self.root / "kb" / f"{name}.md").write_text(
                 f"# {name}\n\norchard orchard\n\nLinks:\n\nfooterword footerword\n"
@@ -137,7 +137,7 @@ class KbToolsRootTest(unittest.TestCase):
         self.assertNotIn("footerword", [item["term"] for item in terms])
 
     def test_terms_skip_english_and_italian_function_words_and_plurals(self):
-        self.profile('catalog = "kb/indice.md"\n')
+        self.profile('catalog = "kb/catalog.md"\n')
         (self.root / "kb" / "orchard.md").write_text("# orchard\n\nx\n")
         for name in ("alfa", "beta", "gamma"):
             (self.root / "kb" / f"{name}.md").write_text(
@@ -151,7 +151,7 @@ class KbToolsRootTest(unittest.TestCase):
             self.assertNotIn(word, terms)
 
     def test_json_interfaces_use_english_connection_and_node_fields(self):
-        self.profile('catalog = "kb/indice.md"\n')
+        self.profile('catalog = "kb/catalog.md"\n')
         audit = self.audit()
         self.assertIn("connections_count", audit)
         self.assertNotIn("connessioni_count", audit)
@@ -162,9 +162,9 @@ class KbToolsRootTest(unittest.TestCase):
         self.assertEqual(backlinks["node"], "kb/alfa.md")
         self.assertNotIn("nodo", backlinks)
 
-    def test_catalogo_e_cluster_ignorano_blocchi_di_esempio(self):
-        self.profile('catalog = "kb/indice.md"\n')
-        (self.root / "kb" / "indice.md").write_text(
+    def test_catalog_and_clusters_ignore_example_blocks(self):
+        self.profile('catalog = "kb/catalog.md"\n')
+        (self.root / "kb" / "catalog.md").write_text(
             "# Catalogo\n## Veri\n- [Alfa](alfa.md)\n- [Beta](beta.md)\n"
             "```markdown\n## Finti\n- [Falso](inesistente.md)\n- [Alfa](alfa.md)\n```\n"
         )
@@ -174,21 +174,21 @@ class KbToolsRootTest(unittest.TestCase):
         self.assertEqual(data["clusters_total"], 1)
         self.assertEqual(list(data["cluster_out_counts"]), ["Veri"])
 
-    def test_verifica_il_repo_indicato_non_il_canone(self) -> None:
+    def test_checks_the_given_repo_not_the_canon(self) -> None:
         self.assertEqual(self.audit()["total_nodes"], 3)
 
-    def test_il_profilo_dichiara_catalogo_e_facet(self) -> None:
+    def test_profile_declares_catalog_and_facets(self) -> None:
         self.profile(
-            'catalog = "kb/indice.md"\n\n[facets.mondo]\nvalues = ["casa"]\nrequired = true\n'
+            'catalog = "kb/catalog.md"\n\n[facets.mondo]\nvalues = ["casa"]\nrequired = true\n'
         )
         data = self.audit()
         self.assertEqual(data["total_nodes"], 2)
         self.assertEqual(data["catalog_missing_nodes"], [])
         self.assertTrue(any("beta" in item for item in data["facet_violations"]))
 
-    def test_chiavi_strutturali_nella_lingua_del_repo(self) -> None:
+    def test_structural_keys_from_the_profile(self) -> None:
         self.profile(
-            'catalog = "kb/indice.md"\nconnections = "Connections"\n\n'
+            'catalog = "kb/catalog.md"\nconnections = "Connections"\n\n'
             '[maturity]\nkey = "status"\nvalues = ["accepted", "superseded"]\n'
         )
         for name, other, status in (("alfa", "beta", "accepted"), ("beta", "alfa", "rejected")):
@@ -202,11 +202,11 @@ class KbToolsRootTest(unittest.TestCase):
         self.assertEqual(data["total_links"], 2)
         self.assertEqual(
             data["facet_violations"],
-            ["kb/beta.md: `status: rejected` fuori dominio ['accepted', 'superseded']"],
+            ["kb/beta.md: `status: rejected` outside the domain ['accepted', 'superseded']"],
         )
 
-    def test_inline_ammesso_se_anche_nel_footer(self) -> None:
-        self.profile('catalog = "kb/indice.md"\n')
+    def test_inline_allowed_when_also_in_footer(self) -> None:
+        self.profile('catalog = "kb/catalog.md"\n')
         alfa = self.root / "kb" / "alfa.md"
         alfa.write_text(alfa.read_text().replace("# alfa\n", "# alfa\n\nVedi [beta](beta.md).\n"))
         data = self.audit()
@@ -215,39 +215,39 @@ class KbToolsRootTest(unittest.TestCase):
         beta = self.root / "kb" / "beta.md"
         beta.write_text(
             beta.read_text().replace(
-                "# beta\n", "# beta\n\n[Indice](indice.md) e [beta](beta.md).\n"
+                "# beta\n", "# beta\n\n[Catalog](catalog.md) and [beta](beta.md).\n"
             )
         )
         self.assertEqual(self.audit()["inline_outside_footer"], ["kb/beta.md -> beta.md"])
 
-    def test_maturita_fuori_dominio_col_default(self) -> None:
-        self.profile('catalog = "kb/indice.md"\n')
+    def test_maturity_outside_the_default_domain(self) -> None:
+        self.profile('catalog = "kb/catalog.md"\n')
         node = self.root / "kb" / "alfa.md"
         node.write_text(node.read_text().replace("status: mature", "status: finished"))
         self.assertTrue(
             any("status: finished" in item for item in self.audit()["facet_violations"])
         )
 
-    def test_chiave_sconosciuta_nel_profilo_ferma(self) -> None:
-        self.profile('catalogo = "kb/indice.md"\n')
+    def test_unknown_profile_key_stops_even_old_italian_ones(self) -> None:
+        self.profile('catalogo = "kb/catalog.md"\n')
         result = run(self.root, "audit")
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("catalogo", result.stderr)
 
-    def test_il_dominio_aggiunge_comandi_e_sostituisce_inventory(self) -> None:
-        self.profile('catalog = "kb/indice.md"\n')
+    def test_domain_adds_commands_and_replaces_inventory(self) -> None:
+        self.profile('catalog = "kb/catalog.md"\n')
         (self.root / "o3" / "kb_domain.py").write_text(DOMAIN, encoding="utf-8")
         facts = json.loads(run(self.root, "facts").stdout)
-        self.assertEqual(facts, {"nodi": 2, "catalogo": "kb/indice.md"})
-        self.assertEqual(json.loads(run(self.root, "inventory").stdout), {"dominio": True})
+        self.assertEqual(facts, {"nodes": 2, "catalog": "kb/catalog.md"})
+        self.assertEqual(json.loads(run(self.root, "inventory").stdout), {"domain": True})
         self.assertIn("code_files_total", json.loads(run(self.root, "coverage").stdout))
 
-    def test_i_controlli_di_dominio_entrano_nell_audit(self) -> None:
+    def test_domain_checks_enter_the_audit(self) -> None:
         (self.root / "o3" / "kb_domain.py").write_text(DOMAIN, encoding="utf-8")
-        self.assertEqual(self.audit()["domain"], {"fatti": ["modulo senza nodo: rete"]})
-        self.assertIn("[FATTI] modulo senza nodo: rete", run(self.root, "audit").stdout)
+        self.assertEqual(self.audit()["domain"], {"facts": ["module without a node: network"]})
+        self.assertIn("[FACTS] module without a node: network", run(self.root, "audit").stdout)
 
-    def test_il_dominio_non_sostituisce_i_comandi_base(self) -> None:
+    def test_domain_cannot_replace_base_commands(self) -> None:
         (self.root / "o3" / "kb_domain.py").write_text(
             "COMMANDS = {'audit': lambda root, core: {}}\n", encoding="utf-8"
         )

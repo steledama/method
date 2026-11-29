@@ -51,7 +51,7 @@ STAGE_INDEXES = {
     "i1": "perceptions.md",
     "i2": "interpretations.md",
     "i3": "verdicts.md",
-    "o1": None,  # o1/plan.md è anche l'istanza corrente del Plan.
+    "o1": None,  # o1/plan.md is also the current instance of the Plan.
     "o2": "tasks.md",
     "o3": "prescriptions.md",
 }
@@ -184,28 +184,27 @@ STOPWORDS |= {
 
 @dataclass(frozen=True)
 class Facet:
-    """Attributo intrinseco di dominio di un nodo (faceted classification).
+    """Intrinsic domain attribute of a node (faceted classification).
 
-    `values` è l'insieme chiuso dei valori ammessi; `required=True` esige la facet
-    su ogni nodo (es. `mondo` in nixos, che partiziona l'intera KB), `False` ne
-    verifica solo il dominio quando presente (es. `tipo` in economia, sui soli
-    nodi-entità). Cfr. il criterio dei quattro requisiti in `kb/node.md`.
+    `values` is the closed set of allowed values; `required=True` demands the
+    facet on every node (e.g. `mondo` in nixos, which partitions the whole KB),
+    `False` checks only its domain when present (e.g. `tipo` in economia, on
+    entity nodes only). See the four-requirement criterion in `kb/node.md`.
     """
 
     values: frozenset[str]
     required: bool = False
 
 
-# Attributi di dominio dichiarati dall'adottante. Vuoto in `method` (il suo
-# dominio è astratto, nessuna facet); l'adottante li dichiara nel profilo
-# `o3/kb_tools.toml`, come DOC_DIRS o CATALOG_NAME. Esempi reali:
+# Domain attributes declared by the adopter. Empty in `method` (its domain is
+# abstract, no facet); the adopter declares them in the profile
+# `o3/kb_tools.toml`, like DOC_DIRS or CATALOG_NAME. Real examples:
 #   economia: [facets.tipo]  values = ["persona", "immobile", "successione"]
 #   nixos:    [facets.mondo] values = ["lavoro", "casa", "trasversale"], required = true
 EXTENDED_FACETS: dict[str, Facet] = {}
-# Le chiavi strutturali dei nodi, nella lingua del repo. Un adottante può
-# dichiarare un ciclo di vita di dominio al posto della maturità, se ne fa le
-# veci (`kb/node.md`), per esempio gli ADR: `status` con proposed, accepted,
-# superseded.
+# The nodes' structural keys. An adopter may declare a domain lifecycle in
+# place of maturity when it plays that role (`kb/node.md`), for example ADRs:
+# `status` with proposed, accepted, superseded.
 MATURITY_KEY = "status"
 MATURITY = Facet(frozenset({"draft", "initial", "mature"}), required=True)
 CONNECTIONS = "Connections"
@@ -267,8 +266,8 @@ class TaskFrontmatter:
 
 PROFILE = "o3/kb_tools.toml"
 DOMAIN = "o3/kb_domain.py"
-# I soli comandi base che un modulo di dominio può sostituire: il resto è
-# l'interfaccia comune che skill e audit comparativi si aspettano uguale.
+# The only base commands a domain module may replace: the rest is the common
+# interface that skills and comparative audits expect to be the same.
 REPLACEABLE = {"inventory", "coverage"}
 _root: Path | None = None
 _domain: ModuleType | None = None
@@ -280,12 +279,12 @@ def repo_root() -> Path:
 
 def _strings(key: str, value: object) -> list[str]:
     if not isinstance(value, list) or not all(isinstance(item, str) for item in value):
-        raise SystemExit(f"{PROFILE}: «{key}» deve essere una lista di stringhe")
+        raise SystemExit(f"{PROFILE}: «{key}» must be a list of strings")
     return value
 
 
 def load_profile(root: Path) -> None:
-    """Applica il profilo del repo alle costanti del nucleo, se c'è."""
+    """Apply the repo's profile to the core constants, if there is one."""
     global DOC_DIRS, OPTIONAL_DOC_DIRS, CATALOG_NAME, CODE_EXTENSIONS
     global CODE_EXCLUDE_PARTS, STOPWORDS, EXTENDED_FACETS
     global MATURITY_KEY, MATURITY, CONNECTIONS
@@ -309,14 +308,14 @@ def load_profile(root: Path) -> None:
     }
     unknown = sorted(set(data) - known)
     if unknown:
-        raise SystemExit(f"{PROFILE}: chiavi non riconosciute: {', '.join(unknown)}")
+        raise SystemExit(f"{PROFILE}: unrecognized keys: {', '.join(unknown)}")
     if "doc_dirs" in data:
         DOC_DIRS = tuple(_strings("doc_dirs", data["doc_dirs"]))
     if "optional_doc_dirs" in data:
         OPTIONAL_DOC_DIRS = tuple(_strings("optional_doc_dirs", data["optional_doc_dirs"]))
     if "catalog" in data:
         if not isinstance(data["catalog"], str):
-            raise SystemExit(f"{PROFILE}: «catalog» deve essere un percorso")
+            raise SystemExit(f"{PROFILE}: «catalog» must be a path")
         CATALOG_NAME = data["catalog"]
     if "code_extensions" in data:
         CODE_EXTENSIONS = set(_strings("code_extensions", data["code_extensions"]))
@@ -327,24 +326,24 @@ def load_profile(root: Path) -> None:
     if "maturity" in data:
         spec = data["maturity"]
         if not isinstance(spec, dict) or set(spec) != {"key", "values"}:
-            raise SystemExit(f"{PROFILE}: [maturity] vuole «key» e «values»")
+            raise SystemExit(f"{PROFILE}: [maturity] needs «key» and «values»")
         if not isinstance(spec["key"], str) or not spec["key"]:
-            raise SystemExit(f"{PROFILE}: «maturity.key» deve essere un nome")
+            raise SystemExit(f"{PROFILE}: «maturity.key» must be a name")
         MATURITY_KEY = spec["key"]
         MATURITY = Facet(frozenset(_strings("maturity.values", spec["values"])), required=True)
     if "connections" in data:
         if not isinstance(data["connections"], str) or not data["connections"]:
-            raise SystemExit(f"{PROFILE}: «connections» deve essere un'etichetta")
+            raise SystemExit(f"{PROFILE}: «connections» must be a label")
         CONNECTIONS = data["connections"]
     facets = data.get("facets", {})
     if not isinstance(facets, dict):
-        raise SystemExit(f"{PROFILE}: «facets» deve essere una tabella")
+        raise SystemExit(f"{PROFILE}: «facets» must be a table")
     declared: dict[str, Facet] = {}
     for name, spec in facets.items():
         extra = sorted(set(spec) - {"values", "required"}) if isinstance(spec, dict) else ["?"]
         if extra or "values" not in spec or not isinstance(spec.get("required", False), bool):
             raise SystemExit(
-                f"{PROFILE}: [facets.{name}] vuole «values» e, se serve, «required» booleano"
+                f"{PROFILE}: [facets.{name}] needs «values» and, optionally, a boolean «required»"
             )
         declared[name] = Facet(
             frozenset(_strings(f"facets.{name}.values", spec["values"])),
@@ -355,20 +354,20 @@ def load_profile(root: Path) -> None:
 
 
 def load_domain(root: Path) -> ModuleType | None:
-    """Carica i controlli di dominio del repo, se li dichiara."""
+    """Load the repo's domain checks, if it declares them."""
     path = root / DOMAIN
     if not path.is_file():
         return None
     spec = importlib.util.spec_from_file_location("kb_domain", path)
     if spec is None or spec.loader is None:
-        raise SystemExit(f"{DOMAIN}: modulo non caricabile")
+        raise SystemExit(f"{DOMAIN}: module cannot be loaded")
     module = importlib.util.module_from_spec(spec)
-    # Il modulo può importare i propri vicini in `o3/`.
+    # The module may import its neighbors in `o3/`.
     sys.path.insert(0, str(path.parent))
     spec.loader.exec_module(module)
     commands = getattr(module, "COMMANDS", {})
     if not isinstance(commands, dict) or not all(callable(fn) for fn in commands.values()):
-        raise SystemExit(f"{DOMAIN}: COMMANDS deve essere un dizionario nome -> funzione")
+        raise SystemExit(f"{DOMAIN}: COMMANDS must be a dictionary name -> function")
     return module
 
 
@@ -385,12 +384,12 @@ def domain_audit(root: Path) -> dict[str, list[str]]:
         isinstance(items, list) and all(isinstance(item, str) for item in items)
         for items in result.values()
     ):
-        raise SystemExit(f"{DOMAIN}: audit deve rendere etichetta -> lista di violazioni")
+        raise SystemExit(f"{DOMAIN}: audit must return label -> list of violations")
     return {str(label): items for label, items in result.items()}
 
 
 def activate(root: Path | None) -> None:
-    """Fissa il repo da verificare e ne carica profilo e controlli di dominio."""
+    """Set the repo to check and load its profile and domain checks."""
     global _root, _domain
     _root = root.resolve() if root else None
     load_profile(repo_root())
@@ -436,12 +435,12 @@ def node_key(root: Path, path: Path) -> str:
 
 
 def without_fenced_code(text: str) -> str:
-    """Esclude gli esempi fenced dai controlli dei collegamenti.
+    """Exclude fenced examples from the link checks.
 
-    La chiusura richiede lo stesso carattere e almeno la lunghezza
-    dell'apertura; un blocco non chiuso prosegue fino a fine documento.
-    Non è un parser Markdown completo (per esempio, contenitori e inline
-    code restano fuori da questo filtro).
+    A closing fence needs the same character and at least the opening's
+    length; an unclosed block runs to the end of the document. This is not a
+    full Markdown parser (for example, containers and inline code stay outside
+    this filter).
     """
     visible: list[str] = []
     fence_char = ""
@@ -489,9 +488,10 @@ def link_map(root: Path) -> tuple[dict[str, list[str]], list[str]]:
             if resolved is None:
                 continue
             if resolved not in inventory:
-                # Fuori inventario ma esistente su disco: link esterno valido
-                # (cross-repo via symlink `method/`, altre collezioni) — la
-                # stessa semantica di catalog_index. Rotto solo se non esiste.
+                # Outside the inventory but present on disk: a valid external
+                # link (cross-repo through the `method/` symlink, other
+                # collections), the same semantics as catalog_index. Broken
+                # only if it does not exist.
                 if not resolved.exists():
                     broken.append(f"{source} -> {target}")
                 continue
@@ -573,9 +573,9 @@ def footer_marker() -> str:
 
 
 def markdown_sources(root: Path) -> list[Path]:
-    """Tutti i markdown versionati del repository. `os.walk` non segue i symlink,
-    così le superfici della membrana (`gdrive/` e simili) restano fuori
-    dall'artefatto senza doverle nominare qui."""
+    """Every versioned markdown file of the repository. `os.walk` does not follow
+    symlinks, so the membrane surfaces (`gdrive/` and the like) stay outside the
+    artifact without being named here."""
     files: list[Path] = []
     for dirpath, dirnames, filenames in os.walk(root):
         dirnames[:] = [
@@ -586,14 +586,14 @@ def markdown_sources(root: Path) -> list[Path]:
 
 
 def non_node_broken_links(root: Path) -> list[str]:
-    """Link morti nei markdown che non sono nodi: register dei poli, bussola,
-    regole operative e indici delle collezioni. `link_map` copre soltanto
-    l'inventario dei nodi, quindi un riferimento a un filo rimosso resterebbe
-    altrimenti invisibile."""
+    """Dead links in markdown files that are not nodes: the poles' registers,
+    the compass, operating rules and collection indexes. `link_map` covers only
+    the node inventory, so a reference to a removed thread would otherwise stay
+    invisible."""
     checked = {path.resolve() for path in doc_files(root)}
     catalog = catalog_path(root)
     if catalog is not None:
-        # Il catalogo ha già il proprio controllo dedicato (catalog_broken).
+        # The catalog already has its own dedicated check (catalog_broken).
         checked.add(catalog.resolve())
 
     findings: list[str] = []
@@ -608,9 +608,9 @@ def non_node_broken_links(root: Path) -> list[str]:
 
 
 def inline_outside_footer(root: Path) -> list[str]:
-    """Link inline verso un nodo che manca dal footer. L'inline è ammesso, ma
-    il footer resta l'interfaccia completa del nodo (`kb/connection.md`): ogni
-    nodo linkato nel corpo deve comparire anche lì."""
+    """Inline links to a node missing from the footer. Inline links are
+    allowed, but the footer stays the node's complete interface
+    (`kb/connection.md`): every node linked in the body must appear there too."""
     nodes = {path.resolve() for path in doc_files(root)}
     findings: list[str] = []
     for path in doc_files(root):
@@ -627,9 +627,9 @@ def inline_outside_footer(root: Path) -> list[str]:
 
 
 def footer_duplicates(root: Path) -> list[str]:
-    """Link ripetuti nella sezione Connessioni: le connessioni sono deduplicate
-    (cfr. `connection`), ma un target ripetuto resta invisibile al conteggio dei
-    link e al catalogo."""
+    """Repeated links in the Connections section: connections are deduplicated
+    (see `connection`), but a repeated target stays invisible to the link count
+    and to the catalog."""
     findings: list[str] = []
     for path in doc_files(root):
         text = path.read_text(encoding="utf-8")
@@ -657,26 +657,26 @@ def validate_facet(key: str, fm: str, name: str, facet: Facet, violations: list[
     value = facet_value(fm, name)
     if value is None:
         if facet.required:
-            violations.append(f"{key}: manca `{name}`")
+            violations.append(f"{key}: missing `{name}`")
         return
     if value not in facet.values:
-        violations.append(f"{key}: `{name}: {value}` fuori dominio {sorted(facet.values)}")
+        violations.append(f"{key}: `{name}: {value}` outside the domain {sorted(facet.values)}")
 
 
 def facet_violations(root: Path) -> list[str]:
-    """Verifica gli attributi di dominio dichiarati in EXTENDED_FACETS.
+    """Check the domain attributes declared in EXTENDED_FACETS.
 
-    Per ogni facet controlla che il valore nel frontmatter sia dentro il dominio
-    chiuso; se la facet è `required`, ne esige anche la presenza su ogni nodo. In
-    `method` la costante è vuota. Verifica anche il dominio del campo di
-    maturità, quando c'è: la presenza la conta `migration_state`.
+    For each facet, check that the frontmatter value is within the closed
+    domain; if the facet is `required`, also demand its presence on every node.
+    In `method` the constant is empty. Also check the domain of the maturity
+    field when present: `migration_state` counts its presence.
     """
     violations: list[str] = []
     for path in doc_files(root):
         fm = frontmatter_block(path)
         key = node_key(root, path)
         if facet_value(fm, MATURITY_KEY) is not None:
-            # La presenza la conta già migration_state; qui il dominio.
+            # migration_state already counts presence; here, the domain.
             validate_facet(key, fm, MATURITY_KEY, MATURITY, violations)
         for name, facet in EXTENDED_FACETS.items():
             validate_facet(key, fm, name, facet, violations)
@@ -851,7 +851,7 @@ def run_code_coverage(root: Path) -> CodeCoverage:
 
 def run_task_frontmatter(root: Path) -> TaskFrontmatter:
     missing: list[str] = []
-    # Esclude l'indice di collezione omonimo (o2/tasks.md): è una porta, non un task.
+    # Excludes the collection index of the same name (o2/tasks.md): a door, not a task.
     task_files = [p for p in sorted((root / "o2").glob("*.md")) if p.name != "tasks.md"]
     for path in task_files:
         text = path.read_text(encoding="utf-8")
@@ -1140,7 +1140,7 @@ def build_parser() -> argparse.ArgumentParser:
     terms.add_argument("--limit", type=int, default=12)
     terms.set_defaults(func=command_terms)
 
-    # `inventory` e `coverage` generici valgono finché il dominio non porta i suoi.
+    # Generic `inventory` and `coverage` hold until the domain brings its own.
     if "inventory" not in extra:
         inventory = sub.add_parser("inventory", help="generic code file inventory")
         inventory.add_argument("--format", choices=["json"], default="json")
@@ -1187,7 +1187,7 @@ BASE_COMMANDS = {
 
 
 def root_argument(argv: list[str]) -> Path | None:
-    """`--root` letto prima del parser: profilo e dominio decidono i sottocomandi."""
+    """`--root` read before the parser: profile and domain decide the subcommands."""
     for index, arg in enumerate(argv):
         if arg == "--root" and index + 1 < len(argv):
             return Path(argv[index + 1])
@@ -1200,13 +1200,11 @@ def main(argv: list[str] | None = None) -> None:
     argv = sys.argv[1:] if argv is None else argv
     root = root_argument(argv)
     if root is not None and not root.is_dir():
-        raise SystemExit(f"--root {root}: cartella inesistente")
+        raise SystemExit(f"--root {root}: no such directory")
     activate(root)
     locked = sorted(set(domain_commands()) & (BASE_COMMANDS - REPLACEABLE))
     if locked:
-        raise SystemExit(
-            f"{DOMAIN}: COMMANDS non può sostituire i comandi base {', '.join(locked)}"
-        )
+        raise SystemExit(f"{DOMAIN}: COMMANDS cannot replace the base commands {', '.join(locked)}")
     args = build_parser().parse_args(argv)
     args.func(args)
 
