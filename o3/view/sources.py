@@ -178,7 +178,8 @@ def parse_plan(root: Path) -> list[PlanRow]:
             cell.strip().replace("<<PIPE>>", "|")
             for cell in line.replace(r"\|", "<<PIPE>>").strip().strip("|").split("|")
         ]
-        if cells[0] in {"#", "Task", "Ciclo"} or set(cells[0]) == {"-"}:
+        # Intestazione in italiano o in inglese, la lingua del repo.
+        if cells[0] in {"#", "Task", "Ciclo", "Cycle"} or set(cells[0]) == {"-"}:
             continue
         if len(cells) not in {2, 3, 4}:
             # Una riga di tabella che il parser non sa leggere non si salta in
@@ -245,7 +246,11 @@ def _check_direzione(root: Path) -> list[str]:
 
 
 _GOAL_HEADING = re.compile(r"^#{2,4}\s+((\d+)[.)]\s.*?)\s*$", re.MULTILINE)
-_DEV_GOAL_HEADING = re.compile(r"^##\s+(Goal di sviluppo)\s*$", re.MULTILINE)
+# Il Goal di sviluppo nella lingua del repo: italiano o inglese.
+DEV_GOAL_TITLES = ("Goal di sviluppo", "Development goal")
+_DEV_GOAL_HEADING = re.compile(
+    r"^##\s+(" + "|".join(map(re.escape, DEV_GOAL_TITLES)) + r")\s*$", re.MULTILINE
+)
 
 
 def goal_anchor(key: str) -> str:
@@ -263,7 +268,7 @@ def goal_heading_key(title: str) -> str | None:
     match = re.match(r"^(\d+)[.)]\s", title)
     if match:
         return match.group(1)
-    if title.strip() == "Goal di sviluppo":
+    if title.strip() in DEV_GOAL_TITLES:
         return "S"
     return None
 

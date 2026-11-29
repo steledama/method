@@ -214,6 +214,25 @@ Decisioni del custode, stesso giorno:
   `o3/canone-pubblicato-nel-readme.md`. Resta aperto il link inline dei
   record di `sdr`, deviazione dichiarata che l'audit segnala ancora.
 
+Recepimento in `sdr` (`925fb8b`, `9ffbf42`, `568efc3`): audit pulito salvo
+i link inline, marker `i3/method-alignment.md`. La sessione `sdr` riporta
+che la prima collocazione, la sola kb in `decisions/`, era la causa degli
+attriti; rileggendo il repo per funzione nei sei stadi sono spariti. Ne nasce
+il nodo `kb/adoption.md`. Per un repo esistente, `method init` parte dalla
+tavola «oggi → stadio → perché», decisa col custode.
+
+Attriti di lingua chiusi lo stesso giorno: il parser del plan, il Goal di
+sviluppo e la voce di recepimento del marker accettano l'inglese
+(`Cycle`, `Development goal`, `adopted`). Restano aperti:
+
+- la build richiede gli indici `i1/perceptions.md` e `o2/tasks.md` anche
+  vuoti, contro «collezioni solo quando servono»: renderli opzionali tocca
+  navigazione e pagine delle collezioni, non solo il controllo;
+- i link inline dichiarabili nel profilo (`sdr` propone `inline_links` con
+  motivo, per i repo letti su GitHub): decisione del custode;
+- la maturità per tipo di nodo, quando `sdr` avrà un nodo che non è un
+  record.
+
 ## Dipendenze
 
 La via è decisa il 2026-11-24: il metodo tiene un ingresso proprio, sito di

@@ -21,6 +21,11 @@ class PrescrizioniTests(unittest.TestCase):
         self.assertFalse(MODULE.recepita("- `uno-due`: recepita\n", "uno"))
         self.assertFalse(MODULE.recepita("- `uno` in lettura\n- `due` recepita\n", "uno"))
 
+    def test_marker_in_english(self):
+        self.assertTrue(MODULE.recepita("- `uno` (`789a324`): adopted\n", "uno"))
+        self.assertFalse(MODULE.recepita("- `uno`: not yet adopted\n", "uno"))
+        self.assertFalse(MODULE.recepita("- `uno`: has not been adopted\n", "uno"))
+
     def test_name_as_path_file_or_link(self):
         self.assertTrue(
             MODULE.recepita("`o3/uno.md` (v0.3.0) è recepita: host verificato\n", "uno")

@@ -47,8 +47,8 @@ versione del canone che dichiarano (`kb/method-development.md`,
 - **[sdr](https://github.com/steledama/sdr)** — Setup Decision Records, i
   perché della postazione di cui `nixos` è il come; pubblico, in inglese,
   adottato il 2026-11-29 (`sdr` `cb3c091`) — checkout `~/sdr` su `deck`;
-  accento e vista ancora da scegliere col coordinatore `nixos`, nel gruppo
-  casa (`nixos` `64316c8`)
+  accento `#a21caf`; vista `deck:8002/sdr/`, nel sito del gruppo casa, da
+  pubblicare (`nixos` `4c6f70c`)
 - **[danea-auto](https://github.com/tt-sviluppo/danea-auto)** — Automazioni
   AHK/PowerShell di Danea Easyfatt su una postazione Windows produttiva —
   checkout `~/danea-auto` su `danea2`, dove gira anche il runtime; accento `#7e22ce`; vista `danea2:8001`, in elenco nel sito del gruppo lavoro

@@ -32,7 +32,11 @@ INDICE = ROOT / "o3" / "prescriptions.md"
 # Il nome inglese prevale; quello italiano resta letto finché gli adottanti migrano.
 MARKERS = ("i3/method-alignment.md", "i3/allineamento-metodo.md")
 NOME = re.compile(r"^[a-z0-9-]+$")
-RECEPITA = re.compile(r"(\bnon\s+(?:(?:è|ancora|risulta)\s+)?)?recepit", re.IGNORECASE)
+# Recepita in italiano o in inglese: «non ancora recepita», «not yet adopted».
+RECEPITA = re.compile(
+    r"(\b(?:non\s+(?:(?:è|ancora|risulta)\s+)?|not\s+(?:(?:yet|been)\s+)*))?(?:recepit|adopted)",
+    re.IGNORECASE,
+)
 INIZIO_VOCE = re.compile(r"^\s*(?:[-*+]|\d+[.)]|#+)\s")
 
 

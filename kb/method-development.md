@@ -149,3 +149,4 @@ Connessioni:
 - [knowledge-base](knowledge-base.md)
 - [readme](readme.md)
 - [design-principles](design-principles.md)
+- [adoption](adoption.md)

@@ -249,3 +249,18 @@ class Incipit(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class EnglishSourcesTest(unittest.TestCase):
+    """Un adottante in inglese: intestazione del plan e Goal di sviluppo."""
+
+    def test_plan_e_goal_in_inglese(self):
+        import sources
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "goal.md").write_text(
+                "# Goal\n\n## 1. Uno\n\n## Development goal\n", encoding="utf-8"
+            )
+            self.assertEqual(set(sources.goal_anchors(root)), {"1", "S"})
+            self.assertEqual(sources.goal_heading_key("Development goal"), "S")

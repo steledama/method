@@ -18,6 +18,9 @@ I conteggi e i segnali si rigenerano con `o3/kb_tools.py audit`.
   baricentro per repo come diagnosi
 - [project-structure](project-structure.md) — Struttura della root: componenti,
   collocazione, convenzioni e bootstrap
+- [adoption](adoption.md) — Adottare il metodo in un repo esistente: la
+  lettura per funzione nei sei stadi e la tavola di collocazione decisa col
+  custode
 - [kb-tools](kb-tools.md) — Controlli deterministici portabili e confine con il
   giudizio interpretativo
 - [method-observatory](method-observatory.md) — Meta-analisi dei

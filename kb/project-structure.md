@@ -119,3 +119,4 @@ Connessioni:
 - [presentation](presentation.md)
 - [view](view.md)
 - [system-image](system-image.md)
+- [adoption](adoption.md)
