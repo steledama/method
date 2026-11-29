@@ -62,7 +62,7 @@ classifica in uno di tre modi:
   punto d'uso è legittimo, perché dietro c'è un vincolo vero, oppure lo
   strumento dedicato rende superflua la grafia che l'harness ferma.
   Una ricorrenza verificata dopo il recepimento può chiedere uno strumento,
-  non un'altra frase: il caso è `o3/ultimo_giro.py`, nato dalle
+  non un'altra frase: il caso è `o3/last_round.py`, nato dalle
   parentesi non quotate nei `git log` che aprono il giro, negate in tredici
   giri di quattro repository in una settimana di novembre 2026.
 

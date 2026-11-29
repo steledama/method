@@ -8,7 +8,7 @@ import unittest
 from pathlib import Path
 
 SPEC = importlib.util.spec_from_file_location(
-    "traduzioni", Path(__file__).resolve().parents[1] / "o3" / "traduzioni.py"
+    "traduzioni", Path(__file__).resolve().parents[1] / "o3" / "translations.py"
 )
 MODULE = importlib.util.module_from_spec(SPEC)
 sys.modules[SPEC.name] = MODULE

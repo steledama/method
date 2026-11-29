@@ -48,7 +48,7 @@ fino al recepimento verificato.
 - le skill che restano di dominio (`/adottanti` qui, gli eventuali
   equivalenti di gruppo in `casa`) restano locali;
 - gli strumenti che leggono gli adottanti accettano già una radice
-  (`o3/adottanti.py --root`, dal 2026-11-24), come `build.py --root`.
+  (`o3/adopters.py --root`, dal 2026-11-24), come `build.py --root`.
 
 ## Evidenze dagli adottanti
 

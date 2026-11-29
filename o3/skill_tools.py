@@ -457,7 +457,7 @@ def audit(root: Path) -> str:
 
 def classifica(root: Path) -> str:
     """Righe di SKILL.md in method e negli adottanti di `world.md`, in ordine."""
-    spec = importlib.util.spec_from_file_location("adottanti", root / "o3" / "adottanti.py")
+    spec = importlib.util.spec_from_file_location("adottanti", root / "o3" / "adopters.py")
     modulo = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(modulo)
     repo = {"method": root, **modulo.adottanti(root / "world.md")}

@@ -9,7 +9,7 @@ import unittest
 from pathlib import Path
 
 SPEC = importlib.util.spec_from_file_location(
-    "canone", Path(__file__).resolve().parents[1] / "o3" / "canone.py"
+    "canone", Path(__file__).resolve().parents[1] / "o3" / "canon.py"
 )
 MODULE = importlib.util.module_from_spec(SPEC)
 sys.modules[SPEC.name] = MODULE

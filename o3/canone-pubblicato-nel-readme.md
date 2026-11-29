@@ -33,7 +33,7 @@ La prescrizione è recepita quando il marker dell'adottante ha una voce che
 nomina `canone-pubblicato-nel-readme` come recepita, con lo SHA del commit di
 recepimento, e la sezione Metodo del README porta il link al canone
 pubblicato. La verifica la fa
-`python3 o3/prescrizioni.py verifica canone-pubblicato-nel-readme`.
+`python3 o3/prescriptions.py verifica canone-pubblicato-nel-readme`.
 
 Questa prescrizione non autorizza atti su repository altrui: la recepisce il
 `/method` di ciascun adottante.

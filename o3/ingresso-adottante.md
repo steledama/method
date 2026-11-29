@@ -25,7 +25,7 @@ non autorizza nessuno a governare la coda del nuovo repository
   `readme`, `claude`, `goal` e `world`;
 - aggiungi il repo alla sezione `## Membri` del tuo `world.md`, col checkout e
   l'host (`kb/view-publishing.md`, «Sito di gruppo»), e verifica che si legga:
-  `python3 <canone>/o3/adottanti.py --root . stato <nome>`;
+  `python3 <canone>/o3/adopters.py --root . stato <nome>`;
 - scegli con l'adottante un accento per le viste che non sia già in uso né
   confondibile a colpo d'occhio con quelli del `world.md` di `method` (stessa
   tinta in tonalità vicina non basta a distinguere);

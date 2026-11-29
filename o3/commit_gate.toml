@@ -34,4 +34,4 @@ comando = ["python3", "-m", "unittest", "discover", "tests"]
 
 [[controllo]]
 quando = "*.md"
-comando = ["python3", "o3/traduzioni.py", "check"]
+comando = ["python3", "o3/translations.py", "check"]

@@ -13,7 +13,7 @@ esito riuscito: un errore, anche tardivo, lascia intatta la vista precedente.
 
 - senza argomenti: rende il working tree in `view/`;
 - `--root DIR`: rende un altro repo coi builder di questo checkout; lo usa
-  l'adottante che non li copia (`radice.py`);
+  l'adottante che non li copia (`repo_root.py`);
 - `--check`: verifica contratti e resa senza toccare `view/`;
 - `--out DIR`: rende in una cartella nuova (lo usa la pubblicazione);
 - `--publish DIR`: pubblica da un commit pulito (`--rev`, default `HEAD`)
@@ -35,10 +35,10 @@ import sys
 import tempfile
 from pathlib import Path
 
-import radice
+import repo_root
 
 # Prima di `project`: con `--root` l'identità è quella del repo reso.
-ROOT = radice.attiva()
+ROOT = repo_root.attiva()
 
 import gruppo
 import project
@@ -250,7 +250,7 @@ def main() -> None:
     parser.add_argument(
         "--root",
         type=Path,
-        help="repo da rendere, se non è quello dei builder (radice.py)",
+        help="repo da rendere, se non è quello dei builder (repo_root.py)",
     )
     parser.add_argument("--commit", help=argparse.SUPPRESS)
     parser.add_argument("--canon", help=argparse.SUPPRESS)

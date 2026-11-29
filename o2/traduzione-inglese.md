@@ -1,5 +1,5 @@
 ---
-sintesi: "Inglese lingua canonica, italiano secondario (custode, 2026-11-07). Forma fissata in kb/translation.md con il controllo o3/traduzioni.py nel gate. Dal 2026-11-29 anticipata per sdr: lotti di README e nodi subito, accanto allo snellimento; le skill nascono in inglese col canone; il nome non la blocca."
+sintesi: "Inglese lingua canonica, italiano secondario (custode, 2026-11-07). Forma fissata in kb/translation.md con il controllo o3/translations.py nel gate. Dal 2026-11-29 anticipata per sdr: lotti di README e nodi subito, accanto allo snellimento; le skill nascono in inglese col canone; il nome non la blocca."
 ciclo: dev
 ---
 
@@ -24,7 +24,7 @@ Il 2026-11-07 il custode ha deciso:
 - si fissa la forma, le traduzioni non ancora.
 
 La forma vive in [translation](../kb/translation.md); il controllo
-deterministico è `o3/traduzioni.py check`, lanciato dal gate di `/commit`.
+deterministico è `o3/translations.py check`, lanciato dal gate di `/commit`.
 
 ## Urgenza dal 2026-11-29
 
@@ -49,6 +49,21 @@ Il custode decide il nuovo ordine lo stesso giorno, su proposta dell'agente:
 - **i nomi dei file passano all'inglese**, deciso dal custode lo stesso
   giorno, e si cambiano con il primo lotto e una prescrizione, senza
   aspettare il nome.
+
+## Primo lotto, 2026-11-29
+
+- `README.md` e l'hub `kb/cognitive-artifact-design.md` in inglese, coi
+  gemelli `README.it.md` e `kb/cognitive-artifact-design.it.md`;
+- il glossario in `kb/translation.md`, proposto dall'agente e da ratificare
+  dal custode;
+- gli strumenti con nomi inglesi, il marker `i3/method-alignment.md` e il
+  profilo `o3/deadlines.toml`, con gli shim ai vecchi nomi e la prescrizione
+  `o3/english-tool-names.md`;
+- restano in italiano le chiavi strutturali del canone (`stato`,
+  `Connessioni`): si passa a `status` e `Connections` quando i nodi sono
+  tutti tradotti, con un profilo di `method` o un default nuovo, non a metà.
+
+Prossimo lotto: gli altri nodi `kb/`, a gruppi del catalogo.
 
 ## Da fare, su indicazione del custode
 
@@ -76,7 +91,7 @@ La pausa legata all'osservazione del ciclo senza custode è finita il
   etichette delle viste. Il glossario deve fissare anche «custode» (`sdr` usa
   «custodian»).
 - **Nomi dei file.** Oggi convivono indici in inglese (`prescriptions.md`,
-  `verdicts.md`) e strumenti in italiano (`prescrizioni.py`, `scadenze.py`,
+  `verdicts.md`) e strumenti in italiano (`prescriptions.py`, `deadlines.py`,
   `lanciatore.py`), e item delle collezioni in italiano. Il 2026-11-29 il
   custode decide che passano tutti all'inglese, script e item. Gli script
   sono path che host e adottanti lanciano, quindi la rinomina va col primo

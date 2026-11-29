@@ -27,7 +27,7 @@ quella della conversazione col custode, che resta la sua.
 ## Allineamento
 
 - la copia la produce l'agente dal sorgente e vi scrive `fonte:` con l'hash
-  corrente (`o3/traduzioni.py fonte <file>`);
+  corrente (`o3/translations.py fonte <file>`);
 - un controllo deterministico confronta `fonte:` con l'hash del sorgente: una
   copia indietro è un ritardo dichiarato, si segnala e non ferma il commit;
 - una copia senza sorgente o senza `fonte:` valida è un errore strutturale e

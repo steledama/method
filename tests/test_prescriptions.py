@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 
 SPEC = importlib.util.spec_from_file_location(
-    "prescrizioni", Path(__file__).resolve().parents[1] / "o3" / "prescrizioni.py"
+    "prescrizioni", Path(__file__).resolve().parents[1] / "o3" / "prescriptions.py"
 )
 MODULE = importlib.util.module_from_spec(SPEC)
 sys.modules[SPEC.name] = MODULE

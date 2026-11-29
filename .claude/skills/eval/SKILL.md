@@ -173,7 +173,7 @@ giro.
 **1. Raccogli il contesto corrente**
 
 Leggi `goal.md`, `i3/verdicts.md` e ogni filo `i3/*.md`; poi `o1/plan.md` e
-gli eventi dall'ultimo giro: `python3 o3/ultimo_giro.py` dà il commit del
+gli eventi dall'ultimo giro: `python3 o3/last_round.py` dà il commit del
 giro (oggetto `docs(ciclo)` con `Esiti:`) senza grafie da quotare,
 `git log --oneline <commit>..HEAD` gli eventi, tutti. Una
 finestra a numero fisso perde il lavoro del custode fra due giri (`nixos`,
@@ -237,7 +237,7 @@ operativo di esecuzione. Stessa lente sui task `o2/`: i diari di sessione si
 potano a chiusura. È il gemello del passo «igiene» di `exec plan`, guardato dal
 versante opposto.
 
-Lancia `python3 o3/scadenze.py` (`kb/plan.md`, «Controllo di scadenze e ricorrenze»): una riga `saltata`
+Lancia `python3 o3/deadlines.py` (`kb/plan.md`, «Controllo di scadenze e ricorrenze»): una riga `saltata`
 più volte, o che da molte occorrenze non produce niente, è candidata a una
 cadenza più bassa o al taglio. Il numero fra parentesi dice quante occorrenze ha
 perso; il taglio resta una proposta.

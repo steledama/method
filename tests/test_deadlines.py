@@ -16,7 +16,7 @@ sys.path.insert(0, str(ROOT / "o3" / "view"))
 
 import sources
 
-SPEC = importlib.util.spec_from_file_location("scadenze", ROOT / "o3" / "scadenze.py")
+SPEC = importlib.util.spec_from_file_location("scadenze", ROOT / "o3" / "deadlines.py")
 MODULE = importlib.util.module_from_spec(SPEC)
 sys.modules[SPEC.name] = MODULE
 SPEC.loader.exec_module(MODULE)
@@ -250,7 +250,7 @@ class MainTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as cartella:
             root = Path(cartella)
             (root / "plan.md").write_text(plan, encoding="utf-8")
-            (root / "scadenze.toml").write_text(profilo or "", encoding="utf-8")
+            (root / "deadlines.toml").write_text(profilo or "", encoding="utf-8")
             uscita, errori = io.StringIO(), io.StringIO()
             with contextlib.redirect_stdout(uscita), contextlib.redirect_stderr(errori):
                 codice = MODULE.main(
@@ -258,7 +258,7 @@ class MainTests(unittest.TestCase):
                         "--plan",
                         str(root / "plan.md"),
                         "--profilo",
-                        str(root / "scadenze.toml"),
+                        str(root / "deadlines.toml"),
                         "--today",
                         "2026-11-08",
                     ]
@@ -290,7 +290,7 @@ class MainTests(unittest.TestCase):
             plan = Path(cartella) / "plan.md"
             plan.write_text("## Scadenze\n\n- boh → testo.\n", encoding="utf-8")
             esito = subprocess.run(
-                [sys.executable, str(ROOT / "o3" / "scadenze.py"), "--plan", str(plan)],
+                [sys.executable, str(ROOT / "o3" / "deadlines.py"), "--plan", str(plan)],
                 capture_output=True,
                 env={**os.environ, "PYTHONIOENCODING": "cp1252", "PYTHONUTF8": "0"},
                 cwd=cartella,

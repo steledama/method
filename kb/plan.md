@@ -188,7 +188,7 @@ conta. Scrivere il ripiego col suo costo trasforma un'ansia in una decisione: si
 può scegliere di rischiare una finestra, non si può sceglierlo senza sapere cosa
 c'è dopo.
 
-Il controllo delle scadenze (`o3/scadenze.py`, cfr. «Controllo di scadenze e
+Il controllo delle scadenze (`o3/deadlines.py`, cfr. «Controllo di scadenze e
 ricorrenze») fa comparire le
 righe marcate a ogni esecuzione, senza condizione di distanza, senza contarle
 come scadute.
@@ -273,11 +273,11 @@ verifica `build.py --check`.
 
 ## Controllo di scadenze e ricorrenze
 
-Il controllo è uno strumento del canone, `o3/scadenze.py`, che un adottante
+Il controllo è uno strumento del canone, `o3/deadlines.py`, che un adottante
 lancia dal proprio repo col checkout di `method`, come il gate di `/commit`:
 uno strumento per repo finirebbe per leggere la stessa grammatica in modi
 diversi, come è successo al `by:` col solo mese. Il profilo locale
-`o3/scadenze.toml` è opzionale e riguarda solo la forma delle righe di
+`o3/deadlines.toml` è opzionale e riguarda solo la forma delle righe di
 `## Scadenze`: formati di data oltre a quello ISO e marcatori di riga chiusa.
 Stati, codice di uscita e divieto di scarti silenziosi non si configurano. Gli
 strumenti locali restano alle voci di dominio, come i rami di una manutenzione.

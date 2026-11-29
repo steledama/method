@@ -31,7 +31,7 @@ Due superfici lo mostrano già:
 
 - **la pubblicazione delle viste**: oggi è l'host a dire chi serve cosa
   (`kb/view-publishing.md`, «Servizio sulle reti private»);
-- **l'osservazione degli adottanti**: `/adottanti` e `o3/adottanti.py`
+- **l'osservazione degli adottanti**: `/adottanti` e `o3/adopters.py`
   leggono un elenco chiuso in `world.md`, via checkout locali e `ssh`.
 
 ## Emerso il 2026-11-13

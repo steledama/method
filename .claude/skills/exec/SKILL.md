@@ -121,7 +121,7 @@ matching a mano. Resta al giudizio ciò che il generatore non copre:
   register `goal.md` (un task senza obiettivo è un candidato al taglio);
   lo stato del lavoro resta nel plan e nei fili, senza ricopiarlo nel register. La
   direzione opposta (obiettivo→segnale/filo) è di `eval compare`
-- lancia `python3 o3/scadenze.py` (`kb/plan.md`, «Controllo di scadenze e ricorrenze»): catena a 45
+- lancia `python3 o3/deadlines.py` (`kb/plan.md`, «Controllo di scadenze e ricorrenze»): catena a 45
   giorni, attese a finestra, `by:` passati e rilievi di forma. Non rifare a mano
   il confronto delle date. L'uscita 1 dice che c'è una scaduta: si tratta qui e
   non ferma il commit. Un rilievo di forma si corregge nel plan
@@ -202,7 +202,7 @@ ciò che è fermo e ciò che scade fra settimane gli sfugge (`kb/tasks.md`,
 - **decisioni ferme**: un task con `decidere:`, o con un passo che aspetta il
   custode, fermo da più di 7 giorni si segnala al custode nel resoconto, coi
   giorni di attesa
-- **catena delle scadenze** a 45 giorni, dall'uscita di `o3/scadenze.py` del passo 2, letta come sequenza: un anello senza
+- **catena delle scadenze** a 45 giorni, dall'uscita di `o3/deadlines.py` del passo 2, letta come sequenza: un anello senza
   task o senza data è un rilievo del passo 2
 - **canali delle attese**: un `arrival:` da un canale che il giro non legge
   per un permesso o uno strumento mancante non si rinnova in silenzio: è una
@@ -230,7 +230,7 @@ coda, non dal giro precedente. Una sessione può aver messo una riga in testa
 senza toccare il trailer. Se consigli un'altra riga, il corpo del commit
 nomina quella scavalcata e il motivo (urgenza, costo/opportunità, una lente
 del passo 3b). Poi confronta il consigliato con l'ultimo trailer `Prossimo:`
-della storia (la riga `Prossimo:` di `python3 o3/ultimo_giro.py`;
+della storia (la riga `Prossimo:` di `python3 o3/last_round.py`;
 senza trailer precedente è un cambio, con causa «primo trailer»):
 
 - **confermato**: dì in una riga, nel corpo del commit e nel resoconto,

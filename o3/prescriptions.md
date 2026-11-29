@@ -15,6 +15,10 @@ Indice della collezione `o3/`: lo **stadio o3** del ciclo, l'atto versionato e p
 Le prescrizioni recepite da tutti gli adottanti escono dall'indice: la
 loro storia è in git.
 
+- [English tool names](english-tool-names.md) — the tools, the marker and
+  the deadlines profile take English names; the old names stay as shims
+  (`adottanti.py`, `canone.py`, `prescrizioni.py`, `scadenze.py`,
+  `traduzioni.py`, `ultimo_giro.py`) until every adopter has adopted it.
 - [Canone pubblicato nel README](canone-pubblicato-nel-readme.md) — la
   sezione Metodo punta al canone a una versione pubblicata, col link al
   repo; il symlink è l'eccezione del dogfooding; il catalogo sta nel
@@ -50,31 +54,31 @@ code-based sono gli `scripts/` di dominio. Vivono qui in `o3/` perché il Perfor
   `kb/`: dimensioni, maturità, esclusioni e impronte dei nodi; esce con codice
   1 per stati/frontmatter invalidi, 2 per corpus non leggibile. Non verifica
   fatti o fonti. Test: `python3 -m unittest discover -s tests -p 'test_kb_profile.py'`.
-- `traduzioni.py check` — allineamento delle copie gemelle `nome.<lingua>.md`
+- `translations.py check` — allineamento delle copie gemelle `nome.<lingua>.md`
   al sorgente (cfr. [translation](../kb/translation.md)): esce con errore per
   copia senza sorgente o senza `fonte:`, segnala senza fermare quelle
   indietro; `fonte <file>` stampa la riga da scrivere nella copia. Lo lancia
-  il gate di `/commit`. Test: `python3 -m unittest discover -s tests -p 'test_traduzioni.py'`.
-- `scadenze.py` — il controllo di scadenze e ricorrenze del plan
-  ([plan](../kb/plan.md), «Controllo di scadenze e ricorrenze»). Test: `python3 -m unittest discover -s tests -p 'test_scadenze.py'`.
-- `ultimo_giro.py` — l'ultimo giro e l'ultimo `Prossimo:` del repo corrente,
+  il gate di `/commit`. Test: `python3 -m unittest discover -s tests -p 'test_translations.py'`.
+- `deadlines.py` — il controllo di scadenze e ricorrenze del plan
+  ([plan](../kb/plan.md), «Controllo di scadenze e ricorrenze»). Test: `python3 -m unittest discover -s tests -p 'test_deadlines.py'`.
+- `last_round.py` — l'ultimo giro e l'ultimo `Prossimo:` del repo corrente,
   senza grafie da quotare. Test in
-  `tests/test_ultimo_giro.py`.
-- `adottanti.py` — lettura in sola lettura degli adottanti dichiarati in
+  `tests/test_last_round.py`.
+- `adopters.py` — lettura in sola lettura degli adottanti dichiarati in
   `world.md`: `stato`, `log` e `show` dell'interfaccia col canone. Con
   `--root DIR` legge i membri dell'istanza di un gruppo, per il suo
   coordinatore; chi è dichiarato su un altro host non si legge, e per lui fa
   fede la versione. Test:
-  `python3 -m unittest discover -s tests -p 'test_adottanti.py'`.
-- `prescrizioni.py` — `verifica <nome>` dice quali adottanti hanno recepito
+  `python3 -m unittest discover -s tests -p 'test_adopters.py'`.
+- `prescriptions.py` — `verifica <nome>` dice quali adottanti hanno recepito
   una prescrizione, `chiudi <nome>` la toglie quando l'hanno recepita quelli
   leggibili da qui, mentre per chi è fuori host fa fede la versione: l'unico
   atto in `o3/` delegato al ciclo. Con `--root DIR` un coordinatore verifica
   i propri membri, senza chiudere. Test:
-  `python3 -m unittest discover -s tests -p 'test_prescrizioni.py'`.
-- `canone.py` — la storia del canone letta da un adottante al posto di
+  `python3 -m unittest discover -s tests -p 'test_prescriptions.py'`.
+- `canon.py` — la storia del canone letta da un adottante al posto di
   `git -C`, in sola lettura. Test:
-  `python3 -m unittest discover -s tests -p 'test_canone.py'`.
+  `python3 -m unittest discover -s tests -p 'test_canon.py'`.
 - `commit_gate.py` — il gate deterministico di `/commit`: `prima` formatta e
   lancia i controlli del profilo `commit_gate.toml`, `verifica` confronta il
   working tree prima dello staging, `dopo` controlla i trailer. Test:
@@ -109,11 +113,11 @@ code-based sono gli `scripts/` di dominio. Vivono qui in `o3/` perché il Perfor
     Costruisce in una cartella temporanea e tocca `../view/` solo a esito
     riuscito; `--check` verifica senza scrivere, `--publish DIR` pubblica da
     un commit pulito. È Python per girare anche sugli host Windows;
-  - `radice.py` — la root del repo da rendere: con `--root DIR` i builder
+  - `repo_root.py` — la root del repo da rendere: con `--root DIR` i builder
     di questo checkout rendono un altro repo, che in `o3/view/` tiene solo
     `project.py` e i moduli di dominio (`python3 method/../o3/view/build.py
 --root .` dall'adottante). Test:
-    `python3 -m unittest discover -s tests -p 'test_radice.py'`;
+    `python3 -m unittest discover -s tests -p 'test_repo_root.py'`;
   - `publish.py` — la pubblicazione da commit pulito chiamata da
     `build.py --publish`: fonti esportate con `git archive`, una cartella
     per versione, puntatore `current` scambiato solo a build riuscita,
