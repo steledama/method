@@ -24,12 +24,15 @@ costo è la perdita del contesto immediato: il lettore deve spostarsi in fondo
 per sapere verso dove può navigare. Questo costo è basso per un LLM (che legge
 l'intero nodo in una passata) ma più sentito per un umano che legge scorrendo.
 
-La scelta dei footer è una convenzione editoriale del progetto: separa la
-lettura del contenuto dalla scelta dei vicini e rende visibile l'insieme delle
-connessioni. Deduplica e rinominazioni hanno controlli deterministici;
-l'ordinamento per rilevanza richiede giudizio. Il percorso «comprendi, poi
-naviga» è una scelta d'interfaccia, non una descrizione universale di come
-pensano umani e LLM.
+Le due strategie non si escludono. Il footer è l'interfaccia del nodo, e resta
+obbligatorio: rende visibile l'insieme delle connessioni ed è la base dei
+controlli deterministici (backlink, orfani, deduplica, rinominazioni).
+L'inline è una scelta consapevole che si aggiunge al footer, quando il
+contesto del collegamento conta per chi legge. Pesa soprattutto per un lettore
+umano che scorre, per esempio un repository pubblico letto su GitHub. Il
+percorso «comprendi, poi naviga» è una scelta d'interfaccia, non una
+descrizione universale di come pensano umani e LLM, e non giustifica da solo
+un divieto. L'ordinamento per rilevanza richiede giudizio.
 
 Inline:
 
@@ -49,9 +52,17 @@ Footer:
 
 Regole del progetto:
 
-- i link tra nodi stanno nella sezione finale Connessioni
-- i link nel corpo dei nodi sono evitati anche quando sarebbero comodi
-- le connessioni sono deduplicate
+- ogni nodo ha la sezione finale Connessioni, con tutti i suoi vicini
+- un link inline è ammesso e il suo target compare anche nel footer: il
+  controllo è deterministico
+- l'inline serve quando la ragione del collegamento sta nella frase: una
+  definizione alla prima menzione, una fonte, un rimando che spiega un perché
+- si linka la prima menzione, non ogni ripetizione, e si evitano catene di
+  link in una prosa densa; un nodo che si legge bene senza inline ne resta
+  senza
+- il rimando in backtick («cfr. `node`») resta una forma legittima, quando
+  basta nominare il vicino
+- le connessioni nel footer sono deduplicate
 - le connessioni puntano a filename relativi nello stesso folder quando sono
   nodi della stessa KB
 - i link cross-folder tra kb/ e altre directory sono evitati nei nodi

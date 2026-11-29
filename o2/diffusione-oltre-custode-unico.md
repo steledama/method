@@ -221,6 +221,12 @@ attriti; rileggendo il repo per funzione nei sei stadi sono spariti. Ne nasce
 il nodo `kb/adoption.md`. Per un repo esistente, `method init` parte dalla
 tavola «oggi → stadio → perché», decisa col custode.
 
+Link inline, deciso dal custode lo stesso giorno: non una deviazione da
+dichiarare nel profilo, ma una regola generale nuova. L'inline è ammesso con
+consapevolezza, e ogni suo target compare anche nel footer, che resta
+obbligatorio (`kb/connection.md`, `kb/node.md`); `kb_tools` controlla
+l'inline fuori dal footer al posto del vecchio `LINK-INLINE-CORPO`.
+
 Attriti di lingua chiusi lo stesso giorno: il parser del plan, il Goal di
 sviluppo e la voce di recepimento del marker accettano l'inglese
 (`Cycle`, `Development goal`, `adopted`). Restano aperti:
@@ -228,8 +234,6 @@ sviluppo e la voce di recepimento del marker accettano l'inglese
 - la build richiede gli indici `i1/perceptions.md` e `o2/tasks.md` anche
   vuoti, contro «collezioni solo quando servono»: renderli opzionali tocca
   navigazione e pagine delle collezioni, non solo il controllo;
-- i link inline dichiarabili nel profilo (`sdr` propone `inline_links` con
-  motivo, per i repo letti su GitHub): decisione del custode;
 - la maturità per tipo di nodo, quando `sdr` avrà un nodo che non è un
   record.
 

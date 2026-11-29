@@ -153,6 +153,21 @@ class KbToolsRootTest(unittest.TestCase):
             ["kb/beta.md: `status: rejected` fuori dominio ['accepted', 'superseded']"],
         )
 
+    def test_inline_ammesso_se_anche_nel_footer(self) -> None:
+        self.profile('catalog = "kb/indice.md"\n')
+        alfa = self.root / "kb" / "alfa.md"
+        alfa.write_text(alfa.read_text().replace("# alfa\n", "# alfa\n\nVedi [beta](beta.md).\n"))
+        data = self.audit()
+        self.assertEqual(data["body_inline_links"], ["kb/alfa.md"])
+        self.assertEqual(data["inline_outside_footer"], [])
+        beta = self.root / "kb" / "beta.md"
+        beta.write_text(
+            beta.read_text().replace(
+                "# beta\n", "# beta\n\n[Indice](indice.md) e [beta](beta.md).\n"
+            )
+        )
+        self.assertEqual(self.audit()["inline_outside_footer"], ["kb/beta.md -> beta.md"])
+
     def test_maturita_fuori_dominio_col_default(self) -> None:
         self.profile('catalog = "kb/indice.md"\n')
         node = self.root / "kb" / "alfa.md"

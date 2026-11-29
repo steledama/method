@@ -169,6 +169,7 @@ class AuditResult:
     frontmatter_count: int
     connessioni_count: int
     body_inline_links: list[str]
+    inline_outside_footer: list[str]
     footer_duplicates: list[str]
     non_node_broken_links: list[str]
     clusters_total: int
@@ -553,6 +554,25 @@ def non_node_broken_links(root: Path) -> list[str]:
     return findings
 
 
+def inline_outside_footer(root: Path) -> list[str]:
+    """Link inline verso un nodo che manca dal footer. L'inline è ammesso, ma
+    il footer resta l'interfaccia completa del nodo (`kb/connection.md`): ogni
+    nodo linkato nel corpo deve comparire anche lì."""
+    nodes = {path.resolve() for path in doc_files(root)}
+    findings: list[str] = []
+    for path in doc_files(root):
+        text = path.read_text(encoding="utf-8")
+        body, _, footer = text.partition(footer_marker())
+        listed = {resolve_link(path, target) for target in markdown_links(footer)}
+        missing: list[str] = []
+        for target in markdown_links(body):
+            resolved = resolve_link(path, target)
+            if resolved in nodes and resolved not in listed and target not in missing:
+                missing.append(target)
+        findings += [f"{node_key(root, path)} -> {target}" for target in missing]
+    return findings
+
+
 def footer_duplicates(root: Path) -> list[str]:
     """Link ripetuti nella sezione Connessioni: le connessioni sono deduplicate
     (cfr. `connection`), ma un target ripetuto resta invisibile al conteggio dei
@@ -829,6 +849,7 @@ def run_audit(root: Path) -> AuditResult:
         frontmatter_count=frontmatter,
         connessioni_count=connessioni,
         body_inline_links=body_inline,
+        inline_outside_footer=inline_outside_footer(root),
         footer_duplicates=footer_duplicates(root),
         non_node_broken_links=non_node_broken_links(root),
         clusters_total=len(clusters),
@@ -853,7 +874,7 @@ def markdown_report(result: AuditResult) -> str:
         + len(result.catalog_missing_nodes)
         + len(result.invalid_names)
         + len(result.cluster_isolated)
-        + len(result.body_inline_links)
+        + len(result.inline_outside_footer)
         + len(result.footer_duplicates)
         + len(result.non_node_broken_links)
         + len(result.facet_violations)
@@ -872,7 +893,8 @@ def markdown_report(result: AuditResult) -> str:
         f"- {result.frontmatter_count}/{result.total_nodes} nodi con frontmatter `{MATURITY_KEY}`",
         f"- {result.connessioni_count}/{result.total_nodes} nodi con footer `{CONNECTIONS}:`",
         f"- {result.stage_cycle_count} item di collezione con facet `ciclo` valida",
-        f"- {len(result.body_inline_links)} nodi con link markdown nel corpo",
+        f"- {len(result.body_inline_links)} nodi con link inline nel corpo, "
+        f"{len(result.inline_outside_footer)} fuori dal footer",
         f"- {len(result.footer_duplicates)} link ripetuti in `{CONNECTIONS}:`",
         f"- {len(result.isolated)} nodi isolati",
         *(
@@ -901,7 +923,7 @@ def markdown_report(result: AuditResult) -> str:
     problems += [f"- [CATALOGO-MISSING] {item}" for item in result.catalog_missing_nodes]
     problems += [f"- [NOME-INVALIDO] {item}" for item in result.invalid_names]
     problems += [f"- [CLUSTER-ISOLATO] {item}" for item in result.cluster_isolated]
-    problems += [f"- [LINK-INLINE-CORPO] {item}" for item in result.body_inline_links]
+    problems += [f"- [INLINE-FUORI-FOOTER] {item}" for item in result.inline_outside_footer]
     problems += [f"- [CONNESSIONE-DUPLICATA] {item}" for item in result.footer_duplicates]
     problems += [f"- [FACET] {item}" for item in result.facet_violations]
     for label, items in result.domain.items():

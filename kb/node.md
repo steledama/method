@@ -15,7 +15,7 @@ un'interfaccia condivisa, senza assumere che i loro processi cognitivi siano
 identici.
 
 Ogni nodo ha una struttura minimalista: frontmatter con lo stato di maturità,
-corpo in prosa pura senza link inline, sezioni opzionali (Caratteristiche,
+corpo in prosa, con link inline solo dove servono, sezioni opzionali (Caratteristiche,
 Esempi, altri label custom), sezione finale Connessioni con tutti i link
 deduplicati e ordinati per rilevanza. Il corpo è pensato per essere letto — la
 sezione Connessioni è pensata per essere navigata. L'atomicità non riguarda solo
@@ -39,10 +39,10 @@ Caratteristiche:
 
 - atomicità: contiene una sola idea; troppi livelli annidati segnalano che va
   diviso in più nodi
-- prosa pura nel corpo: nessun link inline; il testo è leggibile senza
-  interruzioni sintattiche
-- interfaccia esplicita: la sezione Connessioni è l'unico punto di uscita verso
-  la rete
+- prosa leggibile nel corpo: un link inline si usa con consapevolezza, quando
+  il contesto del collegamento conta per chi legge (cfr. `connection`)
+- interfaccia esplicita: la sezione Connessioni elenca tutti i vicini del
+  nodo, compresi quelli già linkati nel corpo
 - frontmatter minimo obbligatorio: `stato` (`bozza`, `iniziale`, `maturo`), o
   il campo di maturità dichiarato dal repo, con il meccanismo di estensione
   descritto sotto; le date vivono in Git
