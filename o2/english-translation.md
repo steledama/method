@@ -57,14 +57,15 @@ Fixed on 2026-11-29 for `v0.8.1`: `o3/skill_tools.py` recognizes negations,
 prohibitions and call verbs in English as well as Italian, and
 `o3/kb_tools.py terms` skips English function words and `-s` plurals of
 existing nodes. Both have tests in both languages; adopters keep their
-language. The `skill_tools.py` report itself is still Italian.
+language. `skill_tools.py` was then translated whole (names, docstrings,
+report, CLI help) with the same findings on method and the four home
+adopters; this also fixed `rank`, broken since the `adopters.py` rename.
 
 ## Internal code, as patches
 
 No adopter action. Measured on 2026-11-29 by counting Italian identifiers and
 lines per file, largest first:
 
-- `o3/skill_tools.py` (heaviest: names, docstrings, report and CLI help)
 - `o3/kb_tools.py`, `o3/view/sources.py`, `o3/view/publish.py`,
   `o3/view/build.py`, `o3/view/build_pages.py`, `o3/view/build_system_image.py`
 - `o3/chat/acp.py`, `o3/chat/serve.py`, `o3/chat/chat.html` (identifiers,

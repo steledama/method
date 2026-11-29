@@ -1,14 +1,15 @@
-"""Guardiano quantitativo delle skill: misure e controlli deterministici, nessun giudizio.
+"""Quantitative guardian of the skills: deterministic measurements and checks, no judgment.
 
-Il criterio vive nei nodi `skill`, `skill-composition` e `agent-as-user`; qui
-si producono evidenze. Le skill si leggono da `.claude/skills/*/SKILL.md` (i
-wrapper di altri harness rinviano lì); i permessi da `.claude/settings.json`
-(sessione). Comandi e divieti si censiscono anche in `CLAUDE.md` e `AGENTS.md`. Il canone si trova dal symlink
-`method/` dell'adottante; in `method` il canone è il repo stesso.
+The criterion lives in the `skill`, `skill-composition` and `agent-as-user`
+nodes; this tool produces evidence. Skills are read from
+`.claude/skills/*/SKILL.md` (other harnesses' wrappers point there);
+permissions from `.claude/settings.json` (session). Commands and prohibitions
+are also collected from `CLAUDE.md` and `AGENTS.md`. The canon is found through
+the adopter's `method/` symlink; in `method` the canon is the repo itself.
 
-L'estrazione dei comandi è euristica: legge gli span di codice con almeno un
-argomento e le righe dei blocchi di codice il cui primo token è un eseguibile.
-I candidati vanno classificati, non corretti alla cieca.
+Command extraction is heuristic: it reads code spans with at least one argument
+and the lines of code blocks whose first token is an executable. Candidates
+are to be classified, not blindly corrected.
 """
 
 from __future__ import annotations
@@ -26,40 +27,42 @@ from pathlib import Path
 
 SKILLS = Path(".claude/skills")
 SETTINGS = Path(".claude/settings.json")
-ISTRUZIONI = (Path("CLAUDE.md"), Path("AGENTS.md"))
+INSTRUCTIONS = (Path("CLAUDE.md"), Path("AGENTS.md"))
 GATE = Path("o3/commit_gate.py")
-GIORNI = 30
+DAYS = 30
 
 SPAN = re.compile(r"`([^`\n]+)`")
 FENCE = re.compile(r"^```")
-# La pipe va fra spazi: `prima|dopo` attaccato è l'alternativa di una forma
-# d'uso, come `[--giro]` è l'opzione facoltativa; entrambe fanno un modello.
-SEPARATORI = re.compile(r"\s*(?:&&|\|\||;)\s*|\s+\|\s+")
-SEGNAPOSTO = re.compile(r"<[^>]+>|…|\.\.\.|\[-[^\]]*\]|(?<=\w)\|(?=\w)")
-VARIABILE = re.compile(r"\$\{?\w+")
-# Un gesto retto da una negazione annuncia un vincolo, non lo esegue: «senza `X`»,
-# «non usare `X`», oppure «`X` … le fa negare». Le forme sono in italiano e in
-# inglese: il canone è inglese, gli adottanti scrivono le skill nella loro lingua.
-_VERBI_NEGATI = r"(?:use|run|launch|execute|call|invoke)"
-ANNUNCIO_PRIMA = re.compile(
+# A pipe counts only between spaces: an attached `before|after` is the
+# alternative of a usage form, as `[--scope]` is the optional flag; both make a
+# model.
+SEPARATORS = re.compile(r"\s*(?:&&|\|\||;)\s*|\s+\|\s+")
+PLACEHOLDER = re.compile(r"<[^>]+>|…|\.\.\.|\[-[^\]]*\]|(?<=\w)\|(?=\w)")
+VARIABLE = re.compile(r"\$\{?\w+")
+# A gesture governed by a negation announces a constraint instead of performing
+# it: «without `X`», «do not use `X`», or «`X` … gets them denied». The forms are
+# Italian and English: the canon is English, adopters write skills in their own
+# language.
+_NEGATED_VERBS = r"(?:use|run|launch|execute|call|invoke)"
+ANNOUNCE_BEFORE = re.compile(
     r"(?<!\w)(né|senza|niente|mai|non usare|non usarl[oa]|non lanciare|non eseguire|non si concede"
-    rf"|without|never(?:\s+{_VERBI_NEGATI})?|nor|no|do(?:\s+not|n't)(?:\s+{_VERBI_NEGATI})?)"
+    rf"|without|never(?:\s+{_NEGATED_VERBS})?|nor|no|do(?:\s+not|n't)(?:\s+{_NEGATED_VERBS})?)"
     r"\s+(?:(?:un|uno|una|il|lo|la|l'|i|gli|le|a|an|the)\s+)?$",
     re.IGNORECASE,
 )
-ANNUNCIO_DOPO = re.compile(
+ANNOUNCE_AFTER = re.compile(
     r"^[^.;:]{0,40}\b(negat\w*|negar\w*|vietat\w*|denied|forbidden|prohibited|not allowed)",
     re.IGNORECASE,
 )
-COMPONE = re.compile(r"^\s+composes:\s*(.+)$")
-CARTELLO = re.compile(
+COMPOSES = re.compile(r"^\s+composes:\s*(.+)$")
+PROHIBITION = re.compile(
     r"\b(non usare|non usarl[oa]|non è concess[oa]|non sono concessi|è negat[oa]|sono negati"
     r"|vietat[oa]|mai usare|non lanciare|non eseguire"
-    rf"|do(?:\s+not|n't)\s+(?:{_VERBI_NEGATI}\b|(?=`))|never\s+{_VERBI_NEGATI}\b"
+    rf"|do(?:\s+not|n't)\s+(?:{_NEGATED_VERBS}\b|(?=`))|never\s+{_NEGATED_VERBS}\b"
     r"|(?:is|are)\s+(?:denied|not\s+(?:allowed|granted))|forbidden|prohibited)",
     re.IGNORECASE,
 )
-VERBO_CHIAMATA = re.compile(
+CALL_VERB = re.compile(
     r"\b(esegui|eseguire|eseguendo|invoca|invocare|invocando|chiama|chiamare|chiamando"
     r"|lancia|lanciare|lanciando|avvia|avviare|avviando|segui|seguire|seguendo"
     r"|usa|usare|usando|passa a|passare a|delega a|delegare a"
@@ -68,430 +71,435 @@ VERBO_CHIAMATA = re.compile(
     r"|(?:hands?|handing) off to|delegates? to|delegating to|pass(?:es)? to|passing to)\b",
     re.IGNORECASE,
 )
-RIMANDO = re.compile(r"(?<![\w.])(?:\.\./)*(?:kb|o3|method)/[\w./-]+")
-ESEMPIO_PROSSIMO = re.compile(r"^Next: (.+)$")
-MOTIVO_CONFERMA = re.compile(
+REFERENCE = re.compile(r"(?<![\w.])(?:\.\./)*(?:kb|o3|method)/[\w./-]+")
+NEXT_EXAMPLE = re.compile(r"^Next: (.+)$")
+CONFIRMATION_REASON = re.compile(
     r"(?:reason|review\w*|motivo|riesam\w*)[^.;]{0,60}(?:confirm|conferm)"
     r"|(?:confirm|conferm)\w*[^.;]{0,60}(?:reason|review|motivo|riesam)",
     re.IGNORECASE,
 )
-FUORI_DAL_TRAILER = re.compile(
+OUTSIDE_TRAILER = re.compile(
     r"(?:non|mai) (?:nel trailer|fra le parentesi)|il trailer resta|va nel corpo"
     r"|(?:not|never) in the (?:trailer|parentheses)|goes in the body",
     re.IGNORECASE,
 )
-CAPOVERSO = re.compile(r"^\s*(?:[-*]|\d+\.)\s")
-ESEGUIBILI_SHELL = {"git", "python3", "jq", "sed", "grep", "rg", "ls", "cat", "head", "tail"}
+LIST_ITEM = re.compile(r"^\s*(?:[-*]|\d+\.)\s")
+SHELL_EXECUTABLES = {"git", "python3", "jq", "sed", "grep", "rg", "ls", "cat", "head", "tail"}
 
 
 @dataclass
 class Skill:
-    nome: str
+    name: str
     path: Path
-    righe: list[str]
-    rami: list[tuple[str, list[str]]] = field(default_factory=list)
-    compone: list[str] | None = None
+    lines: list[str]
+    branches: list[tuple[str, list[str]]] = field(default_factory=list)
+    composes: list[str] | None = None
 
     @property
-    def accanto(self) -> int:
-        return sum(len(righe) for _, righe in self.rami)
+    def beside(self) -> int:
+        return sum(len(lines) for _, lines in self.branches)
 
-    def testi(self) -> list[tuple[str, list[str]]]:
-        """SKILL.md col nome della skill, poi i file accanto come `skill/file`."""
-        return [(self.nome, self.righe), *self.rami]
+    def texts(self) -> list[tuple[str, list[str]]]:
+        """SKILL.md under the skill's name, then the files beside it as `skill/file`."""
+        return [(self.name, self.lines), *self.branches]
 
 
-def composizione(righe: list[str]) -> list[str] | None:
-    """Le skill dichiarate in `metadata: composes:` del frontmatter, o None."""
-    if not righe or righe[0] != "---":
+def composition(lines: list[str]) -> list[str] | None:
+    """The skills declared in the frontmatter's `metadata: composes:`, or None."""
+    if not lines or lines[0] != "---":
         return None
     in_metadata = False
-    for riga in righe[1:]:
-        if riga == "---":
+    for line in lines[1:]:
+        if line == "---":
             break
-        if not riga.startswith((" ", "\t")):
-            in_metadata = riga.startswith("metadata:")
-        elif in_metadata and (match := COMPONE.match(riga)):
+        if not line.startswith((" ", "\t")):
+            in_metadata = line.startswith("metadata:")
+        elif in_metadata and (match := COMPOSES.match(line)):
             return match.group(1).replace(",", " ").split()
     return None
 
 
-def leggi_skill(root: Path) -> list[Skill]:
-    trovate = []
+def read_skills(root: Path) -> list[Skill]:
+    found = []
     for path in sorted((root / SKILLS).glob("*/SKILL.md")):
-        righe = path.read_text(encoding="utf-8").splitlines()
-        # I rami portano procedura come SKILL.md: comandi, divieti e trailer si
-        # controllano anche lì, o estrarre un ramo nasconderebbe i suoi gesti.
-        rami = [
+        lines = path.read_text(encoding="utf-8").splitlines()
+        # Branches carry procedure as SKILL.md does: commands, prohibitions and
+        # trailers are checked there too, or extracting a branch would hide its
+        # gestures.
+        branches = [
             (
-                f"{path.parent.name}/{altro.relative_to(path.parent).as_posix()}",
-                altro.read_text(encoding="utf-8", errors="replace").splitlines(),
+                f"{path.parent.name}/{other.relative_to(path.parent).as_posix()}",
+                other.read_text(encoding="utf-8", errors="replace").splitlines(),
             )
-            for altro in sorted(path.parent.rglob("*"))
-            if altro.is_file() and altro != path and altro.suffix in {".md", ".txt"}
+            for other in sorted(path.parent.rglob("*"))
+            if other.is_file() and other != path and other.suffix in {".md", ".txt"}
         ]
-        skill = Skill(path.parent.name, path, righe, rami)
-        skill.compone = composizione(righe)
-        trovate.append(skill)
-    return trovate
+        skill = Skill(path.parent.name, path, lines, branches)
+        skill.composes = composition(lines)
+        found.append(skill)
+    return found
 
 
-def eseguibile(token: str) -> bool:
-    if token in ESEGUIBILI_SHELL or token.startswith(("o3/", "./")):
+def executable(token: str) -> bool:
+    if token in SHELL_EXECUTABLES or token.startswith(("o3/", "./")):
         return True
     return bool(re.fullmatch(r"[a-z][\w.+-]*", token)) and shutil.which(token) is not None
 
 
-def comandi(righe: list[str]) -> list[tuple[int, str]]:
-    """(riga, comando) dagli span con argomenti e dalle righe dei blocchi di codice."""
-    trovati: list[tuple[int, str]] = []
-    in_blocco = False
-    for numero, riga in enumerate(righe, 1):
-        if FENCE.match(riga.strip()):
-            in_blocco = not in_blocco
+def commands(lines: list[str]) -> list[tuple[int, str]]:
+    """(line, command) from spans with arguments and from code-block lines."""
+    found: list[tuple[int, str]] = []
+    in_block = False
+    for number, line in enumerate(lines, 1):
+        if FENCE.match(line.strip()):
+            in_block = not in_block
             continue
-        candidati = [riga.strip()] if in_blocco else SPAN.findall(riga)
-        for testo in candidati:
-            if not testo or (not in_blocco and " " not in testo):
+        candidates = [line.strip()] if in_block else SPAN.findall(line)
+        for text in candidates:
+            if not text or (not in_block and " " not in text):
                 continue
-            primo = testo.split()[0]
-            if eseguibile(primo):
-                trovati.append((numero, testo))
-    return trovati
+            if executable(text.split()[0]):
+                found.append((number, text))
+    return found
 
 
-def negati_in(path: Path) -> list[str]:
-    """I deny `Bash(…)` dei permessi di sessione."""
+def denied_in(path: Path) -> list[str]:
+    """The `Bash(…)` deny rules of the session permissions."""
     if not path.exists():
         return []
-    dati = json.loads(path.read_text(encoding="utf-8")).get("permissions", {})
-    return [v[5:-1] for v in dati.get("deny", []) if v.startswith("Bash(") and v.endswith(")")]
+    data = json.loads(path.read_text(encoding="utf-8")).get("permissions", {})
+    return [v[5:-1] for v in data.get("deny", []) if v.startswith("Bash(") and v.endswith(")")]
 
 
-def corrisponde(comando: str, schema: str) -> bool:
-    schema = schema.replace(":*", " *")
-    if fnmatch.fnmatchcase(comando, schema):
+def matches(command: str, pattern: str) -> bool:
+    pattern = pattern.replace(":*", " *")
+    if fnmatch.fnmatchcase(command, pattern):
         return True
-    return schema.endswith(" *") and comando == schema[:-2]
+    return pattern.endswith(" *") and command == pattern[:-2]
 
 
-def parti(comando: str) -> list[str]:
-    testo = SEGNAPOSTO.sub("X", comando)
-    pezzi = [p.strip() for p in SEPARATORI.split(testo) if p.strip()]
-    # Uno script di o3/ scritto senza interprete si lancia come lo concedono i permessi.
-    return [f"python3 {p}" if re.match(r"o3/\S+\.py\b", p) else p for p in pezzi]
+def parts(command: str) -> list[str]:
+    text = PLACEHOLDER.sub("X", command)
+    pieces = [p.strip() for p in SEPARATORS.split(text) if p.strip()]
+    # An o3/ script written without its interpreter runs as the permissions grant it.
+    return [f"python3 {p}" if re.match(r"o3/\S+\.py\b", p) else p for p in pieces]
 
 
-def negato(comando: str, deny: list[str]) -> bool:
-    return any(corrisponde(p, s) for p in parti(comando) for s in deny)
+def denied(command: str, deny: list[str]) -> bool:
+    return any(matches(p, s) for p in parts(command) for s in deny)
 
 
-def tipo(comando: str, riga: str) -> str:
-    """annuncio di un vincolo, modello con segnaposti, oppure comando."""
-    prima_del_gesto = riga.split(f"`{comando}`")[0] if f"`{comando}`" in riga else ""
-    dopo_il_gesto = riga.split(f"`{comando}`", 1)[-1] if f"`{comando}`" in riga else ""
-    if ANNUNCIO_PRIMA.search(prima_del_gesto) or ANNUNCIO_DOPO.search(dopo_il_gesto):
-        return "annuncio"
-    if SEGNAPOSTO.search(comando) or VARIABILE.search(comando):
-        return "modello"
-    return "comando"
+def kind(command: str, line: str) -> str:
+    """`announcement` of a constraint, `model` with placeholders, or `command`."""
+    quoted = f"`{command}`"
+    before = line.split(quoted)[0] if quoted in line else ""
+    after = line.split(quoted, 1)[-1] if quoted in line else ""
+    if ANNOUNCE_BEFORE.search(before) or ANNOUNCE_AFTER.search(after):
+        return "announcement"
+    if PLACEHOLDER.search(command) or VARIABLE.search(command):
+        return "model"
+    return "command"
 
 
-def chiamate(skill: Skill, nomi: set[str]) -> tuple[list[tuple[str, str]], list[tuple[str, str]]]:
-    """(dove, skill nominata), divise fra chiamate con un verbo e menzioni senza.
+def calls(skill: Skill, names: set[str]) -> tuple[list[tuple[str, str]], list[tuple[str, str]]]:
+    """(where, named skill), split into calls with a verb and mentions without.
 
-    `riga N` in SKILL.md, `skill/file:N` in un ramo. Il verbo si cerca nella riga
-    e nella precedente: un capoverso va a capo prima del nome. Una menzione senza
-    verbo può descrivere il contratto («lo chiude `/commit`») o essere un rinvio
-    imperativo («— `/exec plan`»): resta un candidato da classificare.
+    `line N` in SKILL.md, `skill/file:N` in a branch. The verb is searched in the
+    line and in the previous one: a paragraph may wrap before the name. A mention
+    without a verb may describe the contract («`/commit` closes it») or be an
+    imperative handoff («— `/exec plan`»): it stays a candidate to classify.
     """
-    con_verbo, senza = [], []
-    for etichetta, righe in skill.testi():
-        for numero, riga in enumerate(righe, 1):
-            prima = righe[numero - 2] if numero > 1 else ""
-            dove = f"riga {numero}" if etichetta == skill.nome else f"{etichetta}:{numero}"
-            for nome in nomi - {skill.nome}:
-                match = re.search(rf"`/{re.escape(nome)}\b", riga)
-                if not match or ANNUNCIO_PRIMA.search(riga[: match.start()]):
+    with_verb, without = [], []
+    for label, lines in skill.texts():
+        for number, line in enumerate(lines, 1):
+            previous = lines[number - 2] if number > 1 else ""
+            where = f"line {number}" if label == skill.name else f"{label}:{number}"
+            for name in names - {skill.name}:
+                match = re.search(rf"`/{re.escape(name)}\b", line)
+                if not match or ANNOUNCE_BEFORE.search(line[: match.start()]):
                     continue
-                verbo = VERBO_CHIAMATA.search(riga[: match.start()]) or (
-                    numero > 1 and VERBO_CHIAMATA.search(prima.split(".")[-1])
+                verb = CALL_VERB.search(line[: match.start()]) or (
+                    number > 1 and CALL_VERB.search(previous.split(".")[-1])
                 )
-                (con_verbo if verbo else senza).append((dove, nome))
-    return con_verbo, senza
+                (with_verb if verb else without).append((where, name))
+    return with_verb, without
 
 
-def superfici(root: Path, skills: list[Skill]) -> list[tuple[str, list[str]]]:
-    """Skill, rami e istruzioni della sessione."""
-    fonti = [(e, r) for skill in skills for e, r in skill.testi()]
-    for path in ISTRUZIONI:
+def surfaces(root: Path, skills: list[Skill]) -> list[tuple[str, list[str]]]:
+    """Skills, their branches and the session instructions."""
+    sources = [(label, lines) for skill in skills for label, lines in skill.texts()]
+    for path in INSTRUCTIONS:
         if (root / path).exists() and not (root / path).is_symlink():
-            fonti.append((path.as_posix(), (root / path).read_text(encoding="utf-8").splitlines()))
-    return fonti
+            sources.append(
+                (path.as_posix(), (root / path).read_text(encoding="utf-8").splitlines())
+            )
+    return sources
 
 
-def storia(root: Path, path: Path) -> tuple[int | None, int | None]:
-    """Righe alla nascita e GIORNI fa, dalla storia git del file."""
+def history(root: Path, path: Path) -> tuple[int | None, int | None]:
+    """Lines at birth and DAYS ago, from the file's git history."""
     rel = str(path.relative_to(root))
 
     def git(*args: str) -> str:
-        esito = subprocess.run(
+        result = subprocess.run(
             ["git", "-C", str(root), *args], capture_output=True, text=True, check=False
         )
-        return esito.stdout.strip() if esito.returncode == 0 else ""
+        return result.stdout.strip() if result.returncode == 0 else ""
 
-    def righe_a(sha: str) -> int | None:
-        testo = git("show", f"{sha}:{rel}") if sha else ""
-        return len(testo.splitlines()) if testo else None
+    def lines_at(sha: str) -> int | None:
+        text = git("show", f"{sha}:{rel}") if sha else ""
+        return len(text.splitlines()) if text else None
 
-    nascita = git("log", "--diff-filter=A", "--format=%H", "--follow", "--", rel).splitlines()
-    prima = git("log", "-1", f"--before={GIORNI}.days", "--format=%H", "--", rel)
-    return righe_a(nascita[-1] if nascita else ""), righe_a(prima)
+    birth = git("log", "--diff-filter=A", "--format=%H", "--follow", "--", rel).splitlines()
+    earlier = git("log", "-1", f"--before={DAYS}.days", "--format=%H", "--", rel)
+    return lines_at(birth[-1] if birth else ""), lines_at(earlier)
 
 
-def canone_di(root: Path) -> Path | None:
+def canon_of(root: Path) -> Path | None:
     link = root / "method"
     if link.is_symlink() or link.is_dir():
-        canone = link.resolve().parent
-        if canone != root.resolve() and (canone / SKILLS).is_dir():
-            return canone
+        canon = link.resolve().parent
+        if canon != root.resolve() and (canon / SKILLS).is_dir():
+            return canon
     return None
 
 
-def divergenza(skill: Skill, canone: Path | None) -> tuple[int, int] | None:
-    if canone is None:
+def divergence(skill: Skill, canon: Path | None) -> tuple[int, int] | None:
+    if canon is None:
         return None
-    originale = canone / SKILLS / skill.nome / "SKILL.md"
-    if not originale.exists():
+    original = canon / SKILLS / skill.name / "SKILL.md"
+    if not original.exists():
         return None
-    diff = difflib.ndiff(originale.read_text(encoding="utf-8").splitlines(), skill.righe)
-    aggiunte = rimosse = 0
-    for riga in diff:
-        aggiunte += riga.startswith("+ ")
-        rimosse += riga.startswith("- ")
-    return aggiunte, rimosse
+    diff = difflib.ndiff(original.read_text(encoding="utf-8").splitlines(), skill.lines)
+    added = removed = 0
+    for line in diff:
+        added += line.startswith("+ ")
+        removed += line.startswith("- ")
+    return added, removed
 
 
-def gate_prossimo(root: Path, canone: Path | None) -> re.Pattern[str] | None:
-    path = (canone or root) / GATE
+def next_pattern(root: Path, canon: Path | None) -> re.Pattern[str] | None:
+    path = (canon or root) / GATE
     if not path.exists():
         return None
     spec = importlib.util.spec_from_file_location("commit_gate", path)
-    modulo = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(modulo)
-    return modulo.NEXT
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module.NEXT
 
 
-def esempi_prossimo(righe: list[str]) -> list[tuple[int, str]]:
-    """Esempi di trailer `Prossimo:` nei blocchi di codice e negli span."""
-    trovati, blocco = [], False
-    for numero, riga in enumerate(righe, 1):
-        if FENCE.match(riga.strip()):
-            blocco = not blocco
+def next_examples(lines: list[str]) -> list[tuple[int, str]]:
+    """Examples of the `Next:` trailer in code blocks and spans."""
+    found, block = [], False
+    for number, line in enumerate(lines, 1):
+        if FENCE.match(line.strip()):
+            block = not block
             continue
-        candidati = [riga.strip()] if blocco else SPAN.findall(riga)
-        for testo in candidati:
-            if m := ESEMPIO_PROSSIMO.match(testo.strip()):
-                trovati.append((numero, m.group(1)))
-    return trovati
+        candidates = [line.strip()] if block else SPAN.findall(line)
+        for text in candidates:
+            if m := NEXT_EXAMPLE.match(text.strip()):
+                found.append((number, m.group(1)))
+    return found
 
 
-def prosa_prossimo(righe: list[str]) -> list[int]:
-    """Capoversi in prosa che legano il motivo di una conferma al trailer
-    senza dirlo fuori: invitano `(confermato: <motivo>)`, che il gate
-    rifiuta, e un esempio in codice non li cattura."""
-    trovati, blocco, inizio, testo = [], False, 0, ""
+def next_prose(lines: list[str]) -> list[int]:
+    """Prose paragraphs binding a confirmation's reason to the trailer without
+    saying it stays outside: they invite `(confirmed: <reason>)`, which the gate
+    refuses, and a code example would not catch them."""
+    found, block, start, text = [], False, 0, ""
 
-    def chiudi() -> None:
+    def close() -> None:
         if (
-            "trailer" in testo
-            and MOTIVO_CONFERMA.search(testo)
-            and not FUORI_DAL_TRAILER.search(testo)
+            "trailer" in text
+            and CONFIRMATION_REASON.search(text)
+            and not OUTSIDE_TRAILER.search(text)
         ):
-            trovati.append(inizio)
+            found.append(start)
 
-    for numero, riga in enumerate(righe, 1):
-        if FENCE.match(riga.strip()):
-            blocco = not blocco
-        if blocco or FENCE.match(riga.strip()) or not riga.strip() or CAPOVERSO.match(riga):
-            chiudi()
-            inizio, testo = numero, ""
-            if blocco or FENCE.match(riga.strip()) or not riga.strip():
+    for number, line in enumerate(lines, 1):
+        fence = bool(FENCE.match(line.strip()))
+        if fence:
+            block = not block
+        if block or fence or not line.strip() or LIST_ITEM.match(line):
+            close()
+            start, text = number, ""
+            if block or fence or not line.strip():
                 continue
-        if not testo:
-            inizio = numero
-        testo += " " + riga.strip()
-    chiudi()
-    return trovati
+        if not text:
+            start = number
+        text += " " + line.strip()
+    close()
+    return found
 
 
 def audit(root: Path) -> str:
-    skills = leggi_skill(root)
-    nomi = {s.nome for s in skills}
-    deny_s = negati_in(root / SETTINGS)
-    canone = canone_di(root)
-    out = [f"## Skill di {root.resolve().name}", ""]
+    skills = read_skills(root)
+    names = {s.name for s in skills}
+    deny = denied_in(root / SETTINGS)
+    canon = canon_of(root)
+    out = [f"## Skills of {root.resolve().name}", ""]
 
-    out += ["### Dimensioni e rimandi", ""]
-    for s in sorted(skills, key=lambda s: -len(s.righe)):
-        piene = [r for r in s.righe if r.strip()]
-        rimandi = sum(1 for r in piene if RIMANDO.search(r))
-        nascita, prima = storia(root, s.path)
-        parti_riga = [f"- {s.nome}: {len(s.righe)} righe"]
-        if s.accanto:
-            parti_riga.append(f"{s.accanto} nei file accanto")
-        parti_riga.append(f"rimandi a kb/ o3/ method/ in {rimandi}/{len(piene)} righe piene")
-        if nascita is not None:
-            parti_riga.append(f"alla nascita {nascita}")
-        if prima is not None:
-            parti_riga.append(f"{GIORNI} giorni fa {prima}")
-        if (diff := divergenza(s, canone)) is not None:
-            parti_riga.append(f"rispetto al canone +{diff[0]} −{diff[1]}")
-        out.append("; ".join(parti_riga))
+    out += ["### Size and references", ""]
+    for s in sorted(skills, key=lambda s: -len(s.lines)):
+        full = [line for line in s.lines if line.strip()]
+        references = sum(1 for line in full if REFERENCE.search(line))
+        birth, earlier = history(root, s.path)
+        pieces = [f"- {s.name}: {len(s.lines)} lines"]
+        if s.beside:
+            pieces.append(f"{s.beside} in the files beside it")
+        pieces.append(f"references to kb/ o3/ method/ in {references}/{len(full)} non-empty lines")
+        if birth is not None:
+            pieces.append(f"at birth {birth}")
+        if earlier is not None:
+            pieces.append(f"{DAYS} days ago {earlier}")
+        if (diff := divergence(s, canon)) is not None:
+            pieces.append(f"against the canon +{diff[0]} −{diff[1]}")
+        out.append("; ".join(pieces))
     out.append("")
 
-    out += ["### Comandi contro i permessi", ""]
-    sezioni: dict[str, list[str]] = {"comando": [], "modello": [], "annuncio": []}
-    fonti = superfici(root, skills)
-    for etichetta, righe in fonti:
-        for numero, comando in comandi(righe):
-            vietato_s = negato(comando, deny_s)
-            classe = tipo(comando, righe[numero - 1])
-            voce = f"- {etichetta}:{numero} `{comando}`"
-            if classe == "annuncio":
-                if vietato_s:
-                    continue
-                stato = "nessun deny in sessione"
-                sezioni["annuncio"].append(f"{voce} — {stato}: annuncio senza vincolo dietro?")
+    out += ["### Commands against the permissions", ""]
+    sections: dict[str, list[str]] = {"command": [], "model": [], "announcement": []}
+    sources = surfaces(root, skills)
+    for label, lines in sources:
+        for number, command in commands(lines):
+            is_denied = denied(command, deny)
+            category = kind(command, lines[number - 1])
+            entry = f"- {label}:{number} `{command}`"
+            if category == "announcement":
+                if not is_denied:
+                    sections["announcement"].append(
+                        f"{entry} — no deny in the session: announcement without a constraint?"
+                    )
                 continue
-            note = ["negato in sessione"] * vietato_s
-            if note:
-                sezioni[classe].append(f"{voce} — {', '.join(note)}")
-    out += sezioni["comando"] or ["- nessun comando scritto fuori dai permessi del suo contesto"]
-    out += ["", "### Modelli", ""]
-    out.append("Comandi con segnaposti o variabili: spesso testo descrittivo, a volte eseguiti.")
+            if is_denied:
+                sections[category].append(f"{entry} — denied in the session")
+    out += sections["command"] or ["- no command written outside its context's permissions"]
+    out += ["", "### Models", ""]
+    out.append("Commands with placeholders or variables: often descriptive text, sometimes run.")
     out.append("")
-    out += sezioni["modello"] or ["- nessuno fuori dai permessi"]
-    out += ["", "### Vincoli annunciati", ""]
-    out.append("Gesti nominati in contesto negativo: coerenti se il vincolo c'è, e non elencati.")
+    out += sections["model"] or ["- none outside the permissions"]
+    out += ["", "### Announced constraints", ""]
+    out.append(
+        "Gestures named in a negative context: consistent when the constraint exists, "
+        "and then not listed."
+    )
     out.append("")
-    out += sezioni["annuncio"] or ["- tutti con il vincolo dietro"]
+    out += sections["announcement"] or ["- all backed by a constraint"]
     out.append("")
 
-    out += ["### Divieti scritti", ""]
-    trovati = 0
-    for etichetta, righe in fonti:
-        for numero, riga in enumerate(righe, 1):
-            if not CARTELLO.search(riga):
+    out += ["### Written prohibitions", ""]
+    found = 0
+    for label, lines in sources:
+        for number, line in enumerate(lines, 1):
+            if not PROHIBITION.search(line):
                 continue
-            spans = SPAN.findall(riga)
+            spans = SPAN.findall(line)
             if not spans:
                 continue
 
-            def retto(regole: list[str], spans: list[str] = spans) -> bool:
+            def governed(rules: list[str], spans: list[str] = spans) -> bool:
                 return any(
-                    negato(t, regole) if eseguibile(t.split()[0]) else any(t in d for d in regole)
+                    denied(t, rules) if executable(t.split()[0]) else any(t in r for r in rules)
                     for t in spans
                     if t.split()
                 )
 
-            if retto(deny_s):
-                stato = "con deny"
+            if governed(deny):
+                state = "with deny"
             else:
-                stato = "deny non trovato nella stessa grafia: vincolo altrove o lacuna"
-            trovati += 1
-            out.append(f"- {etichetta}:{numero} — {stato}: {riga.strip()[:140]}")
-    if not trovati:
-        out.append("- nessuno")
+                state = "deny not found in the same spelling: constraint elsewhere or gap"
+            found += 1
+            out.append(f"- {label}:{number} — {state}: {line.strip()[:140]}")
+    if not found:
+        out.append("- none")
     out.append("")
 
-    out += ["### Esempi di trailer contro il gate", ""]
-    prossimo = gate_prossimo(root, canone)
-    if prossimo is None:
-        out.append(f"- `{GATE}` non trovato nel canone: esempi non controllati")
+    out += ["### Trailer examples against the gate", ""]
+    pattern = next_pattern(root, canon)
+    if pattern is None:
+        out.append(f"- `{GATE}` not found in the canon: examples not checked")
     else:
-        fuori = [
-            f"- {nome}:{numero} `Next: {valore}` — il gate lo rifiuta"
-            for nome, righe in fonti
-            for numero, valore in esempi_prossimo(righe)
-            if not prossimo.match(valore)
+        refused = [
+            f"- {label}:{number} `Next: {value}` — the gate refuses it"
+            for label, lines in sources
+            for number, value in next_examples(lines)
+            if not pattern.match(value)
         ]
-        out += fuori or ["- tutti gli esempi di `Next:` passano il gate"]
-    prosa = [
-        f"- {nome}:{numero} — lega il motivo della conferma al trailer: "
-        "il riesame va nel corpo e nel resoconto"
-        for nome, righe in fonti
-        for numero in prosa_prossimo(righe)
+        out += refused or ["- every `Next:` example passes the gate"]
+    out += [
+        f"- {label}:{number} — binds the confirmation's reason to the trailer: "
+        "the review goes in the body and in the report"
+        for label, lines in sources
+        for number in next_prose(lines)
     ]
-    out += prosa
     out.append("")
 
-    out += ["### Composizione", ""]
+    out += ["### Composition", ""]
     for s in skills:
-        if s.compone is not None:
-            out.append(f"- {s.nome} composes: {', '.join(s.compone)}")
-    trovati = 0
-    menzioni = []
+        if s.composes is not None:
+            out.append(f"- {s.name} composes: {', '.join(s.composes)}")
+    found = 0
+    mentions = []
     for s in skills:
-        lista, senza = chiamate(s, nomi)
-        if s.compone is not None:
-            lista = [(n, nome) for n, nome in lista if nome not in s.compone]
-            senza = [(n, nome) for n, nome in senza if nome not in s.compone]
-            motivo = "composta che chiama skill non dichiarate"
+        listed, without = calls(s, names)
+        if s.composes is not None:
+            listed = [(w, name) for w, name in listed if name not in s.composes]
+            without = [(w, name) for w, name in without if name not in s.composes]
+            reason = "composite calling undeclared skills"
         else:
-            motivo = "base che chiama altre skill"
-        if lista:
-            trovati += 1
-            dove = ", ".join(f"{nome} ({luogo})" for luogo, nome in lista)
-            out.append(f"- {s.nome}: {motivo} → {dove}")
-        if senza:
-            menzioni.append(
-                f"- {s.nome}: " + ", ".join(f"{nome} ({luogo})" for luogo, nome in senza)
+            reason = "base calling other skills"
+        if listed:
+            found += 1
+            where = ", ".join(f"{name} ({place})" for place, name in listed)
+            out.append(f"- {s.name}: {reason} → {where}")
+        if without:
+            mentions.append(
+                f"- {s.name}: " + ", ".join(f"{name} ({place})" for place, name in without)
             )
-    if not any(s.compone is not None for s in skills) and not trovati:
-        out.append("- nessuna composta dichiarata, nessuna chiamata fra skill")
-    elif not trovati:
-        out.append("- nessuna chiamata con verbo fuori dalle composizioni dichiarate")
-    if menzioni:
+    if not any(s.composes is not None for s in skills) and not found:
+        out.append("- no composite declared, no calls between skills")
+    elif not found:
+        out.append("- no call with a verb outside the declared compositions")
+    if mentions:
         out += [
             "",
-            "Menzioni senza verbo di chiamata: contratto descritto o rinvio da restituire come handoff.",
+            "Mentions without a call verb: a described contract or a handoff to return.",
             "",
         ]
-        out += menzioni
+        out += mentions
     out.append("")
     out.append(
-        "Limiti: comandi, divieti e chiamate sono candidati estratti dal testo; "
-        "la classificazione (vincolo o lacuna, base o composta) resta un giudizio. "
-        "Sintassi che somiglia a un segnaposto senza esserlo, come `.#user@host` dei "
-        "flake nix, resta fra i comandi."
+        "Limits: commands, prohibitions and calls are candidates extracted from the text; "
+        "their classification (constraint or gap, base or composite) remains a judgment. "
+        "Syntax that looks like a placeholder without being one, such as nix flakes' "
+        "`.#user@host`, stays among the commands."
     )
     return "\n".join(out)
 
 
-def classifica(root: Path) -> str:
-    """Righe di SKILL.md in method e negli adottanti di `world.md`, in ordine."""
-    spec = importlib.util.spec_from_file_location("adottanti", root / "o3" / "adopters.py")
-    modulo = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(modulo)
-    repo = {"method": root, **modulo.adottanti(root / "world.md")}
-    voci = []
-    for nome, checkout in repo.items():
-        for s in leggi_skill(checkout):
-            voci.append((len(s.righe), nome, s.nome))
-    righe = [f"- {nome} {skill} {n}" for n, nome, skill in sorted(voci, reverse=True)]
-    return "\n".join(["## Classifica delle skill", "", *righe])
+def rank(root: Path) -> str:
+    """SKILL.md lines in method and in the adopters of `world.md`, largest first."""
+    spec = importlib.util.spec_from_file_location("adopters", root / "o3" / "adopters.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    repos = {"method": root, **module.adopters(root / "world.md")}
+    entries = []
+    for repo, checkout in repos.items():
+        for s in read_skills(checkout):
+            entries.append((len(s.lines), repo, s.name))
+    lines = [f"- {repo} {skill} {n}" for n, repo, skill in sorted(entries, reverse=True)]
+    return "\n".join(["## Skill ranking", "", *lines])
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    sub = parser.add_subparsers(dest="comando", required=True)
-    p_audit = sub.add_parser("audit", help="misure e controlli sulle skill del repo")
+    sub = parser.add_subparsers(dest="command", required=True)
+    p_audit = sub.add_parser("audit", help="measurements and checks on the repo's skills")
     p_audit.add_argument("--root", type=Path, default=Path("."))
-    p_class = sub.add_parser("rank", help="lines of the skills in method and in the adopters")
-    p_class.add_argument("--root", type=Path, default=Path("."))
+    p_rank = sub.add_parser("rank", help="lines of the skills in method and in the adopters")
+    p_rank.add_argument("--root", type=Path, default=Path("."))
     args = parser.parse_args(argv)
-    print(audit(args.root) if args.comando == "audit" else classifica(args.root))
+    print(audit(args.root) if args.command == "audit" else rank(args.root))
     return 0
 
 
