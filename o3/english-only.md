@@ -29,6 +29,9 @@ has not adopted this prescription fails the canon's checks until it does.
    and `docs(cycle)` for the round commit.
 5. Rename the marker `i3/allineamento-metodo.md` to `i3/method-alignment.md`
    if not done yet, and record the adoption in it according to `/method`.
+   In the marker, rename the entry `canone-pubblicato-nel-readme` to
+   `published-canon-in-readme`, keeping its adoption SHA: the prescription
+   is now `o3/published-canon-in-readme.md`.
 6. Check with the canon's tools: `kb_tools.py --root . audit`,
    `view/build.py --root . --check`, `deadlines.py`, `commit_gate.py after`.
 7. If local scripts consume `kb_tools.py` JSON, update the renamed fields:

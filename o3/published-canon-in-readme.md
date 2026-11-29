@@ -31,9 +31,9 @@ the README points to it and does not host it.
 ## Adoption criterion
 
 The prescription is adopted when the adopter's marker contains an entry naming
-`canone-pubblicato-nel-readme` as adopted, with the adoption commit SHA, and the
+`published-canon-in-readme` as adopted, with the adoption commit SHA, and the
 README's Method section links to the published canon. Check with
-`python3 o3/prescriptions.py check canone-pubblicato-nel-readme`.
+`python3 o3/prescriptions.py check published-canon-in-readme`.
 
 This prescription authorizes no act on other people's repositories: each
 adopter's `/method` adopts it.

@@ -45,8 +45,8 @@ him: it is an outward act in a public place.
 ## Steps
 
 1. ~~«Adopter signal» issue template~~ done 2026-11-23:
-   `.github/ISSUE_TEMPLATE/segnale.md`, PR template, labels `segnale` and
-   `proposta`.
+   `.github/ISSUE_TEMPLATE/signal.md`, PR template, labels `signal` and
+   `proposal` (renamed from `segnale` and `proposta` on 2026-11-29).
 2. ~~Versioning rule and first version with notes~~ done 2026-11-23:
    `kb/method-development.md`, «Versions», `versioni-del-canone` prescription
    (closed 2026-11-23, in Git), `v0.2.0` release.

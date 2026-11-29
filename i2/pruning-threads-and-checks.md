@@ -51,7 +51,7 @@ addition, three promotions orphaned a check.
     since 2026-08-22; now it lives in `i2/window-waits.md`. It shows the
     limit of the pruning rule: a multifunction node's status does not carry a
     single rule's hypothesis.
-  - `ingresso-adottante`: the prospective test arrived with `baserow` on
+  - `ingresso-adottante` (now `adopter-entry`): the prospective test arrived with `baserow` on
     2026-10-05. The prescription was executed and corrected at one point, view
     accent (`f44b6c0`), but the outcome was not recorded in the reading, now
     updated in `i2/adopter-entry.md`.

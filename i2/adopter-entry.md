@@ -35,7 +35,7 @@ missing.
 
 ## Prospective test: `baserow`
 
-The protocol became the `o3/ingresso-adottante.md` prescription, and the third
+The protocol became the `o3/adopter-entry.md` prescription, and the third
 entry, `baserow` on 2026-10-05, was the first outside the two cases that
 produced it. It held: the entry task classified candidates in advance as current
 inventory, baseline or snapshots to preserve, and entry began only once the

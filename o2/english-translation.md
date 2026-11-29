@@ -38,14 +38,16 @@ the KB audit pass):
 
 What an adopter on `v0.7.0` would otherwise have to adopt twice:
 
-- Translate the public contribution channel: `.github/ISSUE_TEMPLATE/segnale.md`
-  (filename, text and the `segnale` label) and
-  `.github/pull_request_template.md`, updating `o2/incoming-channel.md`.
-- Decide whether the prescription name `canone-pubblicato-nel-readme`, which
-  adopters record in their markers, is renamed now inside `english-only` or
-  kept as a frozen identifier; rename the file accordingly.
-- Rename `o3/ingresso-adottante.md` (a procedure `method` runs on itself, not
-  an adopter interface) with its links.
+Done on 2026-11-29, decided by the custodian: the contribution channel is
+English (`.github/ISSUE_TEMPLATE/signal.md`, the PR template, labels `signal`
+and `proposal`); the prescription `canone-pubblicato-nel-readme` is now
+`published-canon-in-readme`, and `english-only` asks adopters to rename its
+marker entry; the procedure is `o3/adopter-entry.md`. The home adopters that
+already adopted `english-only` must rename the entry with their next
+`/method` review.
+
+Remaining:
+
 - Write the release notes in English: `english-only` as the prescription to
   adopt, the range `v0.7.0..<tag>`, and the note that internal translation
   continues as patches. Cutting the tag needs the custodian's authorization

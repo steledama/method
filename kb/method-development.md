@@ -125,7 +125,7 @@ commit gate of `method`, without a separate i1 ceremony. An adopter maintained
 by third parties does not write in the canon:
 
 - **a signal** (something that does not hold in use, a case of the delegation,
-  a question for the method) becomes an issue, with the «segnale da adottante»
+  a question for the method) becomes an issue, with the «Adopter signal»
   template;
 - **a concrete proposal** becomes a pull request; the diff and the rationale
   are the persistent signal to evaluate before the merge.

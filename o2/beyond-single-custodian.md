@@ -172,7 +172,7 @@ Friction observed at the time:
 4. **Catalog in README**: for a small public KB the catalog is the reader's
    path, against `kb/readme.md` (README should not become the catalog) and the
    canonical catalog in `kb/`.
-5. **Required marker**: `o3/ingresso-adottante.md` asked for
+5. **Required marker**: `o3/adopter-entry.md` asked for
    `i3/allineamento-metodo.md`, against «collections only when needed».
 6. **Empty signals**: without `i3/`, every `goal.md` objective is a
    «measurement gap»; `init` should propose this as an explicit default.
@@ -191,11 +191,11 @@ Custodian decisions that day:
   README points to it; `sdr` must create it in English.
 - **Marker** (5): mandatory even in minimal adoption, with English name
   `i3/method-alignment.md`. At the time tools read both names; existing markers
-  were to be renamed with translation (`o3/ingresso-adottante.md`).
+  were to be renamed with translation (`o3/adopter-entry.md`).
 - **Keys and lifecycle** (1 and 2): `kb_tools` reads maturity field, values and
   connection label from profile; an ADR lifecycle such as `status` can replace
   `stato` when fulfilling its role (`kb/node.md`). The home-repo prescription
-  is `o3/canone-pubblicato-nel-readme.md`. Inline links in `sdr` records
+  is `o3/published-canon-in-readme.md`. Inline links in `sdr` records
   remained open, a declared deviation still flagged by audit.
 
 Adoption in `sdr` (`925fb8b`, `9ffbf42`, `568efc3`): clean audit except inline

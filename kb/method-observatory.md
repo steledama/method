@@ -118,7 +118,7 @@ checks the local adoption, adds it to its members and publishes its view in
 the group site; `method` only records the territory entry in `world.md`, with
 an accent unique among all. Neither of the two governs the queue of the new
 repository. Reading an existing repository through the stages is the subject
-of `adoption`; the executable procedure lives in `o3/ingresso-adottante.md`;
+of `adoption`; the executable procedure lives in `o3/adopter-entry.md`;
 this node keeps its function and boundary.
 
 The ideal form is a light cycle:
