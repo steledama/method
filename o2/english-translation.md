@@ -28,7 +28,9 @@ remain to be migrated, with the published-canon adoption marker kept consistent.
 The plan, task titles, and the i1, i2, i3 and o2 indexes are in English; item
 contents and filenames still need translation. The o3 index and the incoming
 channel, group memory and skill streamlining tasks and filenames are also in
-English; references to those files have been updated.
+English; references to those files have been updated. The canonical skills,
+coordinator chat and English translation task filenames are English as well,
+and the first two task bodies have been translated.
 
 ## Remaining work
 

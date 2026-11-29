@@ -75,17 +75,17 @@ La forma che emerge, da decidere quando il task si riprende:
    d'identità), cioè la sola parte che l'adottante possiede e mantiene;
 3. **le skill dal canone**: è il prerequisito, perché non si distribuisce
    ciò che ogni adottante deve poi riscrivere
-   ([skill-dal-canone](skill-dal-canone.md));
+   ([skill-dal-canone](skills-from-canon.md));
 4. **un gruppo che cresce da solo**: si parte con un'istanza sola e si
    aggiungono membri nel suo `world.md`, il caso minimo che il
    sito di gruppo già regge (`kb/view-publishing.md`, «Sito di gruppo»);
 5. **nome e lingua**: [nome-del-progetto](nome-del-progetto.md) e
-   [traduzione-inglese](traduzione-inglese.md).
+   [traduzione-inglese](english-translation.md).
 
 Il symlink resta la modalità di sviluppo del custode e di `method` stesso;
 il pacchetto versionato sarebbe la modalità di distribuzione, dalla stessa
 fonte. Un fork git di `method` come base delle istanze è stato scartato
-([skill-dal-canone](skill-dal-canone.md), «Origine»).
+([skill-dal-canone](skills-from-canon.md), «Origine»).
 
 ## Decisione del 2026-11-23
 
@@ -118,7 +118,7 @@ Il custode fa adottare il metodo a `sdr` (Setup Decision Records), repo
 pubblico in inglese che registra le decisioni sulla postazione: è il «perché»
 di cui `nixos` è il «come». L'adozione si fa a mano, senza strumento: un
 `method init` scritto ora genererebbe skill forkate che lo snellimento e
-[skill-dal-canone](skill-dal-canone.md) stanno per cambiare. `sdr` fa da
+[skill-dal-canone](skills-from-canon.md) stanno per cambiare. `sdr` fa da
 prova sul campo, e qui si raccolgono i passi e gli attriti che ne diventano
 la specifica empirica.
 
@@ -139,7 +139,7 @@ Impostazione inoltrata via Herdr alle sessioni `sdr` e `nixos`:
 La lingua non si forza: `sdr` resta in inglese e convive per ora con un
 canone in italiano. È il primo adottante pubblico in inglese, e il custode lo
 legge come motivo per anticipare la traduzione
-([traduzione-inglese](traduzione-inglese.md)).
+([traduzione-inglese](english-translation.md)).
 
 ### Esito e evidenze
 
@@ -173,7 +173,7 @@ Attriti:
 1. **`kb_tools` legato all'italiano** (bloccante): riconosce solo `stato:`,
    i suoi valori e `Connessioni:`, scritti nel codice; il profilo
    `kb_tools.toml` non li rinomina, quindi un adottante inglese non passa
-   l'audit. Va con la traduzione ([traduzione-inglese](traduzione-inglese.md),
+   l'audit. Va con la traduzione ([traduzione-inglese](english-translation.md),
    «Strumenti»).
 2. **`status` al posto di `stato`** (bloccante): `kb/node.md` ammette facet
    di dominio _oltre_ `stato`, non al suo posto. Il ciclo di vita di un ADR e
@@ -241,10 +241,10 @@ sviluppo e la voce di recepimento del marker accettano l'inglese
 
 La via è decisa il 2026-11-24: il metodo tiene un ingresso proprio, sito di
 gruppo e chat, invece di girare sopra un runtime esistente
-([chat-del-coordinatore](chat-del-coordinatore.md)); pubblicazione e
+([chat-del-coordinatore](coordinator-chat.md)); pubblicazione e
 installazione restano quindi materia di questo task. Si lega anche a
 [nome-del-progetto](nome-del-progetto.md) e a
-[traduzione-inglese](traduzione-inglese.md).
+[traduzione-inglese](english-translation.md).
 
 Il 2026-11-14 il custode pone la direzione del coordinatore di gruppi: un
 sito per gruppo di

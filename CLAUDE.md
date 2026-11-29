@@ -73,7 +73,7 @@ incoming issues and PRs ([incoming channel](o2/incoming-channel.md)).
 Skills are interfaces to versioned tools, not documentation: see
 [skill](kb/skill.md). Adopters currently fork and parameterize them; migration
 to a shared canon with local profiles has been decided but not yet implemented
-([skills from the canon](o2/skill-dal-canone.md)).
+([skills from the canon](o2/skills-from-canon.md)).
 
 ## Memory
 

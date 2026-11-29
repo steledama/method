@@ -4,7 +4,7 @@ Lancia un adattatore ACP (`claude-agent-acp` o `codex-acp`), apre una sessione
 in una cartella e manda una serie di prompt, registrando ogni messaggio in un
 log JSON Lines. È il client con cui la prova ha verificato, in `casa`, che una
 sessione aperta via ACP si comporta come il terminale con Claude Code e con
-Codex (task `o2/chat-del-coordinatore.md`, «Punto di partenza»). Non è ancora
+Codex (task `o2/coordinator-chat.md`, «Punto di partenza»). Non è ancora
 la chat: niente interfaccia, prompt scritti in anticipo.
 
 Uso: python3 -I o3/chat/prova_acp.py <cartella> <file-prompt.json> <log.jsonl> [modo]

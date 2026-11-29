@@ -136,7 +136,7 @@ canonical repository has a domain too: its profile does not implicitly become
 universal. On 2026-11-29 the custodian chose to bring the common skills toward
 a shared canonical protocol and versioned local profiles, keeping the
 substantial extensions of the domain. The migration follows the slimming of the
-skills and is still to be carried out (`o2/skill-dal-canone.md`); in the
+skills and is still to be carried out (`o2/skills-from-canon.md`); in the
 meantime the existing forks stay operational and align with `method`.
 Conceptual criteria stay in the nodes, without becoming a second procedure.
 
