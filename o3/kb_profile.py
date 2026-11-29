@@ -1,4 +1,4 @@
-"""Profilo ripetibile del corpus KB; nessuna valutazione semantica."""
+"""Repeatable profile of the KB corpus; no semantic evaluation."""
 
 from __future__ import annotations
 
@@ -14,17 +14,17 @@ from pathlib import Path
 
 
 def maturity(text: str, allowed: set[str]) -> tuple[str | None, list[str]]:
-    """Legge il solo stato scalare nel frontmatter, non gli esempi nel corpo.
+    """Read only the scalar state in the frontmatter, not examples in the body.
 
-    Supporta il sottoinsieme usato dai nodi: valore semplice o quotato ed
-    eventuale commento. Non pretende di essere un parser YAML generale.
+    It supports the subset the nodes use: a plain or quoted value and an
+    optional comment. It does not claim to be a general YAML parser.
     """
     lines = text.splitlines()
     if not lines or lines[0] != "---":
-        return None, ["frontmatter assente"]
+        return None, ["frontmatter missing"]
     end = next((i for i in range(1, len(lines)) if lines[i] == "---"), None)
     if end is None:
-        return None, ["frontmatter non chiuso"]
+        return None, ["frontmatter not closed"]
     entries = [line for line in lines[1:end] if re.match(r"^status\s*:", line)]
     if len(entries) != 1:
         return None, ["status missing" if not entries else "status duplicated"]
@@ -39,7 +39,7 @@ def maturity(text: str, allowed: set[str]) -> tuple[str | None, list[str]]:
 def node_files(root: Path) -> tuple[list[Path], list[str]]:
     kb = root / "kb"
     if not kb.is_dir() or kb.is_symlink():
-        raise ValueError("kb/ deve essere una directory locale, non un symlink")
+        raise ValueError("kb/ must be a local directory, not a symlink")
     included: list[Path] = []
     excluded: list[str] = []
 
@@ -96,10 +96,10 @@ def profile(root: Path, allowed: set[str]) -> dict:
     ).hexdigest()
     return {
         "scope": {
-            "include": "kb/**/*.md (anche nodi non catalogati)",
-            "exclude": "kb/kb.md, file/directory nascosti, symlink",
+            "include": "kb/**/*.md (uncataloged nodes too)",
+            "exclude": "kb/kb.md, hidden files/directories, symlinks",
             "excluded_entries": excluded,
-            "line_definition": "righe logiche incluse righe vuote e frontmatter",
+            "line_definition": "logical lines including empty lines and frontmatter",
             "state_domain": sorted(allowed),
         },
         "corpus_sha256": digest,
@@ -118,10 +118,10 @@ def profile(root: Path, allowed: set[str]) -> dict:
         },
         "manifest": nodes,
         "limits": [
-            "Le impronte identificano il contenuto, non attestano la lettura.",
-            "La maturità è dichiarata dall'autore, non misurata.",
-            "Catalogo, rete, link e codice sono misurati da kb_tools locale.",
-            "Nessuna verifica delle fonti, dei fatti o della copertura semantica.",
+            "Fingerprints identify the content; they do not attest that it was read.",
+            "Maturity is declared by the author, not measured.",
+            "Catalog, network, links and code are measured by the local kb_tools.",
+            "No check of sources, facts or semantic coverage.",
         ],
     }
 
@@ -147,14 +147,14 @@ def checkout(root: Path) -> dict:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--root", type=Path, required=True, help="root del repository")
+    parser.add_argument("--root", type=Path, required=True, help="repository root")
     parser.add_argument("--states", nargs="+", default=["draft", "initial", "mature"])
     args = parser.parse_args()
     root = args.root.resolve()
     try:
         result = profile(root, set(args.states))
     except (OSError, UnicodeError, ValueError) as error:
-        parser.exit(2, f"Profilo non disponibile: {error}\n")
+        parser.exit(2, f"Profile unavailable: {error}\n")
     result["checkout"] = checkout(root)
     print(json.dumps(result, ensure_ascii=False, indent=2))
     raise SystemExit(1 if result["maturity"]["invalid_nodes"] else 0)

@@ -1,9 +1,11 @@
-"""Lettura della storia del canone per gli adottanti, dal giro o in sessione.
+"""Read the canon's history for adopters, from a round or in session.
 
-Un adottante lo lancia dal checkout del canone, `python3 method/../o3/canon.py`
-(su Windows `~/method/o3/canon.py`: lì il `..` si toglie prima del symlink), al posto di `git -C <method> log`: il giro non concede `git -C`, che aggirerebbe
-i pattern dei permessi (`kb/agent-as-user.md`). Legge solo il checkout di
-`method`, mai gli altri adottanti, ed è di sola lettura per costruzione.
+An adopter launches it from the canon's checkout, `python3 method/../o3/canon.py`
+(on Windows `~/method/o3/canon.py`: there the `..` is dropped before the
+symlink), instead of `git -C <method> log`: the round does not grant `git -C`,
+which would bypass the permission patterns (`kb/agent-as-user.md`). It reads
+only the `method` checkout, never other adopters, and is read-only by
+construction.
 """
 
 from __future__ import annotations
@@ -15,7 +17,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-FORMATO = "%h %ad %s%n%(trailers:unfold,separator=%x0a  )"
+FORMAT = "%h %ad %s%n%(trailers:unfold,separator=%x0a  )"
 
 
 def git(*args: str) -> subprocess.CompletedProcess:
@@ -25,36 +27,36 @@ def git(*args: str) -> subprocess.CompletedProcess:
     )
 
 
-def cursore_valido(sha: str) -> str | None:
-    """Messaggio d'errore se il cursore non è un commit di method, altrimenti None."""
+def cursor_error(sha: str) -> str | None:
+    """An error message if the cursor is not a method commit, otherwise None."""
     if git("cat-file", "-e", f"{sha}^{{commit}}").returncode:
-        return f"{sha} non è un commit di method: checkout indietro o cursore sbagliato"
+        return f"{sha} is not a method commit: checkout behind or wrong cursor"
     return None
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    sub = parser.add_subparsers(dest="comando", required=True)
-    p_log = sub.add_parser("log", help="commit del canone con data e trailer")
-    p_log.add_argument("--da", help="cursore del marker: solo i commit successivi")
+    sub = parser.add_subparsers(dest="command", required=True)
+    p_log = sub.add_parser("log", help="canon commits with date and trailers")
+    p_log.add_argument("--from", dest="cursor", help="the marker's cursor: later commits only")
     p_log.add_argument("-n", type=int, default=20)
     p_log.add_argument("--ref", default="HEAD")
-    p_dist = sub.add_parser("distanza", help="commit del canone arrivati dopo il cursore")
-    p_dist.add_argument("--da", required=True)
-    p_dist.add_argument("--ref", default="HEAD")
+    p_distance = sub.add_parser("distance", help="canon commits that arrived after the cursor")
+    p_distance.add_argument("--from", dest="cursor", required=True)
+    p_distance.add_argument("--ref", default="HEAD")
     args = parser.parse_args(argv)
 
-    if args.da and (errore := cursore_valido(args.da)):
-        print(errore, file=sys.stderr)
+    if args.cursor and (error := cursor_error(args.cursor)):
+        print(error, file=sys.stderr)
         return 2
-    intervallo = f"{args.da}..{args.ref}" if args.da else args.ref
-    if args.comando == "distanza":
-        esito = git("rev-list", "--count", intervallo)
+    span = f"{args.cursor}..{args.ref}" if args.cursor else args.ref
+    if args.command == "distance":
+        result = git("rev-list", "--count", span)
     else:
-        esito = git("log", f"-{args.n}", f"--format={FORMATO}", "--date=iso-strict", intervallo)
-    sys.stdout.write(esito.stdout)
-    sys.stderr.write(esito.stderr)
-    return esito.returncode
+        result = git("log", f"-{args.n}", f"--format={FORMAT}", "--date=iso-strict", span)
+    sys.stdout.write(result.stdout)
+    sys.stderr.write(result.stderr)
+    return result.returncode
 
 
 if __name__ == "__main__":

@@ -63,6 +63,7 @@ The keys the tools parse, with the Italian spelling they replace:
   `prescriptions.py`, `deadlines.py`, `last_round.py`, `view/group.py`,
   `view/repo_root.py`); `commit_gate.py before --scope`, `check`, `after`;
   `prescriptions.py check|close`; `adopters.py status|log|show`;
+  `canon.py log|distance --from`;
   `serve.py --group BASE --instance NAME`, status route `/_status`;
   `chat/serve.py --instance`; the marker `i3/method-alignment.md`, whose
   entries say `adopted`; a checkout on another host declared as

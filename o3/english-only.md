@@ -22,8 +22,9 @@ has not adopted this prescription fails the canon's checks until it does.
    launches them: skills, `CLAUDE.md`, `AGENTS.md`, local tools, services
    and host configuration (`serve.py --group/--instance`, `/_status`,
    `commit_gate.py before|check|after`, `prescriptions.py check|close`,
-   `adopters.py status`). Search the repository rather than relying on this
-   list.
+   `adopters.py status`, `canon.py log|distance --from`, was
+   `canon.py log|distanza --da`). Search the repository rather than relying
+   on this list.
 4. Use the English commit trailers from the next commit on: `Autonomy`,
    `Impact`, `Impact-reason`, `Outcomes`, `Next`, with their English values,
    and `docs(cycle)` for the round commit.

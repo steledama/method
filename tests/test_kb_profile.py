@@ -1,4 +1,4 @@
-"""Contratti del profilo: corpus, impronte e maturità; nessun giudizio simulato."""
+"""Profile contracts: corpus, fingerprints and maturity; no simulated judgment."""
 
 import importlib.util
 import tempfile
@@ -15,14 +15,14 @@ STATES = {"draft", "initial", "mature"}
 
 class ProfileTests(unittest.TestCase):
     def test_frontmatter_not_body_and_invalid_states(self):
-        state, issues = MODULE.maturity("# Nodo\n\nstatus: mature\n", STATES)
+        state, issues = MODULE.maturity("# Node\n\nstatus: mature\n", STATES)
         self.assertIsNone(state)
         self.assertTrue(issues)
         self.assertEqual(
-            MODULE.maturity("---\nstatus: 'mature' # commento\n---\n", STATES),
+            MODULE.maturity("---\nstatus: 'mature' # comment\n---\n", STATES),
             ("mature", []),
         )
-        for header in ("status: ignoto", "status: draft\nstatus: mature", "status: [mature]"):
+        for header in ("status: unknown", "status: draft\nstatus: mature", "status: [mature]"):
             self.assertTrue(MODULE.maturity(f"---\n{header}\n---\n", STATES)[1])
         self.assertTrue(MODULE.maturity("---\nstatus: mature\n", STATES)[1])
         self.assertTrue(MODULE.maturity("---\nstatus: initial\n---", {"draft", "mature"})[1])
@@ -34,13 +34,13 @@ class ProfileTests(unittest.TestCase):
             kb.mkdir()
             (kb / "nested").mkdir()
             (kb / ".hidden").mkdir()
-            text = "---\nstatus: mature\n---\n# Nodo\n"
+            text = "---\nstatus: mature\n---\n# Node\n"
             for name in ("a.md", "kb.md", ".hidden.md", ".hidden/x.md", "nested/b.md"):
                 (kb / name).write_text(text)
             try:
                 (kb / "alias.md").symlink_to(kb / "a.md")
             except OSError:
-                self.skipTest("symlink non consentiti (Windows senza privilegio)")
+                self.skipTest("symlinks not allowed (Windows without privilege)")
             (kb / "outside").symlink_to(kb / "nested", target_is_directory=True)
             result = MODULE.profile(root, STATES)
             self.assertEqual(result["nodes_total"], 2)
