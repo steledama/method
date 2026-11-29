@@ -1,95 +1,84 @@
 ---
-description: Revisiona il drift di un repo adottante rispetto ai commit del metodo.
+description: Review an adopting repository's drift against method commits.
 user-invocable: true
 ---
 
 # method
 
-Esegui questa skill dalla root di un repository che adotta `method`. La copia
-canonica vive nel repo `method`; ogni adottante la forka e può aggiungere
-superfici locali, senza cambiare il protocollo del marker.
+Run this skill from the root of a repository that adopts `method`. The
+canonical copy lives in the `method` repository; each adopter forks it and may
+add local surfaces without changing the marker protocol.
 
-La revisione confronta l'evoluzione del metodo con lo stato locale corrente. Non
-è un diff meccanico tra repository: i nodi metodologici arrivano normalmente via
-symlink, mentre README, CLAUDE, AGENTS, porte root, skill e strumenti sono fork
-locali che richiedono giudizio.
+The review compares the evolution of the method with the current local state.
+It is not a mechanical diff between repositories: methodological nodes normally
+arrive through a symlink, while README, CLAUDE, AGENTS, root registers, skills
+and tools are local forks that require judgment.
 
-## Confini
+## Boundaries
 
-- Non modificare altri repo adottanti.
-- Non sostituire `/exec plan`: qui si valuta la relazione adottante-metodo;
-  l'eventuale lavoro futuro entra in `o1/plan.md`/`o2/` locale.
-- Non applicare automaticamente differenze editoriali o di dominio.
-- Non certificare configurazioni host esterne ai repository.
-- Non usare la data come cursore: il cursore è sempre uno SHA completo di
-  `method`.
+- Do not modify other adopting repositories.
+- Do not replace `/exec plan`: this skill assesses the adopter–method relation;
+  future work belongs in the local `o1/plan.md` and `o2/`.
+- Do not automatically apply editorial or domain differences.
+- Do not certify host configurations outside the repositories.
+- Do not use a date as a cursor: the cursor is always a full `method` SHA.
 
-## Marker versionato
+## Versioned marker
 
-Il marker vive in `i3/method-alignment.md` nell'adottante — non in root. Il
-nome inglese vale dal 2026-11-29; un adottante che ha ancora
-`i3/allineamento-metodo.md` lo rinomina quando recepisce la traduzione, e
-gli strumenti leggono entrambi finché la migrazione non è chiusa. Più sotto
-«il marker» indica l'uno o l'altro:
-la root ospita il symlink `method` verso il canone (`../method/kb`), e un
-marker con nome simile accanto ad esso è un signifier ambiguo, non un ledger
-onesto (`i3/allineamento-marker-stadio.md` nel repo `method`). È insieme
-cursore machine-readable e verdetto — cursore e narrazione fusi in un solo
-file-i3, forma «stato attuale aggiornato in place», non un log. `cycle: dev`
-perché la relazione con `method` è materia del proprio artefatto (dev),
-non del Mondo runtime che l'adottante gestisce nel proprio dominio:
+The marker lives in the adopter's `i3/method-alignment.md`, not in the root.
+The root hosts the `method` symlink to the canon (`../method/kb`); a similarly
+named marker beside it would be an ambiguous signifier, not an honest ledger
+(`i3/allineamento-marker-stadio.md` in the `method` repository). It is both a
+machine-readable cursor and a verdict, merged in one i3 file updated in place
+with the current state, not a log. It has `cycle: dev` because the relation to
+`method` concerns the adopter's artifact, not the runtime World it manages:
 
 ```markdown
 ---
 cycle: dev
-method_commit: <SHA completo di method>
+method_commit: <full method SHA>
 reviewed_at: YYYY-MM-DD
 status: aligned
 ---
 
-# Allineamento con method
+# Alignment with method
 
-Cursore del canale col canone: il marker nel frontmatter è l'ultimo commit di
-`method` recepito. Il corpo tiene il contratto durevole (divergenze e
-adattamenti che la prossima review non deve ri-segnalare) e il verdetto
-sull'allineamento, aggiornato in place; la cronaca dei giri resta nella
-storia git di questo file.
+The frontmatter marker is the last method commit adopted. The body keeps the
+durable contract (divergences and adaptations the next review must not flag
+again) and the alignment verdict, updated in place; review history lives in Git.
 
-## Adattamenti intenzionali
+## Intentional adaptations
 
-- Nessuno.
+- None.
 
-## Limiti
+## Limits
 
-- Configurazioni host esterne ai repository non verificate.
+- Host configurations outside the repositories have not been verified.
 ```
 
-Valori ammessi per `status`:
+Allowed `status` values:
 
-- `aligned`: ogni cambiamento pertinente nell'intervallo **e ogni
-  prescrizione aperta in `o3/` di `method`** è già soddisfatto, applicato,
-  preservato come divergenza intenzionale o tracciato in un task locale;
-- `action-required`: report intermedio; il marker `method_commit` deve restare
-  fermo al precedente commit revisionato.
+- `aligned`: every relevant change in the interval **and every open
+  prescription in method's `o3/`** is already satisfied, applied, preserved as
+  an intentional divergence or tracked in a local task;
+- `action-required`: intermediate report; `method_commit` must remain at the
+  previous reviewed commit.
 
-Il marker resta anche quando lo stato è `aligned` e non ci sono tensioni:
-il cursore e il contratto servono alla prossima revisione. La chiusura dei fili
-ordinari non ne autorizza la rimozione (`kb/verdict.md` nel canone).
+Keep the marker even when it is `aligned` and no tensions remain: the cursor
+and contract are needed for the next review. Closing ordinary threads does not
+authorize its removal (the canon's `kb/verdict.md`). Intentional adaptations
+identify the surface, the reason and, where useful, the method commit behind the
+decision. Do not use the ledger as a changelog: review history lives in Git.
+The per-commit table is session output (step 6), never a section of the marker.
+Remove a divergence from the ledger when it is absorbed; the diff keeps its
+history.
 
-Gli adattamenti intenzionali devono dire quale superficie diverge, perché e, se
-utile, da quale commit del metodo deriva la decisione. Non usare il ledger come
-changelog: la storia delle revisioni resta in Git. Il file non ha una sezione
-«Outcomes»: la tabella per commit è output di sessione (passo 6) e non entra mai
-nel file; il verdetto sull'allineamento vive in un filo `i3/` dell'adottante,
-aggiornato in place. Una divergenza riassorbita si cancella dal ledger, non si
-annota come evento: la sua storia è il diff.
+## Procedure
 
-## Procedura
+### 1. Locate the method repository
 
-### 1. Risolvi il repository del metodo
-
-Individua il checkout tramite il symlink locale `method/`, che normalmente punta
-alla directory `kb/` del repo:
+Resolve the checkout through the local `method/` symlink, which normally points
+to the repository's `kb/` directory:
 
 ```bash
 method_kb="$(readlink -f method)"
@@ -98,16 +87,16 @@ git -C "$method_repo" status --short
 git -C "$method_repo" log -1 --format='%H %ad %s' --date=short
 ```
 
-Aggiorna il checkout di `method` prima del confronto: se è pulito,
-`git -C "$method_repo" pull --ff-only`. Il pull porta canone e prescrizioni ma
-non applica nulla: il recepimento resta soggetto al gate di questa skill. Se il
-checkout è dirty o diverge da `origin`, non fare merge né rebase: la revisione
-usa `HEAD` e dichiara il limite, comprese le modifiche non committate fuori
-intervallo.
+Update the `method` checkout before comparing: if clean, run
+`git -C "$method_repo" pull --ff-only`. Pulling brings the canon and its
+prescriptions but applies nothing: adoption remains subject to this skill's
+confirmation gate. If the checkout is dirty or diverges from `origin`, do not
+merge or rebase; review `HEAD` and state the limitation, including uncommitted
+changes outside the interval.
 
-### 2. Determina l'intervallo
+### 2. Determine the interval
 
-Leggi `method_commit` dal frontmatter di `i3/allineamento-metodo.md` e verifica:
+Read `method_commit` from `i3/method-alignment.md` and verify:
 
 ```bash
 git -C "$method_repo" cat-file -e "<SHA>^{commit}"
@@ -116,107 +105,97 @@ git -C "$method_repo" log --reverse --format='%H%x09%ad%x09%s' \
   --date=short "<SHA>..HEAD"
 ```
 
-Per ogni commit pertinente, usa `git show --stat --oneline <SHA>` e
-`git show --format=fuller <SHA> -- <path>` solo sui path necessari.
+For each relevant commit, use `git show --stat --oneline <SHA>` and
+`git show --format=fuller <SHA> -- <path>` only for the paths needed.
 
-Se `i3/allineamento-metodo.md` non esiste (né, per repo non ancora migrati,
-`method-review.md` in root), non inventare un baseline silenziosamente.
-Ricostruisci l'ultimo allineamento verificabile dalla storia locale e da quella
-di `method`, proponi lo SHA iniziale all'utente e crea il marker solo dopo
-conferma. Un commit locale con stesso soggetto o timestamp è un indizio, non una
-prova sufficiente da solo.
+For an adopter not yet migrated, read its existing
+`i3/allineamento-metodo.md` marker and rename it to
+`i3/method-alignment.md` as part of closing the review. If neither marker nor
+the legacy root `method-review.md` or `method.md` exists, do not silently
+invent a baseline. Reconstruct the last verifiable alignment from local and
+method history, propose the initial SHA to the user and create the marker only
+after confirmation. A local commit with the same subject or timestamp is a
+clue, not sufficient evidence by itself.
 
-### 3. Rileggi le prescrizioni aperte
+### 3. Reread open prescriptions
 
-Il delta dei commit non basta: una prescrizione nata prima del cursore e
-rimasta aperta esce dall'intervallo, e il marker che avanza la coprirebbe
-senza che nessuno l'abbia riletta. A ogni giro, quindi, leggi l'elenco in
-`## Contenuti` di `o3/prescriptions.md` nel repo `method` e apri ogni
-prescrizione elencata:
+The commit delta is not enough: a prescription opened before the cursor and
+still open falls outside the interval, so advancing the marker would cover it
+without a review. Every round, read `## Contents` in method's
+`o3/prescriptions.md` and open each listed prescription:
 
 ```bash
-sed -n '/^## Contenuti/,$p' "$method_repo/o3/prescriptions.md"
+sed -n '/^## Contents/,$p' "$method_repo/o3/prescriptions.md"
 ```
 
-Per ciascuna verifica **nei file** dell'adottante, non nel marker né nella
-storia dei giri precedenti, se è pertinente e se è recepita. La prescrizione
-dice cosa cercare e dove; un `rg` mirato sulle superfici che nomina di solito
-basta. Una prescrizione già soddisfatta costa una ricerca; una registrata come
-divergenza intenzionale nel ledger non si ri-segnala. Le prescrizioni entrano
-nella tabella del passo 6 con la colonna `Commit` sostituita dal nome del
-file (`o3/<nome>.md`) e si classificano con gli stessi esiti del passo 5.
+For each, check **the adopter's files**, not the marker or previous review
+history, for relevance and adoption. The prescription says what to look for
+and where; a targeted `rg` on those surfaces usually suffices. Do not flag
+again a prescription recorded in the ledger as an intentional divergence.
+Include prescriptions in the step 6 table, replacing the `Commit` column with
+the file name (`o3/<name>.md`), and classify them using the same outcomes as
+step 5.
 
-### 4. Controlla le superfici
+### 4. Check the surfaces
 
-Confronta i commit dell'intervallo con lo stato locale attuale:
+Compare commits in the interval with the current local state:
 
 - `README.md`, `CLAUDE.md`, `AGENTS.md`;
-- cruscotto e porte (`o1/plan.md`, fili `i3/`, `kb/kb.md`, register `goal.md`/`world.md`,
-  collezioni `i1/`-`o3/`, `presentation/`, `view/`);
-- riferimenti locali ai nodi metodologici condivisi;
-- `.claude/skills/` e `.codex/skills/`;
-- strumenti forkati in `o3/`;
-- convenzioni strutturali applicabili;
-- eventuali adattamenti intenzionali già registrati.
+- dashboard and entry points (`o1/plan.md`, `i3/` threads, `kb/kb.md`,
+  `goal.md` and `world.md` registers, `i1/`–`o3/` collections,
+  `presentation/`, `view/`);
+- local references to shared methodological nodes;
+- `.claude/skills/` and `.codex/skills/`;
+- forked tools in `o3/`;
+- applicable structural conventions;
+- intentional adaptations already recorded.
 
-Usa ricerche mirate (`rg`) e diff dei singoli file. Non copiare alla cieca le
-skill canoniche: conserva formatter, comandi, fonti di verità e checklist di
-dominio locali.
+Use targeted searches (`rg`) and individual file diffs. Do not blindly copy
+canonical skills: preserve local formatters, commands, sources of truth and
+domain checklists.
 
-### 5. Classifica ogni cambiamento
+### 5. Classify each change
 
-Assegna a ogni cambiamento e a ogni prescrizione aperta uno dei seguenti
-esiti:
+Assign every change and open prescription one outcome:
 
-- `gia-soddisfatto`: lo stato locale implementa già il cambiamento;
-- `diretto`: va applicato senza reinterpretazione di dominio;
-- `adattamento`: il principio è pertinente, la forma locale va decisa;
-- `non-pertinente`: il cambiamento riguarda solo `method` o un altro dominio;
-- `divergenza-intenzionale`: la differenza locale va preservata e registrata;
-- `task-locale`: il cambiamento è pertinente ma non va completato nella sessione.
+- `already-satisfied`: the local state already implements the change;
+- `direct`: apply without domain reinterpretation;
+- `adaptation`: the principle is relevant, the local form needs a decision;
+- `not-relevant`: the change concerns only `method` or another domain;
+- `intentional-divergence`: preserve and record the local difference;
+- `local-task`: relevant, but not to be completed in this session.
 
-Un commit può produrre più righe se tocca superfici con esiti diversi. I nodi
-condivisi via symlink sono `gia-soddisfatto` salvo riferimenti locali stantii.
+A commit can yield multiple rows when surfaces have different outcomes. Nodes
+shared through the symlink are `already-satisfied` unless local references are
+stale.
 
-### 6. Presenta e applica
+### 6. Present and apply
 
-Prima delle modifiche presenta una tabella sintetica:
+Before making changes, present a concise table in the conversation with commit
+or prescription, change, outcome and local action. Keep it in the final session
+summary, **not in `i3/method-alignment.md`**.
 
-| Commit | Cambiamento | Esito | Azione locale |
-| ------ | ----------- | ----- | ------------- |
-| ...    | ...         | ...   | ...           |
+Apply direct changes only after explicit confirmation. For adaptations, propose
+the local form and wait for confirmation. If an item remains future work,
+create or update a task in the adopter and hand it off to `/exec plan` for
+inclusion in the plan.
 
-La tabella è output di sessione: si presenta nella conversazione e resta nel
-riepilogo finale, **non si scrive in `i3/allineamento-metodo.md`**.
+### 7. Close the review
 
-Applica cambiamenti diretti solo dopo conferma esplicita. Per gli adattamenti,
-proponi la forma locale e attendi conferma. Se una voce resta futura, crea o
-aggiorna un task nel repo adottante e restituisci l'handoff per
-`/exec plan`, che lo inserisce nel plan.
+The marker may advance to method `HEAD` only when every relevant item, whether
+a commit in the interval or an open prescription, is:
 
-### 7. Chiudi la revisione
+- applied;
+- already satisfied;
+- recorded as an intentional divergence; or
+- assigned to an existing local task linked in the session summary.
 
-Il marker può avanzare a `HEAD` di `method` solo quando ogni voce pertinente,
-commit dell'intervallo o prescrizione aperta, è:
+Update `i3/method-alignment.md` in place, keeping only the current state. If a
+relevant item lacks one of these resolutions, set `status: action-required`
+and leave `method_commit` unchanged. If the repository still has a root
+`method-review.md` or `method.md`, move it to `i3/method-alignment.md` as
+part of this closing, not as a separate item.
 
-- applicata;
-- già soddisfatta;
-- registrata come divergenza intenzionale; oppure
-- affidata a un task locale esistente e linkato nel riepilogo della sessione.
-
-Aggiorna `i3/allineamento-metodo.md` in place, mantenendo solo lo stato
-corrente. Se resta una voce pertinente senza una delle risoluzioni sopra,
-imposta `status: action-required` e non cambiare `method_commit`. Se il
-repo ha ancora `method-review.md`/`method.md` in root, spostalo in
-`i3/allineamento-metodo.md` come parte di questa chiusura, non come voce
-separata.
-
-Concludi riportando:
-
-- intervallo revisionato;
-- prescrizioni aperte rilette e loro esito;
-- conteggio per esito;
-- file modificati;
-- task locali creati o aggiornati;
-- nuovo marker, oppure motivo per cui è rimasto fermo;
-- limite esplicito sulle configurazioni host non verificate.
+Report the interval reviewed, open prescriptions and their outcomes, counts by
+outcome, changed files, local tasks created or updated, the new marker or why
+it stayed put, and the explicit limit on unverified host configurations.

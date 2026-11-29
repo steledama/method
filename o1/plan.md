@@ -24,7 +24,7 @@ versionato.
 | Cycle   | Obj. | Task                                     | Dep.                                       |
 | ------- | ---- | ---------------------------------------- | ------------------------------------------ |
 | dev     | S    | Snellimento delle skill `eval` ed `exec` | —                                          |
-| dev     | S    | Traduzione in inglese                    | —                                          |
+| dev     | S    | English translation                      | —                                          |
 | dev     | S    | Skill dal canone                         | ↳ Snellimento delle skill `eval` ed `exec` |
 | dev     | S    | Chat del coordinatore                    | ↳ Skill dal canone                         |
 | dev     | S    | Ricordo del gruppo                       | ↳ Chat del coordinatore                    |
@@ -44,8 +44,8 @@ Le dipendenze seguono le specifiche: Skill dal canone parametrizza le skill
 già snellite, così gli adottanti recepiscono una volta sola; il `/cycle` da
 chat aspetta le skill canoniche, e il ricordo parte dai suoi episodi. La
 traduzione è anticipata dal 2026-11-29 perché `sdr`, adottante pubblico in
-inglese, legge `kb/`: i lotti di README e nodi corrono accanto allo
-snellimento, mentre le skill nascono in inglese quando diventano canone. Il
+inglese, legge `kb/`: README, nodi e skill sono in inglese; restano le
+collezioni, i register, le regole operative e parti del codice. Il
 nome non blocca la lingua, solo il pacchetto: la diffusione aspetta entrambi.
 La scelta del canone condiviso è presa; la migrazione segue i tagli.
 
