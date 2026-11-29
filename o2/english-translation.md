@@ -1,5 +1,5 @@
 ---
-summary: "Complete the English-only canon after v0.8.0: translate the remaining internal code, reports, tests and deck illustrations as patch versions, with no adopter action."
+summary: "English-only canon: code, view API and prescriptions done with v0.9.0; the Italian text embedded in the deck illustrations remains."
 cycle: dev
 ---
 
@@ -92,6 +92,10 @@ only allows `python ~/method/o3/canon.py *`, which still matches).
 
 With `danea-auto` on `v0.8.1` too, all nine adopters had adopted `english-only`
 and `published-canon-in-readme`, and both were closed on 2026-11-29.
+
+`v0.9.0` was tagged on `7bf8cbc` the same evening, with the custodian's
+authorization, once the four home adopters had adopted `english-view-api`;
+the work group adopts it from its tag.
 
 ## Internal code, as patches
 
