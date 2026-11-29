@@ -3,7 +3,7 @@ summary: "Il metodo esce dal custode unico: deciso il 2026-11-23 che la diffusio
 cycle: dev
 ---
 
-# Diffusione oltre il custode unico
+# Beyond a single custodian
 
 ## Origine
 

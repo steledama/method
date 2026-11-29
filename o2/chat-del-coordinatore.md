@@ -3,7 +3,7 @@ summary: "Una chat nel sito di gruppo che apre sessioni ACP con Claude Code o co
 cycle: dev
 ---
 
-# Chat del coordinatore
+# Coordinator chat
 
 ## Origine
 

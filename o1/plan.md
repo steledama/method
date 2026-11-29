@@ -4,56 +4,54 @@ cycle: dev
 
 # Plan
 
-Lo stadio Plan del ciclo di sviluppo: i task aperti, in **ordine di esecuzione**,
-con priorità e dipendenze. La conoscenza stabile vive in `kb/`, i verdetti nei
-fili di `i3/`, la storia in git; qui restano solo i task e il loro stato di
-pianificazione.
+The Plan stage of the development cycle: open tasks in **execution order**,
+with priorities and dependencies. Stable knowledge lives in `kb/`, verdicts
+in `i3/` threads, history in Git; only tasks and their planning state stay here.
 
 ## Direction
 
-Questo repository custodisce il metodo portabile, da distribuire a chi il
-custode non conosce, con i gruppi di repo coordinati da un loro membro. Gli
-strumenti del coordinatore sono passati ai gruppi con `v0.4.0`, e la via è
-decisa: un ingresso proprio, sito di gruppo e chat. Ora le skill, snellite e
-rese canone in inglese in una sola tornata per gli adottanti, e accanto la
-traduzione dei nodi; poi identità e distribuzione, cioè nome e pacchetto
-versionato.
+This repository stewards the portable method for distribution to people the
+custodian does not know, with groups of repos coordinated by one member. The
+coordinator's tools reached groups in `v0.4.0`, and the direction is decided:
+a dedicated entry point, group site and chat. The skills are being streamlined
+and made into an English canon for adopters, alongside the English-only
+migration; identity and distribution follow, namely a name and a versioned
+package.
 
 ## Tasks
 
-| Cycle   | Obj. | Task                                     | Dep.                                       |
-| ------- | ---- | ---------------------------------------- | ------------------------------------------ |
-| dev     | S    | Snellimento delle skill `eval` ed `exec` | —                                          |
-| dev     | S    | English translation                      | —                                          |
-| dev     | S    | Skill dal canone                         | ↳ Snellimento delle skill `eval` ed `exec` |
-| dev     | S    | Chat del coordinatore                    | ↳ Skill dal canone                         |
-| dev     | S    | Ricordo del gruppo                       | ↳ Chat del coordinatore                    |
-| dev     | S    | Nome del progetto                        | —                                          |
-| dev     | S    | Diffusione oltre il custode unico        | ↳ Nome del progetto                        |
-| runtime | 3    | Canale in entrata                        | w1                                         |
+| Cycle   | Obj. | Task                         | Dep.                           |
+| ------- | ---- | ---------------------------- | ------------------------------ |
+| dev     | S    | Streamline `eval` and `exec` | —                              |
+| dev     | S    | English translation          | —                              |
+| dev     | S    | Skills from the canon        | ↳ Streamline `eval` and `exec` |
+| dev     | S    | Coordinator chat             | ↳ Skills from the canon        |
+| dev     | S    | Group memory                 | ↳ Coordinator chat             |
+| dev     | S    | Project name                 | —                              |
+| dev     | S    | Beyond a single custodian    | ↳ Project name                 |
+| runtime | 3    | Incoming channel             | w1                             |
 
-Legenda delle attese (`w`) e delle pause (`p`), con risveglio e termine di
-riesame (`kb/plan.md`, «Risveglio»):
+Wait (`w`) and pause (`p`) legend, with wake-up and review deadline
+(`kb/plan.md`, «Wake-up»):
 
-- `w1` — 2026-11-24: la skill che smista i contributi si progetta sulla
-  prima issue vera, non a tavolino (`o2/canale-in-entrata.md`, passo 4);
-  arrival: la prima issue o PR di un adottante su `steledama/method`, vista
-  in sessione; by: 2026-12-31
+- `w1` — 2026-11-24: design the skill that routes contributions on the first
+  real issue, not in advance (`o2/canale-in-entrata.md`, step 4); arrival: the
+  first issue or PR from an adopter on `steledama/method`, seen in session;
+  by: 2026-12-31
 
-Le dipendenze seguono le specifiche: Skill dal canone parametrizza le skill
-già snellite, così gli adottanti recepiscono una volta sola; il `/cycle` da
-chat aspetta le skill canoniche, e il ricordo parte dai suoi episodi. La
-traduzione è anticipata dal 2026-11-29 perché `sdr`, adottante pubblico in
-inglese, legge `kb/`: README, nodi e skill sono in inglese; restano le
-collezioni, i register, le regole operative e parti del codice. Il
-nome non blocca la lingua, solo il pacchetto: la diffusione aspetta entrambi.
-La scelta del canone condiviso è presa; la migrazione segue i tagli.
+Dependencies follow the specifications: Skills from the canon parameterizes
+already streamlined skills so adopters receive them once; `/cycle` from chat
+waits for canonical skills, and group memory starts from its episodes.
+Translation was brought forward on 2026-11-29 because `sdr`, a public English
+adopter, reads `kb/`: README, nodes, skills and registers are in English;
+collections and parts of the code remain. The name does not block language,
+only the package: distribution awaits both. The shared canon is decided; the
+migration follows the stages.
 
 ## Recurrences
 
-Nessuna dal 2026-11-23: l'audit mensile `/adottanti` è ritirato
-([diffusione-oltre-custode-unico](../o2/diffusione-oltre-custode-unico.md),
-«Decisione del 2026-11-23»).
+None since 2026-11-23: the monthly `/adottanti` audit is retired
+([beyond a single custodian](../o2/diffusione-oltre-custode-unico.md),
+«Decision of 2026-11-23»).
 
-I dettagli e il contesto dei task vivono in `o2/`, indicizzati da
-[`o2/tasks.md`](../o2/tasks.md).
+Task details and context live in `o2/`, indexed by [`o2/tasks.md`](../o2/tasks.md).

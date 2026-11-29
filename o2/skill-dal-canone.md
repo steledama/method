@@ -3,7 +3,7 @@ summary: "Le skill del metodo passano da copie forkate negli adottanti a canone 
 cycle: dev
 ---
 
-# Skill dal canone
+# Skills from the canon
 
 ## Origine
 

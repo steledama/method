@@ -1,63 +1,40 @@
 # Perceptions
 
-Indice della collezione `i1/`: lo **stadio i1** del ciclo, la cattura versionata e valenza-neutra del Perceive. Il significato dello stadio vive nell'atomo [perceive](../kb/perceive.md); il canale i1 di `method` con gli adottanti è descritto in [project-structure](../kb/project-structure.md); la fetta di skill che mantiene lo stadio è lo scope `perceive` di [eval](../.claude/skills/eval/SKILL.md). Qui resta solo l'elenco dei contenuti.
+Index of the `i1/` collection: the cycle's **i1 stage**, versioned,
+valence-neutral Perceive captures. The stage's meaning lives in
+[perceive](../kb/perceive.md); method's i1 channel with adopters is described in
+[project-structure](../kb/project-structure.md); the skill scope maintaining
+this stage is `perceive` in [eval](../.claude/skills/eval/SKILL.md). Only the
+content list remains here.
 
-Il Mondo runtime di `method` sono i progetti adottanti ([world](../kb/world.md)): l'i1 di `method` è il **segnale metodologico** che un adottante solleva risolvendo un problema concreto — «nel repo X la regola Z è scomoda» — catturato valenza-neutro. La valutazione (generalizza? come?) è i2→i3 e avviene qui in `method` (verdict, nodi), non nel repo che segnala; la propagazione di ritorno è o3 ([prescriptions](../o3/prescriptions.md)).
+Method's runtime World is its adopting projects ([world](../kb/world.md)):
+method's i1 is the **methodological signal** an adopter raises while solving a
+concrete problem — «rule Z is awkward in repo X» — captured without valence.
+Evaluation (generalize? how?) is i2→i3 and happens here in `method` (verdict,
+nodes), not in the reporting repo; propagation back is o3
+([prescriptions](../o3/prescriptions.md)).
 
-La collezione tiene solo i **segnali aperti**: una cattura consumata dal
-verdetto si elimina insieme alla sua riga qui — la storia resta in git
+The collection keeps only **open signals**: a capture consumed by a verdict is
+removed with its row here; history remains in Git
 ([perceive](../kb/perceive.md)).
 
-## Contenuti
+## Contents
 
-Una riga per segnale: lo stato e il seguito vivono nella cattura.
+One row per signal: state and follow-up live in the capture.
 
-- [Casi della delega: un messaggio lungo fra host e una pubblicazione
-  contro il register](casi-delega-nixos-2026-11-27.md) — da `nixos`, due
-  casi: parti numerate e sha256 fra host, atto esterno autorizzato contro
-  un obiettivo di `goal.md`.
-
-- [Ciclo autonomo ritirato in `salute` per il costo del
-  confine](ciclo-autonomo-ritirato-salute-2026-11-20.md) — da `salute`:
-  primo ritiro di un gradino, per scelta del custode; proposte sul Goal di
-  sviluppo e su un contratto del confine neutro rispetto all'host.
-- [Casi della delega: il passaggio dell'abbinatore a
-  `svezia`](casi-delega-abbinatore-2026-11-20.md) — da `abbinatore`, due
-  casi: verifica a campione riferita come completa, stallo fra sessioni
-  Herdr.
-- [Presentazioni annidate, oltre il «solo deck» di
-  presentation](presentazioni-annidate-salute-economia-2026-11-18.md) — da
-  `salute`, riscontrato in `economia`: due casi, due forme.
-- [Una pagina di dominio di primo livello non ha posto sulla home
-  canonica](pagina-dominio-home-salute-2026-11-18.md) — da `salute`, un caso
-  solo.
-- [Il giro Codex non espone Read per gli stati fuori
-  checkout](ciclo-codex-read-2026-11-11.md) — da un giro a mano di `method`.
-- [Il minimo degli stadi misura la lettura, non il
-  giudizio](giri-lettura-fatta-giudizio-sottile-2026-11-08.md) — da `nixos`.
-- [I giri autonomi dichiarano stadi che non
-  eseguono](giri-stadi-dichiarati-senza-traccia-2026-11-07.md) — da `nixos`,
-  riscontrato in quattro repo.
-- [Un controllo del gate senza il suo strumento sull'host ferma ogni
-  commit](gate-controllo-assente-host-danea-auto-2026-11-02.md) — da
-  `danea-auto`, un caso solo.
-- [Le verifiche differite di `bi`, ipotesi in attesa nate in
-  sessione](verifiche-differite-bi-2026-10-23.md) — da `bi`, quattro domande
-  per il metodo.
-- [Giri autonomi: ipotesi implicite e prossimo task non
-  registrato](giri-ipotesi-implicite-e-prossimo-task-2026-10-20.md) — dal
-  custode, sui giri dei sette.
-- [Un registro perpetuo è una specie di i1, e i register non tassonomizzano
-  le nature dei file](registro-perpetuo-vs-cattura-singola.md) — da `nixos`,
-  attende un secondo segnale.
-- [Casi della delega: primo giro autonomo di `bi` su
-  `svezia`](casi-delega-bi-2026-10-17.md) — tema di un solo adottante in
-  [casi della delega](../i2/casi-delega-adottanti.md).
-- [Casi della delega: primo giro autonomo di `baserow` su
-  `svezia`](casi-delega-baserow-2026-10-16.md) — letto in
-  [casi della delega](../i2/casi-delega-adottanti.md).
-- [Caso della delega: chiusura preventiva di LibreOffice in
-  `danea-auto`](casi-delega-danea-auto-2026-10-15.md) — tema di un solo
-  adottante in [casi della delega](../i2/casi-delega-adottanti.md).
-- [Lo stato corrente vive anche nel README](stato-nel-readme.md) — dalla
-  revisione del bootstrap, due casi su sette.
+- [Delegation cases: a long message across hosts and a publication against the register](casi-delega-nixos-2026-11-27.md) — from `nixos`, two cases: numbered parts and sha256 across hosts, an authorized external act against a `goal.md` objective.
+- [Unattended cycle retired in `salute` because of the boundary's cost](ciclo-autonomo-ritirato-salute-2026-11-20.md) — from `salute`: first retirement of a step, by custodian choice; proposals on the development Goal and a host-neutral boundary contract.
+- [Delegation cases: moving abbinatore to `svezia`](casi-delega-abbinatore-2026-11-20.md) — from `abbinatore`, two cases: a sample check reported as complete, deadlock between Herdr sessions.
+- [Nested presentations beyond presentation's «deck only»](presentazioni-annidate-salute-economia-2026-11-18.md) — from `salute`, observed in `economia`: two cases, two forms.
+- [A top-level domain page has no place on the canonical home](pagina-dominio-home-salute-2026-11-18.md) — from `salute`, one case.
+- [The Codex round does not expose Read for states outside the checkout](ciclo-codex-read-2026-11-11.md) — from a manual `method` round.
+- [Stage minima measure reading, not judgment](giri-lettura-fatta-giudizio-sottile-2026-11-08.md) — from `nixos`.
+- [Unattended rounds declare stages they do not execute](giri-stadi-dichiarati-senza-traccia-2026-11-07.md) — from `nixos`, observed in four repos.
+- [A gate check without its host tool stops every commit](gate-controllo-assente-host-danea-auto-2026-11-02.md) — from `danea-auto`, one case.
+- [`bi` deferred checks: pending hypotheses born in session](verifiche-differite-bi-2026-10-23.md) — from `bi`, four questions for the method.
+- [Unattended rounds: implicit hypotheses and an unrecorded next task](giri-ipotesi-implicite-e-prossimo-task-2026-10-20.md) — from the custodian, on the seven repositories' rounds.
+- [A perpetual register is a kind of i1, and registers do not classify file natures](registro-perpetuo-vs-cattura-singola.md) — from `nixos`, awaiting a second signal.
+- [Delegation cases: first unattended `bi` round on `svezia`](casi-delega-bi-2026-10-17.md) — single-adopter theme in [delegation cases](../i2/casi-delega-adottanti.md).
+- [Delegation cases: first unattended `baserow` round on `svezia`](casi-delega-baserow-2026-10-16.md) — read in [delegation cases](../i2/casi-delega-adottanti.md).
+- [Delegation case: preemptive LibreOffice closure in `danea-auto`](casi-delega-danea-auto-2026-10-15.md) — single-adopter theme in [delegation cases](../i2/casi-delega-adottanti.md).
+- [Current state also lives in the README](stato-nel-readme.md) — from the bootstrap review, two cases out of seven.

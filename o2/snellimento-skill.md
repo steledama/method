@@ -3,7 +3,7 @@ summary: "Dalla revisione del repo del 2026-11-13: snellire le skill eval ed exe
 cycle: dev
 ---
 
-# Snellimento delle skill `eval` ed `exec`
+# Streamline `eval` and `exec`
 
 ## Origine
 

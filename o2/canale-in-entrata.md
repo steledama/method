@@ -3,7 +3,7 @@ summary: "Al posto dell'audit /adottanti, che leggeva ogni adottante, il segnale
 cycle: runtime
 ---
 
-# Canale in entrata
+# Incoming channel
 
 ## Origine
 

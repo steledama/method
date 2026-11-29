@@ -3,7 +3,7 @@ summary: "Un ricordo degli episodi del gruppo (conversazioni, cicli, dinieghi) i
 cycle: dev
 ---
 
-# Ricordo del gruppo
+# Group memory
 
 ## Origine
 

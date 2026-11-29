@@ -3,7 +3,7 @@ summary: "Scegliere un nome proprio per il progetto al posto di `method`: breve,
 cycle: dev
 ---
 
-# Nome del progetto
+# Project name
 
 ## Origine
 

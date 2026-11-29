@@ -1,30 +1,25 @@
 # Verdicts
 
-Indice della collezione `i3/`: lo **stadio i3** (Compare) del ciclo — il
-verdetto attuale del progetto, un file per tensione aperta misurata contro un obiettivo, non un log. Il git
-log dice _cosa_ è cambiato; ogni filo dice _come stanno le cose ora_ e _perché
-conta_. Specchio di `o1/plan.md` sul lato valutazione: `plan.md` fotografa i
-task aperti (o1), i fili qui i verdetti aperti (i3). Forma e disciplina
-canoniche in [`kb/verdict.md`](../kb/verdict.md).
+Index of the `i3/` collection: the cycle's **i3 stage** (Compare), the current
+project verdict, one file per open tension measured against an objective, not
+a log. Git history says _what_ changed; each thread says _how things stand now_
+and _why it matters_. It mirrors `o1/plan.md` on the evaluation side: the plan
+records open tasks (o1), these threads record open verdicts (i3). Canonical
+form and discipline are in [`kb/verdict.md`](../kb/verdict.md).
 
-Ogni filo è lo **stato attuale**, aggiornato in place, non una sequenza di entry
-datate (la cronologia di un filo è il git history del suo file). Quando un filo
-si chiude — verdetto stabile, nessuna tensione aperta e nessuna altra funzione
-viva — il file si rimuove: la storia resta in git. Cursori e contratti correnti
-restano, come previsto da `kb/verdict.md`. Il commit citato inline è il puntatore alla storia
-verificabile.
+Each thread is the **current state**, updated in place, not a sequence of dated
+entries (its history is the file's Git history). When a thread closes — stable
+verdict, no open tension and no other live function — remove the file: history
+remains in Git. Current cursors and contracts remain, as `kb/verdict.md`
+provides. An inline commit points to verifiable history.
 
-## Contenuti
+## Contents
 
-Ogni filo dichiara nel frontmatter `ciclo` e `obiettivo`, verificato contro
-`goal.md` (`kb/verdict.md`, «Che cosa è un filo»). L'indice porta solo la
-domanda del filo: stato, date ed esiti vivono nel file, aggiornato in place.
+Each thread declares `cycle` and `objective` in frontmatter, checked against
+`goal.md` (`kb/verdict.md`, «What a thread is»). The index carries only the
+thread's question: state, dates and outcomes live in the file, updated in place.
 
-- [skill-per-arco-tripartito.md](skill-per-arco-tripartito.md) — la
-  tripartizione `eval`/`exec` regge?
-- [maturazione-nodi-fondativi.md](maturazione-nodi-fondativi.md) — le
-  ipotesi del canone che attendono il caso che le decide.
-- [toolchain-builder-presentazione.md](toolchain-builder-presentazione.md) —
-  quanto del toolchain degli host i builder possono assumere?
-- [verdetto-piu-sicuro-del-materiale.md](verdetto-piu-sicuro-del-materiale.md)
-  — dove passa il confine della ricostruzione delegabile all'agente?
+- [skill-per-arco-tripartito.md](skill-per-arco-tripartito.md) — does the three-way division of `eval` and `exec` hold?
+- [maturazione-nodi-fondativi.md](maturazione-nodi-fondativi.md) — canon hypotheses awaiting a decisive case.
+- [toolchain-builder-presentazione.md](toolchain-builder-presentazione.md) — how much of the host toolchain may the builders assume?
+- [verdetto-piu-sicuro-del-materiale.md](verdetto-piu-sicuro-del-materiale.md) — where is the boundary of reconstruction delegable to the agent?

@@ -25,6 +25,8 @@ The operating rules (`CLAUDE.md`, `AGENTS.md`, `autonomy.md`), `goal.md` and
 English; other internal identifiers and code messages still need translation.
 The published-canon and adopter-entry runbooks are translated; their filenames
 remain to be migrated, with the published-canon adoption marker kept consistent.
+The plan, task titles, and the i1, i2, i3 and o2 indexes are in English; item
+contents and filenames still need translation.
 
 ## Remaining work
 
