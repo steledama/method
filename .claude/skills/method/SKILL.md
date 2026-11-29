@@ -79,7 +79,7 @@ ordinari non ne autorizza la rimozione (`kb/verdict.md` nel canone).
 Gli adattamenti intenzionali devono dire quale superficie diverge, perché e, se
 utile, da quale commit del metodo deriva la decisione. Non usare il ledger come
 changelog: la storia delle revisioni resta in Git. Il file non ha una sezione
-«Esiti»: la tabella per commit è output di sessione (passo 6) e non entra mai
+«Outcomes»: la tabella per commit è output di sessione (passo 6) e non entra mai
 nel file; il verdetto sull'allineamento vive in un filo `i3/` dell'adottante,
 aggiornato in place. Una divergenza riassorbita si cancella dal ledger, non si
 annota come evento: la sua storia è il diff.

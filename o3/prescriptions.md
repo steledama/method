@@ -56,7 +56,7 @@ code-based sono gli `scripts/` di dominio. Vivono qui in `o3/` perché il Perfor
   fatti o fonti. Test: `python3 -m unittest discover -s tests -p 'test_kb_profile.py'`.
 - `deadlines.py` — il controllo di scadenze e ricorrenze del plan
   ([plan](../kb/plan.md), «Controllo di scadenze e ricorrenze»). Test: `python3 -m unittest discover -s tests -p 'test_deadlines.py'`.
-- `last_round.py` — l'ultimo giro e l'ultimo `Prossimo:` del repo corrente,
+- `last_round.py` — l'ultimo giro e l'ultimo `Next:` del repo corrente,
   senza grafie da quotare. Test in
   `tests/test_last_round.py`.
 - `adopters.py` — lettura in sola lettura degli adottanti dichiarati in

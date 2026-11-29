@@ -37,7 +37,7 @@ presidio delle ipotesi. Una tesi nuova può essere registrata come ipotesi;
 non diventa un fatto certo per rendere eseguibile una decisione.
 
 Impatto minimo **basso** per le decisioni dell'agente nel ciclo delegato,
-**medio** quando il ciclo cambia un verdetto, una priorità o il `Prossimo:`,
+**medio** quando il ciclo cambia un verdetto, una priorità o il `Next:`,
 o riscrive una specifica: è la decisione che chiede uno sguardo dopo (criterio
 rivisto il 2026-11-23 da Stefano, col ritiro del giro senza custode). Il
 motivo del commit cita `ciclo-delegato` e i fatti che lo rendono applicabile.

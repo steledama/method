@@ -86,18 +86,18 @@ autonomy register stay proposals for the custodian.
 
 Every stage of an arc closes with an explicit outcome, and the empty closing is
 legitimate. The outcome, however, stays in the history: the round closes with a
-commit that carries one word per stage, `materia` or `vuoto`, even when it did
+commit that carries one word per stage, `matter` or `empty`, even when it did
 not change files. Without this trace an empty closing cannot be told from a
 stage never invoked, and the judgment on the division into stages loses its
 only measure.
 
 The round that goes through `exec plan` also leaves in the same commit its
 point of arrival: the **next task**, confirmed or changed with respect to the
-previous one (`Prossimo:` trailer). It is the outlet of the chain of the cycle,
+previous one (`Next:` trailer). It is the outlet of the chain of the cycle,
 new perceptions → interpretations → verdict against the Goal → dependencies and
 priorities, and it makes it verifiable: a confirmation is a recorded act, not a
 silence, and a change of priority is seen by comparing two rounds without
-depending on the agent's judgment. `plan=vuoto` with `Prossimo: … (confermato)`
+depending on the agent's judgment. `plan=empty` with `Next: … (confirmed)`
 says that the queue has been reexamined and holds.
 
 ## Domain skills

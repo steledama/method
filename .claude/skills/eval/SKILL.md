@@ -14,17 +14,17 @@ sequenza intera). Ogni stadio invocato restituisce un esito esplicito e può
 chiusura vuota è esito legittimo, non un passo saltato.
 
 L'esito di ogni stadio invocato si registra nel commit che chiude il giro, con
-un trailer contabile (`materia` se lo stadio ha prodotto o cambiato qualcosa,
-`vuoto` se ha chiuso in una riga; gli stadi non invocati non compaiono):
+un trailer contabile (`matter` se lo stadio ha prodotto o cambiato qualcosa,
+`empty` se ha chiuso in una riga; gli stadi non invocati non compaiono):
 
 ```
-Esiti: perceive=vuoto interpret=materia compare=materia
+Outcomes: perceive=empty interpret=matter compare=matter
 ```
 
-`vuoto` vuol dire che lo stadio ha girato, col suo **minimo**, e non ha
-trovato materia; uno stadio saltato non è `vuoto`, resta fuori dal trailer.
+`empty` vuol dire che lo stadio ha girato, col suo **minimo**, e non ha
+trovato materia; uno stadio saltato non è `empty`, resta fuori dal trailer.
 Una riga che registra solo il giro stesso (un marker, un cursore, il conto di
-una lettura che non sposta) non è materia: lo stadio resta `vuoto` (giro di
+una lettura che non sposta) non è materia: lo stadio resta `empty` (giro di
 `nixos` del 2026-11-08). Il minimo di ogni stadio, scritto in fondo alla sua sezione, sono le letture
 che lasciano traccia nella trascrizione; un adottante lo adatta nel prompt
 del ciclo aggiungendo i gesti del dominio, senza toglierne (caso `nixos` del
@@ -33,7 +33,7 @@ del ciclo aggiungendo i gesti del dominio, senza toglierne (caso `nixos` del
 Un giro senza file cambiati, quando il commit è chiesto, lo chiude `/commit`
 con `--allow-empty` e lo stesso trailer: il giro tutto vuoto è proprio quello che la misura deve
 contare. Il conteggio è
-`git log --format='%(trailers:key=Esiti,valueonly)'`.
+`git log --format='%(trailers:key=Outcomes,valueonly)'`.
 
 È la skill simmetrica di `exec`: questa tiene onesta la valutazione, quella
 l'esecuzione; il register `goal.md` è la cerniera che entrambe controllano da
@@ -157,7 +157,7 @@ task `o2/` porta il lavoro: può rimandare a un'ipotesi, non ospitarla. Le
 ipotesi già scritte nei file toccati si trattano allo stesso modo: emergono
 quando un giro ci passa, senza spazzate dell'archivio. Un'ipotesi smentita si cita e si segna smentita,
 con il dato che la smentisce; non si riscrive in silenzio. Un giro che forma,
-conferma o smentisce un'ipotesi registra `interpret=materia`, anche se il
+conferma o smentisce un'ipotesi registra `interpret=matter`, anche se il
 testo nasce altrove.
 
 Esito: quali sintesi sono nate o cambiate, contro quale materiale sono state
@@ -174,7 +174,7 @@ giro.
 
 Leggi `goal.md`, `i3/verdicts.md` e ogni filo `i3/*.md`; poi `o1/plan.md` e
 gli eventi dall'ultimo giro: `python3 o3/last_round.py` dà il commit del
-giro (oggetto `docs(ciclo)` con `Esiti:`) senza grafie da quotare,
+giro (oggetto `docs(cycle)` con `Outcomes:`) senza grafie da quotare,
 `git log --oneline <commit>..HEAD` gli eventi, tutti. Una
 finestra a numero fisso perde il lavoro del custode fra due giri (`nixos`,
 2026-11-08: 35 commit contro `-15`). Senza un giro precedente vale la data

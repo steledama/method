@@ -51,13 +51,13 @@ Dopo aver risolto le pre-check (o averle saltate), procedi con il commit:
    Un file estraneo, di un'altra sessione o uno scarto, ferma il commit: non
    lo includi, non lo formatti e lo riferisci.
 
-3. Lancia `python3 o3/commit_gate.py prima --perimetro <file della
+3. Lancia `python3 o3/commit_gate.py before --scope <file della
 modifica>`: rifà il confronto prima di scrivere (uscita 3 se trova file
    fuori perimetro, senza formattare nulla), formatta i file e lancia i
    controlli del profilo, ciascuno solo quando è dovuto. Un controllo fallito
    ferma il commit finché non è corretto; un formatter assente è segnalato e
-   saltato. Senza `--perimetro` il gate prende tutto il working tree. Subito
-   prima dello staging lancia `python3 o3/commit_gate.py verifica`: con 3 un file è
+   saltato. Senza `--scope` il gate prende tutto il working tree. Subito
+   prima dello staging lancia `python3 o3/commit_gate.py check`: con 3 un file è
    cambiato o comparso dopo il gate, e il commit si ferma. Poi fai lo staging,
    anche intero (`git add -A`).
 
@@ -69,25 +69,25 @@ modifica>`: rifà il confronto prima di scrivere (uscita 3 se trova file
    - Focalizzato sul perché operativo della modifica
 
    Eccezione: se il commit chiude un giro di `eval` o `exec`, aggiungi dopo
-   la riga il trailer `Esiti:` con una parola per stadio invocato (`materia` o
-   `vuoto`). Un giro senza file cambiati si committa comunque, con
+   la riga il trailer `Outcomes:` con una parola per stadio invocato (`matter` o
+   `empty`). Un giro senza file cambiati si committa comunque, con
    `--allow-empty` (cfr. `kb/skill.md`). Se il giro ha invocato `exec plan`,
-   aggiungi anche `Prossimo:` col prossimo task, `(confermato)` o
-   `(cambiato, era <task>; <causa>)`, oppure `nessuno (<motivo>)`, come lo
+   aggiungi anche `Next:` col prossimo task, `(confirmed)` o
+   `(changed, was <task>; <cause>)`, oppure `none (<reason>)`, come lo
    chiude `plan`.
 
    Ogni commit dichiara chi l'ha deciso (cfr. `kb/consent.md`, consenso
    differito):
 
-   - `Autonomia: concordato` se il custode ha deciso o ratificato la modifica
+   - `Autonomy: agreed` se il custode ha deciso o ratificato la modifica
      concreta, anche lasciandone esplicitamente il modo all'agente;
-     `Autonomia: agente` se l'ha decisa l'agente entro una delega,
+     `Autonomy: agent` se l'ha decisa l'agente entro una delega,
      anche col custode presente in chat. L'avvio del ciclo non ratifica in
      anticipo le sue decisioni. Nei commit misti separa le decisioni quando
-     possibile; altrimenti usa `agente` e dichiara i motivi pertinenti. Un commit senza
-     il trailer, come quelli storici, si legge `concordato`;
-   - solo con `Autonomia: agente`, `Impatto: basso|medio|alto` e almeno un
-     `Impatto-motivo:` che dice cosa ha determinato il livello: il criterio
+     possibile; altrimenti usa `agent` e dichiara i motivi pertinenti. Un commit senza
+     il trailer, come quelli storici, si legge `agreed`;
+   - solo con `Autonomy: agent`, `Impact: low|medium|high` e almeno un
+     `Impact-reason:` che dice cosa ha determinato il livello: il criterio
      del register e il file o la sezione che l'ha fatto scattare, oppure
      `giudizio:` seguito dalla ragione quando l'agente ha alzato il livello.
      Il giudizio alza, non abbassa. Con più motivi si ripete il trailer e
@@ -100,14 +100,14 @@ modifica>`: rifà il confronto prima di scrivere (uscita 3 se trova file
 5. Crea il commit con il messaggio preparato:
 
    ```
-   git commit -m "descrizione del commit" -m "Autonomia: concordato"
-   git commit -m "descrizione del giro" -m "Esiti: perceive=vuoto interpret=materia compare=materia
-   Autonomia: agente
-   Impatto: medio
-   Impatto-motivo: ciclo-delegato (autonomy.md, verdetto corretto su fonte verificata)"
+   git commit -m "descrizione del commit" -m "Autonomy: agreed"
+   git commit -m "descrizione del giro" -m "Outcomes: perceive=empty interpret=matter compare=matter
+   Autonomy: agent
+   Impact: medium
+   Impact-reason: ciclo-delegato (autonomy.md, verdetto corretto su fonte verificata)"
    ```
 
-6. Lancia `python3 o3/commit_gate.py dopo`: verifica i trailer dell'ultimo
+6. Lancia `python3 o3/commit_gate.py after`: verifica i trailer dell'ultimo
    commit, compresi quelli di coautoria che non vanno aggiunti. Se segnala un errore, correggi con
    `git commit --amend` finché il commit non è pubblicato; dopo il push non
    si riscrive la storia, si dichiara l'errore.

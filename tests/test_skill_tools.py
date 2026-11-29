@@ -88,11 +88,11 @@ class AuditTests(unittest.TestCase):
             scrivi(
                 root,
                 ".claude/skills/exec/SKILL.md",
-                "```\nProssimo: <task> (confermato)\nProssimo: nessuno (<motivo>)\n```\n"
-                "Con `Prossimo: <task> (confermato; <riesame>)` nel commit.\n",
+                "```\nNext: <task> (confirmed)\nNext: none (<reason>)\n```\n"
+                "With `Next: <task> (confirmed; <review>)` in the commit.\n",
             )
             report = MODULE.audit(root)
-        self.assertIn("exec:5 `Prossimo: <task> (confermato; <riesame>)` — il gate", report)
+        self.assertIn("exec:5 `Next: <task> (confirmed; <review>)` — il gate", report)
         self.assertNotIn("exec:2", report)
         self.assertNotIn("exec:3", report)
         self.assertNotIn("exec:4", report)
@@ -100,7 +100,7 @@ class AuditTests(unittest.TestCase):
     def test_prose_binding_confirmation_reason_to_trailer(self):
         righe = [
             "- prossimo task, con la causa del cambio o il motivo della conferma",
-            "  (stesso valore del trailer `Prossimo:`);",
+            "  (stesso valore del trailer `Next:`);",
             "- prossimo task nella forma del trailer; il motivo della conferma",
             "  sta nel corpo del commit, mai nel trailer;",
             "",
@@ -131,7 +131,7 @@ class AuditTests(unittest.TestCase):
                 "Lancia `jq . x.json`.\n"
                 "Non usare `git add -A`.\n"
                 "Poi esegui `/commit`.\n"
-                "```\nProssimo: <task>\n```\n",
+                "```\nNext: <task>\n```\n",
             )
             scrivi(root, ".claude/skills/commit/SKILL.md", "Committa.\n")
             report = MODULE.audit(root)

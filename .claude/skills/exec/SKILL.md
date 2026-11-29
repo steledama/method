@@ -11,28 +11,28 @@ coerente, nessun intervento»): la chiusura vuota è esito legittimo, non un
 passo saltato.
 
 L'esito di ogni stadio invocato si registra nel commit che chiude il giro, con
-un trailer contabile (`materia` se lo stadio ha prodotto o cambiato qualcosa,
-`vuoto` se ha chiuso in una riga; gli stadi non invocati non compaiono):
+un trailer contabile (`matter` se lo stadio ha prodotto o cambiato qualcosa,
+`empty` se ha chiuso in una riga; gli stadi non invocati non compaiono):
 
 ```
-Esiti: plan=materia specify=vuoto perform=vuoto
+Outcomes: plan=matter specify=empty perform=empty
 ```
 
-Come in `eval`, `vuoto` è lo stadio che ha girato col suo **minimo**, in
+Come in `eval`, `empty` è lo stadio che ha girato col suo **minimo**, in
 fondo alla sua sezione, senza trovare materia; lo stadio saltato resta fuori
 dal trailer.
 
 Un giro senza file cambiati, quando il commit è chiesto, lo chiude `/commit`
 con `--allow-empty` e lo stesso trailer. Il conteggio è
-`git log --format='%(trailers:key=Esiti,valueonly)'`.
+`git log --format='%(trailers:key=Outcomes,valueonly)'`.
 
 Un giro che invoca `plan` registra nello stesso commit anche il prossimo task
 (passo 4 di `plan`), con il titolo della riga del plan:
 
 ```
-Prossimo: <task> (confermato)
-Prossimo: <task> (cambiato, era <task>; <causa in poche parole>)
-Prossimo: nessuno (<motivo>)
+Next: <task> (confirmed)
+Next: <task> (cambiato, era <task>; <causa in poche parole>)
+Next: none (<reason>)
 ```
 
 È la skill simmetrica di `eval`: questa tiene onesta l'esecuzione, quella la
@@ -128,7 +128,7 @@ matching a mano. Resta al giudizio ciò che il generatore non copre:
 - `## Recurrences` (`kb/plan.md`, «Ricorrenze»): una riga `task` arrivata alla
   data apre il task ordinario e avanza; una riga `sessione` dovuta si segnala
   al custode nel resoconto; una riga senza procedura è un rilievo.
-  Non sono candidate al `Prossimo:`
+  Non sono candidate al `Next:`
 - `## Deadlines` e finestre tattiche: righe scadute o
   consumate. Una scadenza che chiede una mossa nostra prima della data ha il
   task che la prepara: la riga «entro…» senza task è un rilievo, e il giro
@@ -155,7 +155,7 @@ che nel repo `method` hanno natura propria:
 - drift tra `i2/` e i nodi -> può aprire un task di riallineamento o2
 - scadenza di una fotografia dell'osservatorio cross-repo
 - il segnale che riapre una riga `w` è comparso fra le catture -> la riga
-  risale fra le pronte e il `Prossimo:` cambia con quel segnale per causa;
+  risale fra le pronte e il `Next:` cambia con quel segnale per causa;
   una riga `p` che aspetta solo un'occorrenza del Mondo passa a `w` col suo
   segnale (`kb/plan.md`)
 - il `by:` di una `w` o di una `p` è passato -> sollecitare (per la `p`,
@@ -192,12 +192,12 @@ ciò che è fermo e ciò che scade fra settimane gli sfugge (`kb/tasks.md`,
 «Task e giro»). Rileggi anche la finestra larga:
 
 - **giri della settimana**: i corpi dei commit dei giri degli ultimi 7
-  giorni (`git log --since="7 days ago" --grep="^docs(ciclo)" --format="%h %ad%n%b" --date=short`).
+  giorni (`git log --since="7 days ago" --grep="^docs(cycle)" --format="%h %ad%n%b" --date=short`).
   Servono i corpi: con `%s` restano gli oggetti e le voci da contare non si
   vedono (4 giri su 10 in quattro repo, novembre 2026). Una voce per il custode, un'anomalia, un'ipotesi o un'esclusione fatta a
   mano che torna in tre giri senza esito si segnala al custode nel resoconto, oppure
   diventa un passo di task o una regola: non si ripete identica un altro
-  giorno. La conferma del `Prossimo:` con esiti sani non conta: è
+  giorno. La conferma del `Next:` con esiti sani non conta: è
   l'equilibrio
 - **decisioni ferme**: un task con `decide:`, o con un passo che aspetta il
   custode, fermo da più di 7 giorni si segnala al custode nel resoconto, coi
@@ -229,13 +229,13 @@ perché l'ordine delle righe è l'ordine di esecuzione: il riesame parte dalla
 coda, non dal giro precedente. Una sessione può aver messo una riga in testa
 senza toccare il trailer. Se consigli un'altra riga, il corpo del commit
 nomina quella scavalcata e il motivo (urgenza, costo/opportunità, una lente
-del passo 3b). Poi confronta il consigliato con l'ultimo trailer `Prossimo:`
-della storia (la riga `Prossimo:` di `python3 o3/last_round.py`;
+del passo 3b). Poi confronta il consigliato con l'ultimo trailer `Next:`
+della storia (la riga `Next:` di `python3 o3/last_round.py`;
 senza trailer precedente è un cambio, con causa «primo trailer»):
 
 - **confermato**: dì in una riga, nel corpo del commit e nel resoconto,
   cosa hai riesaminato contro la coda e perché regge; il trailer resta
-  `(confermato)`. Una conferma ripetuta per molti giri non è un'anomalia:
+  `(confirmed)`. Una conferma ripetuta per molti giri non è un'anomalia:
   senza notizie che muovano la coda e con esiti runtime sani è l'equilibrio
   (`kb/plan.md`);
 - **cambiato**: nomina il task precedente e la causa, risalendo la catena
@@ -245,13 +245,13 @@ senza trailer precedente è un cambio, con causa «primo trailer»):
   riordino arbitrario.
 
 Lo stesso obbligo vale per ogni modifica a `o1/plan.md` e `o2/` mossa da un
-fatto nuovo, non solo per il `Prossimo:`: una specifica corretta, un'attesa
+fatto nuovo, non solo per il `Next:`: una specifica corretta, un'attesa
 chiusa, un task creato o cancellato nominano lettura e verdetto che li hanno
 mossi (`kb/action-cycle.md`, «Risalire prima di scendere»). Se un fatto di
 `i1/` sembra chiedere la modifica ma nessuna lettura né verdetto lo copre,
 la modifica aspetta: prima si scrive l'anello mancante, rimandando a `eval`.
 
-Il trailer `Prossimo:` va nel commit che chiude il giro. `commit_gate.py
+Il trailer `Next:` va nel commit che chiude il giro. `commit_gate.py
 dopo` avvisa se scavalca la prima riga pronta: prima del push, un corpo che
 non nomina la riga scavalcata e il motivo si corregge. Applica a
 `o1/plan.md` e `o2/` entro la delega del gate comune; chiedi solo sui punti
@@ -265,7 +265,7 @@ normalmente **vuoto** — il vuoto è il segnale che la verità è passata per
 prima, non un fallimento. Se non è vuoto, segnalalo al custode: il movimento
 di ritorno è l'eccezione che va giustificata, non un secondo giro automatico.
 
-Minimo: `o1/plan.md`, `goal.md`, l'ultimo trailer `Prossimo:`, i corpi dei
+Minimo: `o1/plan.md`, `goal.md`, l'ultimo trailer `Next:`, i corpi dei
 giri della settimana del passo 3c e
 `python3 o3/view/build.py --check`, dove il repo ha il generatore.
 

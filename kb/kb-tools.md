@@ -61,7 +61,7 @@ the reading happened.
 the harness like the other tools: `audit` measures size, growth and share of
 references, compares the commands written with the session permissions, finds
 the prohibitions written with or without deny and the calls between skills,
-tests the `Prossimo:` trailer examples of the skills against the
+tests the `Next:` trailer examples of the skills against the
 `commit_gate.py` gate, flags prose that ties the reason for a confirmation to
 the trailer instead of the body, and measures the divergence of copies from
 the canon. Commands, prohibitions, calls and trailers are read also in the

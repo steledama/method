@@ -1,30 +1,22 @@
-"""Contratto del lettore dell'ultimo giro."""
+"""Contract of the reader of the last round."""
 
 import importlib.util
 import os
 import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
 
 O3 = Path(__file__).resolve().parents[1] / "o3"
+SPEC = importlib.util.spec_from_file_location("last_round", O3 / "last_round.py")
+MODULE = importlib.util.module_from_spec(SPEC)
+sys.modules[SPEC.name] = MODULE
+SPEC.loader.exec_module(MODULE)
 
 
-def carica(nome):
-    import sys
-
-    sys.path.insert(0, str(O3))
-    spec = importlib.util.spec_from_file_location(nome, O3 / f"{nome}.py")
-    modulo = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(modulo)
-    return modulo
-
-
-U = carica("ultimo_giro")
-
-
-class UltimoGiro(unittest.TestCase):
-    def test_giro_con_esiti_e_ultimo_prossimo(self):
+class LastRoundTests(unittest.TestCase):
+    def test_round_with_outcomes_and_last_next(self):
         with tempfile.TemporaryDirectory() as tmp:
             env = {
                 **os.environ,
@@ -43,29 +35,21 @@ class UltimoGiro(unittest.TestCase):
                 "-q",
                 "--allow-empty",
                 "-m",
-                "docs(ciclo): giro del 10/11",
+                "docs(cycle): round of 10/11",
                 "-m",
-                "Esiti: perceive=vuoto\nProssimo: Uno (confermato)",
+                "Outcomes: perceive=empty\nNext: One (confirmed)",
             )
-            git("commit", "-q", "--allow-empty", "-m", "docs(ciclo): runbook di sessione")
-            git(
-                "commit",
-                "-q",
-                "--allow-empty",
-                "-m",
-                "fix: altro",
-                "-m",
-                "Prossimo: Due (cambiato)",
-            )
+            git("commit", "-q", "--allow-empty", "-m", "docs(cycle): session runbook")
+            git("commit", "-q", "--allow-empty", "-m", "fix: other", "-m", "Next: Two (changed)")
             cwd = os.getcwd()
             os.chdir(tmp)
             try:
-                righe = U.ultimo(U.storia())
+                lines = MODULE.last(MODULE.history())
             finally:
                 os.chdir(cwd)
-        self.assertTrue(righe[0].endswith("docs(ciclo): giro del 10/11"))
-        self.assertEqual(righe[1], "Esiti: perceive=vuoto")
-        self.assertTrue(righe[2].startswith("Prossimo: Due (cambiato) ("))
+        self.assertTrue(lines[0].endswith("docs(cycle): round of 10/11"))
+        self.assertEqual(lines[1], "Outcomes: perceive=empty")
+        self.assertTrue(lines[2].startswith("Next: Two (changed) ("))
 
 
 if __name__ == "__main__":

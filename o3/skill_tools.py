@@ -58,13 +58,16 @@ VERBO_CHIAMATA = re.compile(
     re.IGNORECASE,
 )
 RIMANDO = re.compile(r"(?<![\w.])(?:\.\./)*(?:kb|o3|method)/[\w./-]+")
-ESEMPIO_PROSSIMO = re.compile(r"^Prossimo: (.+)$")
+ESEMPIO_PROSSIMO = re.compile(r"^Next: (.+)$")
 MOTIVO_CONFERMA = re.compile(
-    r"(?:motivo|riesam\w*)[^.;]{0,60}conferm|conferm\w*[^.;]{0,60}(?:motivo|riesam)",
+    r"(?:reason|review\w*|motivo|riesam\w*)[^.;]{0,60}(?:confirm|conferm)"
+    r"|(?:confirm|conferm)\w*[^.;]{0,60}(?:reason|review|motivo|riesam)",
     re.IGNORECASE,
 )
 FUORI_DAL_TRAILER = re.compile(
-    r"(?:non|mai) (?:nel trailer|fra le parentesi)|il trailer resta|va nel corpo", re.IGNORECASE
+    r"(?:non|mai) (?:nel trailer|fra le parentesi)|il trailer resta|va nel corpo"
+    r"|(?:not|never) in the (?:trailer|parentheses)|goes in the body",
+    re.IGNORECASE,
 )
 CAPOVERSO = re.compile(r"^\s*(?:[-*]|\d+\.)\s")
 ESEGUIBILI_SHELL = {"git", "python3", "jq", "sed", "grep", "rg", "ls", "cat", "head", "tail"}
@@ -265,7 +268,7 @@ def gate_prossimo(root: Path, canone: Path | None) -> re.Pattern[str] | None:
     spec = importlib.util.spec_from_file_location("commit_gate", path)
     modulo = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(modulo)
-    return modulo.PROSSIMO
+    return modulo.NEXT
 
 
 def esempi_prossimo(righe: list[str]) -> list[tuple[int, str]]:
@@ -397,12 +400,12 @@ def audit(root: Path) -> str:
         out.append(f"- `{GATE}` non trovato nel canone: esempi non controllati")
     else:
         fuori = [
-            f"- {nome}:{numero} `Prossimo: {valore}` — il gate lo rifiuta"
+            f"- {nome}:{numero} `Next: {valore}` — il gate lo rifiuta"
             for nome, righe in fonti
             for numero, valore in esempi_prossimo(righe)
             if not prossimo.match(valore)
         ]
-        out += fuori or ["- tutti gli esempi di `Prossimo:` passano il gate"]
+        out += fuori or ["- tutti gli esempi di `Next:` passano il gate"]
     prosa = [
         f"- {nome}:{numero} — lega il motivo della conferma al trailer: "
         "il riesame va nel corpo e nel resoconto"

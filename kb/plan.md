@@ -81,7 +81,7 @@ it `p` leaves it at the top and the rounds confirm it as next without there
 being a move to make. That is why every `w` names the **signal** that reopens
 it and how to recognize it («Wake-up»). The round looks for it; if it finds it,
 the dependency dissolves, the row goes back up among the ready ones and the
-`Prossimo:` changes with that signal as cause.
+`Next:` changes with that signal as cause.
 
 The «us» of the `p` is the custodian with the agent: a wait held by the
 custodian, by the agent or by both is a `p`, because cognition is shared. The
@@ -267,7 +267,7 @@ deadline are what to watch. A `task` row therefore carries no `by`.
 `exec plan` opens the tasks of the `task` rows and signals to the custodian in
 the report the `session` rows that are due. The `round` rows are performed by
 `exec perform`, if the autonomy register assigns them. A recurrence is not a
-candidate for `Prossimo:`, which stays for the tasks. `eval compare` judges
+candidate for `Next:`, which stays for the tasks. `eval compare` judges
 those skipped several times and those that for many occurrences produce
 nothing, candidates for a lower cadence or for removal: the relevance review is
 the occurrence itself, so the row carries no `by:`.
@@ -338,7 +338,7 @@ The cadence and the composition of the queue are clues of the form of the
 runtime, to be read together with outcomes and coverage of the signals
 (`development-goal`). An empty dev table does not prove by itself the maturity
 of the artifact, and a still queue does not prove by itself a problem: a
-`Prossimo:` confirmed for many rounds, with healthy runtime outcomes, is the
+`Next:` confirmed for many rounds, with healthy runtime outcomes, is the
 equilibrium the telos of the invisible artifact looks for
 (`development-goal`, `tasks`).
 
@@ -348,7 +348,7 @@ file is born.
 
 The `exec plan` skill checks consistency, priority and the task→objective
 relation, and closes with the next task, confirmed or changed, in the
-`Prossimo:` trailer of the commit (`skill`); the generator checks the contract
+`Next:` trailer of the commit (`skill`); the generator checks the contract
 between table, index and `o2/` files.
 
 Connections:

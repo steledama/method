@@ -1,33 +1,33 @@
-# Profilo locale del gate di /commit (o3/commit_gate.py): formatter e controlli
-# di method. Un adottante tiene il proprio con i suoi strumenti.
+# Local profile of the /commit gate (o3/commit_gate.py): formatters and checks
+# of method. An adopter keeps its own with its tools.
 
 [[formatter]]
 glob = "*.md"
-comando = ["prettier", "--write"]
+command = ["prettier", "--write"]
 
 [[formatter]]
 glob = "*.py"
-comando = ["ruff", "format"]
+command = ["ruff", "format"]
 
-[[controllo]]
-comando = ["python3", "o3/view/build.py", "--check"]
+[[check]]
+command = ["python3", "o3/view/build.py", "--check"]
 
-[[controllo]]
-quando = "kb/*"
-comando = ["python3", "o3/kb_tools.py", "audit"]
-fallisce_se = '^- [1-9]\d* (problemi strutturali|link rotti fuori dai nodi)'
+[[check]]
+when = "kb/*"
+command = ["python3", "o3/kb_tools.py", "audit"]
+fails_if = '^- [1-9]\d* (problemi strutturali|link rotti fuori dai nodi)'
 
-# Uno strumento nuovo in o3/ va registrato in o3/prescriptions.md (o3/kb_domain.py).
-[[controllo]]
-quando = "o3/*"
-comando = ["python3", "o3/kb_tools.py", "audit"]
-fallisce_se = '^- [1-9]\d* (problemi strutturali|link rotti fuori dai nodi)'
+# A new tool in o3/ must be registered in o3/prescriptions.md (o3/kb_domain.py).
+[[check]]
+when = "o3/*"
+command = ["python3", "o3/kb_tools.py", "audit"]
+fails_if = '^- [1-9]\d* (problemi strutturali|link rotti fuori dai nodi)'
 
-# Regole fissate in pyproject.toml: lo stesso esito su ogni host.
-[[controllo]]
-quando = "*.py"
-comando = ["ruff", "check", "."]
+# Rules fixed in pyproject.toml: the same outcome on every host.
+[[check]]
+when = "*.py"
+command = ["ruff", "check", "."]
 
-[[controllo]]
-quando = "*.py"
-comando = ["python3", "-m", "unittest", "discover", "tests"]
+[[check]]
+when = "*.py"
+command = ["python3", "-m", "unittest", "discover", "tests"]

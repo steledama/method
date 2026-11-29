@@ -11,7 +11,7 @@ Compi un giro completo del ciclo d'azione: `eval all`, poi `exec all`, poi
 delle priorità, le priorità prima del commit. La skill non aggiunge stadi né
 giudizi: è la composta (`kb/skill-composition.md`), decide ordine e
 condizioni e passa a `/commit` gli esiti di `eval` ed `exec`, che restano
-distinti e contabili nel trailer `Esiti:` (cfr. `kb/skill.md`,
+distinti e contabili nel trailer `Outcomes:` (cfr. `kb/skill.md`,
 `kb/action-cycle.md`). Questa è la copia
 canonica: gli adottanti la forkano e la parametrizzano sul proprio dominio.
 
@@ -22,7 +22,7 @@ regole della sessione e i punti riservati da `confine-delega`.
   non vale come invocazione. Su un harness senza tool Skill, come Codex, vale
   la lettura indicata dal wrapper.
 - Uno stadio che il giro non compie col suo minimo si dichiara: resta fuori
-  da `Esiti:` e il motivo va nel resoconto.
+  da `Outcomes:` e il motivo va nel resoconto.
 - Una procedura del dominio al centro del giro sta dentro gli stadi, non al
   loro posto: la diagnosi in sola lettura è un canale di `perceive`, gli atti
   stanno in `perform`, dopo `compare` e `plan`, così il verdetto può ancora

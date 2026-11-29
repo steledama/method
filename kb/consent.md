@@ -116,13 +116,13 @@ excluded act or the condition that admits it. To apply them the agent
 recognizes host and checkout before the first act of the session, pull
 included; an unwritten exception is not deduced.
 
-Attribution follows whoever decides the concrete change: `concordato` if the
-custodian decides or ratifies it, `agente` if the agent decides it within the
+Attribution follows whoever decides the concrete change: `agreed` if the
+custodian decides or ratifies it, `agent` if the agent decides it within the
 delegation, even with the custodian present in chat. A change that the
 custodian requests concretely while explicitly leaving the way to the agent
-(«act as you think best») stays `concordato`; the delegation of the cycle alone
-is not enough. Every commit declares whether it is `concordato` or the
-`agente`'s, and a commit of the agent declares the **impact** — low, medium,
+(«act as you think best») stays `agreed`; the delegation of the cycle alone
+is not enough. Every commit declares whether it is `agreed` or the
+`agent`'s, and a commit of the agent declares the **impact** — low, medium,
 high — and the **reason** that determined it. Within the delegated acts, low
 and medium are applied, and medium asks for a look afterwards; high stays a
 committed and unapplied proposal, because it is precisely the act in which

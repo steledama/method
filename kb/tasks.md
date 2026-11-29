@@ -88,7 +88,7 @@ rereads a window wider than the delta:
 - the series of the signals an objective declares, against the threshold,
   instead of the single day.
 
-A `Prossimo:` confirmed with healthy outcomes stays the equilibrium; a repeated
+A `Next:` confirmed with healthy outcomes stays the equilibrium; a repeated
 finding without outcome is not. The case that showed it: in `salute`, over
 eight consecutive rounds, a blood test taken as booked was not, a decision of
 the custodian stayed still for six days without being signaled and the days
