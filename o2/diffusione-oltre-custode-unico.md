@@ -99,7 +99,7 @@ conosce, su repo che non controlla. L'impostazione parte subito:
   (task `coordinatore-di-gruppi`, chiuso il 2026-11-24, in git);
 - **il canale si rovescia**: non è `method` che va a vedere, sono gli
   adottanti che scrivono, con issue per i segnali e PR per le proposte
-  ([canale-in-entrata](canale-in-entrata.md));
+  ([canale-in-entrata](incoming-channel.md));
 - **`tt-sviluppo` è il primo estraneo**: il custode gli toglie la scrittura
   su `method` (fatto il 2026-11-23, resta solo `steledama` fra i
   collaboratori). Le sessioni di lavoro su `svezia` e `norvegia` non
@@ -256,7 +256,7 @@ conoscerlo resta qui.
 
 Deciso il 2026-11-23 che la diffusione è uno scopo. Il task si chiude quando
 le tre superfici sono divise in lavori eseguibili: l'osservazione nel
-[canale-in-entrata](canale-in-entrata.md); restano la pubblicazione delle
+[canale-in-entrata](incoming-channel.md); restano la pubblicazione delle
 viste e il pacchetto versionato.
 
 Connections:

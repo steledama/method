@@ -135,7 +135,7 @@ che si è imparato su ACP risale in un nodo `kb/`.
 
 ## Legami
 
-- [ricordo-del-gruppo](ricordo-del-gruppo.md): il registro della chat
+- [ricordo-del-gruppo](group-memory.md): il registro della chat
   fra gli episodi del ricordo;
 - [view-publishing](../kb/view-publishing.md): come si servono le viste,
   e il confine delle reti private.

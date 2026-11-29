@@ -35,7 +35,7 @@ Wait (`w`) and pause (`p`) legend, with wake-up and review deadline
 (`kb/plan.md`, «Wake-up»):
 
 - `w1` — 2026-11-24: design the skill that routes contributions on the first
-  real issue, not in advance (`o2/canale-in-entrata.md`, step 4); arrival: the
+  real issue, not in advance (`o2/incoming-channel.md`, step 4); arrival: the
   first issue or PR from an adopter on `steledama/method`, seen in session;
   by: 2026-12-31
 

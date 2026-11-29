@@ -61,7 +61,7 @@ fino al recepimento verificato.
 
 ## Relazioni
 
-- [snellimento-skill](snellimento-skill.md): viene prima. Questo task
+- [snellimento-skill](streamline-skills.md): viene prima. Questo task
   cambia dove vivono le skill, non quanto sono lunghe, e parametrizza le
   skill già snellite: gli adottanti passano dal fork al canone in un solo
   recepimento, che assorbe anche i tagli;

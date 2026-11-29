@@ -83,7 +83,7 @@ Interpretation also suspends valence, keeping explanation and verdict apart.
    outcomes already produced by `kb` (which stays a cross-cutting diagnostic
    capability: its diagnosis is acquired as a signal, not run implicitly from
    here), the signals the custodian brings from another repository, issues and
-   pull requests (`o2/canale-in-entrata.md`). Compare the incoming facts with
+   pull requests (`o2/incoming-channel.md`). Compare the incoming facts with
    the `arrival:` `w`s of the plan, using the declared channel as the map of
    the search; read the outcome of the `probe:`s from the tool of the
    repository that evaluates them, if there is one (`kb/plan.md`,

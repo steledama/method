@@ -68,7 +68,7 @@ is the canonical reference copy): `.claude/skills/`, with Codex wrappers in
 
 Domain skills: none since 2026-11-23. The `/adottanti` audit is retired because
 it assumed reading every adopter; the channel is being redesigned around
-incoming issues and PRs ([incoming channel](o2/canale-in-entrata.md)).
+incoming issues and PRs ([incoming channel](o2/incoming-channel.md)).
 
 Skills are interfaces to versioned tools, not documentation: see
 [skill](kb/skill.md). Adopters currently fork and parameterize them; migration
@@ -95,7 +95,7 @@ lives in `nixos`, one module per harness:
 
 On a harness without a module to disable it, only this rule applies. Memory
 outside Git, governed by the method with declared access, is an open question
-in [group memory](o2/ricordo-del-gruppo.md): until the custodian decides it,
+in [group memory](o2/group-memory.md): until the custodian decides it,
 the rule remains in force.
 
 ## Tables versus lists
