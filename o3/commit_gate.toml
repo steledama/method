@@ -15,13 +15,13 @@ command = ["python3", "o3/view/build.py", "--check"]
 [[check]]
 when = "kb/*"
 command = ["python3", "o3/kb_tools.py", "audit"]
-fails_if = '^- [1-9]\d* (problemi strutturali|link rotti fuori dai nodi)'
+fails_if = '^- [1-9]\d* (structural problems|broken links outside nodes)'
 
 # A new tool in o3/ must be registered in o3/prescriptions.md (o3/kb_domain.py).
 [[check]]
 when = "o3/*"
 command = ["python3", "o3/kb_tools.py", "audit"]
-fails_if = '^- [1-9]\d* (problemi strutturali|link rotti fuori dai nodi)'
+fails_if = '^- [1-9]\d* (structural problems|broken links outside nodes)'
 
 # Rules fixed in pyproject.toml: the same outcome on every host.
 [[check]]

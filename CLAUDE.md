@@ -1,127 +1,151 @@
 # CLAUDE.md
 
-Regole operative per agenti che lavorano su questo repository.
+Operating rules for agents working in this repository.
 
-## Bootstrap di sessione
+## Session bootstrap
 
-La root contiene le collezioni `i1/`–`i3/` e `o1/`–`o3/`, ciascuna col
-proprio indice, più `kb/`, `presentation/` (il deck), `view/` (le viste generate, non versionate) e i
-register `goal.md` e
-`world.md`. Il cruscotto è `o1/plan.md` con i fili pertinenti in `i3/`;
-catalogo, register e altre collezioni si aprono quando servono. Gli item delle
-collezioni dichiarano `cycle: dev|runtime`. Ordine di lettura:
-`README → CLAUDE → nodo pertinente`.
+The root contains the `i1/`–`i3/` and `o1/`–`o3/` collections, each with its
+own index, plus `kb/`, `presentation/` (the deck), `view/` (generated views,
+not versioned), and the `goal.md` and `world.md` registers. The dashboard is
+`o1/plan.md` with the relevant threads in `i3/`; open the catalog, registers
+and other collections when needed. Collection items declare
+`cycle: dev|runtime`. Reading order: `README → CLAUDE → relevant node`.
 
-1. `README.md` — la bussola: scopo, dominio in breve, orientamento operativo; punta a `o1/plan.md` (lavoro), `kb/kb.md` (catalogo), `i2/` e nodi (modello)
-2. nodo pertinente alla modifica richiesta
+1. `README.md` — the compass: purpose, domain in brief, operating orientation;
+   points to `o1/plan.md` (work), `kb/kb.md` (catalog), `i2/` and nodes (model)
+2. the node relevant to the requested change
 
-## Operazioni consentite senza autorizzazione
+## Operations allowed without authorization
 
-- modifica ai nodi in `kb/`
-- aggiornamento di `README.md`, `o1/plan.md` e dei fili in `i3/`
-- commit e operazioni git locali
-- push del branch corrente su `origin` dopo ogni commit riuscito (cfr. «Push remoto»)
-- pull `--ff-only` del branch corrente da `origin` a working tree pulito, anche
-  del checkout di `method` letto da un adottante (cfr. «Pull remoto»)
+- Edit nodes in `kb/`.
+- Update `README.md`, `o1/plan.md` and threads in `i3/`.
+- Commit and perform local Git operations.
+- Push the current branch to `origin` after each successful commit (see
+  «Remote push»).
+- Pull the current branch from `origin` with `--ff-only` when the working tree
+  is clean, including the `method` checkout read by an adopter (see «Remote
+  pull»).
 
-## Delega del ciclo
+## Cycle delegation
 
-Leggere [`autonomy.md`](autonomy.md) prima di operare: il ciclo avviato dal
-custode prosegue entro la delega fino a verifiche, commit e push autorizzato,
-senza conferme intermedie sugli esiti ordinari. Chiedere sui punti riservati
-e continuare il lavoro indipendente. La presenza in chat non è ratifica
-preventiva delle decisioni dell'agente. Il ciclo parte in sessione.
+Read [`autonomy.md`](autonomy.md) before acting: the cycle started by the
+custodian continues within the delegation through checks, commit and authorized
+push, without intermediate confirmations for ordinary outcomes. Ask on reserved
+points and continue independent work. Presence in chat is not prior ratification
+of the agent's decisions. The cycle starts in session.
 
-## Comunicazione fra sessioni con Herdr
+## Communication between sessions with Herdr
 
-Quando il custode chiede di passare un messaggio a un'altra sessione aperta,
-usa Herdr, non gli strumenti di messaggistica interni all'harness: il canale
-resta agnostico rispetto a harness e modello. Protocollo (verifica
-dell'ambiente, scelta del destinatario, invio e conferma del turno) in
-[session-messaging](kb/session-messaging.md).
+When the custodian asks to pass a message to another open session, use Herdr,
+not the harness's internal messaging tools: the channel stays agnostic to
+harness and model. The protocol (environment check, recipient selection,
+sending and turn confirmation) is in [session-messaging](kb/session-messaging.md).
 
-L'invio richiede la richiesta esplicita del custode; identifica il messaggio
-come inoltrato dalla sessione method e conserva regole e autorizzazioni della
-sessione destinataria. Il collegamento non estende la delega sugli adottanti,
-su altri repo o sulla configurazione degli host.
+Sending requires the custodian's explicit request; identify the message as
+forwarded from the method session and preserve the recipient session's rules
+and authorizations. The connection does not extend delegation over adopters,
+other repositories or host configuration.
 
-## Skill
+## Skills
 
-Il quartetto operativo del metodo, `/cycle` che ne compone il giro e la skill di allineamento vivono versionati anche
-qui (`method` fa dogfooding ed è la copia canonica di riferimento):
-`.claude/skills/` con wrapper Codex in `.codex/skills/`.
+The method's operational quartet, `/cycle` which composes the round, and the
+alignment skill are versioned here too (`method` practices its own method and
+is the canonical reference copy): `.claude/skills/`, with Codex wrappers in
+`.codex/skills/`.
 
-- `/eval [perceive|interpret|compare|all]` — il braccio di valutazione: raccolta del grezzo (i1), sintesi con provenienza e cascata (i2), verdetto dei fili contro `goal.md` e bonifica del plan (i3)
-- `/exec [plan|specify|perform|all]` — il braccio di esecuzione: coda e priorità (o1), qualità interna dei task (o2), supervisione della collezione e atti autorizzati (o3)
-- `/cycle` — il ciclo congiunto: `eval all` → `exec all` → `/commit`, avviato in sessione
-- `/kb [audit|review]` — audit deterministico o revisione semantica profonda
-  della KB (diagnosi, non corregge; capacità trasversale ai due archi)
-- `/commit` — gate di filing back prima di fissare le modifiche nella storia
-- `/method` — revisione del drift tra un adottante e i commit di `method`
+- `/eval [perceive|interpret|compare|all]` — the evaluation arm: raw intake
+  (i1), syntheses with provenance and cascade (i2), thread verdicts against
+  `goal.md` and plan cleanup (i3).
+- `/exec [plan|specify|perform|all]` — the execution arm: queue and priorities
+  (o1), internal task quality (o2), collection supervision and authorized acts
+  (o3).
+- `/cycle` — the joint cycle: `eval all` → `exec all` → `/commit`, started in
+  session.
+- `/kb [audit|review]` — deterministic audit or deep semantic review of the KB
+  (diagnostic, does not fix; capability shared by both arms).
+- `/commit` — filing-back gate before fixing changes in history.
+- `/method` — review of drift between an adopter and `method` commits.
 
-Skill di dominio: nessuna dal 2026-11-23. L'audit `/adottanti` è ritirato,
-perché presupponeva di leggere ogni adottante; il canale si ripensa in entrata,
-da issue e PR ([canale-in-entrata](o2/canale-in-entrata.md)).
+Domain skills: none since 2026-11-23. The `/adottanti` audit is retired because
+it assumed reading every adopter; the channel is being redesigned around
+incoming issues and PRs ([incoming channel](o2/canale-in-entrata.md)).
 
-Le skill sono interfacce sugli strumenti versionati, non documentazione: cfr.
-[skill](kb/skill.md). Gli adottanti oggi le forkano e le parametrizzano; la migrazione a un canone
-condiviso con profili locali è decisa e ancora da realizzare
-([skill dal canone](o2/skill-dal-canone.md)).
+Skills are interfaces to versioned tools, not documentation: see
+[skill](kb/skill.md). Adopters currently fork and parameterize them; migration
+to a shared canon with local profiles has been decided but not yet implemented
+([skills from the canon](o2/skill-dal-canone.md)).
 
-## Memoria
+## Memory
 
-Non usare il sistema di memoria dell'harness (`auto-memory`, store in
-`~/.claude/projects/.../memory/`): il contenuto è host-locale, opaco e non versionato
-— l'anti-pattern dell'artefatto portabile. La memoria del progetto vive versionata nel
-repo: i fili in `i3/` (le tensioni aperte misurate contro un obiettivo), nodi `kb/` (conoscenza stabile e perché delle decisioni), `o2/`
-(lavoro futuro e contesto).
+Do not use the harness memory system (`auto-memory`, store in
+`~/.claude/projects/.../memory/`): its content is host-local, opaque and not
+versioned — the portable artifact's anti-pattern. Project memory is versioned
+in the repository: threads in `i3/` (open tensions measured against a goal),
+`kb/` nodes (stable knowledge and reasons for decisions), and `o2/` (future work
+and context).
 
-L'enforcement (spegnere la feature) è invece versionabile e vive in `nixos`, un
-modulo per harness:
+Enforcement (turning the feature off), on the other hand, can be versioned and
+lives in `nixos`, one module per harness:
 
-- Claude Code: env var `CLAUDE_CODE_DISABLE_AUTO_MEMORY=1` in
-  `o3/modules/home/claude-code.nix`, specchio di `DISABLE_AUTOUPDATER`;
-- Codex: `features.memories`, `memories.generate_memories` e
-  `memories.use_memories` a `false` in `~/.codex/config.toml`, scritti da
+- Claude Code: `CLAUDE_CODE_DISABLE_AUTO_MEMORY=1` in
+  `o3/modules/home/claude-code.nix`, mirroring `DISABLE_AUTOUPDATER`.
+- Codex: `features.memories`, `memories.generate_memories` and
+  `memories.use_memories` set to `false` in `~/.codex/config.toml`, written by
   `o3/modules/home/codex.nix` (`nixos` `ed43f24`, 2026-11-14).
 
-Su un harness senza un modulo che la spenga vale solo questa regola. Un ricordo
-fuori da git governato dal metodo, ad accesso dichiarato, è una questione aperta
-nel task [`ricordo-del-gruppo`](o2/ricordo-del-gruppo.md):
-finché il custode non la decide, la regola resta questa.
+On a harness without a module to disable it, only this rule applies. Memory
+outside Git, governed by the method with declared access, is an open question
+in [group memory](o2/ricordo-del-gruppo.md): until the custodian decides it,
+the rule remains in force.
 
-## Tabelle vs elenchi
+## Tables versus lists
 
-Le tabelle markdown sono illeggibili su schermi stretti (mobile): preferire elenchi puntati per confronti e liste di voci. Eccezione: `o1/plan.md` (forma tabellare canonica, cfr. `kb/plan.md`).
+Markdown tables are unreadable on narrow mobile screens: prefer bullet lists
+for comparisons and lists of entries. Exception: `o1/plan.md` (canonical table
+form; see `kb/plan.md`).
 
-## Quando aggiungere un nodo
+## When to add a node
 
-Un nodo entra in `kb/` solo se il concetto è metodologico e applicabile ad almeno due progetti diversi. I concetti specifici di un singolo progetto restano nella `kb/` locale del progetto.
+A concept enters `kb/` only if it is methodological and applicable to at
+least two different projects. Concepts specific to one project remain in that
+project's local `kb/`.
 
-Procedura: creare il file in `kb/` seguendo la struttura in `kb/node.md`, aggiungere riga al catalogo `kb/kb.md`.
+Procedure: create the file in `kb/` following the structure in `kb/node.md`;
+add a row to the `kb/kb.md` catalog.
 
-## Quando aggiornare un nodo esistente
+## When to update an existing node
 
-Aggiornare quando una modifica del metodo in un progetto è generalizzabile. Verificare che la modifica non rompa il senso per gli altri progetti adottanti. Se la modifica è domain-specific, inserirla nella sezione "Adattamento al dominio" del nodo (come in cognitive-fidelity) invece di modificare il corpo principale.
+Update when a method change in a project is generalizable. Check that the
+change does not break the meaning for other adopting projects. If it is
+domain-specific, put it in the node's «Domain adaptation» section (as in
+cognitive-fidelity) instead of changing the main body.
 
-## Come propagare modifiche ai progetti collegati
+## Propagating changes to connected projects
 
-I progetti leggono i nodi via symlink — vedono automaticamente le modifiche. Non serve aggiornamento manuale. Se cambia nome o path di un nodo, l'adottante aggiorna solo le **connessioni intenzionali** che ha dichiarato: la sezione README canonica (che aggancia il solo hub `cognitive-artifact-design.md`) e i punti in cui una regola o uno strumento locale dipende davvero da quella specifica. Non esiste un inventario dei path del metodo da bonificare a ogni rinomina: replicarlo è coupling alla struttura interna del canone invece che alla sua interfaccia (cfr. `kb/method-development.md`, «Il confine canone↔adottante: dichiara e taci»).
+Projects read nodes through a symlink and see changes automatically. No manual
+update is needed. If a node name or path changes, the adopter updates only its
+declared **intentional connections**: the canonical README section (which
+anchors only the `cognitive-artifact-design.md` hub) and points where a local
+rule or tool really depends on that specification. There is no inventory of
+method paths to clean up with each rename: replicating one couples to the
+canon’s internal structure rather than its interface (see
+`kb/method-development.md`, «The canon↔adopter boundary: declare and be
+silent»).
 
-## Push remoto
+## Remote push
 
-Dal 2026-10-08 il custode autorizza il push automatico del branch corrente su
-`origin` dopo ogni commit riuscito. Restano su richiesta esplicita `--force`,
-`amend` di commit già pubblicati e il push di altri branch. Se il push è
-rifiutato (divergenza, rete, permessi) non si forza: ci si ferma e si riferisce.
+Since 2026-10-08 the custodian authorizes automatic push of the current branch
+to `origin` after each successful commit. `--force`, amending already published
+commits and pushing other branches still require an explicit request. If push
+is refused (divergence, network or permissions), do not force it: stop and
+report.
 
-## Pull remoto
+## Remote pull
 
-Dal 2026-10-09 il custode autorizza il pull del branch corrente da `origin`
-senza richiesta: a inizio sessione, prima di un giro e quando un confronto
-trova il checkout indietro. Si usa `git pull --ff-only` e solo a working tree
-pulito. Con modifiche locali o un branch divergente non si fa merge né rebase
-da soli: ci si ferma e si riferisce. Vale per il repository in cui l'agente
-lavora e per il checkout di `method` che legge, non per i checkout di altri
-repository, dove può lavorare un'altra sessione: per verificarli bastano
-`fetch` e `origin`.
+Since 2026-10-09 the custodian authorizes pulling the current branch from
+`origin` without asking: at session start, before a round and when a comparison
+finds the checkout behind. Use `git pull --ff-only` only with a clean working
+tree. With local changes or a divergent branch, do not merge or rebase on your
+own: stop and report. This applies to the repository where the agent works and
+the `method` checkout it reads, not to other repository checkouts where another
+session may be working: `fetch` and `origin` suffice to check those.

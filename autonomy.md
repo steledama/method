@@ -1,93 +1,89 @@
-# Autonomia
+# Autonomy
 
-Il custode conserva scopi, territorio e condizioni della delega. L'agente
-conduce il ciclo operativo nel perimetro concesso e ne rende leggibili gli
-esiti. Questo register raccoglie i criteri concordati, modificabili dal
-custode; non concede permessi sugli adottanti o sulle superfici esterne.
+The custodian retains purposes, territory and the conditions of delegation.
+The agent conducts the operating cycle within the granted scope and makes its
+outcomes readable. This register collects the agreed criteria, which the
+custodian may change; it grants no permissions on adopters or external surfaces.
 
-## Ciclo delegato dal custode
+## Cycle delegated by the custodian
 
-Criterio `delegated-cycle`, ratificato il 2026-10-09 da Stefano.
+Criterion `delegated-cycle`, ratified on 2026-10-09 by Stefano.
 
-Quando il custode avvia `eval`, `exec` o il ciclo congiunto, l'agente compie
-gli scope richiesti e applica gli esiti ordinari senza conferme intermedie.
-Una richiesta esplicitamente diagnostica o «solo proposte» restringe il mandato.
-Nel ciclo congiunto conserva l'ordine `eval → exec → commit`; l'invocazione
-di un solo arco non estende automaticamente lo scope all'altro.
+When the custodian starts `eval`, `exec` or the joint cycle, the agent carries
+out the requested scopes and applies ordinary outcomes without intermediate
+confirmations. An explicitly diagnostic or proposals-only request narrows the
+mandate. The joint cycle keeps the order `eval → exec → commit`; invoking one
+arm does not automatically extend its scope to the other.
 
-La delega comprende catture pertinenti, sintesi e correzioni delle letture,
-verdetti sui goal vigenti, priorità, dipendenze, specifiche dei task e igiene
-delle collezioni. Include gli interventi già autorizzati e i controlli
-necessari. Un arco chiude col proprio esito e la proposta di commit; commit e
-push, nei limiti di `CLAUDE.md`, li compie `/commit` quando li chiede il
-custode o la composta.
-Una voce nel plan non autorizza da sola qualsiasi atto di dominio.
+The delegation includes relevant captures, syntheses and corrections to
+readings, verdicts against current goals, priorities, dependencies, task
+specifications and collection hygiene. It includes already authorized actions
+and necessary checks. An arm closes with its outcome and a commit proposal;
+within the limits of `CLAUDE.md`, `/commit` performs the commit and push when
+requested by the custodian or the composite skill. A plan row does not by
+itself authorize every domain act.
 
-Criterio `momento-del-commit`, deciso il 2026-10-11 da Stefano. Nella
-sessione interattiva il momento del commit si concorda: le decisioni in
-discussione restano aperte ad aggiustamenti e ripensamenti. L'agente
-propone il commit quando un punto si è fermato; lo fa di propria
-iniziativa, dichiarandolo, solo se un lettore fuori dalla sessione ne ha
-bisogno, come un adottante che recepisce o un'altra sessione. Il ciclo
-chiesto esplicitamente fino al commit lo include. Il push segue ogni
-commit senza conferma.
+Criterion `momento-del-commit`, decided on 2026-10-11 by Stefano. In an
+interactive session the moment of the commit is agreed: decisions under
+discussion remain open to adjustment and reconsideration. The agent proposes a
+commit when a point has settled; it commits on its own initiative, saying so,
+only when a reader outside the session needs it, such as an adopter receiving
+the change or another session. A cycle explicitly requested through the commit
+includes it. Push follows every commit without confirmation.
 
-L'agente verifica le fonti, esplicita provenienza e incertezza e conserva il
-presidio delle ipotesi. Una tesi nuova può essere registrata come ipotesi;
-non diventa un fatto certo per rendere eseguibile una decisione.
+The agent verifies sources, makes provenance and uncertainty explicit and
+keeps assumptions visible. A new claim may be recorded as a hypothesis; it
+does not become a certain fact to make a decision executable.
 
-Impatto minimo **basso** per le decisioni dell'agente nel ciclo delegato,
-**medio** quando il ciclo cambia un verdetto, una priorità o il `Next:`,
-o riscrive una specifica: è la decisione che chiede uno sguardo dopo (criterio
-rivisto il 2026-11-23 da Stefano, col ritiro del giro senza custode). Il
-motivo del commit cita `delegated-cycle` e i fatti che lo rendono applicabile.
-Il giudizio può alzarlo. Nel resoconto finale compaiono decisioni, motivazioni, verifiche,
-incertezze e questioni lasciate al custode. La presenza umana in chat non
-trasforma una decisione dell'agente in una decisione concordata.
+The minimum impact is **low** for agent decisions in the delegated cycle,
+**medium** when the cycle changes a verdict, a priority or `Next:`, or rewrites
+a specification: this is the decision that calls for a subsequent look
+(criterion revised by Stefano on 2026-11-23 when the unattended round was
+retired). The commit reason cites `delegated-cycle` and the facts that make it
+applicable. Judgment may raise the impact. The final report includes decisions,
+reasons, checks, uncertainties and matters left to the custodian. Human
+presence in chat does not turn an agent decision into an agreed decision.
 
-## Decisioni riservate e arresto parziale
+## Reserved decisions and partial stop
 
-Criterio `delegation-boundary`: restano in proposta cambi di scopi, territorio o
-criteri di autonomia, atti oltre le autorizzazioni vigenti e decisioni con
-incertezza decisiva non risolvibile dalle fonti disponibili. L'agente chiede
-la decisione sul punto e prosegue il lavoro indipendente. Impatto alto per
-una proposta che cambia i confini costitutivi; l'incertezza da sola non è
-un'autorizzazione e non richiede di rendere alta ogni altra modifica.
+Criterion `delegation-boundary`: changes to purposes, territory or autonomy
+criteria, acts outside existing authorizations, and decisions with decisive
+uncertainty that available sources cannot resolve remain proposals. The agent
+asks for a decision on that point and continues independent work. A proposal
+changing constitutive boundaries has high impact; uncertainty alone is not an
+authorization and does not require every other change to have high impact.
 
-Una proposta persistente vive nel task `o2/` pertinente, indicizzato e
-collegato al plan: il campo `decidere:` del frontmatter ne dice la questione
-in una frase, il corpo alternative, motivo e decisione richiesta. La home la
-elenca finché il campo c'è (forma decisa il 2026-10-25 da Stefano). Il
-resoconto la collega. Se serve un task nuovo si applica la forma
-ordinaria di `o2/`; non si aggiunge una collezione. Il commit della proposta
-non applica l'atto. Accettata, entra nel lavoro autorizzato; respinta, si
-consuma conservando il razionale durevole dove pertinente e la storia in Git.
-In entrambi i casi il campo `decidere:` si toglie e il corpo registra la
-decisione con la data.
+A persistent proposal lives in the relevant `o2/` task, indexed and linked to
+the plan: its `decide:` frontmatter field states the question in one sentence;
+the body gives alternatives, reason and the decision requested. The home lists
+it while the field exists (form decided by Stefano on 2026-10-25). The report
+links to it. If a new task is needed, use the ordinary `o2/` form; do not add a
+collection. Committing a proposal does not perform the act. If accepted, it
+enters authorized work; if rejected, it is consumed while keeping durable
+rationale where relevant and history in Git. In both cases remove `decide:` and
+record the decision and date in the body.
 
-## Casi che delimitano il criterio
+## Cases that delimit the criterion
 
-- Un riscontro verificato smentisce un filo: correggere filo, letture
-  dipendenti e priorità, verificare e committare; `delegated-cycle`, medio.
-- Un dato ambiguo non permette di decidere se chiudere un'ipotesi: registrare
-  il limite e chiedere sul punto, continuando il resto del ciclo.
-- Una nuova direzione richiede di cambiare Goal o territorio: predisporre
-  la proposta, `delegation-boundary`, alto; il custode decide.
-- Un task propone un invio, un rilascio o un intervento in un adottante:
-  verificare l'autorità specifica. La delega del ciclo non la sostituisce.
+- Verified evidence refutes a thread: correct the thread, dependent readings
+  and priorities, check and commit; `delegated-cycle`, medium.
+- Ambiguous evidence does not allow deciding whether to close a hypothesis:
+  record the limit and ask on that point while continuing the rest of the cycle.
+- A new direction requires changing Goal or territory: prepare the proposal,
+  `delegation-boundary`, high; the custodian decides.
+- A task proposes a message, release or intervention in an adopter: verify
+  specific authority. Cycle delegation does not replace it.
 
-## Supervisione e sviluppo successivo
+## Oversight and further development
 
-Il primo controllo è il resoconto del ciclo con diff e commit consultabili;
-la concordanza frequente dichiarata dal custode motiva la riduzione
-dell'attrito, non certifica la qualità. I riesami a campione confrontano le
-ricostruzioni con le fonti, secondo il filo
-[ricostruzione delegabile](i3/verdetto-piu-sicuro-del-materiale.md).
+The first check is the cycle report with inspectable diff and commit; frequent
+agreement reported by the custodian motivates reducing friction, but does not
+certify quality. Sample reviews compare reconstructions with sources, following
+the [delegable reconstruction](i3/verdetto-piu-sicuro-del-materiale.md) thread.
 
-`delegated-cycle` riguarda i cicli avviati dal custode e non copre `/method`: il
-recepimento del canone negli adottanti conserva il proprio gate di conferma.
-Il ciclo senza custode è ritirato dal 2026-11-23 e la sua storia resta in
-git: un eventuale ritorno è un progetto nuovo, con un'utenza dedicata e
-confini di esecuzione dichiarati e provati fin dall'inizio. Il custode può
-restringere o revocare la delega; il register e Git ne conservano lo stato e
-la storia.
+`delegated-cycle` concerns cycles started by the custodian and does not cover
+`/method`: adoption of the canon in adopters keeps its own confirmation gate.
+The unattended cycle has been retired since 2026-11-23; its history remains in
+Git. Any return is a new project, with dedicated users and execution boundaries
+declared and tested from the start. The custodian may narrow or revoke the
+delegation; the register and Git preserve its state and history.

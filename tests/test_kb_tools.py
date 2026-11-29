@@ -5,10 +5,12 @@ Il repo di prova non copia `kb_tools.py`: dichiara un profilo
 """
 
 import json
+import re
 import runpy
 import subprocess
 import sys
 import tempfile
+import tomllib
 import unittest
 from pathlib import Path
 
@@ -109,6 +111,18 @@ class KbToolsRootTest(unittest.TestCase):
         self.assertEqual(data["non_node_broken_links"], ["CLAUDE.md -> mancante.md"])
         self.assertEqual(data["broken_links"], [])
         self.assertEqual(data["total_links"], 2)
+
+    def test_gate_detects_the_audit_report_for_a_real_broken_link(self):
+        self.profile('catalog = "kb/indice.md"\n')
+        (self.root / "CLAUDE.md").write_text("[Broken](missing.md)\n", encoding="utf-8")
+        report = run(self.root, "audit")
+        self.assertEqual(report.returncode, 0, report.stderr)
+        config = tomllib.loads((TOOL.parent / "commit_gate.toml").read_text())
+        patterns = [check["fails_if"] for check in config["check"] if "fails_if" in check]
+        self.assertTrue(patterns)
+        for pattern in patterns:
+            self.assertRegex(report.stdout, re.compile(pattern, re.MULTILINE))
+            self.assertIsNone(re.search(pattern, "- 0 structural problems", re.MULTILINE))
 
     def test_catalogo_e_cluster_ignorano_blocchi_di_esempio(self):
         self.profile('catalog = "kb/indice.md"\n')

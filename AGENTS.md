@@ -1,17 +1,16 @@
 # AGENTS.md
 
-Wrapper agent-agnostico per questo repository.
+Agent-agnostic wrapper for this repository.
 
-La root rende visibili le collezioni `i1/`–`i3/` e `o1/`–`o3/`, ognuna col
-proprio indice, `kb/` col catalogo `kb/kb.md`, `presentation/` (il deck), `view/` (le viste
-generate, non versionate) e i register
-`goal.md` e `world.md`. Il cruscotto è `o1/plan.md` con i fili pertinenti in
-`i3/`.
+The root exposes the `i1/`–`i3/` and `o1/`–`o3/` collections, each with its
+own index, `kb/` with its catalog `kb/kb.md`, `presentation/` (the deck),
+`view/` (generated views, not versioned), and the `goal.md` and `world.md`
+registers. The dashboard is `o1/plan.md` with the relevant threads in `i3/`.
 
-Ordine di lettura a inizio sessione:
+Reading order at the start of a session:
 
-1. `README.md` — la bussola
+1. `README.md` — the compass
 2. `CLAUDE.md`
-3. nodo pertinente in `kb/`
+3. the relevant node in `kb/`
 
-Le regole operative vivono in `CLAUDE.md`; questo file non le duplica.
+The operating rules live in `CLAUDE.md`; this file does not duplicate them.

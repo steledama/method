@@ -1,79 +1,77 @@
 # Goal
 
-Il motivo di `method` è **custodire il metodo portabile e propagarne il canone
-agli adottanti senza micromanagiarne le code**: la cognizione condivisa
-umano-LLM retta da artefatti portabili, indipendenti dal modello, adattabili,
-capaci di autocorrezione e rigorosi sulle fonti.
+The purpose of `method` is **to steward the portable method and propagate its
+canon to adopters without micromanaging their queues**: human–LLM shared
+cognition supported by portable, model-independent, adaptable, self-correcting
+artifacts that are rigorous about sources.
 
-## Obiettivi runtime
+## Runtime objectives
 
-### 1. Custodire un canone coerente e fedele alle fonti
+### 1. Steward a coherent canon faithful to its sources
 
-I nodi `kb/` reggono il peso del metodo: atomici, connessi, verificabili contro
-le fonti-mondo.
+The `kb/` nodes carry the weight of the method: atomic, connected and
+verifiable against World sources.
 
-- **Rete dei nodi sana e verificata** — segnali: audit `o3/kb_tools.py`
-  (`/kb`) e filo [maturazione-nodi-fondativi](i3/maturazione-nodi-fondativi.md).
-  La provenienza e i limiti delle fonti si verificano in [World](world.md#fonti).
-  Un audit strutturale non sostituisce la verifica semantica e delle fonti.
+- **Healthy, verified node network** — signals: `o3/kb_tools.py` audit (`/kb`)
+  and the [foundational node maturation](i3/maturazione-nodi-fondativi.md)
+  thread. Source provenance and limits are checked in [World](world.md#fonti).
+  A structural audit does not replace semantic and source verification.
 
-### 2. Propagare il canone e chiudere il loop con gli adottanti
+### 2. Propagate the canon and close the loop with adopters
 
-Il top-down legittimo: prescrizioni o3 che gli adottanti recepiscono col proprio
-`method`, senza che `method` gestisca le loro code.
+The legitimate top-down direction: o3 prescriptions that adopters receive
+through their own `method`, without `method` managing their queues.
 
-- **Canone recepito dagli adottanti** — segnali: marker
-  `i3/allineamento-metodo.md` sulle superfici dichiarate in [World](world.md).
-  Il verdetto aggregato dell'audit `/adottanti` è ritirato il 2026-11-23: con
-  adottanti sconosciuti il segnale arriva per il canale in entrata
-  ([canale-in-entrata](o2/canale-in-entrata.md)).
+- **Canon adopted by adopters** — signals: `i3/method-alignment.md` markers on
+  the surfaces declared in [World](world.md). The aggregate verdict of the
+  `/adottanti` audit was retired on 2026-11-23: with unknown adopters the signal
+  arrives through the [incoming channel](o2/canale-in-entrata.md).
 
-### 3. Ascoltare il basso
+### 3. Listen from below
 
-Il bottom-up: il canale i1 con gli adottanti resta vivo e i segnali passano per
-i2/i3 invece di incidere il canone di straforo.
+The bottom-up direction: the i1 channel with adopters stays alive and signals
+pass through i2/i3 instead of changing the canon by stealth.
 
-- **Canale-perception funzionante** — segnali:
-  [i1/perceptions.md](i1/perceptions.md) e le pull request degli adottanti
-  mantenuti da terzi.
+- **Working perception channel** — signals:
+  [i1/perceptions.md](i1/perceptions.md) and pull requests from adopters
+  maintained by others.
 
 ## Development goal
 
-Posizione auspicata lungo le dimensioni candidate comuni
-([development-goal](kb/development-goal.md)): ciclo **event-driven** sul segnale
-dell'adottante, **governo operativo delegato all'agente, in direzione di
-gruppi di artefatti**: ogni repo un artefatto cognitivo con il proprio ciclo
-di runtime, ogni gruppo coordinato dal metodo attraverso un unico
-sito, da cui si leggono i repo del gruppo e si lavora con gli agenti;
-agnostico rispetto all'harness e al sistema operativo
-(ratificato dal custode il 2026-11-14; forma del sito di gruppo in
-[view-publishing](kb/view-publishing.md)). Un ambito di autonomia dichiarato,
-con strumenti rigorosi di tracciabilità, controllo e verifica, esteso in modo
-graduale e misurato. Restano al custode la supervisione degli esiti e la
-decisione su scopi, territorio e deleghe ([autonomia](autonomy.md)); **basso attrito di lettura** (bussola
-snella, viste facilmente consultabili e riproducibili dalle fonti), KB riflessiva coerente, loop di
-propagazione che si chiude.
+The desired position along common candidate dimensions
+([development-goal](kb/development-goal.md)): an **event-driven** cycle on
+adopter signals, **operational governance delegated to the agent, moving toward
+groups of artifacts**: each repo is a cognitive artifact with its own runtime
+cycle, each group coordinated by the method through one site where its repos can
+be read and its agents used; agnostic to harness and operating system
+(ratified by the custodian on 2026-11-14; group site form in
+[view-publishing](kb/view-publishing.md)). A declared autonomy scope with
+rigorous traceability, control and verification tools, extended gradually and
+measurably. The custodian retains oversight of outcomes and decisions on
+purposes, territory and delegation ([autonomy](autonomy.md)); **low reading
+friction** (a lean compass, views that are easy to consult and reproduce from
+sources), a coherent reflective KB, and a propagation loop that closes.
 
-Segnali: [ricostruzione delegabile](i3/verdetto-piu-sicuro-del-materiale.md),
-[toolchain delle viste](i3/toolchain-builder-presentazione.md), audit e build
-`o3/view/build.py --check`. Il lavoro è raggiungibile dalla colonna `Ob. S`
-del [plan](o1/plan.md).
+Signals: [delegable reconstruction](i3/verdetto-piu-sicuro-del-materiale.md),
+[view toolchain](i3/toolchain-builder-presentazione.md), audit and
+`o3/view/build.py --check`. The work is reachable from column `Obj. S` in the
+[plan](o1/plan.md).
 
-## Disciplina
+## Discipline
 
-- Register del polo Goal, gemello di [`world.md`](world.md): il goal è il nord,
-  il world è il territorio. Forma e contratto (l'intro è il polo che la home
-  rende) in [goal](kb/goal.md).
-- Motivo, obiettivi e puntatori ai segnali; lo stato corrente vive nei fili
-  e nel plan, le misure nelle fonti. Contratto in
-  [goal-register](kb/goal-register.md), razionale in [goal](kb/goal.md) e
+- Goal pole register, paired with [`world.md`](world.md): Goal is the north,
+  World the territory. Form and contract (the intro is the pole rendered by the
+  home) in [goal](kb/goal.md).
+- Purpose, objectives and pointers to signals; current state lives in threads
+  and the plan, measures in sources. Contract in
+  [goal-register](kb/goal-register.md), rationale in [goal](kb/goal.md) and
   [development-goal](kb/development-goal.md).
-- Custode umano: Stefano. Gli agenti propongono scostamenti, non riscrivono il
-  nord.
-- Ogni obiettivo ha almeno un segnale vivo; ogni task di `o1/plan.md` serve un
-  obiettivo di questo register — `exec plan` verifica la direzione
-  task→obiettivo, `eval compare` la direzione obiettivo→segnale/filo.
-- La direzione task→obiettivo vive nella colonna `Ob.` del plan, non in un
-  elenco qui: la chiave è il **numero** dell'obiettivo runtime, `S` per il Goal
-  di sviluppo ([plan](kb/plan.md)). Numerazione stabile: rinumerare un obiettivo
-  invalida le chiavi in tabella.
+- Human custodian: Stefano. Agents propose deviations; they do not rewrite the
+  north.
+- Every objective has at least one live signal; every task in `o1/plan.md`
+  serves an objective in this register — `exec plan` checks task→objective,
+  `eval compare` checks objective→signal/thread.
+- The task→objective direction lives in the plan's `Obj.` column, not in a
+  list here: the key is the runtime objective **number**, `S` for the
+  development Goal ([plan](kb/plan.md)). Numbering is stable: renumbering an
+  objective invalidates table keys.

@@ -880,7 +880,7 @@ def markdown_report(result: AuditResult) -> str:
         "",
         f"- {result.total_nodes} nodi verificati",
         f"- {result.total_links} link interni tra nodi, {len(result.broken_links)} link rotti",
-        f"- {len(result.non_node_broken_links)} link rotti fuori dai nodi (register, bussola, indici)",
+        f"- {len(result.non_node_broken_links)} broken links outside nodes (registers, compass, indexes)",
         f"- {result.catalog_links} link {CATALOG_NAME} ({result.catalog_unique_links} unici)",
         f"- {result.total_nodes - len(result.catalog_missing_nodes)} nodi indicizzati in {CATALOG_NAME}",
         f"- {result.frontmatter_count}/{result.total_nodes} nodi con frontmatter `{MATURITY_KEY}`",
@@ -900,7 +900,7 @@ def markdown_report(result: AuditResult) -> str:
             if EXTENDED_FACETS
             else []
         ),
-        f"- {problem_count} problemi strutturali",
+        f"- {problem_count} structural problems",
         "",
         "### Problemi",
         "",
