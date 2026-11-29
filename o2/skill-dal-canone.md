@@ -35,6 +35,10 @@ fino al recepimento verificato.
 
 ## Forma proposta
 
+- le skill canoniche si scrivono in inglese, la lingua canonica: è la loro
+  traduzione, decisa dal custode il 2026-11-29
+  ([traduzione-inglese](traduzione-inglese.md), «Urgenza dal 2026-11-29»),
+  così gli adottanti recepiscono forma e lingua in un solo passo;
 - le skill canoniche sono scritte per un repo qualunque, senza dire
   `method` dove intendono «il repo»;
 - le differenze di un repo (nome, Mondo, ricorrenze, eccezioni di dominio,

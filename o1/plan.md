@@ -15,20 +15,21 @@ Questo repository custodisce il metodo portabile, da distribuire a chi il
 custode non conosce, con i gruppi di repo coordinati da un loro membro. Gli
 strumenti del coordinatore sono passati ai gruppi con `v0.4.0`, e la via è
 decisa: un ingresso proprio, sito di gruppo e chat. Ora le skill, snellite e
-rese canone in una sola tornata per gli adottanti; poi identità e
-distribuzione, cioè nome, lingua e pacchetto versionato.
+rese canone in inglese in una sola tornata per gli adottanti, e accanto la
+traduzione dei nodi; poi identità e distribuzione, cioè nome e pacchetto
+versionato.
 
 ## Task
 
 | Ciclo   | Ob. | Task                                     | Dip.                                       |
 | ------- | --- | ---------------------------------------- | ------------------------------------------ |
 | dev     | S   | Snellimento delle skill `eval` ed `exec` | —                                          |
+| dev     | S   | Traduzione in inglese                    | —                                          |
 | dev     | S   | Skill dal canone                         | ↳ Snellimento delle skill `eval` ed `exec` |
 | dev     | S   | Chat del coordinatore                    | ↳ Skill dal canone                         |
 | dev     | S   | Ricordo del gruppo                       | ↳ Chat del coordinatore                    |
 | dev     | S   | Nome del progetto                        | —                                          |
-| dev     | S   | Traduzione in inglese                    | ↳ Nome del progetto                        |
-| dev     | S   | Diffusione oltre il custode unico        | ↳ Traduzione in inglese                    |
+| dev     | S   | Diffusione oltre il custode unico        | ↳ Nome del progetto                        |
 | runtime | 3   | Canale in entrata                        | w1                                         |
 
 Legenda delle attese (`w`) e delle pause (`p`), con risveglio e termine di
@@ -41,8 +42,12 @@ riesame (`kb/plan.md`, «Risveglio»):
 
 Le dipendenze seguono le specifiche: Skill dal canone parametrizza le skill
 già snellite, così gli adottanti recepiscono una volta sola; il `/cycle` da
-chat aspetta le skill canoniche, e il ricordo parte dai suoi episodi; la rinomina e la lingua vanno fatte una
-volta ciascuna, prima del pacchetto. La scelta del canone condiviso è presa; la migrazione segue i tagli.
+chat aspetta le skill canoniche, e il ricordo parte dai suoi episodi. La
+traduzione è anticipata dal 2026-11-29 perché `sdr`, adottante pubblico in
+inglese, legge `kb/`: i lotti di README e nodi corrono accanto allo
+snellimento, mentre le skill nascono in inglese quando diventano canone. Il
+nome non blocca la lingua, solo il pacchetto: la diffusione aspetta entrambi.
+La scelta del canone condiviso è presa; la migrazione segue i tagli.
 
 ## Ricorrenze
 

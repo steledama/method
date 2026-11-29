@@ -1,5 +1,5 @@
 ---
-sintesi: "Inglese lingua canonica, italiano secondario (custode, 2026-11-07). Forma decisa e fissata in kb/translation.md con il controllo o3/traduzioni.py nel gate; restano le traduzioni a lotti, da avviare su indicazione del custode."
+sintesi: "Inglese lingua canonica, italiano secondario (custode, 2026-11-07). Forma fissata in kb/translation.md con il controllo o3/traduzioni.py nel gate. Dal 2026-11-29 anticipata per sdr: lotti di README e nodi subito, accanto allo snellimento; le skill nascono in inglese col canone; il nome non la blocca."
 ciclo: dev
 ---
 
@@ -32,8 +32,22 @@ deterministico è `o3/traduzioni.py check`, lanciato dal gate di `/commit`.
 ([diffusione-oltre-custode-unico](diffusione-oltre-custode-unico.md),
 «Adozione di `sdr`»). Il custode lo indica come ottimo motivo per anticipare
 la traduzione e renderla più urgente: un adottante pubblico in inglese legge
-oggi un canone in italiano. Resta da fissare nel plan come cambia l'ordine,
-anche rispetto al [nome-del-progetto](nome-del-progetto.md), che la precede.
+oggi un canone in italiano.
+
+Il custode decide il nuovo ordine lo stesso giorno, su proposta dell'agente:
+
+- **README, hub e nodi `kb/` subito**, in parallelo con lo
+  [snellimento-skill](snellimento-skill.md), che non tocca i nodi: è ciò
+  che `sdr` legge attraverso il symlink;
+- **le skill non si traducono a parte**: nascono in inglese quando
+  diventano canone ([skill-dal-canone](skill-dal-canone.md)), così non si
+  traducono due volte e gli adottanti recepiscono forma e lingua insieme;
+- **prima del nome**: la dipendenza dal [nome-del-progetto](nome-del-progetto.md)
+  nasceva da «una rinomina sola prima del pacchetto», ma è il pacchetto ad
+  aver bisogno di entrambi. Rinominare dopo è una sostituzione quasi
+  meccanica, e il nome si sceglie meglio sul canone già in inglese;
+- **i nomi dei file si decidono prima del primo lotto** e si cambiano con
+  quel lotto e una prescrizione, senza aspettare il nome.
 
 ## Da fare, su indicazione del custode
 
@@ -43,8 +57,9 @@ La pausa legata all'osservazione del ciclo senza custode è finita il
 - **Lotti.** Ogni lotto riscrive in inglese il sorgente e ne deriva il
   gemello italiano con `fonte:`. Si comincia da `README.md` e dall'hub
   `cognitive-artifact-design.md`, poi i nodi `kb/` e il deck.
-- **Solo inglese.** Le collezioni `i1/`–`i3/` e `o1/`–`o3/`, i register,
-  `CLAUDE.md`, `AGENTS.md`, `autonomy.md` e le skill passano all'inglese senza
+- **Solo inglese.** Le skill si scrivono in inglese dentro
+  [skill-dal-canone](skill-dal-canone.md), non in un lotto proprio. Le collezioni `i1/`–`i3/` e `o1/`–`o3/`, i register,
+  `CLAUDE.md`, `AGENTS.md` e `autonomy.md` passano all'inglese senza
   gemello.
 - **Strumenti.** Le etichette che gli strumenti cercano nei testi (per
   esempio `Connessioni:` in `o3/kb_tools.py`, le sezioni delle viste) vanno
