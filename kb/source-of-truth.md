@@ -4,56 +4,58 @@ stato: maturo
 
 # Source of truth
 
-Una fonte di verità è ciò contro cui si verifica un'affermazione della KB. Può
-essere codice, configurazione, JSON, documento autoritativo, database, output
-strutturato o mappa mantenuta manualmente.
+A source of truth is what a claim of the KB is checked against. It can be
+code, configuration, JSON, an authoritative document, a database, a structured
+output or a manually maintained map.
 
-La fonte di verità impedisce alla KB di diventare una descrizione plausibile ma
-disancorata. Nei progetti code-based può coincidere con file tecnici; nei
-progetti finanziari con documenti e JSON compilati; nei progetti riflessivi con
-fonti testuali, corpus elaborati o scelte interpretative dichiarate.
+The source of truth prevents the KB from becoming a plausible but unanchored
+description. In code-based projects it can coincide with technical files; in
+financial projects with documents and compiled JSON; in reflective projects
+with textual sources, processed corpora or declared interpretive choices.
 
-Regole:
+Rules:
 
-- deve essere esplicita quando un fatto ha alta deriva
-- deve essere distinta dalla sintesi interpretativa della KB
-- può essere tecnica, documentale o umana a seconda del dominio
-- non deve essere versionata per forza: autorevolezza, persistenza, backup e
-  controllo versione sono proprietà distinte
-- la **provenienza** delle fonti-mondo autorevoli (quale edizione regge quale
-  nodo) si versiona nella sezione fonti del register `world.md` e alimenta i
-  `## Riferimenti` dei nodi
-- va collegata dal register `world.md` e dai nodi ad alta responsabilità
-- alimenta i controlli di fedeltà cognitiva
-- non tutti i nodi richiedono la stessa intensità di verifica
+- it must be explicit when a fact has high drift
+- it must be distinct from the interpretive synthesis of the KB
+- it can be technical, documentary or human depending on the domain
+- it does not necessarily have to be versioned: authority, persistence, backup
+  and version control are distinct properties
+- the **provenance** of the authoritative world sources (which edition holds
+  up which node) is versioned in the sources section of the `world.md` register
+  and feeds the `## Riferimenti` of the nodes
+- it must be linked from the `world.md` register and from the high-responsibility
+  nodes
+- it feeds the checks of cognitive fidelity
+- not all nodes require the same intensity of verification
 
-## Casi osservati negli adottanti
+## Cases observed in the adopters
 
-Quattro configurazioni ricorrenti, non l'inventario del territorio (che vive nel
-register `world.md`):
+Four recurring configurations, not the inventory of the territory (which lives
+in the `world.md` register):
 
-- **configurazione dichiarativa** — la fonte è il codice stesso: flake, moduli,
-  profili, filesystem. È il caso più verificabile, perché le fonti sono
-  leggibili direttamente dagli script.
-- **integrazione di sistemi esterni** — accanto a script e configurazioni locali
-  vivono gestionali, e-commerce e fogli remoti. La difficoltà è distinguere le
-  fonti tecniche locali dai sistemi esterni, non sempre esportabili né
-  interrogabili a piacere.
-- **dominio non-code ad alta responsabilità** — la fonte autoritativa per
-  l'analisi può essere un dato compilato da parser e **non versionato**, mentre
-  Git conserva parser, regole e presentazioni ma non lo stato granulare. Qui la
-  provenienza e la temporalità pesano più della verificabilità automatica.
-- **dominio riflessivo** — fonti testuali elaborate, materiale grezzo e pratica
-  personale: la fonte è meno meccanica e conta la tracciabilità interpretativa
-  più del fact check automatico.
+- **declarative configuration** — the source is the code itself: flakes,
+  modules, profiles, filesystem. It is the most verifiable case, because the
+  sources can be read directly by the scripts.
+- **integration of external systems** — next to local scripts and
+  configurations live management systems, e-commerce and remote sheets. The
+  difficulty is telling the local technical sources from the external systems,
+  not always exportable nor queryable at will.
+- **high-responsibility non-code domain** — the authoritative source for the
+  analysis can be data compiled by parsers and **not versioned**, while Git
+  keeps parsers, rules and presentations but not the granular state. Here
+  provenance and temporality weigh more than automatic verifiability.
+- **reflective domain** — processed textual sources, raw material and personal
+  practice: the source is less mechanical and interpretive traceability
+  matters more than automatic fact checking.
 
-Il confronto impedisce una generalizzazione troppo tecnica. "Fonte di verità"
-non significa sempre codice: può essere un JSON prodotto da parser, una tabella
-esterna, un documento legale, una fonte testuale o una scelta interpretativa
-dichiarata. Una decisione del custode è primaria per ciò che ha deciso, non
-prova da sola un fatto esterno; una sintesi non si verifica contro una sua
-copia. Il formato documentale non riduce l'autorità di un contratto o di un
-originale: contano provenienza, indipendenza e pertinenza all'affermazione.
+The comparison prevents a generalization that is too technical. "Source of
+truth" does not always mean code: it can be a JSON produced by parsers, an
+external table, a legal document, a textual source or a declared interpretive
+choice. A decision of the custodian is primary for what it decided, it does not
+on its own prove an external fact; a synthesis is not checked against a copy of
+itself. The documentary format does not reduce the authority of a contract or
+of an original: what counts are provenance, independence and relevance to the
+claim.
 
 Connessioni:
 

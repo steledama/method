@@ -118,6 +118,6 @@ Connessioni:
 - [development-meta-cycle](development-meta-cycle.it.md)
 - [action-cycle-matrix](action-cycle-matrix.it.md)
 - [method-development](method-development.it.md)
-- [plan](plan.md)
-- [skill](skill.md)
+- [plan](plan.it.md)
+- [skill](skill.it.md)
 - [world](world.it.md)

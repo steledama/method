@@ -152,8 +152,8 @@ Connessioni:
 
 - [agent](agent.it.md)
 - [consent](consent.it.md)
-- [claude](claude.md)
+- [claude](claude.it.md)
 - [cognitive-system](cognitive-system.it.md)
-- [tasks](tasks.md)
-- [verdict](verdict.md)
+- [tasks](tasks.it.md)
+- [verdict](verdict.it.md)
 - [agent-as-user](agent-as-user.it.md)

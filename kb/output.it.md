@@ -28,7 +28,7 @@ mostrare feedback, rispettare il dominio e impedire omissioni rilevanti.
 Connessioni:
 
 - [input](input.it.md)
-- [plan](plan.md)
+- [plan](plan.it.md)
 - [specify](specify.it.md)
 - [perform](perform.it.md)
 - [action-cycle](action-cycle.it.md)

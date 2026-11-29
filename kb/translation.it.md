@@ -67,7 +67,7 @@ Connessioni:
 
 - [view](view.it.md)
 - [node](node.it.md)
-- [readme](readme.md)
+- [readme](readme.it.md)
 - [cognitive-fidelity](cognitive-fidelity.it.md)
 - [kb-tools](kb-tools.it.md)
 - [presentation](presentation.it.md)

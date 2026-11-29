@@ -69,7 +69,7 @@ la superficie Drive delle fonti vive come `gdrive/` gitignorato, non come
 `world/`. L'hub d'ingresso è
 [`cognitive-artifact-design.md`](kb/cognitive-artifact-design.it.md), il solo nome
 di nodo assunto stabile come punto d'aggancio. Questa è la **sezione README
-canonica** ([readme](kb/readme.md)) comune ai repo adottanti: dichiara l'adozione
+canonica** ([readme](kb/readme.it.md)) comune ai repo adottanti: dichiara l'adozione
 e punta ai due poli, che vivono nei register di root — [`goal.md`](goal.md) (il
 nord: obiettivi e puntatori ai segnali) e [`world.md`](world.md) (il
 territorio: gli adottanti, le superfici della membrana, le fonti) — da cui la
@@ -142,7 +142,7 @@ L'ordine di bootstrap è `README → CLAUDE → nodo`.
   i riscontri dei coordinatori dei gruppi, invece di leggere ogni adottante.
 - **Strumenti comuni** — esecutori e runbook sono registrati in
   [`o3/prescriptions.md`](o3/prescriptions.md); capacità e limiti in
-  [`kb-tools`](kb/kb-tools.it.md) e [`skill`](kb/skill.md).
+  [`kb-tools`](kb/kb-tools.it.md) e [`skill`](kb/skill.it.md).
 - **Viste e presentazione** — le viste generate vivono in `view/`, fuori da git,
   con la disciplina della derivazione in [`view`](kb/view.it.md) e build,
   servizio e pubblicazione in [`view-publishing`](kb/view-publishing.it.md); il deck curato
@@ -156,7 +156,7 @@ I progetti adottanti sono il Mondo runtime, indicizzati nel register
 [`method-observatory`](kb/method-observatory.it.md); la lettura di un repo esistente
 attraverso i sei stadi in [`adoption`](kb/adoption.it.md); la forma della sezione Metodo,
 dei due register e delle connessioni intenzionali vive in
-[`readme`](kb/readme.md), [`goal-register`](kb/goal-register.it.md),
+[`readme`](kb/readme.it.md), [`goal-register`](kb/goal-register.it.md),
 [`world-register`](kb/world-register.it.md) e
 [`method-development`](kb/method-development.it.md).
 

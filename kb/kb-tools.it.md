@@ -105,6 +105,6 @@ Connessioni:
 - [knowledge-base](knowledge-base.it.md)
 - [node](node.it.md)
 - [cognitive-fidelity](cognitive-fidelity.it.md)
-- [source-of-truth](source-of-truth.md)
+- [source-of-truth](source-of-truth.it.md)
 - [method-observatory](method-observatory.it.md)
-- [skill-composition](skill-composition.md)
+- [skill-composition](skill-composition.it.md)

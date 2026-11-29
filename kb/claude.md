@@ -4,59 +4,61 @@ stato: maturo
 
 # CLAUDE
 
-`CLAUDE.md` contiene le regole operative necessarie a un agente prima di agire
-nel repository. Risponde a «come devo operare qui?»; la conoscenza stabile del
-dominio vive nei nodi.
+`CLAUDE.md` holds the operating rules an agent needs before acting in the
+repository. It answers «how should I operate here?»; the stable knowledge of
+the domain lives in the nodes.
 
-## Contenuto
+## Content
 
-- ordine di bootstrap e contesto da leggere;
-- autorizzazioni, divieti e azioni che richiedono conferma;
-- guardrail di sicurezza e vincoli di dominio;
-- ambiente necessario e comandi minimi ad alta frequenza;
-- skill disponibili e condizioni d'uso;
-- convenzioni che cambiano il modo di modificare il progetto;
-- puntatori ai nodi che spiegano architettura e procedure.
+- bootstrap order and context to read;
+- authorizations, bans and actions that require confirmation;
+- safety guardrails and domain constraints;
+- required environment and minimal high-frequency commands;
+- available skills and conditions of use;
+- conventions that change the way the project is modified;
+- pointers to the nodes that explain architecture and procedures.
 
-Un paragrafo che spiega come funziona stabilmente il sistema appartiene alla KB.
-Un paragrafo che deve essere presente prima dell'azione per guidarla o impedire
-un danno appartiene a CLAUDE. La lunghezza è solo un segnale: i guardrail ad
-alta posta restano anche quando rendono il file esteso.
+A paragraph that explains how the system stably works belongs to the KB. A
+paragraph that must be present before the action to guide it or prevent damage
+belongs to CLAUDE. Length is only a signal: high-stakes guardrails stay even
+when they make the file long.
 
-`AGENTS.md` è un wrapper breve per gli harness che lo cercano: indica `README →
-CLAUDE → nodo pertinente` e non duplica regole. Non richiede un nodo concettuale
-autonomo.
+`AGENTS.md` is a short wrapper for the harnesses that look for it: it points to
+`README → CLAUDE → relevant node` and does not duplicate rules. It does not
+require an autonomous conceptual node.
 
-## File dell'harness
+## Harness files
 
-I file che l'harness cerca in `.claude/` sono binding, non sede del contenuto.
-`.claude/settings.json`
-resta dov'è perché l'harness della sessione lo legge solo da lì. Un'opzione
-propria di un harness si usa solo come ottimizzazione: la sua assenza non deve
-rompere nulla (`skill`, «Indipendenza dall'harness»).
+The files the harness looks for in `.claude/` are bindings, not the home of the
+content. `.claude/settings.json` stays where it is because the session's
+harness reads it only from there. An option specific to a harness is used only
+as an optimization: its absence must not break anything (`skill`, «Indipendenza
+dall'harness»).
 
-`.claude/settings.local.json` è un'area di transito, non versionata e legata
-all'host. Periodicamente ciò che è durevole si promuove in `settings.json` e il
-resto si scarta.
+`.claude/settings.local.json` is a transit area, not versioned and tied to the
+host. Periodically what is durable is promoted into `settings.json` and the rest
+is discarded.
 
-In auto mode il classificatore di Claude Code nega all'agente la modifica dei
-propri permessi in `settings.json`, anche quando la regola che li motiva è già
-canone: è un vincolo voluto. Il recepimento passa dal custode, che esce
-dall'auto mode e concede l'edit in sessione o lo fa da sé (`nixos` `723a1e7`,
-recepimento di `fa46bdf`).
+In auto mode the Claude Code classifier denies the agent the change of its own
+permissions in `settings.json`, even when the rule that motivates them is
+already canon: it is an intended constraint. The adoption goes through the
+custodian, who leaves auto mode and grants the edit in session or does it
+themselves (`nixos` `723a1e7`, adoption of `fa46bdf`).
 
-## Criteri di revisione
+## Review criteria
 
-- ogni regola cambia davvero un'azione dell'agente?
-- descrizioni e razionali consultabili on-demand possono migrare in KB?
-- comandi rari o completi possono vivere in un nodo o nello `--help`?
-- README, Goal o World sono duplicati?
-- i guardrail necessari prima di un atto rischioso sono ancora visibili?
-- ogni divieto scritto ha dietro un vincolo vero, e ogni gesto richiesto è
-  concesso nel contesto in cui l'agente lo compie (`agent-as-user`)?
+- does every rule really change an action of the agent?
+- can descriptions and rationales consultable on demand move into the KB?
+- can rare or complete commands live in a node or in `--help`?
+- are README, Goal or World duplicated?
+- are the guardrails needed before a risky act still visible?
+- does every written ban have a real constraint behind it, and is every
+  requested gesture granted in the context in which the agent performs it
+  (`agent-as-user`)?
 
-CLAUDE è il livello operativo della divisione «README orienta · CLAUDE istruisce
-· KB approfondisce». Non è una fonte di fatti per audit o fedeltà cognitiva.
+CLAUDE is the operational level of the division «README orients · CLAUDE
+instructs · KB deepens». It is not a source of facts for audit or cognitive
+fidelity.
 
 Connessioni:
 

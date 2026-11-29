@@ -93,7 +93,7 @@ Connessioni:
 - [view-publishing](view-publishing.it.md)
 - [output](output.it.md)
 - [interpret](interpret.it.md)
-- [verdict](verdict.md)
+- [verdict](verdict.it.md)
 - [project-structure](project-structure.it.md)
 - [processing-layers](processing-layers.it.md)
 - [affordance-signifier](affordance-signifier.it.md)

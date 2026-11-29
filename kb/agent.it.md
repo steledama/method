@@ -43,7 +43,7 @@ modello ricostruito dall'LLM appartengono invece a `cognitive-system`.
 Connessioni:
 
 - [cognitive-artifact-design](cognitive-artifact-design.it.md)
-- [claude](claude.md)
+- [claude](claude.it.md)
 - [affordance-signifier](affordance-signifier.it.md)
 - [system-image](system-image.it.md)
 - [cognitive-system](cognitive-system.it.md)

@@ -4,207 +4,212 @@ stato: maturo
 
 # Plan
 
-Il plan è la supervisione corrente del lavoro futuro: risponde a «cosa facciamo
-adesso?». La sua istanza è `o1/plan.md`; i dettagli sostanziali vivono nei file
-`o2/`, indicizzati una sola volta da `o2/tasks.md`.
+The plan is the current supervision of future work: it answers «what are we
+doing now?». Its instance is `o1/plan.md`; the substantial details live in the
+`o2/` files, indexed once by `o2/tasks.md`.
 
-Questo nodo tiene **due funzioni deliberatamente fuse**: l'atomo o1 del ciclo —
-scegliere la direzione, il primo atto dell'arco di esecuzione — e la sua unica
-materializzazione, la coda `o1/plan.md`. Altrove il metodo le separa (`compare`
-e `verdict`, `specify` e `tasks`), perché lì l'atomo ha più di una
-materializzazione. Per o1 non ne esiste una seconda: il piano è la coda, e
-sdoppiarlo produrrebbe un nodo-atomo senza contenuto proprio. Se un giorno una
-seconda forma del Plan emerge, la separazione diventa dovuta.
+This node holds **two deliberately fused functions**: the o1 atom of the cycle
+— choosing the direction, the first act of the execution arc — and its only
+materialization, the `o1/plan.md` queue. Elsewhere the method separates them
+(`compare` and `verdict`, `specify` and `tasks`), because there the atom has
+more than one materialization. For o1 there is no second one: the plan is the
+queue, and doubling it would produce an atom node without content of its own.
+If one day a second form of the Plan emerges, the separation becomes due.
 
-Il nodo si legge a strati. «Forma» basta a un plan fatto di soli task pronti
-o in sequenza. «Risveglio» e «Attese a finestra» servono quando una riga
-aspetta qualcosa, `w` o `p`. «Ricorrenze» e «Controllo di scadenze e
-ricorrenze» servono quando una riga torna o porta una data. «Tempo e fonti»
-dice quale data va in quale sezione.
+The node is read in layers. «Form» is enough for a plan made only of tasks that
+are ready or in sequence. «Wake-up» and «Window waits» are needed when a row
+waits for something, `w` or `p`. «Recurrences» and «Check of deadlines and
+recurrences» are needed when a row comes back or carries a date. «Time and
+sources» says which date goes into which section.
 
-È una coda, non uno storico né un backlog degli adottanti. Contiene solo lavoro
-vivo del repository, ordinato per esecuzione. Un task concluso scompare dal plan
-e da `o2/`; Git e i fili conservano ciò che merita storia.
+It is a queue, not a history nor a backlog of the adopters. It holds only the
+live work of the repository, ordered for execution. A finished task disappears
+from the plan and from `o2/`; Git and the threads keep what deserves history.
 
-## Forma
+## Form
 
-Il plan apre con `## Direzione`, prima di `## Task`: due o tre frasi che
-dichiarano la fase operativa del repository e la rotta verso il traguardo.
-In un repository in sviluppo nominano il traguardo che organizza i task;
-in uno a regime dichiarano il peso prevalente delle ricorrenze e gli
-eventuali fronti di sviluppo ancora vivi. È una sintesi locale del lavoro,
-non una copia del motivo stabile di `goal.md` o della bussola del README.
+The plan opens with `## Direzione`, before `## Task`: two or three sentences
+that declare the operational phase of the repository and the route toward the
+goal. In a repository under development they name the goal that organizes the
+tasks; in one at steady state they declare the prevailing weight of the
+recurrences and any development fronts still alive. It is a local synthesis of
+the work, not a copy of the stable motive of `goal.md` or of the compass of the
+README.
 
-La fase si dichiara in prosa, senza un attributo a valori chiusi: quantità
-di task e ricorrenze sono indizi, non una prova automatica di maturità.
-`exec plan` confronta la direzione con Goal, fili e coda a ogni giro. La
-riscrive quando cambiano traguardo, fase o rotta, non a ogni avanzamento.
-Date di stato, percentuali, prossimi passi e resoconti appartengono alla
-tabella, a `o2/` o ai fili `i3/`. Il generatore può verificarne forma e
-posizione; la freschezza del significato resta al giro.
+The phase is declared in prose, without a closed-valued attribute: numbers of
+tasks and recurrences are clues, not an automatic proof of maturity.
+`exec plan` compares the direction with Goal, threads and queue at every round.
+It rewrites it when goal, phase or route change, not at every step forward.
+Status dates, percentages, next steps and reports belong to the table, to
+`o2/` or to the `i3/` threads. The generator can check its form and position;
+the freshness of the meaning stays with the round.
 
-La tabella canonica usa `Ciclo · Ob. · Task · Dip.`:
+The canonical table uses `Ciclo · Ob. · Task · Dip.` (in an English
+repository `Cycle · Obj. · Task · Dep.`):
 
-- `Ciclo`: `dev` o `runtime`, secondo il mondo su cui insiste il task;
-- `Ob.`: numero dell'obiettivo servito in `goal.md`, oppure `S` per il Goal di
-  sviluppo; non può essere vuoto;
-- `Task`: titolo unico usato anche nei riferimenti e nell'indice `o2/tasks.md`;
-- `Dip.`: `—` se pronto, `↳ <titolo>` se sequenziato dopo un altro task, `w<n>`
-  se la prossima mossa è esterna, `p<n>` se la tratteniamo noi.
+- `Ciclo`: `dev` or `runtime`, according to the world the task acts on;
+- `Ob.`: number of the objective served in `goal.md`, or `S` for the
+  development Goal; it cannot be empty;
+- `Task`: unique title also used in references and in the `o2/tasks.md`
+  index;
+- `Dip.`: `—` if ready, `↳ <title>` if sequenced after another task, `w<n>` if
+  the next move is external, `p<n>` if we hold it.
 
-L'ordine delle righe, insieme alle dipendenze, esprime la priorità: non servono
-numeri identificativi o una colonna apposita. Un fatto vive in una sola
-rappresentazione; eventuali dettagli stanno in `o2/`, non in nuove colonne.
+The order of the rows, together with the dependencies, expresses priority: no
+identifying numbers or a dedicated column are needed. A fact lives in a single
+representation; any details are in `o2/`, not in new columns.
 
-Attese e pause portano un indice (`w1`, `p2`) che le lega a una legenda breve
-sotto la tabella: la lettera dice chi tiene il tempo — il mondo o noi — e il
-numero è l'indirizzo della chiosa. L'indice è dell'attesa, non della riga:
-nasce col primo numero libero della sua lettera e resta invariato finché
-l'attesa vive, comunque la riga si sposti nella tabella; chiusa l'attesa, il
-numero torna libero (con `p1`, `p2`, `p4` occupati la prossima pausa è `p3`).
-Un'attesa che cambia lettera prende il primo libero della nuova. Così un
-riferimento in un commit o fra sessioni resta vero finché l'attesa è aperta,
-mentre rinumerare in ordine di tabella cambierebbe nome a righe intatte. La
-legenda segue l'ordine dei numeri, dichiara causa e condizione di risveglio e
-non diventa un secondo diario. Indici e chiose si corrispondono: una chiosa
-senza la riga che porti il suo indice in `Dip.` è il resto di un'attesa
-chiusa o di un task uscito dal plan, e va tolta. Un indice senza chiosa è
-un'attesa senza causa. Le due cose le segnala `build.py --check`.
+Waits and pauses carry an index (`w1`, `p2`) that ties them to a short legend
+under the table: the letter says who keeps the time — the world or us — and the
+number is the address of the gloss. The index belongs to the wait, not to the
+row: it is born with the first free number of its letter and stays unchanged as
+long as the wait lives, however the row moves in the table; once the wait is
+closed, the number becomes free again (with `p1`, `p2`, `p4` taken the next
+pause is `p3`). A wait that changes letter takes the first free number of the
+new one. So a reference in a commit or between sessions stays true as long as
+the wait is open, while renumbering in table order would rename intact rows.
+The legend follows the order of the numbers, declares cause and wake-up
+condition and does not become a second journal. Indexes and glosses
+correspond: a gloss without the row that carries its index in `Dip.` is the
+remainder of a closed wait or of a task that left the plan, and must be
+removed. An index without a gloss is a wait without a cause. `build.py
+--check` flags both.
 
-La lettera si decide da chi fa la prossima mossa, non da quanto lavoro resta.
-Un task col codice applicato che aspetta un'occorrenza reale per validarsi è
-`w`, anche se poi toccherà a noi verificarla: tenerlo `p` lo lascia in testa
-e i giri lo confermano come prossimo senza che ci sia una mossa da fare. Per
-questo ogni `w` nomina il **segnale** che lo riapre e come lo si riconosce
-(«Risveglio»). Il giro lo cerca; se lo trova, la dipendenza si scioglie, la
-riga risale fra le pronte e il `Prossimo:` cambia con quel segnale per causa.
+The letter is decided by who makes the next move, not by how much work is
+left. A task with the code applied that waits for a real occurrence to
+validate itself is `w`, even if it will then be up to us to check it: keeping
+it `p` leaves it at the top and the rounds confirm it as next without there
+being a move to make. That is why every `w` names the **signal** that reopens
+it and how to recognize it («Wake-up»). The round looks for it; if it finds it,
+the dependency dissolves, the row goes back up among the ready ones and the
+`Prossimo:` changes with that signal as cause.
 
-Il «noi» delle `p` è il custode con l'agente: un'attesa tenuta dal custode,
-dall'agente o da entrambi è una `p`, perché la cognizione è condivisa.
-L'agente chiede un ripensamento quando una
-`p` non gli torna, altrimenti sta fermo. Un'attesa composita prende la lettera
-della prima mossa attesa, e il risveglio alternativo resta nella chiosa.
+The «us» of the `p` is the custodian with the agent: a wait held by the
+custodian, by the agent or by both is a `p`, because cognition is shared. The
+agent asks for a rethink when a `p` does not make sense to it, otherwise it
+stays still. A composite wait takes the letter of the first expected move, and
+the alternative wake-up stays in the gloss.
 
-## Risveglio
+## Wake-up
 
-La chiosa di una `w` dichiara come si riconosce il risveglio, in una di due
-forme:
+The gloss of a `w` declares how the wake-up is recognized, in one of two
+forms:
 
-- `probe:` un controllo deterministico, cioè una cosa da interrogare e una
-  condizione, che uno strumento valuta senza il modello
-  (`probe: nixpkgs naps2 >= 8.6.0`). Oltre la cadenza dello strumento l'arrivo
-  non può sfuggire;
-- `arrival:` il fatto atteso e il canale da cui arriva: email, diario,
-  sessione, un log, un giro (`arrival: esito della seduta, via diario o
-sessione`). Il giro lo riconosce confrontando i fatti in ingresso con le `w`
-  ad arrivo. Se il canale passa per il custode, il giro non può accorgersene da
-  solo. Se invece il giro non legge il canale perché gli manca un permesso o
-  uno strumento, come una casella di posta in cui scrive bozze ma non legge le
-  risposte, la cecità è una lacuna da proporre (`agent-as-user`), non un
-  `by:` da rinnovare.
+- `probe:` a deterministic check, that is a thing to query and a condition,
+  that a tool evaluates without the model (`probe: nixpkgs naps2 >= 8.6.0`).
+  Beyond the cadence of the tool the arrival cannot slip by;
+- `arrival:` the expected fact and the channel it comes from: email, journal,
+  session, a log, a round (`arrival: esito della seduta, via diario o
+sessione`). The round recognizes it by comparing the incoming facts with the
+  arrival `w`s. If the channel goes through the custodian, the round cannot
+  notice it by itself. If instead the round does not read the channel because
+  it lacks a permission or a tool, such as a mailbox in which it writes drafts
+  but does not read the replies, the blindness is a gap to propose
+  (`agent-as-user`), not a `by:` to renew.
 
-Un arrivo può coprire l'attesa solo in parte. Quando la `w` aspetta la
-risposta a una nostra richiesta, chi riconosce l'arrivo ne confronta il
-contenuto con ciò che la richiesta chiedeva, letto dal messaggio inviato o
-dalla chiosa, che per questo lo tiene raggiungibile. Ogni parte non coperta
-esce in modo esplicito: resta nell'`arrival:` della `w`, diventa una mossa
-nostra (una `p` o un `decidere:`) oppure cade col motivo scritto, e
-l'arrivo parziale si segnala al custode nel resoconto. Una
-risposta che scioglie l'attesa senza questo confronto toglie dal radar
-proprio le domande rimaste aperte, spesso le sostanziali (giro di
-`economia`, 2026-11-06: a una richiesta in tre punti il notaio risponde col
-solo elenco dei documenti, l'attesa si chiude e i due punti sostanziali li
-recupera il custode il giorno dopo).
+An arrival can cover the wait only in part. When the `w` waits for the answer
+to a request of ours, whoever recognizes the arrival compares its content with
+what the request asked, read from the message sent or from the gloss, which
+keeps it reachable for this reason. Every uncovered part comes out explicitly:
+it stays in the `arrival:` of the `w`, becomes a move of ours (a `p` or a
+`decidere:`) or falls with the reason written, and the partial arrival is
+signaled to the custodian in the report. An answer that dissolves the wait
+without this comparison takes off the radar precisely the questions left open,
+often the substantial ones (`economia` round, 2026-11-06: to a three-point
+request the notary answers with only the list of documents, the wait closes
+and the custodian recovers the two substantial points the next day).
 
-Ogni `w` e ogni `p` porta inoltre `by:`, la data di riesame (`by: 2026-11-04`,
-o il solo mese, che vale come il suo ultimo giorno). Su una `w` che arriva da un canale non letto dal giro è una
-scadenza di sollecito: oltre la data il silenzio è il segnale. Altrimenti è un
-riesame di pertinenza, perché la sonda garantisce che l'arrivo non sfugga, non
-che aspettarlo abbia ancora senso. Su una `p` è la data entro cui ci chiediamo
-se la teniamo ancora, e la domanda può investire il task intero.
+Every `w` and every `p` also carries `by:`, the review date (`by: 2026-11-04`,
+or the month alone, which counts as its last day). On a `w` that arrives from a
+channel not read by the round it is a reminder deadline: past the date the
+silence is the signal. Otherwise it is a relevance review, because the probe
+guarantees that the arrival does not slip by, not that waiting for it still
+makes sense. On a `p` it is the date by which we ask ourselves whether we still
+keep it, and the question can involve the whole task.
 
-Scaduto il termine gli esiti sono tre: sollecitare (per una `p`, riprendere),
-riclassificare, oppure rinnovare il `by:` col motivo nella chiosa. Il rinnovo
-senza motivo è il rinvio rituale che il termine serve a impedire. Il
-sollecito è un atto verso l'esterno e chiede l'autorità per quell'atto: la
-delega del ciclo da sola non la dà.
+When the term expires there are three outcomes: send a reminder (for a `p`,
+resume), reclassify, or renew the `by:` with the reason in the gloss. Renewal
+without a reason is the ritual postponement the term serves to prevent. The
+reminder is an outward act and asks for the authority for that act: the
+delegation of the cycle alone does not give it.
 
-I termini non sono scadenze: non stanno in `## Scadenze` e non contano come
-scadute, ma entrano nel controllo delle scadenze come righe di riesame. Il `!`
-resta ortogonale: dice quanto costa l'attesa, non come si riconosce il
-risveglio.
+Terms are not deadlines: they are not in `## Scadenze` and do not count as
+expired, but they enter the deadline check as review rows. The `!` stays
+orthogonal: it says how much the wait costs, not how the wake-up is
+recognized.
 
-Il canone fissa il contratto della sonda (deterministica, booleana, senza il
-modello) e non la sua sintassi. La condizione vive nella chiosa, scritta nel
-vocabolario chiuso dello strumento che la valuta: i tipi che conosce, come una
-issue, una versione in un repository di pacchetti, una riga di log.
-L'interprete vive in `o3/`, la cadenza nella config dell'adottante. Così la
-sonda nasce e muore con la sua attesa, e una riga del plan non diventa mai un
-comando: lo strumento esegue solo i tipi che conosce, e il ciclo resta col
-permesso dello strumento. Uno strumento che controlla le attese prende solo
-le `w` con `probe:` e fa comparire le righe col `by:` passato.
+The canon fixes the contract of the probe (deterministic, boolean, without the
+model) and not its syntax. The condition lives in the gloss, written in the
+closed vocabulary of the tool that evaluates it: the types it knows, such as an
+issue, a version in a package repository, a log line. The interpreter lives in
+`o3/`, the cadence in the adopter's config. So the probe is born and dies with
+its wait, and a row of the plan never becomes a command: the tool executes only
+the types it knows, and the cycle stays with the tool's permission. A tool that
+checks the waits takes only the `w`s with `probe:` and brings up the rows with
+an expired `by:`.
 
-Un'attesa che nessun tipo del vocabolario sa interrogare dichiara `arrival:` e
-la riconosce `perceive`: un tipo nuovo entra nello strumento solo quando il caso
-si ripete. La legenda è prosa, e il formatter può andare a capo dentro una
-condizione: chi estrae `probe:` e `by:` unisce prima le righe di continuazione
-della chiosa.
+A wait that no type of the vocabulary can query declares `arrival:` and
+`perceive` recognizes it: a new type enters the tool only when the case
+repeats. The legend is prose, and the formatter can wrap inside a condition:
+whoever extracts `probe:` and `by:` first joins the continuation lines of the
+gloss.
 
-## Attese a finestra
+## Window waits
 
-`Dip.` dice da cosa dipende un task, non come si comporta il costo del ritardo,
-e sono tre comportamenti diversi. L'attesa **piatta** non costa: l'opzione resta
-identica. L'attesa **onerosa** costa in modo crescente ma resta aperta e si
-recupera pagando — interessi, sanzioni, ravvedimenti. L'attesa **a finestra**
-non rende la cosa più cara: può renderla impossibile.
+`Dip.` says what a task depends on, not how the cost of delay behaves, and
+there are three different behaviors. The **flat** wait costs nothing: the
+option stays identical. The **costly** wait costs increasingly but stays open
+and can be recovered by paying — interest, penalties, voluntary corrections.
+The **window** wait does not make the thing more expensive: it can make it
+impossible.
 
-Le prime due sono già governate, perché `## Scadenze` e `## Ricorrenze` reggono
-tutto ciò che ha una data. La terza è invisibile per costruzione: la sua caratteristica è
-precisamente di non averne una — una capacità di agire che può venir meno, una
-controparte che può uscire di scena, un fatto altrui non databile. Nessun
-controllo che ragioni per distanza temporale la troverà.
+The first two are already governed, because `## Scadenze` and `## Ricorrenze`
+hold everything that has a date. The third is invisible by construction: its
+characteristic is precisely not having one — a capacity to act that can fail, a
+counterpart that can leave the scene, someone else's fact that cannot be
+dated. No check that reasons by temporal distance will find it.
 
-Per questo l'indice può portare un `!` appeso (`w2!`): l'opzione può chiudersi e
-non riaprire. Significa **deperibile, non urgente**, e la distinzione va tenuta
-ferma perché inverte la lettura normale della coda: una finestra può avere mesi
-davanti e meritare comunque presidio, mentre una scadenza già passata può
-legittimamente restare in attesa.
+That is why the index can carry an appended `!` (`w2!`): the option can close
+and not reopen. It means **perishable, not urgent**, and the distinction must
+be held firm because it inverts the normal reading of the queue: a window can
+have months ahead and still deserve watching, while a deadline already past can
+legitimately stay waiting.
 
-Si marca ciò la cui chiusura **non ha una data calcolabile** e su cui non c'è
-ancora una mossa in agenda. Se una data esiste — una prescrizione, un termine di
-decadenza — il posto è `## Scadenze`, e marcarla qui diluirebbe il segnale: la
-rarità è ciò che lo fa funzionare.
+One marks what has a closure **without a calculable date** and on which there is
+not yet a move on the agenda. If a date exists — a statute of limitations, a
+forfeiture term — the place is `## Scadenze`, and marking it here would dilute
+the signal: rarity is what makes it work.
 
-Vale anche il verso opposto, ed è l'esito che il marcatore deve provocare:
-appena si mette in agenda l'azione che presidia la finestra, **la data
-sostituisce il marcatore**, che si toglie. Il `!` serve finché si aspetta, e
-smettere di aspettare è il modo giusto di farlo sparire. Un piano in cui non
-compare perché ogni finestra è stata messa in agenda è un piano sano, non un
-piano che ha dimenticato il meccanismo.
+The opposite direction holds too, and it is the outcome the marker must
+provoke: as soon as the action that guards the window is put on the agenda,
+**the date replaces the marker**, which is removed. The `!` serves as long as
+one waits, and stopping waiting is the right way to make it disappear. A plan
+in which it does not appear because every window has been put on the agenda is
+a healthy plan, not a plan that forgot the mechanism.
 
-La chiosa di un `!` dichiara due cose oltre a causa e risveglio: **cosa chiude
-la finestra** e **cosa resta se si chiude**. Il secondo campo è quello che
-conta. Scrivere il ripiego col suo costo trasforma un'ansia in una decisione: si
-può scegliere di rischiare una finestra, non si può sceglierlo senza sapere cosa
-c'è dopo.
+The gloss of a `!` declares two things beyond cause and wake-up: **what closes
+the window** and **what remains if it closes**. The second field is the one
+that counts. Writing the fallback with its cost turns an anxiety into a
+decision: one can choose to risk a window, one cannot choose it without knowing
+what comes after.
 
-Il controllo delle scadenze (`o3/deadlines.py`, cfr. «Controllo di scadenze e
-ricorrenze») fa comparire le
-righe marcate a ogni esecuzione, senza condizione di distanza, senza contarle
-come scadute.
+The deadline check (`o3/deadlines.py`, cf. «Check of deadlines and
+recurrences») brings up the marked rows at every run, without a distance
+condition, without counting them as expired.
 
-## Ricorrenze
+## Recurrences
 
-Un task si chiude e scompare, una ricorrenza compiuta si riscrive con la data
-successiva. È questo il criterio: la riga che, fatta la cosa, tornerebbe non è
-un task né una scadenza e sta in `## Ricorrenze`, la sezione del plan che segue
-la tabella dei task. Vale per un timer quotidiano, un controllo mensile o un
-adempimento annuale, con l'orologio nostro o del Mondo.
+A task closes and disappears, a completed recurrence is rewritten with the next
+date. This is the criterion: the row that, once the thing is done, would come
+back is neither a task nor a deadline and goes in `## Ricorrenze`, the section
+of the plan that follows the task table. It holds for a daily timer, a monthly
+check or a yearly obligation, with our clock or the World's.
 
-Altrove costa in due modi. Come `p` eterna è un task che dichiara di non
-chiudersi e occupa la coda (la prova annuale del seed di `nixos`). Come task
-rifatto a ogni occorrenza sparisce fra una e l'altra (chiuso il 730 del 2026,
-nel plan di `economia` non restava niente che ricordasse il successivo).
+Elsewhere it costs in two ways. As an eternal `p` it is a task that declares it
+will not close and occupies the queue (the yearly test of the `nixos` seed). As
+a task redone at every occurrence it disappears between one and the next
+(closed the 730 tax return of 2026, in the `economia` plan nothing was left to
+recall the next one).
 
 ```markdown
 | Prossima         | Cadenza    | Esecutore | Ob. | Ricorrenza                  |
@@ -215,136 +220,137 @@ nel plan di `economia` non restava niente che ricordasse il successivo).
 | entro 2027-08-10 | annuale    | sessione  | 1   | [RC auto](procedura)        |
 ```
 
-Una ricorrenza schedulata rinvia alla configurazione, fonte dell'orario,
-senza duplicarlo nel plan. L'esecuzione effettiva si verifica nei log.
+A scheduled recurrence points to the configuration, the source of the time,
+without duplicating it in the plan. Actual execution is checked in the logs.
 
-- `Prossima` è la prossima mossa, non l'evento: un giorno o il solo mese, che
-  vale come il suo ultimo giorno. La data nuda è un orologio nostro, `entro` un
-  termine imposto dal Mondo, `config` dice che l'orologio è di uno scheduler:
-  la fonte di verità è la config versionata e la riga non replica ogni prossima
-  data. Un marcatore di data indicativa non serve, e non va introdotto: la
-  grafia `~` di `economia`, riscritta in `\~` nel file, ha nascosto al controllo
-  le righe che la portavano;
-- `Cadenza` è una di `quotidiano`, `settimanale`, `mensile`, `trimestrale`,
-  `semestrale`, `annuale`, `biennale`. Una nuova entra quando il caso si
-  presenta, perché il controllo deve saperla convertire in un intervallo;
-- `Esecutore` dice chi chiude l'occorrenza: `scheduler`, `giro`, `sessione`
-  (il «noi» delle `p`, custode con agente) o `task`. Descrive e non autorizza:
-  il permesso sta nel register di autonomia, e una riga del plan non diventa
-  mai un comando. Se il giro compie solo una parte dell'occorrenza, l'esecutore
-  resta chi la chiude;
-- `Ob.` vale come nella tabella dei task e non può essere vuoto: una ricorrenza
-  non finisce mai da sola, quindi è quella che ha più bisogno di dichiarare a
-  cosa serve;
-- `Ricorrenza` è il titolo con il link alla procedura: una riga senza procedura
-  è un rilievo, come un `entro` senza task.
+- `Prossima` is the next move, not the event: a day or the month alone, which
+  counts as its last day. The bare date is our clock, `entro` a term imposed by
+  the World, `config` says that the clock belongs to a scheduler: the source of
+  truth is the versioned config and the row does not replicate every next
+  date. A marker of indicative date is not needed, and must not be introduced:
+  the `~` spelling in `economia`, rewritten as `\~` in the file, hid from the
+  check the rows that carried it;
+- `Cadenza` is one of `quotidiano`, `settimanale`, `mensile`, `trimestrale`,
+  `semestrale`, `annuale`, `biennale`. A new one enters when the case
+  presents itself, because the check must know how to convert it into an
+  interval;
+- `Esecutore` says who closes the occurrence: `scheduler`, `giro`, `sessione`
+  (the «us» of the `p`, custodian with agent) or `task`. It describes and does
+  not authorize: the permission lives in the autonomy register, and a row of
+  the plan never becomes a command. If the round performs only a part of the
+  occurrence, the executor stays whoever closes it;
+- `Ob.` holds as in the task table and cannot be empty: a recurrence never ends
+  by itself, so it is the one that most needs to declare what it serves;
+- `Ricorrenza` is the title with the link to the procedure: a row without a
+  procedure is a finding, like an `entro` without a task.
 
-La tabella non accoglie prosa. La procedura sta dove starebbe comunque, in una
-skill, in `o3/` o in un nodo `kb/`, mai in `o2/`, che è fatto di lavoro che
-finisce. La procedura dichiara anche dove va la traccia di un'occorrenza
-compiuta, di norma `i1/` o il filo che la consuma. Quando le porzioni di Mondo
-si moltiplicano, come i rami di una manutenzione, le cadenze per entità stanno
-in configurazione dichiarativa accanto alla skill e il plan tiene una riga sola.
+The table does not take prose. The procedure lives where it would live anyway,
+in a skill, in `o3/` or in a `kb/` node, never in `o2/`, which is made of work
+that ends. The procedure also declares where the trace of a completed
+occurrence goes, usually `i1/` or the thread that consumes it. When the
+portions of the World multiply, like the branches of a maintenance, the
+cadences per entity live in declarative configuration next to the skill and the
+plan keeps a single row.
 
-Avanzare `Prossima` è l'atto che chiude l'occorrenza, nello stesso commit della
-sua traccia. L'ultimo esito quindi non serve in riga: una data passata significa
-non fatta, senza dover distinguere fra una cosa saltata e una riga dimenticata.
+Advancing `Prossima` is the act that closes the occurrence, in the same commit
+as its trace. The last outcome therefore is not needed in the row: a past date
+means not done, without having to tell a skipped thing from a forgotten row.
 
-`Esecutore` distingue anche le ricorrenze che si esauriscono in una sessione da
-quelle con mosse preparatorie. Se l'occorrenza chiede attese o decisioni oltre
-una sessione, come i redditi, è `task`: `Prossima` è il giorno in cui si
-comincia e a quella data `exec plan` apre un task ordinario, che si chiude e
-scompare come ogni altro. Il termine di quella occorrenza va in `## Scadenze`
-col suo task, come ogni appuntamento fissato per un'occorrenza. La riga avanza
-all'apertura del task, perché da lì a sorvegliare sono il task e la scadenza.
-Una riga `task` non porta quindi `entro`.
+`Esecutore` also distinguishes the recurrences that are exhausted in one
+session from those with preparatory moves. If the occurrence asks for waits or
+decisions beyond one session, like the tax return, it is `task`: `Prossima` is
+the day one starts and at that date `exec plan` opens an ordinary task, which
+closes and disappears like any other. The term of that occurrence goes in
+`## Scadenze` with its task, like every appointment set for an occurrence. The
+row advances when the task is opened, because from then on the task and the
+deadline are what to watch. A `task` row therefore carries no `entro`.
 
-`exec plan` apre i task delle righe `task` e segnala al custode nel resoconto
-le righe `sessione` dovute. Le righe `giro` le compie `exec perform`, se il
-register di autonomia glielo assegna. Una ricorrenza non è
-candidata al `Prossimo:`, che resta dei task. `eval compare` giudica quelle
-saltate più volte e quelle che da molte occorrenze non producono niente,
-candidate a una cadenza più bassa o al taglio: il riesame di pertinenza è
-l'occorrenza stessa, quindi la riga non porta un `by:`.
+`exec plan` opens the tasks of the `task` rows and signals to the custodian in
+the report the `sessione` rows that are due. The `giro` rows are performed by
+`exec perform`, if the autonomy register assigns them. A recurrence is not a
+candidate for `Prossimo:`, which stays for the tasks. `eval compare` judges
+those skipped several times and those that for many occurrences produce
+nothing, candidates for a lower cadence or for removal: the relevance review is
+the occurrence itself, so the row carries no `by:`.
 
-La sezione è una seconda tabella del plan: il parser di un fork che legge ogni
-tabella come tabella dei task va adeguato prima di aggiungerla. La forma la
-verifica `build.py --check`.
+The section is a second table of the plan: the parser of a fork that reads
+every table as the task table must be adapted before adding it. `build.py
+--check` verifies its form.
 
-## Controllo di scadenze e ricorrenze
+## Check of deadlines and recurrences
 
-Il controllo è uno strumento del canone, `o3/deadlines.py`, che un adottante
-lancia dal proprio repo col checkout di `method`, come il gate di `/commit`:
-uno strumento per repo finirebbe per leggere la stessa grammatica in modi
-diversi, come è successo al `by:` col solo mese. Il profilo locale
-`o3/deadlines.toml` è opzionale e riguarda solo la forma delle righe di
-`## Scadenze`: formati di data oltre a quello ISO e marcatori di riga chiusa.
-Stati, codice di uscita e divieto di scarti silenziosi non si configurano. Gli
-strumenti locali restano alle voci di dominio, come i rami di una manutenzione.
+The check is a tool of the canon, `o3/deadlines.py`, that an adopter launches
+from its own repository with the `method` checkout, like the `/commit` gate: a
+tool per repository would end up reading the same grammar in different ways,
+as happened to the `by:` with the month alone. The local profile
+`o3/deadlines.toml` is optional and concerns only the form of the
+`## Scadenze` rows: date formats beyond ISO and markers of closed rows. States,
+exit code and the ban on silent discards are not configurable. Local tools
+stay with the domain entries, like the branches of a maintenance.
 
-Il controllo unisce le due sezioni in una sola catena cronologica e dà a ogni
-riga di `## Ricorrenze` uno stato: `dovuta` dalla data raggiunta, `saltata`
-quando è passata anche la data più una cadenza, cioè quando è andata persa
-un'occorrenza intera, col numero delle occorrenze perse. Lì solo un `entro`
-passato conta come scaduta: l'orologio nostro passato si stampa senza toccare
-il codice di uscita, come un `by:`. In `## Scadenze` ogni data passata conta
-come scaduta, perché la sezione tiene solo date imposte dal Mondo; un
-appuntamento passato si toglie dal plan. Le righe `config` non hanno data da
-confrontare: se un giro manca lo dicono i log dello scheduler, che sono un
-canale di `perceive`.
+The check merges the two sections into a single chronological chain and gives
+every row of `## Ricorrenze` a state: `dovuta` (due) from the date reached,
+`saltata` (skipped) when the date plus one cadence has also passed, that is
+when a whole occurrence has been lost, with the number of lost occurrences.
+There only a past `entro` counts as expired: our past clock is printed without
+touching the exit code, like a `by:`. In `## Scadenze` every past date counts
+as expired, because the section holds only dates imposed by the World; a past
+appointment is removed from the plan. The `config` rows have no date to
+compare: if a round is missing the scheduler's logs say so, and they are a
+channel of `perceive`.
 
-Una data nostra che deve restare visibile sta nel `by:`, non in `## Scadenze`:
-un `by:` entro la finestra di 45 giorni entra nella catena come riesame in
-arrivo, senza contare come scadenza e senza toccare il codice di uscita. Se
-conta il giorno, il `by:` lo porta scritto: col solo mese vale l'ultimo.
+A date of ours that must stay visible lives in the `by:`, not in
+`## Scadenze`: a `by:` within the 45-day window enters the chain as an
+upcoming review, without counting as a deadline and without touching the exit
+code. If the day matters, the `by:` carries it written: with the month alone
+the last day counts.
 
-È un segnale, non un gate: esce con 1 se c'è una scaduta, con 2 se non riesce a
-leggere plan o profilo, e non entra nei controlli del commit. Lo lanciano
-`exec plan` ed `eval compare`.
+It is a signal, not a gate: it exits with 1 if there is an expired item, with 2
+if it cannot read plan or profile, and it does not enter the commit checks.
+`exec plan` and `eval compare` launch it.
 
-Il controllo non scarta mai in silenzio. Ogni voce di `## Scadenze` o di
-`## Ricorrenze` è una data interpretata o un rilievo di forma, col testo della
-riga, che come gli altri rilievi non tocca il codice di uscita. È la classe del
-guasto di `economia`, dove 8 righe erano invisibili senza alcun segnale
-(2026-11-08). Una voce di `## Scadenze` comincia con la data, ISO e col giorno o
-il solo mese, eventualmente in grassetto e preceduta da `entro`, e la separa dal
-testo un `—` o un `→`.
+The check never discards silently. Every entry of `## Scadenze` or of
+`## Ricorrenze` is an interpreted date or a form finding, with the text of the
+row, which like the other findings does not touch the exit code. It is the
+class of the `economia` failure, where 8 rows were invisible without any
+signal (2026-11-08). An entry of `## Scadenze` starts with the date, ISO with
+the day or the month alone, possibly in bold and preceded by `entro`, and a
+`—` or a `→` separates it from the text.
 
-## Tempo e fonti
+## Time and sources
 
-`## Scadenze` contiene solo date una tantum che possono cambiare l'ordine della
-coda. Se la data la impone il Mondo sta qui, e la coda le si adatta. Se
-l'orologio è nostro la data non sta qui ma nel `by:` di una `p`. Se la data
-torna è una ricorrenza, e sta in `## Ricorrenze`. Calendari che non muovono la
-coda restano nel dominio, ricorrenti o no.
+`## Scadenze` holds only one-off dates that can change the order of the queue.
+If the World imposes the date it goes here, and the queue adapts to it. If the
+clock is ours the date does not go here but in the `by:` of a `p`. If the date
+recurs it is a recurrence, and goes in `## Ricorrenze`. Calendars that do not
+move the queue stay in the domain, recurring or not.
 
-Una scadenza che chiede una mossa nostra prima della data, come prenotare,
-procurarsi o rinnovare un documento o preparare un invio, ha un task che la
-prepara. Una riga «entro…» di `## Scadenze` senza task è lavoro non tracciato.
-Le scadenze
-vicine si leggono come catena: ogni passo deve ricevere in tempo ciò che gli
-serve dal precedente. Se il dominio rispecchia `## Scadenze` su un'altra
-superficie, come un calendario, il confronto va in entrambe le direzioni: ogni
-evento ha la sua riga e ogni riga datata ha il suo evento. Il confronto
-distingue anche l'impegno fissato dalla data obiettivo o dal promemoria.
-Confrontare in un solo verso lascia passare una data obiettivo segnata come
-appuntamento.
+A deadline that asks for a move of ours before the date, such as booking,
+obtaining or renewing a document or preparing a submission, has a task that
+prepares it. An «entro…» row of `## Scadenze` without a task is untracked work.
+Nearby deadlines are read as a chain: every step must receive in time what it
+needs from the previous one. If the domain mirrors `## Scadenze` on another
+surface, such as a calendar, the comparison goes both ways: every event has its
+row and every dated row has its event. The comparison also tells the fixed
+commitment apart from the target date or the reminder. Comparing in one
+direction only lets a target date marked as an appointment slip through.
 
-La cadenza e la composizione della coda sono indizi della forma del runtime, da
-leggere insieme a esiti e copertura dei segnali (`development-goal`). Una
-tabella dev vuota non prova da sola la maturità dell'artefatto, e una coda ferma
-non prova da sola un problema: un `Prossimo:` confermato per molti giri, con
-esiti runtime sani, è l'equilibrio che il telos dell'artefatto invisibile cerca
+The cadence and the composition of the queue are clues of the form of the
+runtime, to be read together with outcomes and coverage of the signals
+(`development-goal`). An empty dev table does not prove by itself the maturity
+of the artifact, and a still queue does not prove by itself a problem: a
+`Prossimo:` confirmed for many rounds, with healthy runtime outcomes, is the
+equilibrium the telos of the invisible artifact looks for
 (`development-goal`, `tasks`).
 
-Un ingest semplice può restare una riga del plan; `## Fonti da elaborare` tiene
-eventuali path lunghi. Quando servono decisioni, vincoli o più passaggi, nasce
-un file `o2/`.
+A simple ingest can stay a row of the plan; `## Fonti da elaborare` keeps any
+long paths. When decisions, constraints or several steps are needed, an `o2/`
+file is born.
 
-La skill `exec plan` controlla coerenza, priorità e rapporto task→obiettivo, e
-chiude col prossimo task, confermato o cambiato, nel trailer `Prossimo:` del
-commit (`skill`); il generatore verifica il contratto tra tabella, indice e
-file `o2/`.
+The `exec plan` skill checks consistency, priority and the task→objective
+relation, and closes with the next task, confirmed or changed, in the
+`Prossimo:` trailer of the commit (`skill`); the generator checks the contract
+between table, index and `o2/` files.
 
 Connessioni:
 

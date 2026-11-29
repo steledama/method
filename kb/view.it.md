@@ -170,4 +170,4 @@ Connessioni:
 - [project-structure](project-structure.it.md)
 - [affordance-signifier](affordance-signifier.it.md)
 - [karpathy-pattern](karpathy-pattern.it.md)
-- [verdict](verdict.md)
+- [verdict](verdict.it.md)

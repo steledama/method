@@ -74,5 +74,5 @@ Connessioni:
 - [knowledge-base](knowledge-base.it.md)
 - [node](node.it.md)
 - [kb-tools](kb-tools.it.md)
-- [source-of-truth](source-of-truth.md)
+- [source-of-truth](source-of-truth.it.md)
 - [action-cycle](action-cycle.it.md)

@@ -24,6 +24,6 @@ Connessioni:
 
 - [input](input.it.md)
 - [interpret](interpret.it.md)
-- [verdict](verdict.md)
+- [verdict](verdict.it.md)
 - [goal](goal.it.md)
-- [source-of-truth](source-of-truth.md)
+- [source-of-truth](source-of-truth.it.md)

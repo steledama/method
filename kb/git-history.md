@@ -4,39 +4,39 @@ stato: bozza
 
 # Git history
 
-La git history è la storia verificabile dei cambiamenti. Risponde alla domanda:
-che cosa è cambiato davvero? Conserva diff, commit, autori, date e messaggi,
-rendendo ricostruibile l'evoluzione del progetto senza trasformare la KB in
-archivio storico.
+The git history is the verifiable history of the changes. It answers the
+question: what really changed? It keeps diffs, commits, authors, dates and
+messages, making the evolution of the project rebuildable without turning the
+KB into a historical archive.
 
-Nel metodo la git history sostiene la leggerezza della documentazione. I nodi
-descrivono il presente permanente; i fili `i3/` interpretano le decisioni
-significative; git conserva il dettaglio analitico di ogni modifica. Quando
-serve sapere esattamente cosa è cambiato, si torna al commit.
+In the method the git history supports the lightness of the documentation. The
+nodes describe the permanent present; the `i3/` threads interpret the
+significant decisions; git keeps the analytical detail of every change. When
+one needs to know exactly what changed, one goes back to the commit.
 
-Regole:
+Rules:
 
-- è la fonte di verità per il cosa è cambiato
-- non sostituisce i fili `i3/` come memoria del perché
-- permette di rimuovere task completati senza perdere storia
-- rende ricostruibili audit sul contenuto versionato quando sono disponibili
-  anche strumenti e ambiente necessari; per report su fonti esterne servono
-  catture o versioni di quelle fonti, che Git da solo non conserva
-- sostiene commit piccoli, leggibili e tematici
-- non va usata come discarica per decisioni non documentate
+- it is the source of truth for what changed
+- it does not replace the `i3/` threads as the memory of the why
+- it allows removing completed tasks without losing history
+- it makes audits on the versioned content rebuildable when the necessary
+  tools and environment are also available; reports on external sources need
+  captures or versions of those sources, which Git alone does not keep
+- it supports small, readable and thematic commits
+- it must not be used as a dump for undocumented decisions
 
-## Applicazione nei progetti adottanti
+## Application in the adopting projects
 
-Ogni adottante usa git come memoria analitica dei cambiamenti e i fili di
-verdetto come memoria interpretativa. Cambia il peso della storia — un repo di
-codice commit-ta spesso e in modo fine, un repo riflessivo alterna ingest,
-rinomine e maturazione — ma non la divisione dei compiti.
+Every adopter uses git as the analytical memory of the changes and the verdict
+threads as the interpretive memory. The weight of the history changes — a code
+repository commits often and finely, a reflective repository alternates ingest,
+renames and maturation — but not the division of tasks.
 
-Il confronto conferma la regola del metodo: i task completati possono sparire da
-`o2/` perché git conserva il dettaglio, ma le decisioni che cambiano il modo di
-lavorare vivono nei fili `i3/` finché aperte, nei nodi quando stabilizzate. Git
-può conservare anche il perché, ma le ragioni che cambiano il lavoro corrente
-devono essere accessibili senza ricostruire la sequenza dei commit.
+The comparison confirms the rule of the method: completed tasks can disappear
+from `o2/` because git keeps the detail, but the decisions that change the way
+of working live in the `i3/` threads while open, in the nodes when settled. Git
+can keep the why too, but the reasons that change the current work must be
+accessible without rebuilding the sequence of commits.
 
 Connessioni:
 

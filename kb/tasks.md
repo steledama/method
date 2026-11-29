@@ -4,13 +4,13 @@ stato: maturo
 
 # Tasks
 
-`o2/` contiene la specifica dei task aperti che richiedono più contesto della
-riga in `o1/plan.md`. Il plan decide cosa viene prima; il file del task rende
-visibili risultato atteso, risorse reali, vincoli e verifica di riuscita. È
-memoria operativa temporanea, non conoscenza permanente.
+`o2/` holds the specification of the open tasks that need more context than
+the row in `o1/plan.md`. The plan decides what comes first; the task file makes
+visible expected result, real resources, constraints and success check. It is
+temporary operational memory, not permanent knowledge.
 
-Ogni file ha una riga nel plan e una voce nell'unico indice `o2/tasks.md`. Il
-generatore verifica questa corrispondenza. Il frontmatter minimo è:
+Every file has a row in the plan and an entry in the single `o2/tasks.md`
+index. The generator checks this correspondence. The minimal frontmatter is:
 
 ```yaml
 ---
@@ -19,80 +19,80 @@ ciclo: dev
 ---
 ```
 
-`ciclo` vale `dev` o `runtime`. Un task con una proposta in attesa del
-custode aggiunge `decidere: "La questione in una frase."`; il campo si toglie
-quando il custode decide, e la home della vista elenca i task che lo hanno
-(`kb/view-publishing.md`). Non esiste `stato`: l'esistenza del file indica
-che il task è aperto; priorità e dipendenza vivono nel plan. Il corpo descrive
-lo stato corrente del lavoro, non accumula diari di sessione.
+`ciclo` is `dev` or `runtime`. A task with a proposal waiting for the
+custodian adds `decidere: "La questione in una frase."`; the field is removed
+when the custodian decides, and the home of the view lists the tasks that have
+it (`kb/view-publishing.md`). There is no `stato`: the existence of the file
+indicates that the task is open; priority and dependency live in the plan. The
+body describes the current state of the work, it does not accumulate session
+journals.
 
-Alla chiusura, contenuti stabili e decisioni risalgono nella KB o nei fili;
-riga, indice e file vengono rimossi insieme, e con loro ogni rimando che il
-repo tiene al task: la chiosa `w`/`p` della legenda e le voci dei registri
-del dominio che lo nominano per titolo o percorso. Un rimando rimasto è un
-dato vecchio che un giro legge come vivo. I link markdown verso il file
-rimosso li segnala l'audit della KB, la legenda il contratto del plan. I
-registri del dominio li conosce solo l'adottante, che li dichiara nella
-propria procedura di chiusura e, dove può, li controlla con un proprio
-strumento (`nixos`, `df6af83`: voce del registro di manutenzione rimasta sei
-giorni dopo l'uscita del suo task dal plan). Prima di eliminare copie operative
-nel Mondo si verifica che abbiano perso significato autonomo e che esistano
-target e autorità espliciti.
+At closing, stable content and decisions go up into the KB or the threads;
+row, index and file are removed together, and with them every reference the
+repository keeps to the task: the `w`/`p` gloss of the legend and the entries
+of the domain registers that name it by title or path. A remaining reference is
+old data that a round reads as alive. Markdown links to the removed file are
+flagged by the KB audit, the legend by the plan's contract. Only the adopter
+knows its domain registers, and declares them in its own closing procedure
+and, where it can, checks them with a tool of its own (`nixos`, `df6af83`:
+entry of the maintenance register still there six days after its task left the
+plan). Before deleting operational copies in the World one checks that they
+have lost autonomous meaning and that explicit target and authority exist.
 
-Nel repository `method` entrano solo task di custodia del metodo. Le verifiche
-puntuali di un adottante nascono nel suo `o2/` e tornano qui soltanto quando
-producono una regola portabile.
+Only tasks of custody of the method enter the `method` repository. The
+punctual checks of an adopter arise in its own `o2/` and come back here only
+when they produce a portable rule.
 
-La skill `exec specify` valuta la qualità interna dei task; `exec plan` ne
-controlla presenza, ordine e dipendenze.
+The `exec specify` skill assesses the internal quality of the tasks;
+`exec plan` checks their presence, order and dependencies.
 
-## Task e giro
+## Task and round
 
-Il giro ricorrente amministra l'artefatto: esegue il runtime, smaltisce le code
-ricorrenti del dominio, percepisce e dà i verdetti. Ciò che si ripete
-appartiene al giro, non a un task, e nel plan sta nella sezione `## Ricorrenze`
-(`plan`, «Ricorrenze»). Il task è straordinario: una tantum, migliora
-l'artefatto o porta a termine un affare del dominio, e chiede decisioni,
-approfondimenti o chiarimenti che si prendono col custode.
+The recurring round administers the artifact: it runs the runtime, works
+through the recurring queues of the domain, perceives and gives the verdicts.
+What repeats belongs to the round, not to a task, and in the plan it lives in
+the `## Ricorrenze` section (`plan`, «Recurrences»). The task is
+extraordinary: one-off, it improves the artifact or brings a matter of the
+domain to completion, and asks for decisions, deep dives or clarifications that
+are taken with the custodian.
 
-Il giro pianifica i task ma non li esegue: una riga del plan non autorizza
-da sola un atto di dominio. Una notizia nuova, come
-una risposta, un dato o un verdetto, si traduce nella pianificazione: il giro
-corregge un'informazione del task, ne aggiorna la specifica, ne cambia priorità
-e dipendenze, chiude un'attesa o un task consumato, ne crea uno nuovo o ne
-cancella uno superato. Se arriva per mail la risposta del notaio sulla vendita
-di un immobile, il giro aggiorna la specifica del task di vendita e chiude
-l'attesa, ma non risponde al notaio. L'implementazione, lo sviluppo e gli atti
-sul Mondo che il task prepara si compiono quando il custode chiede il task,
-salvo quelli che il register di autonomia assegna al giro.
+The round plans the tasks but does not execute them: a row of the plan does not
+by itself authorize an act of the domain. A new piece of news, such as an
+answer, a datum or a verdict, translates into planning: the round corrects a
+piece of information in the task, updates its specification, changes its
+priority and dependencies, closes a wait or a consumed task, creates a new one
+or deletes a superseded one. If the notary's answer about the sale of a
+property arrives by email, the round updates the specification of the sale
+task and closes the wait, but does not answer the notary. The implementation,
+the development and the acts on the World that the task prepares are carried
+out when the custodian asks for the task, except those the autonomy register
+assigns to the round.
 
-A muovere la pianificazione è un verdetto che una notizia ha mosso
-(`action-cycle`, «Risalire prima di scendere»). Un plan fermo senza notizie nuove è
-l'equilibrio, non una lacuna. Un'osservazione che il dato del dominio conserva
-già non è una notizia da annotare nel task (`source-of-truth`,
-`pace-layering`). Una scelta che spetta al custode nasce nel task col campo
-`decidere:`.
+What moves the planning is a verdict that a piece of news has moved
+(`action-cycle`, «Go up before going down»). A still plan without new news is
+the equilibrium, not a gap. An observation that the domain data already keeps
+is not news to note in the task (`source-of-truth`, `pace-layering`). A choice
+that belongs to the custodian is born in the task with the `decidere:` field.
 
-L'equilibrio però si constata sulla finestra larga, non sul delta. Il giro
-parte a freddo e guarda soprattutto ciò che è entrato dall'ultimo giro, quindi
-ogni giro può fare bene il proprio pezzo mentre all'insieme sfugge ciò che si
-ripete, ciò che è fermo e ciò che scade fra settimane. Per questo ogni giro
-rilegge anche una finestra più ampia del delta:
+The equilibrium, however, is established on the wide window, not on the delta.
+The round starts cold and looks above all at what came in since the last
+round, so every round can do its own piece well while the whole misses what
+repeats, what is still and what expires in weeks. That is why every round also
+rereads a window wider than the delta:
 
-- i resoconti dei giri recenti, perché un rilievo che torna identico in più
-  giri senza esito è un rinvio rituale: diventa un passo di task, una regola
-  o una segnalazione al custode nel resoconto;
-- le decisioni del custode ferme da giorni;
-- la catena delle scadenze vicine, letta come sequenza;
-- la serie dei segnali che un obiettivo dichiara, contro la soglia, invece
-  del singolo giorno.
+- the reports of the recent rounds, because a finding that comes back
+  identical in several rounds without outcome is a ritual postponement: it
+  becomes a step of a task, a rule or a signal to the custodian in the report;
+- the custodian's decisions that have been still for days;
+- the chain of nearby deadlines, read as a sequence;
+- the series of the signals an objective declares, against the threshold,
+  instead of the single day.
 
-Un `Prossimo:` confermato con esiti sani resta l'equilibrio; un rilievo
-ripetuto senza esito non lo è. Il caso che lo ha mostrato: in `salute`, su
-otto giri consecutivi, un prelievo dato per prenotato non lo era, una
-decisione del custode è rimasta ferma sei giorni senza essere segnalata
-e i giorni senza pratica sono stati visti uno alla volta (fork
-di `exec`, `dc60e47`).
+A `Prossimo:` confirmed with healthy outcomes stays the equilibrium; a repeated
+finding without outcome is not. The case that showed it: in `salute`, over
+eight consecutive rounds, a blood test taken as booked was not, a decision of
+the custodian stayed still for six days without being signaled and the days
+without practice were seen one at a time (fork of `exec`, `dc60e47`).
 
 Connessioni:
 

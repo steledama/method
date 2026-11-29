@@ -44,5 +44,5 @@ Connessioni:
 - [interpret](interpret.it.md)
 - [world](world.it.md)
 - [goal](goal.it.md)
-- [source-of-truth](source-of-truth.md)
+- [source-of-truth](source-of-truth.it.md)
 - [agent-as-user](agent-as-user.it.md)

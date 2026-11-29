@@ -23,8 +23,8 @@ superfici o2 sono però task. L'atomo definisce la funzione, mentre `tasks` e
 Connessioni:
 
 - [output](output.it.md)
-- [plan](plan.md)
+- [plan](plan.it.md)
 - [perform](perform.it.md)
-- [tasks](tasks.md)
+- [tasks](tasks.it.md)
 - [view](view.it.md)
 - [constraint](constraint.it.md)

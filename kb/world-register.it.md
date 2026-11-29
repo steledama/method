@@ -33,7 +33,7 @@ Connessioni:
 
 - [world](world.it.md)
 - [goal-register](goal-register.it.md)
-- [source-of-truth](source-of-truth.md)
+- [source-of-truth](source-of-truth.it.md)
 - [project-structure](project-structure.it.md)
-- [readme](readme.md)
+- [readme](readme.it.md)
 - [cognitive-fidelity](cognitive-fidelity.it.md)

@@ -24,5 +24,5 @@ Connessioni:
 - [perceive](perceive.it.md)
 - [world](world.it.md)
 - [goal](goal.it.md)
-- [tasks](tasks.md)
-- [git-history](git-history.md)
+- [tasks](tasks.it.md)
+- [git-history](git-history.it.md)

@@ -4,140 +4,141 @@ stato: maturo
 
 # Skill
 
-Una skill è una capacità ricorrente resa invocabile dall'agente. Contiene la
-procedura operativa e usa strumenti versionati per le parti deterministiche; non
-duplica la conoscenza stabile dei nodi. A differenza di un task, non si consuma
-quando viene eseguita.
+A skill is a recurring capability made invocable by the agent. It holds the
+operational procedure and uses versioned tools for the deterministic parts; it
+does not duplicate the stable knowledge of the nodes. Unlike a task, it is not
+consumed when it is executed.
 
-Le skill canoniche del metodo sono:
+The canonical skills of the method are:
 
-- `eval [perceive|interpret|compare|all]`, arco di valutazione;
-- `exec [plan|specify|perform|all]`, arco di esecuzione;
-- `kb [audit|review]`, diagnosi strutturale rapida o revisione semantica
-  profonda della conoscenza;
-- `commit`, gate prima del filing back nella storia;
-- `cycle`, il ciclo congiunto `eval all` → `exec all` → `commit`:
-  compone gli archi senza fonderli, in sessione;
-- `method`, allineamento degli adottanti al canone.
+- `eval [perceive|interpret|compare|all]`, the evaluation arc;
+- `exec [plan|specify|perform|all]`, the execution arc;
+- `kb [audit|review]`, quick structural diagnosis or deep semantic review of
+  the knowledge;
+- `commit`, the gate before filing back into the history;
+- `cycle`, the joint cycle `eval all` → `exec all` → `commit`: it composes the
+  arcs without merging them, in session;
+- `method`, alignment of the adopters with the canon.
 
-## Atomicità: un atto, un contratto
+## Atomicity: one act, one contract
 
-Come un nodo contiene un'idea, una skill compie un atto con un contratto:
-input chiaro, esito dichiarato, strumenti di `o3/` sotto per le parti
-deterministiche, KB come riferimento. Le skill si compongono in due livelli,
-base e composta, e i rami di una composta vivono come file nella sua cartella
-(`skill-composition`).
+As a node holds one idea, a skill performs one act with a contract: clear
+input, declared outcome, `o3/` tools underneath for the deterministic parts,
+KB as reference. Skills compose on two levels, base and composite, and the
+branches of a composite live as files in its folder (`skill-composition`).
 
-Una skill è una selezione della KB guidata dallo scopo: `kb/kb.md` è l'indice
-globale, la skill un indice parziale orientato a un atto. Nella skill restano
-obiettivi, vincoli, sequenza, punti di decisione e forma dell'esito; il resto
-vive nei nodi, nei register e negli strumenti, e la skill vi rimanda. Il
-rimando è condizionale, legato al punto in cui serve («se è dovuto il ramo X,
-leggi il nodo Y nella sezione Z»): una lista di letture fisse a ogni run
-costerebbe più del testo che sostituisce (`agent-as-user`). Una skill
-cresciuta si estrae prima di dividerla: ciò che non è procedura va verso
-`kb/`, i register e gli script, e spesso il resto sta in un nucleo breve che
-non chiede più divisione.
+A skill is a purpose-driven selection of the KB: `kb/kb.md` is the global
+index, the skill a partial index oriented to an act. In the skill stay
+objectives, constraints, sequence, decision points and form of the outcome; the
+rest lives in the nodes, the registers and the tools, and the skill points
+there. The reference is conditional, tied to the point where it is needed («if
+branch X is due, read node Y in section Z»): a list of fixed readings at every
+run would cost more than the text it replaces (`agent-as-user`). A skill that
+has grown is extracted before it is split: what is not procedure goes toward
+`kb/`, the registers and the scripts, and often the rest fits in a short core
+that no longer asks to be split.
 
-## Indipendenza dall'harness
+## Independence from the harness
 
-Il contenuto di una skill vive in file neutri, markdown leggibile da qualunque
-agente; gli harness vi si legano con adattatori sottili e sostituibili. Le
-skill seguono la forma condivisa di più harness: una cartella con `SKILL.md`,
-`name` e `description` nel frontmatter, file di supporto accanto. Un'opzione
-propria di un harness si usa solo come ottimizzazione e la sua assenza non
-deve rompere nulla: la struttura funziona anche con un harness che sa solo
-leggere file. Legare il metodo a un harness è lock-in, e vale anche per i nomi:
-un nome generico può collidere domani con un comando integrato.
+The content of a skill lives in neutral files, markdown readable by any agent;
+harnesses bind to it with thin and replaceable adapters. Skills follow the form
+shared by several harnesses: a folder with `SKILL.md`, `name` and
+`description` in the frontmatter, support files next to it. An option specific
+to a harness is used only as an optimization and its absence must not break
+anything: the structure works even with a harness that can only read files.
+Tying the method to a harness is lock-in, and that holds for names too: a
+generic name can collide tomorrow with a built-in command.
 
-## Permessi di invocazione in Claude Code
+## Invocation permissions in Claude Code
 
-Le regole allow `Skill(nome)` preautorizzano le invocazioni corrispondenti;
-non costituiscono una lista esclusiva. La documentazione ufficiale distingue
-le restrizioni esplicite dall'aggiunta di allow e indica che Skill può
-chiedere conferma per frontmatter con `allowed-tools`, `disallowed-tools` o
-`hooks`. `dontAsk` nega ciò che richiederebbe conferma; le azioni che non la
-richiedono possono passare anche senza allow specifico.
+The `Skill(name)` allow rules pre-authorize the corresponding invocations; they
+are not an exclusive list. The official documentation tells explicit
+restrictions apart from the addition of allows and states that Skill can ask
+for confirmation for frontmatter with `allowed-tools`, `disallowed-tools` or
+`hooks`. `dontAsk` denies what would require confirmation; actions that do not
+require it can pass even without a specific allow.
 
-Un caso di `nixos` (2026-11-15, Claude Code 2.1.321 in `dontAsk`) ha visto
-accettare `Skill(manutenzione)` senza allow specifico e senza quei campi nel
-frontmatter: è coerente con la documentazione, non prova un bypass.
+A `nixos` case (2026-11-15, Claude Code 2.1.321 in `dontAsk`) saw
+`Skill(manutenzione)` accepted without a specific allow and without those
+fields in the frontmatter: it is consistent with the documentation, it does not
+prove a bypass.
 
-Per diagnosticare un diniego si confrontano versione, impostazioni effettive,
-frontmatter e decisione della chiamata; l'assenza di allow da sola non basta.
-Il permesso tecnico non concede autorità metodologica: deleghe e obbligo di
-invocare i bracci restano quelli del repository. Il caso non si generalizza
-a tutte le release.
+To diagnose a denial one compares version, effective settings, frontmatter and
+the decision of the call; the absence of an allow alone is not enough. The
+technical permission does not grant methodological authority: delegations and
+the obligation to invoke the arms stay those of the repository. The case is not
+generalized to all releases.
 
-Fonti ufficiali consultate il 2026-11-15:
+Official sources consulted on 2026-11-15:
 
-- [Restrizioni di accesso alle skill](https://code.claude.com/docs/en/skills#restrict-claudes-skill-access)
-- [Tool Skill](https://code.claude.com/docs/en/tools-reference)
-- [Modalità dei permessi](https://code.claude.com/docs/en/permissions#permission-modes)
+- [Restricting access to skills](https://code.claude.com/docs/en/skills#restrict-claudes-skill-access)
+- [Skill tool](https://code.claude.com/docs/en/tools-reference)
+- [Permission modes](https://code.claude.com/docs/en/permissions#permission-modes)
 
-## Skill canoniche e stadi
+## Canonical skills and stages
 
-Gli scope-stadio corrispondono agli atomi del ciclo. La procedura completa vive
-nelle rispettive `SKILL.md`; il nodo conserva soltanto il modello e i confini.
-Dopo un evento del Mondo l'ordine è `eval` → `exec`: prima si aggiorna ciò che è
-vero, poi ciò che va fatto. Entro `ciclo-delegato` gli esiti ordinari si
-applicano senza conferme intermedie; i punti riservati dal register di
-autonomia restano proposte per il custode.
+The stage scopes correspond to the atoms of the cycle. The full procedure lives
+in their `SKILL.md`; the node keeps only the model and the boundaries. After an
+event of the World the order is `eval` → `exec`: first what is true is updated,
+then what must be done. Within `ciclo-delegato` the ordinary outcomes are
+applied without intermediate confirmations; the points reserved by the
+autonomy register stay proposals for the custodian.
 
-Ogni stadio di un arco chiude con un esito esplicito, e la chiusura vuota è
-legittima. L'esito resta però nella storia: il giro si chiude con un commit che
-porta una parola per stadio, `materia` o `vuoto`, anche quando non ha cambiato
-file. Senza questa traccia una chiusura vuota non si distingue da uno stadio mai
-invocato, e il giudizio sulla divisione in stadi perde la sua sola misura.
+Every stage of an arc closes with an explicit outcome, and the empty closing is
+legitimate. The outcome, however, stays in the history: the round closes with a
+commit that carries one word per stage, `materia` or `vuoto`, even when it did
+not change files. Without this trace an empty closing cannot be told from a
+stage never invoked, and the judgment on the division into stages loses its
+only measure.
 
-Il giro che passa da `exec plan` lascia nello stesso commit anche il suo
-punto d'arrivo: il **prossimo task**, confermato o cambiato rispetto a quello
-precedente (trailer `Prossimo:`). È lo sbocco della catena del ciclo, nuove
-percezioni → interpretazioni → verdetto contro il Goal → dipendenze e
-priorità, e la rende verificabile: una conferma è un atto registrato, non un
-silenzio, e un cambio di priorità si vede confrontando due giri senza
-dipendere dal giudizio dell'agente. `plan=vuoto` con `Prossimo: … (confermato)`
-dice che la coda è stata riesaminata e regge.
+The round that goes through `exec plan` also leaves in the same commit its
+point of arrival: the **next task**, confirmed or changed with respect to the
+previous one (`Prossimo:` trailer). It is the outlet of the chain of the cycle,
+new perceptions → interpretations → verdict against the Goal → dependencies and
+priorities, and it makes it verifiable: a confirmation is a recorded act, not a
+silence, and a change of priority is seen by comparing two rounds without
+depending on the agent's judgment. `plan=vuoto` with `Prossimo: … (confermato)`
+says that the queue has been reexamined and holds.
 
-## Skill di dominio
+## Domain skills
 
-Una capacità dipendente dal dominio vive nel repository che la usa. Può restare
-autonoma oppure diventare scope di `eval` o `exec` quando insiste interamente su
-quell'arco. Se l'argomento seleziona rami appartenenti ad archi diversi, resta
-autonoma: il nome non deve obbligare il chiamante a dichiarare un arco falso.
-Gli scope di dominio non entrano automaticamente nello sweep `all`.
+A capability dependent on the domain lives in the repository that uses it. It
+can stay autonomous or become a scope of `eval` or `exec` when it bears entirely
+on that arc. If the argument selects branches belonging to different arcs, it
+stays autonomous: the name must not force the caller to declare a false arc.
+Domain scopes do not automatically enter the `all` sweep.
 
-Il nome indica la capacità o l'oggetto mantenuto, non la cadenza. Il ritmo vive
-in `## Ricorrenze` del plan o in configurazione dichiarativa: una stessa skill può servire più
-porzioni di Mondo con cadenze diverse, oppure essere attivata da un evento.
-Ritmi diversi non bastano a dividere una capacità; procedure o giudizi diversi
-sì.
+The name indicates the capability or the object maintained, not the cadence.
+The rhythm lives in the `## Ricorrenze` of the plan or in declarative
+configuration: the same skill can serve several portions of the World with
+different cadences, or be triggered by an event. Different rhythms are not
+enough to split a capability; different procedures or judgments are.
 
-La directory delle skill è l'inventario eseguibile. `CLAUDE.md` ne offre il
-router iniziale e i wrapper di altri harness ne assicurano la discovery senza
-duplicare la procedura canonica. Vale per ogni file letto da un harness: è un
-binding verso il contenuto, che vive versionato nello stadio che gli spetta
-(cfr. `claude`, «File dell'harness»). Ogni skill dichiara scope, limiti,
-autorizzazioni ed esito atteso, e preferisce script versionati a logica fragile
-riscritta nel prompt.
+The skills directory is the executable inventory. `CLAUDE.md` offers its
+initial router and the wrappers of other harnesses ensure its discovery without
+duplicating the canonical procedure. This holds for every file read by a
+harness: it is a binding toward the content, which lives versioned in the stage
+it belongs to (cf. `claude`, «Harness files»). Every skill declares scope,
+limits, authorizations and expected outcome, and prefers versioned scripts to
+fragile logic rewritten in the prompt.
 
-L'agente rilegge la skill a ogni invocazione e non ricorda la precedente: la
-lunghezza è un costo ricorrente, e un nucleo breve con rami letti solo quando
-dovuti è la forma adatta. Ogni gesto che la skill richiede deve essere concesso
-nel contesto in cui gira; un gesto negato si chiude sul permesso o sullo
-strumento, non con un'istruzione che chiede all'agente di adattarsi
+The agent rereads the skill at every invocation and does not remember the
+previous one: length is a recurring cost, and a short core with branches read
+only when due is the suitable form. Every gesture the skill requires must be
+granted in the context in which it runs; a denied gesture is closed on the
+permission or on the tool, not with an instruction that asks the agent to adapt
 (`agent-as-user`).
 
-Una skill portabile può separare protocollo comune e profilo locale. Il primo
-definisce procedura, evidenza richiesta e forma dell'esito; il secondo dichiara
-fonti, controlli, convenzioni e prove proprie del dominio. Anche il repository
-canonico ha un dominio: il suo profilo non diventa implicitamente universale.
-Il custode ha scelto il 2026-11-29 di portare le skill comuni verso un
-protocollo canonico condiviso e profili locali versionati, mantenendo le
-estensioni sostanziali del dominio. La migrazione segue lo snellimento delle
-skill ed è ancora da realizzare (`o2/skill-dal-canone.md`);
-nel frattempo i fork esistenti restano operativi e si allineano con `method`.
-I criteri concettuali restano nei nodi, senza diventare una seconda procedura.
+A portable skill can separate a common protocol and a local profile. The first
+defines procedure, required evidence and form of the outcome; the second
+declares sources, checks, conventions and tests specific to the domain. The
+canonical repository has a domain too: its profile does not implicitly become
+universal. On 2026-11-29 the custodian chose to bring the common skills toward
+a shared canonical protocol and versioned local profiles, keeping the
+substantial extensions of the domain. The migration follows the slimming of the
+skills and is still to be carried out (`o2/skill-dal-canone.md`); in the
+meantime the existing forks stay operational and align with `method`.
+Conceptual criteria stay in the nodes, without becoming a second procedure.
 
 Connessioni:
 

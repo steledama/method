@@ -81,8 +81,15 @@ Quinto lotto, stesso giorno: il resto di «Poli, archi e rappresentazioni»
 Sesto lotto, stesso giorno: «Sviluppo e governo» (`method-development`,
 `session-messaging`, `consent`).
 
-Prossimi lotti, a gruppi del catalogo: «Componenti della ricetta»; poi il catalogo `kb/kb.md`
-e il deck.
+Settimo lotto, stesso giorno: «Componenti della ricetta» (`claude`,
+`readme`, `plan`, `tasks`, `verdict`, `git-history`, `skill`,
+`skill-composition`, `source-of-truth`). Con questo tutti i nodi `kb/` hanno
+sorgente inglese e gemello italiano.
+
+Restano: il catalogo `kb/kb.md`, il deck `presentation/`, poi le chiavi
+strutturali del canone (`stato` → `status`, `Connessioni` → `Connections`,
+le sezioni del plan) e le parti in sola lingua: collezioni, register,
+`CLAUDE.md`, `AGENTS.md`, `autonomy.md`.
 
 ## Da fare, su indicazione del custode
 

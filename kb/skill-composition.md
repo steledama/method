@@ -4,97 +4,100 @@ stato: bozza
 
 # Skill composition
 
-La KB è orizzontale: i nodi si collegano senza gerarchia. Le skill invece
-agiscono, e per ciò che agisce la composizione è naturale: un atto più ampio si
-compie coordinando atti più semplici. Il metodo tiene la composizione su due
-livelli con due regole, senza imporre i livelli per decreto: un terzo livello
-compare solo se una composta compone altre composte, e allora si vede.
+The KB is horizontal: nodes link without hierarchy. Skills instead act, and for
+what acts composition is natural: a wider act is performed by coordinating
+simpler acts. The method keeps composition on two levels with two rules,
+without imposing the levels by decree: a third level appears only if a
+composite composes other composites, and then it shows.
 
-## Le tre forme
+## The three forms
 
-- skill composta: in elenco, con descrizione; decide quali atti compiere, in
-  che ordine e a quali condizioni;
-- skill base: compie un atto con il suo contratto, è invocabile anche da sola
-  e sta in elenco con una descrizione brevissima;
-- ramo: un file nella cartella della composta, letto solo quando il ramo è
-  dovuto; non è invocabile e non sta in elenco.
+- composite skill: listed, with a description; it decides which acts to
+  perform, in what order and under what conditions;
+- base skill: it performs one act with its contract, can also be invoked on its
+  own and is listed with a very short description;
+- branch: a file in the folder of the composite, read only when the branch is
+  due; it is not invocable and not listed.
 
-Il ramo è la risposta portabile al costo dell'elenco: nessun harness lo vede
-come skill, e ogni harness che legge file lo raggiunge. Una parte che serve
-quasi sempre dalla composta è un ramo, non una base. Un harness può offrire di
-tenere una base in elenco col solo nome: si usa come ottimizzazione
-facoltativa, non come il modo in cui il metodo nasconde le basi (`skill`,
-«Indipendenza dall'harness»).
+The branch is the portable answer to the cost of the list: no harness sees it
+as a skill, and every harness that reads files reaches it. A part that the
+composite needs almost always is a branch, not a base. A harness can offer to
+keep a base listed by name only: it is used as an optional optimization, not as
+the way the method hides the bases (`skill`, «Independence from the
+harness»).
 
-Anche una base può tenere file accanto: è un supporto, la parte del proprio
-atto letta solo quando serve, per esempio su un solo scope. Non è un ramo e
-non rompe la prima regola, perché non porta un altro atto: resta dentro il
-contratto della base, che ne risponde come del suo SKILL.md. Il criterio di
-scelta è il contratto, non il file:
+A base can keep files next to it too: they are a support, the part of its own
+act read only when needed, for example on a single scope. It is not a branch
+and does not break the first rule, because it does not carry another act: it
+stays inside the contract of the base, which answers for it as for its
+SKILL.md. The criterion of choice is the contract, not the file:
 
-- il testo prosegue l'atto della base su una condizione: supporto della base;
-- il testo è un atto che serve solo alla composta: ramo della composta;
-- il testo è un atto con un contratto proprio, utile da solo o a più
-  composte: base.
+- the text continues the act of the base on a condition: support of the base;
+- the text is an act that serves only the composite: branch of the composite;
+- the text is an act with a contract of its own, useful alone or to several
+  composites: base.
 
-Una base con supporti condizionali resta base: non diventa una composta di
-secondo livello né chiede un terzo livello `cycle → base → supporto`.
+A base with conditional supports stays a base: it does not become a
+second-level composite nor ask for a third level `cycle → base → support`.
 
-## Le due regole
+## The two rules
 
-- una base non chiama altre skill: compie il suo atto e restituisce l'esito.
-  Può sempre usare strumenti deterministici: il divieto riguarda le skill;
-- una composta non contiene procedura di dominio: decide solo ordine,
-  condizioni e passaggio degli esiti.
+- a base does not call other skills: it performs its act and returns the
+  outcome. It can always use deterministic tools: the ban concerns skills;
+- a composite holds no domain procedure: it decides only order, conditions and
+  the passing of outcomes.
 
-Una composta dichiara nel frontmatter le skill che compone, nel campo
-`metadata` della specifica Agent Skills (`compone: eval exec commit`). La
-composizione si legge allora senza inferirla dal testo, dove un nome può
-comparire anche per escluderlo; il guardiano la segue a cascata e la
-confronta con le chiamate scritte in SKILL.md e nei file accanto, segnalando
-la composta che chiama skill non dichiarate e la base che chiama altre skill.
-Quando una base ha bisogno di un'altra skill non la chiama: restituisce
-l'handoff nel proprio esito («l'esito lo segnala per `/exec plan`»), e chi
-compone o il custode decide. Le menzioni senza verbo restano candidati da
-classificare: descrivono il contratto o sono rinvii da riscrivere come handoff. Un harness che non conosce
-il campo lo ignora senza rompere nulla.
+A composite declares in its frontmatter the skills it composes, in the
+`metadata` field of the Agent Skills specification
+(`compone: eval exec commit`). Composition can then be read without inferring
+it from the text, where a name can also appear to exclude it; the guardian
+follows it in cascade and compares it with the calls written in SKILL.md and in
+the files next to it, flagging the composite that calls undeclared skills and
+the base that calls other skills. When a base needs another skill it does not
+call it: it returns the handoff in its own outcome («l'esito lo segnala per
+`/exec plan`»), and whoever composes or the custodian decides. Mentions without
+a verb stay candidates to classify: they describe the contract or are
+references to rewrite as handoffs. A harness that does not know the field
+ignores it without breaking anything.
 
-Il canone ne è l'istanza. `cycle` è la composta: compone `eval all`,
-`exec all` e `commit`, e passa a `commit` gli esiti per stadio che diventano
-trailer. `eval` ed `exec` sono basi: chiudono col proprio esito e la proposta
-di commit, e il commit lo compie `commit` quando lo chiede il custode o la
-composta. `commit` è una base anch'essa, dal working tree a un commit
-verificato e pubblicato; il suo nucleo deterministico è uno strumento.
+The canon is its instance. `cycle` is the composite: it composes `eval all`,
+`exec all` and `commit`, and passes to `commit` the per-stage outcomes that
+become trailers. `eval` and `exec` are bases: they close with their own outcome
+and the commit proposal, and the commit is performed by `commit` when the
+custodian or the composite asks for it. `commit` is a base too, from the
+working tree to a verified and published commit; its deterministic core is a
+tool.
 
-## Argomenti o skill separate
+## Arguments or separate skills
 
-Se i rami condividono la procedura bastano gli argomenti di una skill sola,
-come gli stadi di `eval`. Se condividono poco sono basi separate, o rami di
-una composta. Una skill che divide per argomento atti con contratti diversi è
-un ombrello travestito da atomo: l'asse giusto è l'atto, e l'oggetto su cui
-l'atto si compie può essere l'argomento.
+If the branches share the procedure, the arguments of a single skill are
+enough, like the stages of `eval`. If they share little they are separate
+bases, or branches of a composite. A skill that divides by argument acts with
+different contracts is an umbrella disguised as an atom: the right axis is the
+act, and the object on which the act is performed can be the argument.
 
-## Il costo dell'elenco
+## The cost of the list
 
-Ogni skill in elenco porta la sua descrizione nel contesto di ogni sessione,
-anche quando non viene usata (`agent-as-user`). Spezzare una skill riduce
-quanto l'agente legge per run; moltiplicare le skill allunga ciò che legge
-sempre. L'atomicità si bilancia quindi con descrizioni brevissime e con i
-rami, che non costano nulla finché non servono.
+Every listed skill brings its description into the context of every session,
+even when it is not used (`agent-as-user`). Splitting a skill reduces how much
+the agent reads per run; multiplying skills lengthens what it always reads.
+Atomicity is therefore balanced with very short descriptions and with branches,
+which cost nothing until they are needed.
 
-## Misura
+## Measure
 
-L'abilità di un artefatto si misura su quanto riesce a isolare nuclei atomici
-e semplici che si coordinano verso i goal del dominio. Indicatori osservabili:
+The skill of an artifact is measured by how well it manages to isolate atomic
+and simple cores that coordinate toward the goals of the domain. Observable
+indicators:
 
-- nuclei atomici e loro riuso: una base usata da più composte;
-- dinieghi osservati nella sessione;
-- peso medio letto per run;
-- quota di righe che sono rimandi a `kb/` e a `o3/`;
-- crescita delle copie di una skill canonica rispetto al canone.
+- atomic cores and their reuse: a base used by several composites;
+- denials observed in the session;
+- average weight read per run;
+- share of lines that are references to `kb/` and `o3/`;
+- growth of the copies of a canonical skill with respect to the canon.
 
-Il numero di nuclei non è un obiettivo in sé: si legge insieme al riuso e al
-peso, perché più skill costano più elenco.
+The number of cores is not a goal in itself: it is read together with reuse and
+weight, because more skills cost more list.
 
 Connessioni:
 

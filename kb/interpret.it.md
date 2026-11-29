@@ -54,5 +54,5 @@ Connessioni:
 - [perceive](perceive.it.md)
 - [compare](compare.it.md)
 - [goal](goal.it.md)
-- [source-of-truth](source-of-truth.md)
+- [source-of-truth](source-of-truth.it.md)
 - [presentation](presentation.it.md)

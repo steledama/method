@@ -4,69 +4,74 @@ stato: maturo
 
 # Verdict
 
-I file in `i3/` conservano il verdetto attuale sulle tensioni aperte rispetto ai
-goal. Sono il residuo dello stadio Compare: `i3/verdicts.md` li indicizza come
-il plan indicizza il lavoro futuro.
+The files in `i3/` keep the current verdict on the tensions open with respect
+to the goals. They are the residue of the Compare stage: `i3/verdicts.md`
+indexes them as the plan indexes future work.
 
-Un filo descrive come stanno le cose ora e perché conta. Si aggiorna in place;
-non accumula cronache, report rigenerabili o task. Quando il giudizio è stabile
-e non resta tensione, file e voce d'indice vengono rimossi solo se non hanno
-altre funzioni vive: la storia resta in Git. Un file che custodisce anche un
-cursore o un contratto corrente, come `i3/allineamento-metodo.md` negli
-adottanti, resta necessario anche con stato `aligned`: si aggiorna il verdetto
-senza eliminare il cursore che servirà alla prossima revisione.
+A thread describes how things stand now and why it matters. It is updated in
+place; it does not accumulate chronicles, regenerable reports or tasks. When
+the judgment is stable and no tension remains, file and index entry are
+removed only if they have no other live functions: the history stays in Git. A
+file that also keeps a current cursor or contract, such as
+`i3/method-alignment.md` in the adopters, stays necessary even with an
+`aligned` state: the verdict is updated without eliminating the cursor that
+the next review will need.
 
-Anche un'ipotesi in attesa è una funzione viva: dichiara orizzonte e riscontro
-con fonte ed è raggiungibile da `eval` (cfr. `interpret`). Un filo
-con criterio, conteggio e data può già presidiarla. Prima di rimuoverlo,
-conservare quel presidio in una destinazione esplicita e raggiungibile.
-La chiusura operativa non conferma da sola una spiegazione.
+A pending hypothesis is also a live function: it declares horizon and check
+with source and is reachable by `eval` (cf. `interpret`). A thread with
+criterion, count and date can already guard it. Before removing it, keep that
+safeguard in an explicit and reachable destination. Operational closure does
+not on its own confirm an explanation.
 
-Il verdetto non può essere più sicuro del materiale:
+The verdict cannot be more certain than the material:
 
-- una quantità rilevante dichiara se è misurata, dichiarata da terzi o derivata;
-- una quantità derivata non regge da sola una conclusione;
-- il materiale prodotto dal progetto — soprattutto il task `o2/`, la
-  corrispondenza in uscita e le valutazioni delle fonti — viene letto prima di
-  costruire una sintesi più elegante ma meno vera;
-- fatti verificabili rimandano a fonti primarie.
+- a relevant quantity declares whether it is measured, declared by third
+  parties or derived;
+- a derived quantity does not on its own hold up a conclusion;
+- the material produced by the project — above all the `o2/` task, the
+  outgoing correspondence and the assessments of the sources — is read before
+  building a more elegant but less true synthesis;
+- verifiable facts point to primary sources.
 
-## Che cosa è un filo
+## What a thread is
 
-Compare confronta l'interpretazione con lo scopo: un filo che non dice contro
-quale obiettivo si misura non confronta niente. Un file resta in `i3/` solo se
-ha tre cose:
+Compare compares the interpretation with the purpose: a thread that does not
+say against which objective it measures itself compares nothing. A file stays
+in `i3/` only if it has three things:
 
-- una **tensione aperta**, non una decisione già incisa;
-- un **obiettivo** di `goal.md` contro cui la tensione si misura, dichiarato
-  nel frontmatter con la sua chiave (`obiettivo: 1`, `S`, più chiavi separate
-  da virgola) al livello dell'obiettivo, non del suo indicatore;
-- una **condizione di chiusura** che il ciclo può vedere arrivare: una data, una
-  ricorrenza, un dato che qualcuno raccoglie.
+- an **open tension**, not a decision already carved;
+- an **objective** of `goal.md` against which the tension is measured,
+  declared in the frontmatter with its key (`obiettivo: 1`, `S`, several keys
+  separated by commas) at the level of the objective, not of its indicator;
+- a **closing condition** that the cycle can see coming: a date, a recurrence,
+  a datum that someone collects.
 
-Ciò che non ha le tre cose non è un verdetto, e va dove il suo genere vive:
+What does not have the three things is not a verdict, and goes where its kind
+lives:
 
-- la motivazione di una decisione ormai stabile va nel nodo che porta la regola
-  e nel messaggio del commit; il filo si chiude;
-- un'ipotesi incisa che attende l'uso può restare nel nodo o nella lettura
-  pertinente, con orizzonte, riscontro con fonte e raggiungibilità da `eval`:
-  il solo `stato: bozza` non ne presidia il riesame;
-- il seguito di una prescrizione negli adottanti lo misurano il marker di
-  allineamento e la versione dichiarata (`method-development`, «Versioni»);
-- una decisione ancora da prendere è un task.
+- the motivation of a decision by now stable goes into the node that carries
+  the rule and into the commit message; the thread closes;
+- a carved hypothesis waiting for use can stay in the relevant node or
+  reading, with horizon, check with source and reachability by `eval`: the
+  `stato: bozza` alone does not guard its review;
+- the follow-up of a prescription in the adopters is measured by the
+  alignment marker and the declared version (`method-development`,
+  «Versioni»);
+- a decision still to be taken is a task.
 
-La **provenienza** del segnale da cui un filo nasce non è il suo obiettivo: un
-filo nato da una percezione non misura per questo il canale delle percezioni.
-La chiave si verifica contro il register come la colonna `Ob.` del plan, e una
-chiave vuota o assente rompe la build della vista.
+The **provenance** of the signal from which a thread arises is not its
+objective: a thread born from a perception does not for this measure the
+channel of perceptions. The key is checked against the register like the `Ob.`
+column of the plan, and an empty or missing key breaks the build of the view.
 
-Ogni filo tratta una sola tensione e ha frontmatter `ciclo: dev|runtime` e
-`obiettivo:`. Un cambio di verdetto può modificare priorità o task, oppure proporre una revisione
-del Goal; la propagazione è esplicita, non incorporata nel filo.
+Every thread treats a single tension and has `ciclo: dev|runtime` and
+`obiettivo:` frontmatter. A change of verdict can modify priorities or tasks,
+or propose a revision of the Goal; the propagation is explicit, not embedded in
+the thread.
 
-La skill `eval compare` rivede periodicamente fili, segnali e copertura dei
-goal. Il gate `commit` verifica invece se la singola modifica corrente richiede
-di aggiornare un verdetto.
+The `eval compare` skill periodically reviews threads, signals and coverage of
+the goals. The `commit` gate instead checks whether the single current change
+requires updating a verdict.
 
 Connessioni:
 
