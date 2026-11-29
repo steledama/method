@@ -112,6 +112,38 @@ conosce, su repo che non controlla. L'impostazione parte subito:
 - **su `deck` niente cambia**: symlink e dogfooding restano la modalità di
   sviluppo del custode.
 
+## Adozione di `sdr`, 2026-11-29
+
+Il custode fa adottare il metodo a `sdr` (Setup Decision Records), repo
+pubblico in inglese che registra le decisioni sulla postazione: è il «perché»
+di cui `nixos` è il «come». L'adozione si fa a mano, senza strumento: un
+`method init` scritto ora genererebbe skill forkate che lo snellimento e
+[skill-dal-canone](skill-dal-canone.md) stanno per cambiare. `sdr` fa da
+prova sul campo, e qui si raccolgono i passi e gli attriti che ne diventano
+la specifica empirica.
+
+Impostazione inoltrata via Herdr alle sessioni `sdr` e `nixos`:
+
+- in `sdr`, dalla sua sessione: sezione `## Metodo` del README
+  (`kb/readme.md`), symlink `method/`, `goal.md`, `world.md`, `CLAUDE.md`;
+  le collezioni solo quando servono;
+- nessun fork delle skill, o al più `/commit`: `sdr` aspetta il canone
+  parametrizzato e intanto fa il ciclo a mano;
+- i record di `decisions/` sono i nodi della kb di `sdr`, come concorda il
+  custode: la forma esatta (indice, struttura del nodo, rapporto con
+  `kb/node.md`) è decisione della sessione `sdr` col custode;
+- `nixos` dichiara `sdr` nel proprio `world.md` e lo aggiunge al gruppo di
+  casa, col legame `sdr` prescrive, le configurazioni seguono e dichiarano
+  le divergenze.
+
+La lingua non si forza: `sdr` resta in inglese e convive per ora con un
+canone in italiano. È il primo adottante pubblico in inglese, e il custode lo
+legge come motivo per anticipare la traduzione
+([traduzione-inglese](traduzione-inglese.md)).
+
+Evidenze, da aggiungere man mano che l'adozione procede: passi fatti, pezzi
+copiati, dubbi, attriti.
+
 ## Dipendenze
 
 La via è decisa il 2026-11-24: il metodo tiene un ingresso proprio, sito di

@@ -26,6 +26,15 @@ Il 2026-11-07 il custode ha deciso:
 La forma vive in [translation](../kb/translation.md); il controllo
 deterministico è `o3/traduzioni.py check`, lanciato dal gate di `/commit`.
 
+## Urgenza dal 2026-11-29
+
+`sdr`, repo pubblico in inglese, adotta il metodo
+([diffusione-oltre-custode-unico](diffusione-oltre-custode-unico.md),
+«Adozione di `sdr`»). Il custode lo indica come ottimo motivo per anticipare
+la traduzione e renderla più urgente: un adottante pubblico in inglese legge
+oggi un canone in italiano. Resta da fissare nel plan come cambia l'ordine,
+anche rispetto al [nome-del-progetto](nome-del-progetto.md), che la precede.
+
 ## Da fare, su indicazione del custode
 
 La pausa legata all'osservazione del ciclo senza custode è finita il
