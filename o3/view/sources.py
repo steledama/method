@@ -81,9 +81,11 @@ LABELS = {
 
 def label(kind: str) -> str:
     """Un'etichetta della build nella lingua del repo."""
-    if project.LINGUA not in LABELS:
-        raise SystemExit(f"project.py: LINGUA «{project.LINGUA}» non ammessa ({', '.join(LABELS)})")
-    return LABELS[project.LINGUA][kind]
+    if project.LANGUAGE not in LABELS:
+        raise SystemExit(
+            f"project.py: LANGUAGE «{project.LANGUAGE}» not allowed ({', '.join(LABELS)})"
+        )
+    return LABELS[project.LANGUAGE][kind]
 
 
 @dataclass(frozen=True)
@@ -748,7 +750,7 @@ def reveal_page(markdown: str, source: str, title: str, reveal_url: str, folder:
             "--slide-level=2",
             "--css=assets/deck.css",
             "--css=assets/theme.css",
-            *(f"--css=assets/{name}" for name in project.CSS_LOCALI),
+            *(f"--css=assets/{name}" for name in project.LOCAL_CSS),
             f"--metadata=pagetitle:{title}",
             f"--variable=revealjs-url:{reveal_url}",
             "--variable=theme:white",

@@ -14,14 +14,14 @@ from pathlib import Path
 CANON = Path(__file__).resolve().parents[1]
 BUILD = CANON / "o3" / "view" / "build.py"
 
-PROJECT = """SIGLA = "Prova"
-LINGUA = "it"
-ACCENTO = "#123456"
-DESCRIZIONI = {"i1": "Catture del dominio di prova."}
+PROJECT = """CODE = "Prova"
+LANGUAGE = "it"
+ACCENT = "#123456"
+DESCRIPTIONS = {"i1": "Catture del dominio di prova."}
 DECK = None
 DECK_BUILDER = None
-CSS_LOCALI = []
-ESCLUSE = []
+LOCAL_CSS = []
+EXCLUDED = []
 """
 
 FILES = {

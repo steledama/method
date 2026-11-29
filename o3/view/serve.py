@@ -1,30 +1,29 @@
-"""Serve `view/` sulle reti private: lancio manuale o servizio permanente.
+"""Serves `view/` on the private networks: manual launch or permanent service.
 
-Stesso comando in ogni repo: `python3 o3/view/serve.py`, su Windows
-`py o3\\view\\serve.py`, porta 8000, Ctrl-C per chiudere: serve l'anteprima
-generata in `view/` dal working tree. Il servizio permanente dell'host
-privilegiato lancia questo stesso script del checkout con `--port` e
-`--publish-root` (`kb/view-publishing.md`, «Pubblicazione»). Solo libreria standard, così gira
-anche sugli host Windows. Pubblica la sola cartella servita, che è chiusa
-su se stessa (`kb/view.md`, «Compartimento stagno»): niente
-dotfile e niente elenchi di cartella. La porta va ammessa dal firewall
-dell'host solo verso le reti private; il server non lo tocca.
+The same command in every repository: `python3 o3/view/serve.py`, on Windows
+`py o3\\view\\serve.py`, port 8000, Ctrl-C to close: it serves the preview
+generated in `view/` from the working tree. The permanent service of the
+privileged host launches this same script of the checkout with `--port` and
+`--publish-root` (`kb/view-publishing.md`, «Publishing»). Standard library
+only, so it runs on Windows hosts too. It publishes only the served folder,
+which is closed on itself (`kb/view.md`, «Watertight compartment»): no
+dotfiles and no folder listings. The port must be allowed by the host's
+firewall toward the private networks only; the server does not touch it.
 
-Con `--publish-root DIR` serve invece la versione pubblicata da
-`build.py --publish DIR`: il puntatore `current` si rilegge a ogni
-richiesta, così uno scambio di versione non chiede riavvii e una richiesta
-già iniziata finisce sulla sua versione. `/_stato` rende `status.json`:
-revisione servita, ultimo tentativo ed eventuale errore. Senza alcuna
-versione valida il server non parte, dice perché ed esce con il codice 3,
-distinto dagli altri errori; `--check` fa solo questo controllo (0 o 3), per
-esempio come `ExecCondition` di un servizio.
+With `--publish-root DIR` it serves instead the version published by
+`build.py --publish DIR`: the `current` pointer is reread at every request, so
+a version swap needs no restart and a request already started ends on its
+version. `/_status` renders `status.json`: served revision, last attempt and
+any error. Without any valid version the server does not start, says why and
+exits with code 3, distinct from the other errors; `--check` does only this
+check (0 or 3), for example as the `ExecCondition` of a service.
 
-Con `--gruppo BASE --istanza NOME` serve il sito di un gruppo (`gruppo.py`):
-`BASE/<repo>` è la cartella di pubblicazione di ciascun repo, `/` la home del
-gruppo, `/<repo>/` la versione pubblicata di quel repo con il suo `/_stato`.
-L'elenco dei membri si rilegge a ogni richiesta dalla versione pubblicata
-dell'istanza; senza una versione valida dell'istanza il server non parte,
-come con `--publish-root`.
+With `--group BASE --instance NAME` it serves the site of a group (`group.py`):
+`BASE/<repo>` is the publishing folder of each repository, `/` the home of the
+group, `/<repo>/` the published version of that repository with its
+`/_status`. The list of members is reread at every request from the published
+version of the instance; without a valid version of the instance the server
+does not start, as with `--publish-root`.
 """
 
 from __future__ import annotations
@@ -39,19 +38,20 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
-# Lanciato con `runpy` (il servizio di `danea-auto` su Windows) la cartella
-# dello script non è in `sys.path`.
+# Launched with `runpy` (the `danea-auto` service on Windows) the folder of the
+# script is not in `sys.path`.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import repo_root
 
-VIEW = repo_root.attiva() / "view"
+VIEW = repo_root.activate() / "view"
 
-import gruppo
+import group
 
 PORT = 8000
-# Uscita per «nessuna versione valida»: un servizio la distingue da un crash.
+# Exit for «no valid version»: a service tells it from a crash.
 NO_VALID_VERSION = 3
+STATUS = "_status"
 
 
 class ViewHandler(SimpleHTTPRequestHandler):
@@ -67,7 +67,7 @@ class ViewHandler(SimpleHTTPRequestHandler):
 
 
 class PublishedHandler(ViewHandler):
-    """Serve la versione nominata dal puntatore al momento della richiesta."""
+    """Serves the version named by the pointer at the time of the request."""
 
     root: Path
 
@@ -76,7 +76,7 @@ class PublishedHandler(ViewHandler):
         super().__init__(*args, directory=str(self.root / "releases" / name), **kwargs)
 
     def send_head(self):
-        if urlsplit(self.path).path == "/_stato":
+        if urlsplit(self.path).path == f"/{STATUS}":
             try:
                 data = (self.root / "status.json").read_bytes()
             except FileNotFoundError:
@@ -92,10 +92,10 @@ class PublishedHandler(ViewHandler):
 
 
 class GroupHandler(ViewHandler):
-    """Il sito di gruppo: la home a `/`, ogni repo sotto il proprio nome."""
+    """The group site: the home at `/`, every repository under its own name."""
 
     base: Path
-    istanza: str
+    instance: str
     chat: str | None = None
 
     def send_head(self):
@@ -104,27 +104,27 @@ class GroupHandler(ViewHandler):
         if path in {"/", "/index.html"}:
             return self.send_bytes(
                 "text/html; charset=utf-8",
-                gruppo.home(self.base, self.istanza, self.chat).encode("utf-8"),
+                group.home(self.base, self.instance, self.chat).encode("utf-8"),
             )
         name, slash, rest = path.lstrip("/").partition("/")
-        if name not in gruppo.nomi(self.base, self.istanza):
+        if name not in group.names(self.base, self.instance):
             self.send_error(HTTPStatus.NOT_FOUND)
             return None
         if not slash:
-            # Senza la barra i path relativi della vista uscirebbero dal prefisso.
+            # Without the slash the relative paths of the view would leave the prefix.
             self.send_response(HTTPStatus.MOVED_PERMANENTLY)
             self.send_header("Location", f"/{name}/" + (f"?{parts.query}" if parts.query else ""))
             self.send_header("Content-Length", "0")
             self.end_headers()
             return None
-        if rest == "_stato":
+        if rest == STATUS:
             try:
                 data = (self.base / name / "status.json").read_bytes()
             except FileNotFoundError:
                 self.send_error(HTTPStatus.NOT_FOUND)
                 return None
             return self.send_bytes("application/json; charset=utf-8", data)
-        folder = gruppo.release(self.base, name)
+        folder = group.release(self.base, name)
         if folder is None:
             self.send_error(HTTPStatus.NOT_FOUND)
             return None
@@ -149,7 +149,7 @@ class GroupHandler(ViewHandler):
 
 
 def served_folder(root: Path) -> Path:
-    """La versione pubblicata, o l'uscita con la diagnosi se non ce n'è una valida."""
+    """The published version, or the exit with the diagnosis if there is no valid one."""
     try:
         name = (root / "current").read_text(encoding="utf-8").strip()
     except FileNotFoundError:
@@ -158,21 +158,19 @@ def served_folder(root: Path) -> Path:
     if name and (folder / "index.html").exists():
         return folder
     status = root / "status.json"
-    detail = (
-        status.read_text(encoding="utf-8") if status.exists() else "nessun tentativo registrato"
-    )
+    detail = status.read_text(encoding="utf-8") if status.exists() else "no attempt recorded"
     print(
-        f"serve: nessuna versione valida in {root}; esegui build.py --publish {root}\n{detail}",
+        f"serve: no valid version in {root}; run build.py --publish {root}\n{detail}",
         file=sys.stderr,
     )
     raise SystemExit(NO_VALID_VERSION)
 
 
 def lan_addresses() -> list[str]:
-    """Gli indirizzi con cui gli altri PC raggiungono questo host."""
+    """The addresses with which the other PCs reach this host."""
     addresses: set[str] = set()
     try:
-        # Nessun pacchetto parte: connect su UDP sceglie solo l'interfaccia d'uscita.
+        # No packet leaves: connect on UDP only chooses the outgoing interface.
         with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as probe:
             probe.connect(("192.0.2.1", 9))
             addresses.add(probe.getsockname()[0])
@@ -187,65 +185,64 @@ def lan_addresses() -> list[str]:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Serve view/ sulle reti private")
+    parser = argparse.ArgumentParser(description="Serves view/ on the private networks")
     parser.add_argument(
-        "--root", type=Path, help="repo da servire, se non è quello di questo script (repo_root.py)"
+        "--root", type=Path, help="repository to serve, if not this script's (repo_root.py)"
     )
-    parser.add_argument("--port", type=int, default=PORT, help=f"porta TCP (default {PORT})")
+    parser.add_argument("--port", type=int, default=PORT, help=f"TCP port (default {PORT})")
     parser.add_argument(
-        "--bind", default="0.0.0.0", help="indirizzo d'ascolto (default: tutte le interfacce)"
-    )
-    parser.add_argument(
-        "--publish-root", type=Path, help="serve la versione pubblicata da build.py --publish"
+        "--bind", default="0.0.0.0", help="listening address (default: all interfaces)"
     )
     parser.add_argument(
-        "--gruppo",
+        "--publish-root", type=Path, help="serves the version published by build.py --publish"
+    )
+    parser.add_argument(
+        "--group",
         type=Path,
-        help="serve il sito di gruppo: cartella con una pubblicazione per repo (gruppo.py)",
+        help="serves the group site: folder with one publication per repository (group.py)",
     )
-    parser.add_argument("--istanza", help="con --gruppo: il repo istanza che dichiara i membri")
+    parser.add_argument("--instance", help="with --group: the instance that declares the members")
     parser.add_argument(
-        "--chat",
-        help="con --gruppo: indirizzo della chat del coordinatore da incorporare nella home",
+        "--chat", help="with --group: address of the coordinator's chat to embed in the home"
     )
     parser.add_argument(
         "--check",
         action="store_true",
-        help=f"con --publish-root: esce con 0 se c'è una versione valida, {NO_VALID_VERSION} se no",
+        help=f"with --publish-root: exits with 0 if a valid version exists, {NO_VALID_VERSION} if not",
     )
     args = parser.parse_args()
 
-    if bool(args.gruppo) != bool(args.istanza):
-        parser.error("--gruppo e --istanza vanno insieme")
-    if args.chat and not args.gruppo:
-        parser.error("--chat richiede --gruppo")
-    if args.gruppo and args.publish_root:
-        parser.error("--gruppo e --publish-root sono alternativi")
-    if args.check and not (args.publish_root or args.gruppo):
-        parser.error("--check richiede --publish-root o --gruppo")
-    if args.gruppo:
-        base = args.gruppo.resolve()
-        folder = served_folder(base / args.istanza)
+    if bool(args.group) != bool(args.instance):
+        parser.error("--group and --instance go together")
+    if args.chat and not args.group:
+        parser.error("--chat requires --group")
+    if args.group and args.publish_root:
+        parser.error("--group and --publish-root are alternatives")
+    if args.check and not (args.publish_root or args.group):
+        parser.error("--check requires --publish-root or --group")
+    if args.group:
+        base = args.group.resolve()
+        folder = served_folder(base / args.instance)
         if args.check:
-            print(f"serve: versione valida dell'istanza {folder.name}")
+            print(f"serve: valid version of the instance {folder.name}")
             return
         folder = base
         handler = type(
             "Handler",
             (GroupHandler,),
-            {"base": base, "istanza": args.istanza, "chat": args.chat},
+            {"base": base, "instance": args.instance, "chat": args.chat},
         )
     elif args.publish_root:
         root = args.publish_root.resolve()
         folder = served_folder(root)
         if args.check:
-            print(f"serve: versione valida {folder.name}")
+            print(f"serve: valid version {folder.name}")
             return
         handler = type("Handler", (PublishedHandler,), {"root": root})
     else:
         folder = VIEW
         if not (VIEW / "index.html").exists():
-            raise SystemExit("serve: view/index.html assente, esegui prima build.py")
+            raise SystemExit("serve: view/index.html missing, run build.py first")
         handler = partial(ViewHandler, directory=str(VIEW))
     with ThreadingHTTPServer((args.bind, args.port), handler) as server:
         hosts = ["localhost"]
@@ -253,13 +250,13 @@ def main() -> None:
             hosts += lan_addresses() + [socket.gethostname()]
         elif args.bind not in {"127.0.0.1", "localhost"}:
             hosts = [args.bind]
-        print(f"Viste da {folder} — Ctrl-C per chiudere", flush=True)
+        print(f"Views from {folder} — Ctrl-C to close", flush=True)
         for host in hosts:
             print(f"  http://{host}:{args.port}/", flush=True)
         try:
             server.serve_forever()
         except KeyboardInterrupt:
-            print("\nChiuso.")
+            print("\nClosed.")
 
 
 if __name__ == "__main__":

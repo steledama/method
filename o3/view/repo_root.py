@@ -1,17 +1,19 @@
-"""La root del repo da rendere: quella dei builder, o un'altra con `--root`.
+"""The root of the repository to render: the builders' own, or another with `--root`.
 
-I builder sono canone e vivono nel checkout di `method`. Un adottante li
-lancia da lì sul proprio repo, come `commit_gate.py`:
+The builders are canon and live in the `method` checkout. An adopter launches
+them from there on its own repository, like `commit_gate.py`:
 
     python3 method/../o3/view/build.py --root .
 
-e in `o3/view/` tiene solo ciò che è suo: `project.py`, i moduli di dominio
-(`DECK_BUILDER`) e i test. La cartella locale va in testa a `sys.path`, così
-`import project` trova l'identità del repo reso e non quella del canone.
-Senza `--root` i builder rendono il repo che li contiene.
+and keeps in `o3/view/` only what is its own: `project.py`, the domain modules
+(`DECK_BUILDER`) and the tests. The local folder goes at the head of
+`sys.path`, so that `import project` finds the identity of the rendered
+repository and not the canon's. Without `--root` the builders render the
+repository that contains them.
 
-La root è esplicita e non dedotta dalla cartella corrente: un servizio
-lanciato da un'altra cartella renderebbe il repo sbagliato senza dirlo.
+The root is explicit and not deduced from the current folder: a service
+launched from another folder would render the wrong repository without saying
+so.
 """
 
 from __future__ import annotations
@@ -20,34 +22,34 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-_attiva: Path | None = None
+_active: Path | None = None
 
 
-def _argomento(argv: list[str]) -> str | None:
+def _argument(argv: list[str]) -> str | None:
     for index, arg in enumerate(argv):
         if arg == "--root":
             if index + 1 == len(argv):
-                raise SystemExit("--root richiede una cartella")
+                raise SystemExit("--root requires a folder")
             return argv[index + 1]
         if arg.startswith("--root="):
             return arg.split("=", 1)[1]
     return None
 
 
-def attiva(argv: list[str] | None = None) -> Path:
-    """Risolve la root e mette la sua `o3/view/` davanti ai builder.
+def activate(argv: list[str] | None = None) -> Path:
+    """Resolves the root and puts its `o3/view/` in front of the builders.
 
-    Va chiamata prima di importare `project` o i moduli che lo importano.
-    Le chiamate successive rendono la stessa root.
+    It must be called before importing `project` or the modules that import it.
+    Later calls return the same root.
     """
-    global _attiva
-    if _attiva is None:
-        _attiva = _risolvi(argv)
-    return _attiva
+    global _active
+    if _active is None:
+        _active = _resolve(argv)
+    return _active
 
 
-def _risolvi(argv: list[str] | None) -> Path:
-    value = _argomento(sys.argv[1:] if argv is None else argv)
+def _resolve(argv: list[str] | None) -> Path:
+    value = _argument(sys.argv[1:] if argv is None else argv)
     if value is None:
         return HERE.parents[1]
     root = Path(value).resolve()
@@ -55,15 +57,17 @@ def _risolvi(argv: list[str] | None) -> Path:
     if local == HERE:
         return root
     if not (local / "project.py").is_file():
-        raise SystemExit(f"--root {root}: manca o3/view/project.py, l'identità del repo")
-    # Una copia dei builder rimasta accanto a `project.py` coprirebbe il
-    # canone con una versione ferma: la resa mescolerebbe due revisioni.
-    canonici = {path.name for path in HERE.glob("*.py")} - {"project.py"}
-    ombre = sorted(path.name for path in local.glob("*.py") if path.name in canonici)
-    if ombre:
         raise SystemExit(
-            f"--root {root}: o3/view/ contiene copie dei builder canonici "
-            f"({', '.join(ombre)}); rimuovile o lancia i builder locali"
+            f"--root {root}: o3/view/project.py missing, the identity of the repository"
+        )
+    # A copy of the builders left next to `project.py` would cover the canon with
+    # a frozen version: the rendering would mix two revisions.
+    canonical = {path.name for path in HERE.glob("*.py")} - {"project.py"}
+    shadows = sorted(path.name for path in local.glob("*.py") if path.name in canonical)
+    if shadows:
+        raise SystemExit(
+            f"--root {root}: o3/view/ contains copies of the canonical builders "
+            f"({', '.join(shadows)}); remove them or launch the local builders"
         )
     sys.path.insert(0, str(local))
     return root

@@ -75,7 +75,7 @@ class Gruppo(unittest.TestCase):
         for nome in ("casa", "nixos"):
             (base / nome / ".git").mkdir(parents=True)
         (self.istanza / "world.md").write_text(
-            "# W\n\nIntro.\n\n## Membri\n\n- **nixos** — host\n- **salute** — senza checkout\n"
+            "# W\n\nIntro.\n\n## Members\n\n- **nixos** — host\n- **salute** — senza checkout\n"
         )
         self.finto = base / "adattatore.py"
         self.finto.write_text(ADATTATORE_FINTO)

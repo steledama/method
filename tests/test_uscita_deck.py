@@ -22,11 +22,11 @@ class FrammentoTests(unittest.TestCase):
         self.assertIn("keyboardCondition: (event) => !event.altKey", frammento)
 
     def test_etichetta_nella_lingua_del_repo(self):
-        lingua = project.LINGUA
-        self.addCleanup(setattr, project, "LINGUA", lingua)
-        project.LINGUA = "it"
+        lingua = project.LANGUAGE
+        self.addCleanup(setattr, project, "LANGUAGE", lingua)
+        project.LANGUAGE = "it"
         self.assertIn("← viste", sources.deck_exit())
-        project.LINGUA = "en"
+        project.LANGUAGE = "en"
         self.assertIn("← views", sources.deck_exit())
 
     def test_la_build_rompe_senza_il_frammento(self):

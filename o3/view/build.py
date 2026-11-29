@@ -38,9 +38,9 @@ from pathlib import Path
 import repo_root
 
 # Prima di `project`: con `--root` l'identità è quella del repo reso.
-ROOT = repo_root.attiva()
+ROOT = repo_root.activate()
 
-import gruppo
+import group
 import project
 from build_pages import render_all
 from build_system_image import render as render_home
@@ -108,11 +108,11 @@ def write(path: Path, content: str | bytes) -> None:
 
 
 def theme_css() -> str:
-    if not re.fullmatch(r"#[0-9a-fA-F]{6}", project.ACCENTO):
-        raise SystemExit(f"project.py: ACCENTO «{project.ACCENTO}» non è un colore #rrggbb")
+    if not re.fullmatch(r"#[0-9a-fA-F]{6}", project.ACCENT):
+        raise SystemExit(f"project.py: ACCENT «{project.ACCENT}» is not a #rrggbb color")
     return (
         "/* Generato da o3/view/build.py da project.py: non modificare. */\n"
-        f":root {{\n  --accent: {project.ACCENTO};\n  --accent-ink: {project.ACCENTO};\n}}\n"
+        f":root {{\n  --accent: {project.ACCENT};\n  --accent-ink: {project.ACCENT};\n}}\n"
     )
 
 
@@ -175,7 +175,7 @@ def render(out: Path, commit: str | None = None, canon: str | None = None) -> No
     binaries: dict[str, bytes] = {"assets/theme.css": theme_css().encode("utf-8")}
     for css in sorted(CANONICAL_ASSETS.glob("*.css")):
         binaries[f"assets/{css.name}"] = css.read_bytes()
-    for name in project.CSS_LOCALI:
+    for name in project.LOCAL_CSS:
         binaries[f"assets/{name}"] = (PRESENTATION / name).read_bytes()
     if project.DECK:
         binaries |= plates(ROOT / project.DECK)
@@ -211,10 +211,10 @@ def render(out: Path, commit: str | None = None, canon: str | None = None) -> No
 
     for relative, content in texts.items():
         write(out / relative, content)
-    # L'istanza di un gruppo pubblica l'elenco dei membri accanto alle viste.
-    group = gruppo.gruppo(ROOT)
-    if group is not None:
-        write(out / gruppo.FILE, gruppo.manifest(group, project.LINGUA))
+    # The instance of a group publishes the list of members next to the views.
+    members = group.group(ROOT)
+    if members is not None:
+        write(out / group.FILE, group.manifest(members, project.LANGUAGE))
 
     subprocess.run(
         [prettier, "--log-level=warn", "--write", *(str(out / name) for name in texts)],

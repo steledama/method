@@ -1,44 +1,43 @@
-"""Identità del progetto sulle superfici di `view/`.
+"""Identity of the project on the surfaces of `view/`.
 
-È l'unico file dei builder che ogni repo tiene in proprio: sigla e lingua, colore d'accento,
-descrizioni degli stadi sulla home, sorgente del deck, esclusioni dal
-perimetro. Stile, struttura delle pagine e
-contratti restano canone, uguali in ogni repo (`kb/view.md`,
-`kb/presentation.md`).
+It is the only builder file every repository keeps as its own: code and
+language, accent color, descriptions of the stages on the home, deck source,
+exclusions from the perimeter. Style, page structure and contracts stay canon,
+the same in every repository (`kb/view.md`, `kb/presentation.md`).
 """
 
-# Sigla del repo nei titoli delle pagine e nella navigazione.
-SIGLA = "Method"
+# Code of the repository in the page titles and in the navigation.
+CODE = "Method"
 
-# Lingua delle poche etichette che la build scrive di suo: "en" oppure "it".
-LINGUA = "en"
+# Language of the labels the build writes by itself: "en" or "it".
+LANGUAGE = "en"
 
-# Colore d'accento, unico per progetto: è ciò che distingue le viste.
-ACCENTO = "#4338ca"
+# Accent color, unique per project: it is what tells the views apart.
+ACCENT = "#4338ca"
 
-# Descrizioni degli stadi sulla home, per slot (`o1`…`o3`, `i1`…`i3`): solo
-# quelle che il repo dice in modo diverso dal canone. Testo semplice o HTML
-# inline; gli slot assenti prendono la descrizione canonica.
-DESCRIZIONI: dict[str, str] = {
-    "o3": "Prescrizioni ed esecutori deterministici del metodo.",
+# Descriptions of the stages on the home, per slot (`o1`…`o3`, `i1`…`i3`): only
+# those the repository says differently from the canon. Plain text or inline
+# HTML; the missing slots take the canonical description.
+DESCRIPTIONS: dict[str, str] = {
+    "o3": "Prescriptions and deterministic executors of the method.",
 }
 
-# Sorgente del deck, relativa alla root, oppure None se il repo non ha un
-# deck. Le tavole si citano come `assets/<nome>` e la loro fonte vive accanto
-# al deck, in `presentation/`.
+# Source of the deck, relative to the root, or None if the repository has no
+# deck. Plates are cited as `assets/<name>` and their source lives next to the
+# deck, in `presentation/`.
 DECK: str | None = "presentation/presentation.md"
 
-# In alternativa a DECK: il nome di un modulo di dominio in questa cartella
-# che genera il deck, con `render(root, reveal_url, folder) -> str` (la pagina
-# completa). Chi parte da Markdown usa `sources.reveal_page`.
+# As an alternative to DECK: the name of a domain module in this folder that
+# generates the deck, with `render(root, reveal_url, folder) -> str` (the whole
+# page). Whoever starts from Markdown uses `sources.reveal_page`.
 DECK_BUILDER: str | None = None
 
-# CSS di dominio del deck (diagrammi, componenti), in `presentation/`, copiati
-# in `view/assets/` e caricati dopo deck.css e theme.css. Vuoto se il deck usa
-# solo il canone.
-CSS_LOCALI: list[str] = []
+# Domain CSS of the deck (diagrams, components), in `presentation/`, copied into
+# `view/assets/` and loaded after deck.css and theme.css. Empty if the deck uses
+# only the canon.
+LOCAL_CSS: list[str] = []
 
-# Fonti del perimetro (register e collezioni) da non rendere, come pattern
-# glob relativi alla root: «i2/diario-*.md». Le viste possono essere servite
-# sulle reti private: ciò che il repo non vuole esporre resta qui.
-ESCLUSE: list[str] = []
+# Sources of the perimeter (registers and collections) not to render, as glob
+# patterns relative to the root: «i2/journal-*.md». Views can be served on the
+# private networks: what the repository does not want to expose stays here.
+EXCLUDED: list[str] = []

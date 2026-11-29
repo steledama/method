@@ -15,10 +15,9 @@ Indice della collezione `o3/`: lo **stadio o3** del ciclo, l'atto versionato e p
 Le prescrizioni recepite da tutti gli adottanti escono dall'indice: la
 loro storia è in git.
 
-- [English tool names](english-tool-names.md) — the tools, the marker and
-  the deadlines profile take English names; the old names stay as shims
-  (`adottanti.py`, `canone.py`, `prescrizioni.py`, `scadenze.py`,
-  `traduzioni.py`, `ultimo_giro.py`) until every adopter has adopted it.
+- [English only](english-only.md) — the canon is English only: every
+  structural key, tool name, command line and trailer in English, no Italian
+  fallback; the labels of the views follow the repository's language.
 - [Canone pubblicato nel README](canone-pubblicato-nel-readme.md) — la
   sezione Metodo punta al canone a una versione pubblicata, col link al
   repo; il symlink è l'eccezione del dogfooding; il catalogo sta nel
@@ -88,9 +87,9 @@ code-based sono gli `scripts/` di dominio. Vivono qui in `o3/` perché il Perfor
     anticipo e risponde alle richieste di permesso, con un log JSON Lines.
     Senza test, perché parla con un adattatore esterno;
   - `serve.py` — il server della chat, solo su loopback:
-    `python3 method/../o3/chat/serve.py --istanza <checkout dell'istanza>`,
+    `python3 method/../o3/chat/serve.py --instance <checkout dell'istanza>`,
     porta 8100. Rende `chat.html`, apre sessioni nei repo del gruppo
-    (l'istanza e i membri di `## Membri` con un checkout accanto) e rifiuta
+    (l'istanza e i membri di `## Members` con un checkout accanto) e rifiuta
     `Host` non di loopback e `Origin` estranee;
   - `acp.py` — una sessione ACP per la chat: lancia l'adattatore, traduce il
     protocollo in eventi numerati e tiene in attesa le richieste di permesso
@@ -137,15 +136,15 @@ code-based sono gli `scripts/` di dominio. Vivono qui in `o3/` perché il Perfor
   - `serve.py` — serve la sola `../view/` sulle reti private:
     `python3 o3/view/serve.py`, porta 8000, Ctrl-C per chiudere; il servizio
     permanente dell'host privilegiato lancia lo stesso script con `--port`;
-    con `--publish-root DIR` serve la versione pubblicata e `/_stato`, e
+    con `--publish-root DIR` serve la versione pubblicata e `/_status`, e
     senza versione valida esce con 3 (`--check` fa solo il controllo);
-    con `--gruppo BASE --istanza NOME` serve il sito di gruppo.
+    con `--group BASE --instance NAME` serve il sito di gruppo.
     Solo libreria standard, niente dotfile né elenchi di cartella;
-  - `gruppo.py` — il sito di gruppo: legge i membri dalla sezione
-    `## Membri` del `world.md` di un'istanza (la build li rende in
-    `../view/gruppo.json`) e compone a richiesta la home del gruppo dalle
+  - `group.py` — il sito di gruppo: legge i membri dalla sezione
+    `## Members` del `world.md` di un'istanza (la build li rende in
+    `../view/group.json`) e compone a richiesta la home del gruppo dalle
     viste pubblicate dei membri. Test:
-    `python3 -m unittest discover -s tests -p 'test_gruppo.py'`;
+    `python3 -m unittest discover -s tests -p 'test_group.py'`;
   - `assets/` — i CSS canonici, copiati in `../view/assets/`: `page.css`
     per le pagine, `system-image.css` per la home, `deck.css` per il deck.
 
@@ -159,7 +158,7 @@ contratti fra sorgenti ([view](../kb/view.md)):
 - `../view/index.html` ← titolo di `../README.md`, intro dei register
   `../goal.md` e `../world.md`, configurazione degli slot; le collezioni le
   _collega_, non le rende;
-- `../view/gruppo.json` ← sezione `## Membri` di `../world.md`, solo in
+- `../view/group.json` ← sezione `## Members` di `../world.md`, solo in
   un'istanza di gruppo.
 
 `view/build.py` e `kb_tools.py audit` sono il controllo minimo dopo

@@ -28,7 +28,7 @@ versione del canone che dichiarano (`kb/method-development.md`,
   NixOS degli host di casa (`deck`, `game`, `neve`) e, dal 2026-11-23,
   coordinatore del gruppo casa (`salute`, `economia`), al posto
   dell'istanza `casa`, cancellata lo stesso giorno; privato dal 2026-11-23,
-  perché il coordinatore scrive sui membri — checkout `~/nixos` su `deck`;
+  perché il coordinatore scrive sui membri — checkout `~/nixos` on `deck`;
   accento `#c2410c`; vista `deck:8002/nixos/`; il sito del gruppo casa su
   `deck:8002` e la chat girano da `~/nixos` (`nixos` `afd5e8d`)
 - **[nixos-lavoro](https://github.com/tt-sviluppo/nixos)** — Configurazione
@@ -37,30 +37,30 @@ versione del canone che dichiarano (`kb/method-development.md`,
   su `svezia`; accento `#a16207`; coordinatore del gruppo lavoro: il sito del
   gruppo su `svezia:8002`, istanza `nixos` (`nixos-lavoro` `86d23a5`)
 - **[bi](https://github.com/tt-sviluppo/bi)** — Business intelligence e
-  sincronizzazione dati — checkout `~/bi` su `svezia`; accento `#0f766e`; vista `svezia:8002/bi/`, nel sito del gruppo lavoro
+  sincronizzazione dati — checkout `~/bi` on `svezia`; accento `#0f766e`; vista `svezia:8002/bi/`, nel sito del gruppo lavoro
 - **[economia](https://github.com/steledama/economia)** — Gestione finanziaria,
-  patrimoniale e legale personale — checkout `~/economia` su `deck` (doppio
+  patrimoniale e legale personale — checkout `~/economia` on `deck` (doppio
   salto: `ssh norvegia`, poi `ssh deck`); accento `#15803d`; vista `deck:8002/economia/`, nel sito del gruppo casa
 - **[salute](https://github.com/steledama/salute)** — Benessere, pratica,
-  filosofia e salute personale — checkout `~/salute` su `deck` (doppio salto:
+  filosofia e salute personale — checkout `~/salute` on `deck` (doppio salto:
   `ssh norvegia`, poi `ssh deck`); accento `#be123c`; vista `deck:8002/salute/`, nel sito del gruppo casa
 - **[sdr](https://github.com/steledama/sdr)** — Setup Decision Records, i
   perché della postazione di cui `nixos` è il come; pubblico, in inglese,
-  adottato il 2026-11-29 (`sdr` `cb3c091`) — checkout `~/sdr` su `deck`;
+  adottato il 2026-11-29 (`sdr` `cb3c091`) — checkout `~/sdr` on `deck`;
   accento `#a21caf`; vista `deck:8002/sdr/`, nel sito del gruppo casa, da
   pubblicare (`nixos` `4c6f70c`)
 - **[danea-auto](https://github.com/tt-sviluppo/danea-auto)** — Automazioni
   AHK/PowerShell di Danea Easyfatt su una postazione Windows produttiva —
-  checkout `~/danea-auto` su `danea2`, dove gira anche il runtime; accento `#7e22ce`; vista `danea2:8001`, in elenco nel sito del gruppo lavoro
+  checkout `~/danea-auto` on `danea2`, dove gira anche il runtime; accento `#7e22ce`; vista `danea2:8001`, in elenco nel sito del gruppo lavoro
   come non pubblicata
 - **[baserow](https://github.com/tt-sviluppo/baserow)** — Custodia
   dell'istanza Baserow aziendale: backup, aggiornamenti, migrazione fra server
-  e contratto con `bi` — checkout `~/baserow` su `svezia`;
+  e contratto con `bi` — checkout `~/baserow` on `svezia`;
   accento `#0369a1`; vista `svezia:8002/baserow/`, nel sito del gruppo lavoro
 - **[abbinatore](https://github.com/tt-sviluppo/abbinatore)** — App Django
   delle compatibilità fra consumabili e modelli di stampante, con le
   equivalenze rebrand, che alimenta il sito e `bi`; ereditata da Alessio,
-  in trasloco da AWS a `svezia` — checkout `~/abbinatore` su `svezia`;
+  in trasloco da AWS a `svezia` — checkout `~/abbinatore` on `svezia`;
   accento `#475569`; vista `svezia:8002/abbinatore/`, nel sito del gruppo lavoro
 
 `crm` è stato dismesso il 2026-10-22 (decisione del custode): era in fase di

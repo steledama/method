@@ -1,19 +1,15 @@
-"""Chiusura di una prescrizione recepita da tutti gli adottanti.
+"""Closing of a prescription adopted by all the adopters.
 
-Nato come gesto concesso al giro autonomo di `method`, che non scriveva in
-`o3/`, per l'unico atto che lì gli era delegato: chiudere una prescrizione che
-tutti hanno recepito. Il giro è uscito dal canone il 2026-11-23; lo script
-resta il gesto della sessione.
-`verifica <nome>` dice per ogni adottante di `world.md` se il marker
-`i3/method-alignment.md` (o il vecchio `i3/allineamento-metodo.md`) la dà recepita, su HEAD o su `origin/main`. Un
-adottante dichiarato su un altro host non si legge: per lui fa fede la
-versione del canone che dichiara (`kb/method-development.md`, «Versioni»), e
-non ferma la chiusura. La ferma invece chi è dichiarato su questo host senza
-un clone. Con `--root DIR` il coordinatore di un gruppo verifica i propri
-membri e l'istanza (`o3/adopters.py`), senza chiudere: la chiusura è un atto
-di `method`.
-`chiudi <nome>` ripete la verifica e solo se passa toglie file e voce da
-`o3/prescriptions.md`, in stage. I rimandi altrove restano al chiamante.
+`check <name>` says for every adopter of `world.md` whether the marker
+`i3/method-alignment.md` gives it as adopted, on HEAD or on `origin/main`. An
+adopter declared on another host is not read: for it the version of the canon
+it declares is what counts (`kb/method-development.md`, «Versions»), and it
+does not stop the closing. One declared on this host without a clone stops it
+instead. With `--root DIR` the coordinator of a group checks its own members
+and the instance (`o3/adopters.py`), without closing: closing is an act of
+`method`. `close <name>` repeats the check and only if it passes removes file
+and entry from `o3/prescriptions.md`, staged. References elsewhere are left to
+the caller.
 """
 
 from __future__ import annotations
@@ -25,116 +21,106 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from adopters import FUORI, adottanti, git, mancanti
+from adopters import OFF_HOST, adopters, git, unreadable
 
 ROOT = Path(__file__).resolve().parents[1]
-INDICE = ROOT / "o3" / "prescriptions.md"
-# Il nome inglese prevale; quello italiano resta letto finché gli adottanti migrano.
-MARKERS = ("i3/method-alignment.md", "i3/allineamento-metodo.md")
-NOME = re.compile(r"^[a-z0-9-]+$")
-# Recepita in italiano o in inglese: «non ancora recepita», «not yet adopted».
-RECEPITA = re.compile(
-    r"(\b(?:non\s+(?:(?:è|ancora|risulta)\s+)?|not\s+(?:(?:yet|been)\s+)*))?(?:recepit|adopted)",
-    re.IGNORECASE,
-)
-INIZIO_VOCE = re.compile(r"^\s*(?:[-*+]|\d+[.)]|#+)\s")
+INDEX = ROOT / "o3" / "prescriptions.md"
+MARKER = "i3/method-alignment.md"
+NAME = re.compile(r"^[a-z0-9-]+$")
+# «adopted», unless denied: «not adopted», «not yet adopted», «has not been adopted».
+ADOPTED = re.compile(r"(\bnot\s+(?:(?:yet|been)\s+)*)?adopted", re.IGNORECASE)
+ENTRY_START = re.compile(r"^\s*(?:[-*+]|\d+[.)]|#+)\s")
 
 
-def voci(testo: str) -> list[str]:
-    """Le voci del marker: paragrafi ed elementi di lista, con le righe a capo unite."""
-    voci: list[list[str]] = []
-    for riga in testo.splitlines():
-        if not riga.strip():
-            voci.append([])
-        elif INIZIO_VOCE.match(riga) or not voci:
-            voci.append([riga.strip()])
+def entries(text: str) -> list[str]:
+    """The entries of the marker: paragraphs and list items, with wrapped lines joined."""
+    found: list[list[str]] = []
+    for line in text.splitlines():
+        if not line.strip():
+            found.append([])
+        elif ENTRY_START.match(line) or not found:
+            found.append([line.strip()])
         else:
-            voci[-1].append(riga.strip())
-    return [" ".join(v) for v in voci if v]
+            found[-1].append(line.strip())
+    return [" ".join(e) for e in found if e]
 
 
-def nomina(voce: str, nome: str) -> bool:
-    """Il nome fra backtick, anche come path o file, oppure come destinazione di un link."""
-    n = re.escape(nome)
-    forme = rf"`(?:[^`\s]*/)?{n}(?:\.md)?`|\]\((?:[^)\s]*/)?{n}\.md\)"
-    return re.search(forme, voce) is not None
+def names(entry: str, name: str) -> bool:
+    """The name in backticks, also as a path or a file, or as the target of a link."""
+    n = re.escape(name)
+    forms = rf"`(?:[^`\s]*/)?{n}(?:\.md)?`|\]\((?:[^)\s]*/)?{n}\.md\)"
+    return re.search(forms, entry) is not None
 
 
-def recepita(testo: str, nome: str) -> bool:
-    """Una voce del marker nomina la prescrizione e la dà recepita, senza negarlo."""
+def adopted(text: str, name: str) -> bool:
+    """An entry of the marker names the prescription and gives it as adopted, without denying it."""
     return any(
-        nomina(v, nome) and any(m.group(1) is None for m in RECEPITA.finditer(v))
-        for v in voci(testo)
+        names(e, name) and any(m.group(1) is None for m in ADOPTED.finditer(e))
+        for e in entries(text)
     )
 
 
-def esiti(nome: str, istanza: Path | None = None) -> dict[str, bool | str]:
-    """Adottante → recepita sì o no, oppure il motivo per cui non si legge da qui."""
-    world = (istanza or ROOT) / "world.md"
-    trovati: dict[str, bool | str] = {}
-    for adottante, checkout in adottanti(world, istanza=istanza).items():
-        testi = (
-            git(checkout, "show", f"{ref}:{marker}").stdout
-            for ref in ("HEAD", "origin/main")
-            for marker in MARKERS
-        )
-        trovati[adottante] = any(recepita(t, nome) for t in testi)
-    return trovati | mancanti(world)
+def outcomes(name: str, instance: Path | None = None) -> dict[str, bool | str]:
+    """Adopter → adopted or not, or the reason why it cannot be read from here."""
+    world = (instance or ROOT) / "world.md"
+    found: dict[str, bool | str] = {}
+    for adopter, checkout in adopters(world, instance=instance).items():
+        texts = (git(checkout, "show", f"{ref}:{MARKER}").stdout for ref in ("HEAD", "origin/main"))
+        found[adopter] = any(adopted(t, name) for t in texts)
+    return found | unreadable(world)
 
 
-def passa(trovati: dict[str, bool | str]) -> bool:
-    """Recepita da chi si legge; chi è fuori host segue la versione, l'assente ferma."""
-    return all(ok is True or ok == FUORI for ok in trovati.values())
+def passes(found: dict[str, bool | str]) -> bool:
+    """Adopted by whoever can be read; off host follows the version, missing stops."""
+    return all(ok is True or ok == OFF_HOST for ok in found.values())
 
 
-def senza_voce(indice: str, nome: str) -> str | None:
-    """L'indice senza la voce che punta a `<nome>.md`, o None se non c'è."""
-    righe = indice.splitlines(keepends=True)
-    link = next((i for i, r in enumerate(righe) if f"]({nome}.md)" in r), None)
+def without_entry(index: str, name: str) -> str | None:
+    """The index without the entry that points to `<name>.md`, or None if there is none."""
+    lines = index.splitlines(keepends=True)
+    link = next((i for i, line in enumerate(lines) if f"]({name}.md)" in line), None)
     if link is None:
         return None
-    inizio = link
-    while inizio > 0 and not righe[inizio].startswith("- ["):
-        inizio -= 1
-    fine = link + 1
-    while fine < len(righe) and righe[fine].startswith("  "):
-        fine += 1
-    return "".join(righe[:inizio] + righe[fine:])
+    start = link
+    while start > 0 and not lines[start].startswith("- ["):
+        start -= 1
+    end = link + 1
+    while end < len(lines) and lines[end].startswith("  "):
+        end += 1
+    return "".join(lines[:start] + lines[end:])
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("comando", choices=["verifica", "chiudi"])
-    parser.add_argument("nome", help="nome del file in o3/, senza .md")
+    parser.add_argument("command", choices=["check", "close"])
+    parser.add_argument("name", help="name of the file in o3/, without .md")
     parser.add_argument(
-        "--root",
-        type=Path,
-        help="istanza di un gruppo: verifica i membri della sua sezione `## Membri`",
+        "--root", type=Path, help="instance of a group: checks the members of its `## Members`"
     )
     args = parser.parse_args(argv)
-    istanza = args.root.expanduser().resolve() if args.root else None
-    if istanza and args.comando == "chiudi":
-        print("chiudi è un atto di method: con --root si verifica soltanto")
+    instance = args.root.expanduser().resolve() if args.root else None
+    if instance and args.command == "close":
+        print("close is an act of method: with --root it only checks")
         return 2
-    if not NOME.match(args.nome) or not (ROOT / "o3" / f"{args.nome}.md").exists():
-        print(f"prescrizione sconosciuta: o3/{args.nome}.md")
+    if not NAME.match(args.name) or not (ROOT / "o3" / f"{args.name}.md").exists():
+        print(f"unknown prescription: o3/{args.name}.md")
         return 2
-    trovati = esiti(args.nome, istanza)
-    etichetta = {True: "recepita", False: "non risulta recepita"}
-    for adottante, ok in trovati.items():
-        print(f"{adottante}: {etichetta.get(ok, ok)}")
-    if not passa(trovati):
+    found = outcomes(args.name, instance)
+    label = {True: "adopted", False: "not adopted"}
+    for adopter, ok in found.items():
+        print(f"{adopter}: {label.get(ok, ok)}")
+    if not passes(found):
         return 1
-    if args.comando == "verifica":
+    if args.command == "check":
         return 0
-    nuovo = senza_voce(INDICE.read_text(encoding="utf-8"), args.nome)
-    if nuovo is None:
-        print(f"voce di {args.nome} assente in o3/prescriptions.md: niente da chiudere")
+    new = without_entry(INDEX.read_text(encoding="utf-8"), args.name)
+    if new is None:
+        print(f"entry of {args.name} missing in o3/prescriptions.md: nothing to close")
         return 2
-    INDICE.write_text(nuovo, encoding="utf-8")
-    for comando in (["rm", "-q", f"o3/{args.nome}.md"], ["add", "o3/prescriptions.md"]):
-        subprocess.run(["git", "-C", str(ROOT), *comando], check=True)
-    print(f"chiusa: o3/{args.nome}.md rimossa e voce tolta dall'indice, in stage")
+    INDEX.write_text(new, encoding="utf-8")
+    for command in (["rm", "-q", f"o3/{args.name}.md"], ["add", "o3/prescriptions.md"]):
+        subprocess.run(["git", "-C", str(ROOT), *command], check=True)
+    print(f"closed: o3/{args.name}.md removed and entry dropped from the index, staged")
     return 0
 
 

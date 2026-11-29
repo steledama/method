@@ -1,10 +1,10 @@
 """La chat del coordinatore: sessioni ACP nei repo del gruppo, da browser.
 
-    python3 method/../o3/chat/serve.py --istanza ~/nixos [--port 8100]
+    python3 method/../o3/chat/serve.py --instance ~/nixos [--port 8100]
 
-`--istanza` è il checkout dell'istanza del gruppo: i repo tra cui scegliere
-sono l'istanza stessa e i membri della sezione `## Membri` del suo
-`world.md` (`o3/view/gruppo.py`), ciascuno nel checkout accanto all'istanza
+`--instance` è il checkout dell'istanza del gruppo: i repo tra cui scegliere
+sono l'istanza stessa e i membri della sezione `## Members` del suo
+`world.md` (`o3/view/group.py`), ciascuno nel checkout accanto all'istanza
 (`<genitore dell'istanza>/<nome>`). Un membro senza checkout non compare.
 
 Chi raggiunge la chat fa agire un agente sui repo del gruppo con
@@ -43,7 +43,7 @@ sys.path.insert(0, str(QUI))
 sys.path.insert(0, str(QUI.parent / "view"))
 
 import acp
-import gruppo
+import group
 
 PORTA = 8100
 PAGINA = QUI / "chat.html"
@@ -53,10 +53,10 @@ MASSIMO_CORPO = 1 << 20
 def repo_del_gruppo(istanza: Path) -> dict[str, Path]:
     """Nome → checkout: l'istanza e i membri che hanno un checkout accanto."""
     trovati = {istanza.name: istanza}
-    for membro in gruppo.membri(istanza) or []:
-        cartella = istanza.parent / membro.nome
+    for membro in group.members(istanza) or []:
+        cartella = istanza.parent / membro.name
         if (cartella / ".git").exists():
-            trovati[membro.nome] = cartella
+            trovati[membro.name] = cartella
     return trovati
 
 
@@ -265,7 +265,7 @@ class Chat(BaseHTTPRequestHandler):
 def main() -> None:
     parser = argparse.ArgumentParser(description="Chat del coordinatore, solo su loopback")
     parser.add_argument(
-        "--istanza", type=Path, required=True, help="checkout dell'istanza del gruppo"
+        "--instance", type=Path, required=True, help="checkout of the group's instance"
     )
     parser.add_argument("--port", type=int, default=PORTA, help=f"porta TCP (default {PORTA})")
     parser.add_argument(
@@ -274,9 +274,9 @@ def main() -> None:
     args = parser.parse_args()
     if not loopback(args.bind):
         parser.error("la chat ascolta solo su loopback finché non ha un'autenticazione")
-    istanza = args.istanza.expanduser().resolve()
-    if gruppo.membri(istanza) is None:
-        parser.error(f"{istanza}: world.md senza «## Membri», non è un'istanza di gruppo")
+    istanza = args.instance.expanduser().resolve()
+    if group.members(istanza) is None:
+        parser.error(f"{istanza}: world.md without «## Members», not a group instance")
     gestore = type(
         "Gestore", (Chat,), {"istanza": istanza, "sessioni": {}, "blocco": threading.Lock()}
     )

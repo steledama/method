@@ -1,0 +1,43 @@
+---
+cycle: runtime
+---
+
+# English only
+
+The canon is written in English only, with no Italian fallback in its tools
+(`kb/language.md`). Every structural key the tools parse is English in every
+adopting repository, while the labels of the views follow the language the
+repository declares. The old spellings are no longer read: an adopter that
+has not adopted this prescription fails the canon's checks until it does.
+
+## Adoption in the adopter
+
+1. Rename the keys listed in `kb/language.md`, «Structural keys»: node
+   frontmatter and footer, collection frontmatter, plan sections and columns,
+   recurrence columns and values, `by` for terms imposed by the World,
+   register sections, `project.py` fields, the `commit_gate.toml` and
+   `deadlines.toml` profiles, ISO dates in `## Deadlines`.
+2. Add `## Direction` to the plan if missing: it is now mandatory.
+3. Replace the old tool names and command lines wherever the repository
+   launches them: skills, `CLAUDE.md`, `AGENTS.md`, local tools, services
+   and host configuration (`serve.py --group/--instance`, `/_status`,
+   `commit_gate.py before|check|after`, `prescriptions.py check|close`,
+   `adopters.py status`). Search the repository rather than relying on this
+   list.
+4. Use the English commit trailers from the next commit on: `Autonomy`,
+   `Impact`, `Impact-reason`, `Outcomes`, `Next`, with their English values,
+   and `docs(cycle)` for the round commit.
+5. Rename the marker `i3/allineamento-metodo.md` to `i3/method-alignment.md`
+   if not done yet, and record the adoption in it according to `/method`.
+6. Check with the canon's tools: `kb_tools.py --root . audit`,
+   `view/build.py --root . --check`, `deadlines.py`, `commit_gate.py after`.
+
+## Adoption criterion
+
+The prescription is adopted when the marker `i3/method-alignment.md` has an
+entry that names `english-only` as adopted, with the SHA of the adoption
+commit, and the canon's checks pass on the repository. The check is
+`python3 o3/prescriptions.py check english-only`.
+
+This prescription authorizes no act on other people's repositories: each
+adopter's `/method` adopts it.

@@ -124,22 +124,22 @@ class PageTests(unittest.TestCase):
 
     def test_home_descriptions_come_from_project(self):
         project = build_system_image.project
-        saved = getattr(project, "DESCRIZIONI", None)
+        saved = getattr(project, "DESCRIPTIONS", None)
         try:
-            project.DESCRIZIONI = {"i1": "Catture del dominio."}
+            project.DESCRIPTIONS = {"i1": "Catture del dominio."}
             self.assertIn("<small>Catture del dominio.</small>", build_system_image.card_html("i1"))
             self.assertIn(build_system_image.label("o1-desc"), build_system_image.card_html("o1"))
-            del project.DESCRIZIONI
+            del project.DESCRIPTIONS
             self.assertIn(build_system_image.label("i1-desc"), build_system_image.card_html("i1"))
-            project.DESCRIZIONI = {"o4": "x"}
+            project.DESCRIPTIONS = {"o4": "x"}
             with self.assertRaises(SystemExit):
                 build_system_image.card_html("o1")
         finally:
             if saved is None:
-                if hasattr(project, "DESCRIZIONI"):
-                    del project.DESCRIZIONI
+                if hasattr(project, "DESCRIPTIONS"):
+                    del project.DESCRIPTIONS
             else:
-                project.DESCRIZIONI = saved
+                project.DESCRIPTIONS = saved
 
     def test_hierarchy_and_all_sections_survive(self):
         source = """# Indice
@@ -271,14 +271,14 @@ class HomeLanguageTest(unittest.TestCase):
 
     def test_home_in_inglese(self):
         project = build_system_image.project
-        saved = project.LINGUA
+        saved = project.LANGUAGE
         try:
-            project.LINGUA = "en"
+            project.LANGUAGE = "en"
             cycle = build_system_image.cycle_html()
             self.assertIn("Execution", cycle)
             self.assertIn("Comparisons", cycle)
             self.assertNotIn("Esecuzione", cycle)
-            project.LINGUA = "it"
+            project.LANGUAGE = "it"
             self.assertIn("Confronti", build_system_image.cycle_html())
         finally:
-            project.LINGUA = saved
+            project.LANGUAGE = saved

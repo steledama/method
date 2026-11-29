@@ -47,13 +47,26 @@ The keys the tools parse, with the Italian spelling they replace:
   executors `scheduler`, `round`, `session`, `task`; a term imposed by the
   World `by <date>`, was `entro <date>`;
 - registers: `## Development goal` in `goal.md`, was `## Goal di sviluppo`;
-  `## Members` in `world.md`, was `## Membri`, with `Title:`,
+  `## Members` in `world.md`, was `## Members`, with `Title:`,
   `Introduction:` and the fields `address`, `outside method`, `description`;
 - commit trailers: `Autonomy: agreed|agent`, `Impact: low|medium|high`,
   `Impact-reason:`, `Outcomes:` with `matter|empty` per stage, `Next:` with
   `(confirmed)`, `(changed, was <task>; <cause>)` or `none (<reason>)`;
-- configuration: `o3/view/project.py` fields `CODE`, `LANGUAGE`,
-  `DESCRIPTIONS`, `EXCLUDED`, `LOCAL_CSS`, `DECK`, `DECK_BUILDER`.
+- configuration: `o3/view/project.py` fields `CODE`, `LANGUAGE`, `ACCENT`,
+  `DESCRIPTIONS`, `EXCLUDED`, `LOCAL_CSS`, `DECK`, `DECK_BUILDER`, were
+  `SIGLA`, `LINGUA`, `ACCENTO`, `DESCRIZIONI`, `ESCLUSE`, `CSS_LOCALI`;
+  `o3/commit_gate.toml` with `[[formatter]]` and `[[check]]`, fields `glob`,
+  `command`, `when`, `fails_if`, were `[[controllo]]`, `comando`, `quando`,
+  `fallisce_se`; `o3/deadlines.toml` with `closing_markers` only, dates are
+  ISO;
+- tools: tool file names in English (`adopters.py`, `canon.py`,
+  `prescriptions.py`, `deadlines.py`, `last_round.py`, `view/group.py`,
+  `view/repo_root.py`); `commit_gate.py before --scope`, `check`, `after`;
+  `prescriptions.py check|close`; `adopters.py status|log|show`;
+  `serve.py --group BASE --instance NAME`, status route `/_status`;
+  `chat/serve.py --instance`; the marker `i3/method-alignment.md`, whose
+  entries say `adopted`; a checkout on another host declared as
+  ``checkout `~/name` on `host` ``; the round commit `docs(cycle)`.
 
 The list is the reference for the adoption; the contract of each key lives in
 the node that owns it.

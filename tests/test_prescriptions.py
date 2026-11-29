@@ -1,4 +1,4 @@
-"""Contratti della chiusura delle prescrizioni: marker recepito e voce d'indice."""
+"""Contracts of the closing of prescriptions: adopted marker and index entry."""
 
 import importlib.util
 import sys
@@ -6,70 +6,63 @@ import unittest
 from pathlib import Path
 
 SPEC = importlib.util.spec_from_file_location(
-    "prescrizioni", Path(__file__).resolve().parents[1] / "o3" / "prescriptions.py"
+    "prescriptions", Path(__file__).resolve().parents[1] / "o3" / "prescriptions.py"
 )
 MODULE = importlib.util.module_from_spec(SPEC)
 sys.modules[SPEC.name] = MODULE
 SPEC.loader.exec_module(MODULE)
 
 
-class PrescrizioniTests(unittest.TestCase):
-    def test_marker_line_names_it_and_says_received(self):
-        self.assertTrue(MODULE.recepita("- `uno` — diretta, recepita il 2026-10-26\n", "uno"))
-        self.assertTrue(MODULE.recepita("  - `uno` (`789a324`): Recepita.\n", "uno"))
-        self.assertFalse(MODULE.recepita("- `uno`: non recepita, in attesa\n", "uno"))
-        self.assertFalse(MODULE.recepita("- `uno-due`: recepita\n", "uno"))
-        self.assertFalse(MODULE.recepita("- `uno` in lettura\n- `due` recepita\n", "uno"))
-
-    def test_marker_in_english(self):
-        self.assertTrue(MODULE.recepita("- `uno` (`789a324`): adopted\n", "uno"))
-        self.assertFalse(MODULE.recepita("- `uno`: not yet adopted\n", "uno"))
-        self.assertFalse(MODULE.recepita("- `uno`: has not been adopted\n", "uno"))
+class PrescriptionTests(unittest.TestCase):
+    def test_marker_line_names_it_and_says_adopted(self):
+        self.assertTrue(MODULE.adopted("- `one` — direct, adopted on 2026-10-26\n", "one"))
+        self.assertTrue(MODULE.adopted("  - `one` (`789a324`): Adopted.\n", "one"))
+        self.assertFalse(MODULE.adopted("- `one`: not adopted, waiting\n", "one"))
+        self.assertFalse(MODULE.adopted("- `one-two`: adopted\n", "one"))
+        self.assertFalse(MODULE.adopted("- `one` being read\n- `two` adopted\n", "one"))
 
     def test_name_as_path_file_or_link(self):
-        self.assertTrue(
-            MODULE.recepita("`o3/uno.md` (v0.3.0) è recepita: host verificato\n", "uno")
-        )
-        self.assertTrue(MODULE.recepita("- `uno.md`: recepita\n", "uno"))
-        self.assertTrue(MODULE.recepita("- [Uno](../method/o3/uno.md): recepita\n", "uno"))
-        self.assertFalse(MODULE.recepita("- `o3/uno-due.md`: recepita\n", "uno"))
-        self.assertFalse(MODULE.recepita("- [Due](o3/due-uno.md): recepita\n", "uno"))
+        self.assertTrue(MODULE.adopted("`o3/one.md` (v0.3.0) is adopted: host checked\n", "one"))
+        self.assertTrue(MODULE.adopted("- `one.md`: adopted\n", "one"))
+        self.assertTrue(MODULE.adopted("- [One](../method/o3/one.md): adopted\n", "one"))
+        self.assertFalse(MODULE.adopted("- `o3/one-two.md`: adopted\n", "one"))
+        self.assertFalse(MODULE.adopted("- [Two](o3/two-one.md): adopted\n", "one"))
 
     def test_wrapped_entry_is_read_whole(self):
         self.assertTrue(
-            MODULE.recepita("La prescrizione `uno` (v0.3.0) è\nrecepita in `abc1234`.\n", "uno")
+            MODULE.adopted("The prescription `one` (v0.3.0) is\nadopted in `abc1234`.\n", "one")
         )
-        self.assertTrue(MODULE.recepita("- `uno`, letta con\n  `/method`: recepita\n", "uno"))
-        self.assertFalse(MODULE.recepita("La prescrizione `uno` è\n\nrecepita altrove.\n", "uno"))
+        self.assertTrue(MODULE.adopted("- `one`, read with\n  `/method`: adopted\n", "one"))
+        self.assertFalse(MODULE.adopted("The prescription `one` is\n\nadopted elsewhere.\n", "one"))
 
     def test_negations_across_words_and_lines(self):
-        self.assertFalse(MODULE.recepita("- `uno`: non\n  recepita\n", "uno"))
-        self.assertFalse(MODULE.recepita("- `uno` non risulta recepita\n", "uno"))
-        self.assertFalse(MODULE.recepita("- `uno`: non ancora recepita\n", "uno"))
-        self.assertTrue(MODULE.recepita("- `uno`: non era chiara, ora recepita\n", "uno"))
+        self.assertFalse(MODULE.adopted("- `one`: not\n  adopted\n", "one"))
+        self.assertFalse(MODULE.adopted("- `one` has not been adopted\n", "one"))
+        self.assertFalse(MODULE.adopted("- `one`: not yet adopted\n", "one"))
+        self.assertTrue(MODULE.adopted("- `one`: was not clear, now adopted\n", "one"))
 
     def test_index_entry_removed_across_wrapped_lines(self):
-        indice = (
-            "## Contenuti\n\n"
-            "- [Prima](prima.md) — resta.\n"
-            "- [Seconda su\n"
-            "  due righe](seconda.md) — se ne va,\n"
-            "  anche la coda.\n"
-            "- [Terza](terza.md) — resta.\n\n"
-            "Chiusura.\n"
+        index = (
+            "## Contents\n\n"
+            "- [First](first.md) — stays.\n"
+            "- [Second on\n"
+            "  two lines](second.md) — goes,\n"
+            "  the tail too.\n"
+            "- [Third](third.md) — stays.\n\n"
+            "Closing.\n"
         )
-        atteso = "## Contenuti\n\n- [Prima](prima.md) — resta.\n- [Terza](terza.md) — resta.\n\nChiusura.\n"
-        self.assertEqual(MODULE.senza_voce(indice, "seconda"), atteso)
-        self.assertIsNone(MODULE.senza_voce(indice, "quarta"))
+        expected = "## Contents\n\n- [First](first.md) — stays.\n- [Third](third.md) — stays.\n\nClosing.\n"
+        self.assertEqual(MODULE.without_entry(index, "second"), expected)
+        self.assertIsNone(MODULE.without_entry(index, "fourth"))
 
-    def test_outside_host_follows_the_version_absent_stops(self):
-        fuori = MODULE.FUORI
-        self.assertTrue(MODULE.passa({"casa": True, "lavoro": fuori}))
-        self.assertFalse(MODULE.passa({"casa": True, "lavoro": fuori, "salute": False}))
-        self.assertFalse(MODULE.passa({"casa": True, "spento": "dichiarato qui, senza clone"}))
+    def test_off_host_follows_the_version_missing_stops(self):
+        off = MODULE.OFF_HOST
+        self.assertTrue(MODULE.passes({"home": True, "work": off}))
+        self.assertFalse(MODULE.passes({"home": True, "work": off, "health": False}))
+        self.assertFalse(MODULE.passes({"home": True, "off": "declared here, without clone"}))
 
-    def test_coordinator_verifies_but_never_closes(self):
-        self.assertEqual(MODULE.main(["chiudi", "x", "--root", "."]), 2)
+    def test_coordinator_checks_but_never_closes(self):
+        self.assertEqual(MODULE.main(["close", "x", "--root", "."]), 2)
 
 
 if __name__ == "__main__":

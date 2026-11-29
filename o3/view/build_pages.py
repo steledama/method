@@ -68,7 +68,7 @@ class Page:
 
 
 def _excluded(relative: str) -> bool:
-    return any(fnmatch.fnmatch(relative, pattern) for pattern in project.ESCLUSE)
+    return any(fnmatch.fnmatch(relative, pattern) for pattern in project.EXCLUDED)
 
 
 def perimeter(root: Path) -> list[str]:
@@ -77,7 +77,7 @@ def perimeter(root: Path) -> list[str]:
     Si chiede a git, non al disco, perché ciò che `.gitignore` tiene fuori
     dal repo (dati locali, cache) non deve entrare in una cartella che si
     versiona e si serve. I symlink non si seguono: puntano fuori dal
-    checkout. `ESCLUSE` in `project.py` toglie ciò che il repo non vuole
+    checkout. `EXCLUDED` in `project.py` toglie ciò che il repo non vuole
     esporre.
 
     Le fonti esportate da un commit per la pubblicazione (`publish.py`) non
@@ -348,7 +348,7 @@ def _nav_html(page: Page, pages: dict[str, Page], root: Path) -> str:
     def rel(target: str) -> str:
         return posixpath.relpath(target, base)
 
-    parts = [f'<a class="nav-home" href="{rel("index.html")}">{html.escape(project.SIGLA)}</a>']
+    parts = [f'<a class="nav-home" href="{rel("index.html")}">{html.escape(project.CODE)}</a>']
     collection = page.collection
     if collection:
         index = pages[f"{collection}/{INDEXES[collection]}"]
@@ -399,13 +399,13 @@ def render_page(
     content = pandoc_render(document, ["--to=html5", "--wrap=none"]).rstrip()
     base = posixpath.dirname(page.source)
     assets = posixpath.relpath("assets", base or ".")
-    lang = "it" if project.LINGUA == "it" else "en"
+    lang = "it" if project.LANGUAGE == "it" else "en"
     return f"""<!doctype html>
 <html lang="{lang}">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{html.escape(project.SIGLA)} · {html.escape(page.title)}</title>
+    <title>{html.escape(project.CODE)} · {html.escape(page.title)}</title>
     <link rel="stylesheet" href="{assets}/page.css" />
     <link rel="stylesheet" href="{assets}/theme.css" />
   </head>

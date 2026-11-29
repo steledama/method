@@ -122,7 +122,7 @@ it. The contract is portable, independent of the host's system:
   the last commit requested is eventually published, even after a failed
   build. Without any valid version the server does not start, says why and
   exits with a code of its own; if a version exists, it keeps serving it and
-  makes the error consultable (`/_stato`);
+  makes the error consultable (`/_status`);
 - **the swap reloads the views, not the server**: the serving process keeps
   the code loaded at startup. A commit that changes `serve.py` or the local
   modules it imports (today `repo_root` and `gruppo`) reaches operation only
@@ -145,9 +145,9 @@ it. The contract is portable, independent of the host's system:
 
 A group is an instance of the method plus the repositories it coordinates: it
 is consulted from a single site, not from one port per repository. The
-instance declares the members in its own `world.md`, in a `## Membri` section
+instance declares the members in its own `world.md`, in a `## Members` section
 with one entry per repository and the name of the checkout in bold. The
-build of the instance renders it in `view/gruppo.json`, so the served list
+build of the instance renders it in `view/group.json`, so the served list
 also comes from a clean commit; a `world.md` without the section is not a
 group instance. The instance is not a dedicated repository: it is one of the
 repositories of the group, elected to coordinate it, because a repository
@@ -156,7 +156,7 @@ the members, its visibility must not be more open than theirs.
 
 The site rebuilds nothing. Every member, instance included, publishes its own
 view with the contract of the previous section, in one folder per repository
-under a common base; `serve.py --gruppo BASE --istanza NOME` routes:
+under a common base; `serve.py --group BASE --instance NAME` routes:
 
 - `/` is the home of the group, composed at every request from the published
   list of the instance and from the published views of the members (title,
@@ -166,7 +166,7 @@ under a common base; `serve.py --gruppo BASE --istanza NOME` routes:
   served and its date, and highlighted a commit requested and not yet served
   or a failed publication. It is what the home must show: a member behind,
   not a member declared fine;
-- `/<repo>/` is the published version of that repository, `/<repo>/_stato` its
+- `/<repo>/` is the published version of that repository, `/<repo>/_status` its
   publishing state. The watertight compartment of every view allows rendering
   it under a prefix without rebuilding it;
 - an instance without members serves itself alone: it is the minimal case
@@ -180,7 +180,7 @@ shows it under the title of the home of the view and publishes it in its
 home of the group already reads the rest: it changes with the README, without
 touching the instance.
 
-The `## Membri` section declares only what the site cannot deduce: a
+The `## Members` section declares only what the site cannot deduce: a
 `Titolo:` line for the name of the site, an `Introduzione:` line for the
 sentence that presents it, the link on the name of each entry as the URL of
 the repository, offered in every tile to whoever wants to know more, and under

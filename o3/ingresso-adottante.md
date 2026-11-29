@@ -23,13 +23,13 @@ non autorizza nessuno a governare la coda del nuovo repository
   certifica l'allineamento documentale dichiarato, non il runtime esterno;
 - rileggi insieme il quartetto README, CLAUDE, Goal e World contro i nodi
   `readme`, `claude`, `goal` e `world`;
-- aggiungi il repo alla sezione `## Membri` del tuo `world.md`, col checkout e
+- aggiungi il repo alla sezione `## Members` del tuo `world.md`, col checkout e
   l'host (`kb/view-publishing.md`, «Sito di gruppo»), e verifica che si legga:
   `python3 <canone>/o3/adopters.py --root . stato <nome>`;
 - scegli con l'adottante un accento per le viste che non sia già in uso né
   confondibile a colpo d'occhio con quelli del `world.md` di `method` (stessa
   tinta in tonalità vicina non basta a distinguere);
-- pubblica la vista del nuovo membro e verifica `/<repo>/_stato` nel sito del
+- pubblica la vista del nuovo membro e verifica `/<repo>/_status` nel sito del
   gruppo;
 - se il gruppo confronta i propri membri, fissa una baseline con provenienza
   nel tuo `i2/`: conta solo ciò che la superficie permette di misurare e

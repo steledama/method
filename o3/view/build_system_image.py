@@ -29,7 +29,7 @@ from sources import (
 # l'esecuzione scende dal Goal al Mondo (o1->o2->o3), la valutazione risale dal
 # Mondo al Goal (i3->i2->i1).
 # Nomi, direzioni e descrizioni seguono la lingua del repo (`LABELS` in
-# `sources.py`, scelte da `LINGUA` di `project.py`).
+# `sources.py`, scelte da `LANGUAGE` di `project.py`).
 COLUMNS = {
     "execution": ("goes-down", ["o1", "o2", "o3"]),
     "evaluation": ("comes-up", ["i3", "i2", "i1"]),
@@ -37,7 +37,7 @@ COLUMNS = {
 
 # Per ciascuno slot: (href, descrizione). L'href è l'indice della collezione,
 # reso allo stesso path del repo. La descrizione è quella del canone: il
-# repo la sostituisce in `project.py` (`DESCRIZIONI`), non qui, così questo
+# repo la sostituisce in `project.py` (`DESCRIPTIONS`), non qui, così questo
 # file resta uguale in ogni repo.
 SLOTS = {
     "o1": "o1/plan.html",
@@ -54,10 +54,10 @@ def slot_description(key: str) -> str:
 
     `getattr` regge un `project.py` scritto prima del campo.
     """
-    local = getattr(project, "DESCRIZIONI", {})
+    local = getattr(project, "DESCRIPTIONS", {})
     unknown = sorted(set(local) - set(SLOTS))
     if unknown:
-        raise SystemExit(f"project.py: DESCRIZIONI nomina slot inesistenti: {', '.join(unknown)}")
+        raise SystemExit(f"project.py: DESCRIPTIONS names unknown slots: {', '.join(unknown)}")
     return local.get(key, label(f"{key}-desc"))
 
 
@@ -285,11 +285,11 @@ def render(root: Path, deck: bool, provenance: dict[str, str] | None = None) -> 
         else ""
     )
     return f"""<!doctype html>
-<html lang="{project.LINGUA}">
+<html lang="{project.LANGUAGE}">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />{meta}
-    <title>{html.escape(project.SIGLA)} · {html.escape(title)}</title>
+    <title>{html.escape(project.CODE)} · {html.escape(title)}</title>
     <link rel="stylesheet" href="assets/system-image.css" />
     <link rel="stylesheet" href="assets/theme.css" />
   </head>
