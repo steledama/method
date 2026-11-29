@@ -22,7 +22,6 @@ distribuzione, cioè nome, lingua e pacchetto versionato.
 
 | Ciclo   | Ob. | Task                                     | Dip.                                       |
 | ------- | --- | ---------------------------------------- | ------------------------------------------ |
-| dev     | S   | Presentazione oltre il deck              | —                                          |
 | dev     | S   | Snellimento delle skill `eval` ed `exec` | —                                          |
 | dev     | S   | Skill dal canone                         | ↳ Snellimento delle skill `eval` ed `exec` |
 | dev     | S   | Chat del coordinatore                    | ↳ Skill dal canone                         |
@@ -43,8 +42,7 @@ riesame (`kb/plan.md`, «Risveglio»):
 Le dipendenze seguono le specifiche: Skill dal canone parametrizza le skill
 già snellite, così gli adottanti recepiscono una volta sola; il `/cycle` da
 chat aspetta le skill canoniche, e il ricordo parte dai suoi episodi; la rinomina e la lingua vanno fatte una
-volta ciascuna, prima del pacchetto. La decisione su Skill dal canone
-(`decidere:`) può arrivare prima dei tagli.
+volta ciascuna, prima del pacchetto. La scelta del canone condiviso è presa; la migrazione segue i tagli.
 
 ## Ricorrenze
 

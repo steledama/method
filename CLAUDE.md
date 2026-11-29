@@ -64,7 +64,9 @@ perché presupponeva di leggere ogni adottante; il canale si ripensa in entrata,
 da issue e PR ([canale-in-entrata](o2/canale-in-entrata.md)).
 
 Le skill sono interfacce sugli strumenti versionati, non documentazione: cfr.
-[skill](kb/skill.md). Gli adottanti le forkano e le parametrizzano.
+[skill](kb/skill.md). Gli adottanti oggi le forkano e le parametrizzano; la migrazione a un canone
+condiviso con profili locali è decisa e ancora da realizzare
+([skill dal canone](o2/skill-dal-canone.md)).
 
 ## Memoria
 

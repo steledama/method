@@ -132,9 +132,12 @@ Una skill portabile può separare protocollo comune e profilo locale. Il primo
 definisce procedura, evidenza richiesta e forma dell'esito; il secondo dichiara
 fonti, controlli, convenzioni e prove proprie del dominio. Anche il repository
 canonico ha un dominio: il suo profilo non diventa implicitamente universale.
-I fork restano versionati e si allineano con `method`, confrontando il
-protocollo senza sovrascrivere il profilo locale. I criteri concettuali restano
-nei nodi, senza essere trasformati in una seconda procedura.
+Il custode ha scelto il 2026-11-29 di portare le skill comuni verso un
+protocollo canonico condiviso e profili locali versionati, mantenendo le
+estensioni sostanziali del dominio. La migrazione segue lo snellimento delle
+skill ed è ancora da realizzare (`o2/skill-dal-canone.md`);
+nel frattempo i fork esistenti restano operativi e si allineano con `method`.
+I criteri concettuali restano nei nodi, senza diventare una seconda procedura.
 
 Connessioni:
 

@@ -4,7 +4,7 @@ stato: bozza
 
 # Presentation
 
-La presentazione è il **racconto curato dell'artefatto**: un solo deck che
+La presentazione è il **racconto curato dell'artefatto**: un deck principale che
 spiega com'è fatto il progetto e perché, a chi lo incontra senza percorrerne le
 collezioni. È scritta, non derivata. Se una vista (`view`) traduce una fonte
 senza diventarne una seconda, la presentazione è essa stessa una fonte: un
@@ -24,6 +24,22 @@ Due confusioni da tenere fuori.
   Mondo: tenerlo in `i2/` mescola la superficie curata con le letture che
   attendono riscontro, e fa sembrare interpretazione ciò che è esposizione.
   `i2/` resta alle sintesi che interpretano i segnali.
+
+## Approfondimenti annidati
+
+Il deck principale può aprire sotto-deck, anche su più livelli. La home
+continua a offrire una sola voce per la presentazione; ciascun livello deve
+permettere di tornare a quello da cui è stato aperto e di raggiungere le viste.
+Il builder di dominio verifica che ogni collegamento a un livello abbia una
+destinazione e che ogni livello sia raggiungibile dal principale: un riferimento
+mancante o un livello orfano ferma la build. Le risorse locali restano chiuse
+in `view/` secondo il contratto delle viste.
+
+La sintassi dei collegamenti, i nomi delle pagine e la navigazione sono locali:
+una pagina per livello e livelli montati nella stessa pagina sono entrambe
+forme ammesse. Il canone non prescrive uno script comune. Le pagine operative
+di dominio fuori dalla presentazione restano locali; un collegamento dedicato
+nella home canonica attende un secondo caso, oltre a quello di `salute`.
 
 ## Fedeltà alle fonti
 

@@ -1,7 +1,6 @@
 ---
 sintesi: "Le skill del metodo passano da copie forkate negli adottanti a canone parametrizzato, come è già successo ai builder delle viste: ogni repo tiene solo la propria identità in un file locale, e la skill la legge. È anche la condizione perché adottare il metodo costi poco a chi non è il custode."
 ciclo: dev
-decidere: "Le skill restano fork parametrizzati negli adottanti (kb/skill.md) o diventano canone condiviso con i parametri in un file locale?"
 ---
 
 # Skill dal canone
@@ -26,6 +25,13 @@ indici) e copie del canone che derivano senza che nessuno lo veda.
 Le viste hanno già fatto questo passo: i builder stavano negli adottanti come
 copie, ora sono canone e il repo tiene solo `o3/view/project.py`
 (`kb/view-publishing.md`, «HTML apribile direttamente e build minima»).
+
+## Decisione del 2026-11-29
+
+Il custode sceglie skill canoniche condivise con profili locali, dopo lo
+snellimento. La migrazione deve dimostrare che le estensioni sostanziali di
+dominio restano esprimibili, non solo nomi e percorsi; i fork restano in uso
+fino al recepimento verificato.
 
 ## Forma proposta
 
@@ -59,7 +65,15 @@ copie, ora sono canone e il repo tiene solo `o3/view/project.py`
   adottante che non è il custode non può riallineare fork a mano;
 - in `casa`, `o2/parametrizzare-le-skill.md` è il lato dell'adottante.
 
-## Decisione richiesta
+## Passi e verifica
 
-Cambiare la regola di `kb/skill.md` («gli adottanti le forkano e le
-parametrizzano») è una modifica del canone: la decide il custode.
+1. Completare lo snellimento delle skill e conservarne i presìdi.
+2. Progettare il contratto del profilo locale includendo fonti, permessi,
+   procedure e rami di dominio; confrontarlo con i fork reali.
+3. Implementare un pilota e verificare invocazione, precedenza delle regole,
+   autorizzazioni ed esiti in almeno un adottante, senza modificare la sua
+   coda da qui. Poi predisporre il recepimento secondo il canale del metodo.
+
+Il task si chiude quando il protocollo condiviso e il profilo sono esercitati
+sul pilota e il percorso di recepimento è documentato; nessun fork si rimuove
+prima della verifica locale.

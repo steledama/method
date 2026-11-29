@@ -54,5 +54,7 @@ Letti `origin/main` di `nixos`, `economia`, `salute` (locali) e `bi`,
   che la home elenchi le pagine di primo livello che il builder di dominio
   dichiara di scrivere.
 
-Seguito: giro del 2026-11-19, decisione chiesta al custode nel task
-[presentazione oltre il deck](../o2/presentazione-oltre-il-deck.md).
+Seguito: il 2026-11-29 il custode sceglie il contratto comune per i
+sotto-deck con navigazione locale; il collegamento in home per pagine di
+dominio attende un secondo caso. Il contratto vive in
+[presentation](../kb/presentation.md).
