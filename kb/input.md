@@ -1,5 +1,5 @@
 ---
-stato: bozza
+status: draft
 ---
 
 # Input
@@ -20,7 +20,7 @@ The arc mirrors `output`: i1↔o3 at the membrane, i2↔o2 in the middle, i3↔o
 near the Goal. The overall geometry lives in `action-cycle`; this node keeps
 only the function of the arc.
 
-Connessioni:
+Connections:
 
 - [output](output.md)
 - [perceive](perceive.md)

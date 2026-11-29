@@ -1,5 +1,5 @@
 ---
-stato: bozza
+status: draft
 ---
 
 # Presentation
@@ -88,7 +88,7 @@ and runtime dependencies out of proportion for a curated account and are not
 part of the default pattern. The PDF for print or distribution comes out of
 the deck export and is not versioned.
 
-Connessioni:
+Connections:
 
 - [view](view.md)
 - [view-publishing](view-publishing.md)

@@ -1,5 +1,5 @@
 ---
-stato: maturo
+status: mature
 ---
 
 # Cognitive artifact design
@@ -99,7 +99,7 @@ keeps the specific concepts. New nodes, tools and skills come in when they
 improve accessibility or make an already observed workflow repeatable, not to
 complete an inventory in advance.
 
-Connessioni:
+Connections:
 
 - [cognitive-artifact](cognitive-artifact.md)
 - [cognitive-system](cognitive-system.md)

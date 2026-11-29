@@ -1,5 +1,5 @@
 ---
-stato: iniziale
+status: initial
 ---
 
 # Language
@@ -58,7 +58,7 @@ The keys the tools parse, with the Italian spelling they replace:
 The list is the reference for the adoption; the contract of each key lives in
 the node that owns it.
 
-Connessioni:
+Connections:
 
 - [node](node.md)
 - [readme](readme.md)

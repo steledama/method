@@ -1,5 +1,5 @@
 ---
-stato: maturo
+status: mature
 ---
 
 # Knowledge base
@@ -31,7 +31,7 @@ The format is portable Markdown. A methodological core can be adopted by
 several repositories, but each project autonomously maintains its own domain
 nodes, sources and local extensions.
 
-Connessioni:
+Connections:
 
 - [cognitive-artifact-design](cognitive-artifact-design.md)
 - [node](node.md)

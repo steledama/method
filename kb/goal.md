@@ -1,5 +1,5 @@
 ---
-stato: bozza
+status: draft
 ---
 
 # Goal
@@ -122,7 +122,7 @@ state in the threads and in the plan. The development Goal declares the
 desired form; the measured gap stays on the evaluation side. What stays here
 is the model of the Goal.
 
-## Riferimenti
+## References
 
 - A. N. Leont'ev, _Activity, Consciousness, and Personality_ (1978), §3.5 "The
   General Structure of Activity" — hierarchy activity/action/operation:
@@ -132,7 +132,7 @@ is the model of the Goal.
   `action-cycle`. Provenance and current availability limits are declared in
   the `world.md` register.
 
-Connessioni:
+Connections:
 
 - [action-cycle](action-cycle.md)
 - [goal-register](goal-register.md)

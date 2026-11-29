@@ -1,5 +1,5 @@
 ---
-stato: bozza
+status: draft
 ---
 
 # Perform (o3)
@@ -18,7 +18,7 @@ Specifying the act can reveal an incomplete intention. Any new Goal does not
 arise automatically from o3: it returns to the judgment of `compare` and of
 the custodian.
 
-Connessioni:
+Connections:
 
 - [output](output.md)
 - [specify](specify.md)

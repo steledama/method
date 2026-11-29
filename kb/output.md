@@ -1,5 +1,5 @@
 ---
-stato: bozza
+status: draft
 ---
 
 # Output
@@ -25,7 +25,7 @@ The arc mirrors `input`. Quality does not depend on the quantity of output but
 on the ability to reduce the gulf of execution: making visible what to do,
 showing feedback, respecting the domain and preventing relevant omissions.
 
-Connessioni:
+Connections:
 
 - [input](input.md)
 - [plan](plan.md)

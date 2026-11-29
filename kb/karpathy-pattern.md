@@ -1,5 +1,5 @@
 ---
-stato: maturo
+status: mature
 ---
 
 # Karpathy pattern
@@ -60,7 +60,7 @@ Risks:
 - false precision of automatic checks: scripts find structural problems, they
   do not decide meaning
 
-Connessioni:
+Connections:
 
 - [cognitive-artifact-design](cognitive-artifact-design.md)
 - [augmentation-system](augmentation-system.md)

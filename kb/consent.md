@@ -1,5 +1,5 @@
 ---
-stato: bozza
+status: draft
 ---
 
 # Consent
@@ -171,7 +171,7 @@ Examples:
   the request authorizes it; ask for the go-ahead before widening the scope or
   acting toward the World
 
-Connessioni:
+Connections:
 
 - [action-cycle](action-cycle.md)
 - [agent](agent.md)

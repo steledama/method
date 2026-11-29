@@ -1,5 +1,5 @@
 ---
-stato: maturo
+status: mature
 ---
 
 # Processing layers
@@ -28,7 +28,7 @@ perceivable what to do. Visibility, effectiveness and meaning must be assessed
 together; aesthetics matters only when it reduces friction or supports
 engagement, not as ornament.
 
-## Riferimenti
+## References
 
 - Donald Norman, _Emotional Design_ (Basic Books, 2004) — the three levels of
   processing, a model developed with Andrew Ortony and William Revelle.
@@ -36,7 +36,7 @@ engagement, not as ornament.
   copy used for the distillation is not observable in the current local
   surface.
 
-Connessioni:
+Connections:
 
 - [action-cycle](action-cycle.md)
 - [system-image](system-image.md)

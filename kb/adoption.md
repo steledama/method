@@ -1,5 +1,5 @@
 ---
-stato: bozza
+status: draft
 ---
 
 # Adoption
@@ -57,7 +57,7 @@ the repository and not a mechanical operation. A tool that creates the
 instance can generate the skeleton, but for an existing repository it must
 start from this table.
 
-Connessioni:
+Connections:
 
 - [action-cycle](action-cycle.md)
 - [project-structure](project-structure.md)

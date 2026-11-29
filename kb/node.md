@@ -1,5 +1,5 @@
 ---
-stato: maturo
+status: mature
 ---
 
 # Node
@@ -26,11 +26,11 @@ long-lived.
 
 Template:
 
-- opening frontmatter with `stato`, unless domain extensions are declared
+- opening frontmatter with `status`, unless domain extensions are declared
 - H1 with the node title
 - definition in one to three paragraphs of prose
 - optional sections with a text label and flat bullets
-- `## Riferimenti` before the Connections, when the node distills a primary
+- `## References` before the Connections, when the node distills a primary
   source: a single canonical name, so as not to multiply the forms of the same
   function
 - final Connections section
@@ -43,7 +43,7 @@ Characteristics:
   context of the link matters to the reader (cf. `connection`)
 - explicit interface: the Connections section lists all the neighbors of the
   node, including those already linked in the body
-- minimal mandatory frontmatter: `stato` (`bozza`, `iniziale`, `maturo`), or
+- minimal mandatory frontmatter: `status` (`draft`, `initial`, `mature`), or
   the maturity field declared by the repository, with the extension mechanism
   described below; dates live in Git
 - English file name, all lowercase with hyphens, singular as the canonical
@@ -52,9 +52,9 @@ Characteristics:
 - mandatory English H1, consistent with the file name and readable outside it
 - non-hierarchical sections: prefer text labels and first-level bullets to
   nested headings
-- `bozza` state: a useful but incomplete node, to be expanded or better
+- `draft` state: a useful but incomplete node, to be expanded or better
   connected
-- `maturo` state: a stable node, connected and sufficiently autonomous
+- `mature` state: a stable node, connected and sufficiently autonomous
 - no operational history: tasks, temporary checklists and work plans live in
   `o2/`
 - permanent present: the KB describes current knowledge; Git keeps the
@@ -73,27 +73,26 @@ Characteristics:
 
 ```yaml
 ---
-stato: bozza | iniziale | maturo
+status: draft | initial | mature
 ---
 ```
 
-The base frontmatter of the nodes is mandatory and minimal: the `stato` field.
+The base frontmatter of the nodes is mandatory and minimal: the `status` field.
 It lets the tools tell presence and maturity of a node apart without turning
 the KB into a manual database.
 
-`stato` is the only field that earns the obligation because it is a
+`status` is the only field that earns the obligation because it is a
 **judgment that cannot be rebuilt** from any other source. **Dates** —
 creation and modification — belong to git and do not go in the frontmatter: a
 date recorded by hand would be a second, fragile and unverifiable history (the
 tool would check its presence, never its value), and being derivable from the
 history it is redundant anyway.
 
-`stato` indicates the maturity of the node:
+`status` indicates the maturity of the node:
 
-- `bozza` (draft): a useful but incomplete node, still to be expanded or
-  connected;
-- `iniziale` (initial): a node just set up or not yet stabilized;
-- `maturo` (mature): a stable node, autonomous and sufficiently connected.
+- `draft`: a useful but incomplete node, still to be expanded or connected;
+- `initial`: a node just set up or not yet stabilized;
+- `mature`: a stable node, autonomous and sufficiently connected.
 
 Do not add fields such as `updated`, `tags`, `owner`, `priority` or
 `depends_on` without an explicit methodological decision. Relations live in
@@ -103,7 +102,7 @@ the links, history in git, tasks in `o2/`, priorities and dependencies in
 The ban hits what is relation, history, work or priority disguised as
 metadata — not an **intrinsic attribute of the node**. For the latter the
 method sanctions an extension mechanism: an adopter can declare a domain
-property beyond `stato` only if it meets **all four** demarcation
+property beyond `status` only if it meets **all four** demarcation
 requirements. It is **intrinsic**: it describes the node itself, not a
 relation to other nodes (that is a link), not history (git), not work (`o2/`),
 not priority (`o1/plan.md`). It is **closed-valued and single**: faceted
@@ -114,7 +113,7 @@ Relations to other nodes are expressed as links instead. It is **not
 derivable**: it cannot be rebuilt from an existing source of truth, so as not
 to open a second fragile history. It is **declared and verifiable**: the set
 of allowed values is declared and `kb_tools` checks presence and domain, as it
-already does for `stato`.
+already does for `status`.
 
 The extended property is **local to the adopter** — it lives in its `kb/` and
 not in the canon, unless it emerges as a portable generalization: what the
@@ -124,13 +123,12 @@ entities of a KB about personal assets. Actual values and coverage are checked
 in the repository that declares it, without keeping a current snapshot of them
 here.
 
-Structural keys follow the language of the repository. An adopter writing in
-another language declares in the `kb_tools` profile the name of the maturity
-field with its values and the label of the connections footer, for example
-`status` and `Connections`; without a profile, `stato` and `Connessioni`
-apply.
+Structural keys are English in every repository (`language`). The
+`kb_tools` profile can still declare a different maturity field with its
+values, for a domain lifecycle as below; without a profile, `status` and
+`Connections` apply.
 
-A domain lifecycle can **take the place** of `stato`, not only sit beside it,
+A domain lifecycle can **take the place** of `status`, not only sit beside it,
 when it does the same job: it is also a judgment that cannot be rebuilt about
 how well the node holds, closed-valued and single. A node does not carry two
 parallel maturity judgments. The typical case is decision records
@@ -138,7 +136,7 @@ parallel maturity judgments. The typical case is decision records
 an accepted one is stable, and a superseded one stays as a historical record
 when the choice itself changes. The substitution is declared in the profile
 as the maturity field, and `kb_tools` checks its presence and domain as for
-`stato`.
+`status`.
 
 Frontmatter belongs to nodes, to operational tasks and to the items of the
 stage collections, not to compass, rules, registers or ordinary indexes.
@@ -163,7 +161,7 @@ Creation rules:
 - use terms of the local domain, not technical jargon of the method, except in
   methodological nodes
 
-Connessioni:
+Connections:
 
 - [cognitive-artifact-design](cognitive-artifact-design.md)
 - [zettelkasten](zettelkasten.md)

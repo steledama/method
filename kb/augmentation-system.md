@@ -1,5 +1,5 @@
 ---
-stato: bozza
+status: draft
 ---
 
 # Augmentation system
@@ -61,7 +61,7 @@ and the memory of tensions. These correspondences help design, but do not
 prove that its six stages or typed links were already realized in the card
 system.
 
-## Riferimenti
+## References
 
 - Douglas C. Engelbart, _Augmenting Human Intellect: A Conceptual Framework_,
   SRI Summary Report AFOSR-3223 (Stanford Research Institute, October 1962),
@@ -71,7 +71,7 @@ system.
   Tools Used» in §IV-E; the edge-notched cards, the «orange rind» move and
   collaborative cooperation in Sec. III.
 
-Connessioni:
+Connections:
 
 - [action-cycle](action-cycle.md)
 - [zettelkasten](zettelkasten.md)

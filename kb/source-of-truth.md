@@ -1,5 +1,5 @@
 ---
-stato: maturo
+status: mature
 ---
 
 # Source of truth
@@ -22,7 +22,7 @@ Rules:
   and version control are distinct properties
 - the **provenance** of the authoritative world sources (which edition holds
   up which node) is versioned in the sources section of the `world.md` register
-  and feeds the `## Riferimenti` of the nodes
+  and feeds the `## References` of the nodes
 - it must be linked from the `world.md` register and from the high-responsibility
   nodes
 - it feeds the checks of cognitive fidelity
@@ -57,7 +57,7 @@ itself. The documentary format does not reduce the authority of a contract or
 of an original: what counts are provenance, independence and relevance to the
 claim.
 
-Connessioni:
+Connections:
 
 - [cognitive-artifact-design](cognitive-artifact-design.md)
 - [cognitive-fidelity](cognitive-fidelity.md)

@@ -1,5 +1,5 @@
 ---
-stato: maturo
+status: mature
 ---
 
 # README
@@ -65,7 +65,7 @@ contradict the compass. Current comparisons and live procedures are discovered
 in their indexes `i2/interpretations.md` and `o3/prescriptions.md`, without
 fixing their names here.
 
-Connessioni:
+Connections:
 
 - [cognitive-artifact-design](cognitive-artifact-design.md)
 - [claude](claude.md)

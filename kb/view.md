@@ -1,5 +1,5 @@
 ---
-stato: bozza
+status: draft
 ---
 
 # View
@@ -160,7 +160,7 @@ generated: what the build no longer produces is removed, so a deleted source
 leaves no orphan page. The builder breaks if an image is missing or a URL
 leaves the folder: it is «derived implies verified» applied to the boundary.
 
-Connessioni:
+Connections:
 
 - [view-publishing](view-publishing.md)
 - [presentation](presentation.md)

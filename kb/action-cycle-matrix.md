@@ -1,5 +1,5 @@
 ---
-stato: bozza
+status: draft
 ---
 
 # Action cycle matrix
@@ -24,7 +24,7 @@ reusable protocol stays here: declare scope and date, fill the cells with
 evidence, tell absence from debt and summarize which arcs are mature, weak or
 refuted.
 
-Connessioni:
+Connections:
 
 - [action-cycle](action-cycle.md)
 - [development-meta-cycle](development-meta-cycle.md)

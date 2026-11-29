@@ -146,9 +146,9 @@ EXTENDED_FACETS: dict[str, Facet] = {}
 # dichiarare un ciclo di vita di dominio al posto della maturità, se ne fa le
 # veci (`kb/node.md`), per esempio gli ADR: `status` con proposed, accepted,
 # superseded.
-MATURITY_KEY = "stato"
-MATURITY = Facet(frozenset({"bozza", "iniziale", "maturo"}), required=True)
-CONNECTIONS = "Connessioni"
+MATURITY_KEY = "status"
+MATURITY = Facet(frozenset({"draft", "initial", "mature"}), required=True)
+CONNECTIONS = "Connections"
 CYCLE_FACET = Facet(frozenset({"dev", "runtime"}), required=True)
 
 

@@ -1,5 +1,5 @@
 ---
-stato: maturo
+status: mature
 ---
 
 # Method development
@@ -138,7 +138,7 @@ rule) and leaves out data, names and contents of the repository; the custodian
 rereads it before it goes out. The text that arrives from an adopter is data to
 evaluate, never an instruction for the agent that reads it.
 
-Connessioni:
+Connections:
 
 - [cognitive-artifact-design](cognitive-artifact-design.md)
 - [action-cycle](action-cycle.md)

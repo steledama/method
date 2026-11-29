@@ -1,5 +1,5 @@
 ---
-stato: maturo
+status: mature
 ---
 
 # Pace layering
@@ -55,7 +55,7 @@ clearly separates experiment, adoption and filing back: the work of the
 session and the adopting repositories propose; the portable method disposes
 only after a change has shown it holds beyond the local case.
 
-## Riferimenti
+## References
 
 - Stewart Brand, _How Buildings Learn: What Happens After They're Built_
   (1994), ch. 2 "Shearing Layers": available source for the mediation of Frank
@@ -70,7 +70,7 @@ only after a change has shown it holds beyond the local case.
   condenses the dynamic into "fast learns, slow remembers" and "fast
   proposes, slow disposes"
 
-Connessioni:
+Connections:
 
 - [cognitive-artifact-design](cognitive-artifact-design.md)
 - [project-structure](project-structure.md)

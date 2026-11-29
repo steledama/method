@@ -1,5 +1,5 @@
 ---
-stato: bozza
+status: draft
 ---
 
 # World
@@ -147,7 +147,7 @@ The three do not exhaust the spectrum and an adopter can straddle them. What
 stays invariant is the mechanics: the act and the raw material in the World,
 the two versioned reflexes on-demand.
 
-Connessioni:
+Connections:
 
 - [action-cycle](action-cycle.md)
 - [world-register](world-register.md)

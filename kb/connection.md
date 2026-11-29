@@ -1,5 +1,5 @@
 ---
-stato: maturo
+status: mature
 ---
 
 # Connection
@@ -80,7 +80,7 @@ Ordering:
   targets
 - a node without backlinks is a signal to evaluate, not automatically an error
 
-Connessioni:
+Connections:
 
 - [cognitive-artifact-design](cognitive-artifact-design.md)
 - [zettelkasten](zettelkasten.md)

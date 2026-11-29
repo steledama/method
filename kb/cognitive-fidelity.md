@@ -1,5 +1,5 @@
 ---
-stato: maturo
+status: mature
 ---
 
 # Cognitive fidelity
@@ -73,7 +73,7 @@ the same sense. There is no need to archive every report: what must be kept is
 the knowledge, the synthesis or the verdict that changes in the relevant
 surface.
 
-Connessioni:
+Connections:
 
 - [knowledge-base](knowledge-base.md)
 - [node](node.md)

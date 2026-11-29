@@ -25,15 +25,15 @@ def maturity(text: str, allowed: set[str]) -> tuple[str | None, list[str]]:
     end = next((i for i in range(1, len(lines)) if lines[i] == "---"), None)
     if end is None:
         return None, ["frontmatter non chiuso"]
-    entries = [line for line in lines[1:end] if re.match(r"^stato\s*:", line)]
+    entries = [line for line in lines[1:end] if re.match(r"^status\s*:", line)]
     if len(entries) != 1:
-        return None, ["stato assente" if not entries else "stato duplicato"]
+        return None, ["status missing" if not entries else "status duplicated"]
     value = entries[0].split(":", 1)[1].strip()
     match = re.fullmatch(r"""(?:'([^']*)'|"([^"]*)"|([^\s#'"]+))(?:\s+#.*)?\s*""", value)
     if not match:
-        return None, ["stato non scalare o sintassi non supportata"]
+        return None, ["status not scalar or unsupported syntax"]
     state = next(group for group in match.groups() if group is not None)
-    return state, [] if state in allowed else [f"stato fuori dominio: {state}"]
+    return state, [] if state in allowed else [f"status out of domain: {state}"]
 
 
 def node_files(root: Path) -> tuple[list[Path], list[str]]:
@@ -148,7 +148,7 @@ def checkout(root: Path) -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, required=True, help="root del repository")
-    parser.add_argument("--states", nargs="+", default=["bozza", "iniziale", "maturo"])
+    parser.add_argument("--states", nargs="+", default=["draft", "initial", "mature"])
     args = parser.parse_args()
     root = args.root.resolve()
     try:

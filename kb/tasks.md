@@ -1,5 +1,5 @@
 ---
-stato: maturo
+status: mature
 ---
 
 # Tasks
@@ -22,7 +22,7 @@ ciclo: dev
 `ciclo` is `dev` or `runtime`. A task with a proposal waiting for the
 custodian adds `decidere: "La questione in una frase."`; the field is removed
 when the custodian decides, and the home of the view lists the tasks that have
-it (`kb/view-publishing.md`). There is no `stato`: the existence of the file
+it (`kb/view-publishing.md`). There is no `status`: the existence of the file
 indicates that the task is open; priority and dependency live in the plan. The
 body describes the current state of the work, it does not accumulate session
 journals.
@@ -94,7 +94,7 @@ eight consecutive rounds, a blood test taken as booked was not, a decision of
 the custodian stayed still for six days without being signaled and the days
 without practice were seen one at a time (fork of `exec`, `dc60e47`).
 
-Connessioni:
+Connections:
 
 - [plan](plan.md)
 - [specify](specify.md)

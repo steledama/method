@@ -1,5 +1,5 @@
 ---
-stato: bozza
+status: draft
 ---
 
 # Cognitive system
@@ -123,7 +123,7 @@ The distinction is operational: saying «the method is portable» means saying
 on the agent and the harness available at that moment. The thesis of vendor
 neutrality and of survival across model changes rests on this distinction.
 
-## Riferimenti
+## References
 
 - Edwin Hutchins, _Cognition in the Wild_ (MIT Press, 1995) — primary source
   on the cognitive system as a unit of analysis (cf. the sources section of
@@ -141,7 +141,7 @@ neutrality and of survival across model changes rests on this distinction.
   (representation, cf. `kb/cognitive-artifact.md`) and Ch. 6 «Distributed
   Cognition» (Norman's own distributed cognition, citing Hutchins).
 
-Connessioni:
+Connections:
 
 - [cognitive-artifact](cognitive-artifact.md)
 - [action-cycle](action-cycle.md)

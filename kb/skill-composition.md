@@ -1,5 +1,5 @@
 ---
-stato: bozza
+status: draft
 ---
 
 # Skill composition
@@ -99,7 +99,7 @@ indicators:
 The number of cores is not a goal in itself: it is read together with reuse and
 weight, because more skills cost more list.
 
-Connessioni:
+Connections:
 
 - [skill](skill.md)
 - [agent-as-user](agent-as-user.md)

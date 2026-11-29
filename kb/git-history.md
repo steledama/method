@@ -1,5 +1,5 @@
 ---
-stato: bozza
+status: draft
 ---
 
 # Git history
@@ -38,7 +38,7 @@ of working live in the `i3/` threads while open, in the nodes when settled. Git
 can keep the why too, but the reasons that change the current work must be
 accessible without rebuilding the sequence of commits.
 
-Connessioni:
+Connections:
 
 - [cognitive-artifact-design](cognitive-artifact-design.md)
 - [verdict](verdict.md)

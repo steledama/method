@@ -1,5 +1,5 @@
 ---
-stato: bozza
+status: draft
 ---
 
 # View publishing
@@ -209,7 +209,7 @@ the service manager stops it for too many starts (report from `nixos-lavoro`
 on `svezia`, 2026-11-23). The canon is not a member of the groups: the
 instances adopt it, and its view stays on its own.
 
-Connessioni:
+Connections:
 
 - [view](view.md)
 - [presentation](presentation.md)

@@ -1,5 +1,5 @@
 ---
-stato: maturo
+status: mature
 ---
 
 # Constraint
@@ -53,7 +53,7 @@ deny that fires is therefore a perception to classify, as an intended
 constraint, a gap or a friction of the harness, and a gap is closed on the
 permission or on the tool, not with one more instruction (`agent-as-user`).
 
-## Riferimenti
+## References
 
 - Donald Norman, _The Design of Everyday Things_, Revised and Expanded Edition
   (2013), Ch. 4 «Knowing What to Do: Constraints, Discoverability, and
@@ -65,7 +65,7 @@ permission or on the tool, not with one more instruction (`agent-as-user`).
   author's text that distinguishes physical constraints from logical and
   cultural ones, which can be ignored or violated.
 
-Connessioni:
+Connections:
 
 - [affordance-signifier](affordance-signifier.md)
 - [action-cycle](action-cycle.md)

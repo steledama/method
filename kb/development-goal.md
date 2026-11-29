@@ -1,5 +1,5 @@
 ---
-stato: bozza
+status: draft
 ---
 
 # Development goal
@@ -32,7 +32,7 @@ articulates.
 ## The candidate dimensions
 
 Three candidate dimensions that emerged from the comparison between adopters
-— not a closed ontology. The `bozza` state of the node signals precisely that
+— not a closed ontology. The `draft` state of the node signals precisely that
 use still has to confirm whether they are sufficient and whether the two
 families proposed below hold:
 
@@ -105,7 +105,7 @@ threads, the work to reduce it in `o1/plan.md` and `o2/`. The register does
 not keep a second copy of it. The dimensions remain candidates until use in
 the domains confirms their sufficiency and boundaries.
 
-## Riferimenti
+## References
 
 - Mark Weiser, «The Computer for the 21st Century» (1991), opening of the
   author's draft after the editing of _Scientific American_, available in the
@@ -114,7 +114,7 @@ the domains confirms their sufficiency and boundaries.
   and cycles of the method is a local proposal. Provenance in the `world.md`
   register.
 
-Connessioni:
+Connections:
 
 - [goal](goal.md)
 - [goal-register](goal-register.md)

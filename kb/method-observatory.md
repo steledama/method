@@ -1,5 +1,5 @@
 ---
-stato: maturo
+status: mature
 ---
 
 # Method observatory
@@ -141,7 +141,7 @@ The snapshots and baselines produced by this cycle belong to `i2/`, the
 current judgments to the `i3/` threads. The node keeps the model, not dated
 results, executable steps or actions suggested to single adopters.
 
-Connessioni:
+Connections:
 
 - [cognitive-artifact-design](cognitive-artifact-design.md)
 - [method-development](method-development.md)

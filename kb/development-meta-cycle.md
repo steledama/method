@@ -1,5 +1,5 @@
 ---
-stato: bozza
+status: draft
 ---
 
 # Development meta-cycle
@@ -25,7 +25,7 @@ geometry. The intermediate products stay shared checkpoints.
 Every adopter has both movements. `action-cycle-matrix` lets one check in the
 field where they are solid, weak, absent or forced.
 
-Connessioni:
+Connections:
 
 - [action-cycle](action-cycle.md)
 - [action-cycle-matrix](action-cycle-matrix.md)

@@ -1,5 +1,5 @@
 ---
-stato: maturo
+status: mature
 ---
 
 # Design principles
@@ -100,7 +100,7 @@ alone does not prove a defect: waiting, observing or giving up can be the
 right choice. The criterion is supporting an informed decision and its
 eventual execution, to be assessed on real behavior.
 
-Connessioni:
+Connections:
 
 - [cognitive-artifact-design](cognitive-artifact-design.md)
 - [project-structure](project-structure.md)

@@ -1,5 +1,5 @@
 ---
-stato: maturo
+status: mature
 ---
 
 # CLAUDE
@@ -60,7 +60,7 @@ CLAUDE is the operational level of the division «README orients · CLAUDE
 instructs · KB deepens». It is not a source of facts for audit or cognitive
 fidelity.
 
-Connessioni:
+Connections:
 
 - [cognitive-artifact-design](cognitive-artifact-design.md)
 - [readme](readme.md)

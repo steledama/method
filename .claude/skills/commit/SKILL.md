@@ -19,7 +19,7 @@ autorizzati o incertezze decisive non risolvibili dalle fonti. Un punto
 sospeso non blocca modifiche indipendenti e verificabili.
 
 **1. Controlli deterministici** — Formatter, audit KB quando cambia `kb/`
-(frontmatter, `Connessioni:`, link e catalogo), verifica delle viste e test
+(frontmatter, `Connections:`, link e catalogo), verifica delle viste e test
 li lancia il gate al passo 2 della procedura. Risolvi entro il mandato ciò che
 segnala; non avviare implicitamente `kb review`, revisione semantica profonda
 separata dal gate ordinario.

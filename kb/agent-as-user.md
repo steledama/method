@@ -1,5 +1,5 @@
 ---
-stato: bozza
+status: draft
 ---
 
 # Agent as user
@@ -149,7 +149,7 @@ The review belongs to whoever designs the artifact, in session with the
 custodian when it touches permissions or prescriptions. The agent perceives
 and proposes; it does not widen its own perimeter by itself.
 
-## Riferimenti
+## References
 
 - Donald Norman, _The Design of Everyday Things_, Revised and Expanded Edition
   (Basic Books, 2013), Ch. 1 «The Psychopathology of Everyday Things»: the
@@ -158,7 +158,7 @@ and proposes; it does not widen its own perimeter by itself.
   Constraints, Discoverability, and Feedback». Provenance and limit of the
   local copy in the `world.md` register.
 
-Connessioni:
+Connections:
 
 - [affordance-signifier](affordance-signifier.md)
 - [constraint](constraint.md)

@@ -1,5 +1,5 @@
 ---
-stato: bozza
+status: draft
 ---
 
 # Compare (i3)
@@ -20,7 +20,7 @@ capture and only the readings that moved the judgment, not a sentence per
 round. The threshold beyond which a safeguard is compacted is a parameter of
 the adopter.
 
-Connessioni:
+Connections:
 
 - [input](input.md)
 - [interpret](interpret.md)

@@ -1,5 +1,5 @@
 ---
-stato: maturo
+status: mature
 ---
 
 # Cognitive artifact
@@ -78,7 +78,7 @@ the dynamic coupling of artifact, human and LLM: it emerges from use, it is
 not portable. The method cultivates the artifact; the system is what arises
 from it in every session.
 
-## Riferimenti
+## References
 
 - Donald Norman, _Things That Make Us Smart_ (Addison-Wesley, 1993): Ch. 2
   «Experiential and Reflective Cognition» (the two modes, set by the method
@@ -88,7 +88,7 @@ from it in every session.
 - Raw source (`gdrive/`, on Drive): full EPUB (`TTMUS.txt` the working
   surface); provenance in the `world.md` register (sources section).
 
-Connessioni:
+Connections:
 
 - [cognitive-system](cognitive-system.md)
 - [action-cycle](action-cycle.md)

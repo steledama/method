@@ -1,5 +1,5 @@
 ---
-stato: maturo
+status: mature
 ---
 
 # Action cycle
@@ -58,7 +58,7 @@ The same scheme works in the real domain and in the development of the
 artifact. The relation between runtime cycle and meta-cycle lives in
 `development-meta-cycle`; its empirical verification in `action-cycle-matrix`.
 
-## Riferimenti
+## References
 
 - Donald Norman, _The Design of Everyday Things_, Revised and Expanded Edition
   (Basic Books, 2013), Ch. 2 "The Psychology of Everyday Actions" — the
@@ -67,7 +67,7 @@ artifact. The relation between runtime cycle and meta-cycle lives in
   primary copy used for the distillation is not observable in the current
   local surface.
 
-Connessioni:
+Connections:
 
 - [goal](goal.md)
 - [world](world.md)

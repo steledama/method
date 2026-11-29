@@ -1,5 +1,5 @@
 ---
-stato: bozza
+status: draft
 ---
 
 # Agent
@@ -41,7 +41,7 @@ This node describes actors, levels and division of labor. The effect of their
 coupling on the cognition of the session and the asymmetry between the human
 model and the model rebuilt by the LLM belong instead to `cognitive-system`.
 
-Connessioni:
+Connections:
 
 - [cognitive-artifact-design](cognitive-artifact-design.md)
 - [claude](claude.md)

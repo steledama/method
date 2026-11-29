@@ -1,5 +1,5 @@
 ---
-stato: bozza
+status: draft
 ---
 
 # Perceive (i1)
@@ -39,7 +39,7 @@ tool to the agent: each one is classified as an intended constraint, a gap or
 a harness friction, without absorbing it as an incident of the session
 (`agent-as-user`).
 
-Connessioni:
+Connections:
 
 - [input](input.md)
 - [interpret](interpret.md)

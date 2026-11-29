@@ -124,7 +124,7 @@ of the cycle:
   custodian ([goal](kb/goal.md))
 - **[world.md](world.md)** — the lower pole: the territory (the adopters), the
   membrane surfaces and the provenance of the authoritative world sources,
-  basis of the `## Riferimenti` (i3) ([world](kb/world.md))
+  basis of the `## References` (i3) ([world](kb/world.md))
 
 The work dashboard is the pair [`o1/plan.md`](o1/plan.md) (execution side:
 the open tasks) and [`i3/`](i3/verdicts.md) (evaluation side: the open

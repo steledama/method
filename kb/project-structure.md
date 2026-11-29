@@ -1,5 +1,5 @@
 ---
-stato: maturo
+status: mature
 ---
 
 # Project structure
@@ -90,8 +90,7 @@ must be removed or relocated.
   `AGENTS.md`;
 - structural names and registers in lowercase;
 - `kb/` nodes in English, lowercase, singular and hyphenated;
-- `kb/*.md` nodes: `stato` frontmatter and `Connessioni:` footer, or the keys
-  the repository declares in its `kb_tools` profile;
+- `kb/*.md` nodes: `status` frontmatter and `Connections:` footer;
 - collection items: `ciclo: dev|runtime` frontmatter;
 - `o2/` tasks: `sintesi` and `ciclo` frontmatter;
 - README, CLAUDE, AGENTS, registers and indexes: no frontmatter;
@@ -108,7 +107,7 @@ Reading order: `README → CLAUDE → relevant node`. Plan, threads, registers a
 catalog are opened when the work requires them. A position in the root makes a
 file findable; it does not imply that it must be read in every session.
 
-Connessioni:
+Connections:
 
 - [cognitive-artifact-design](cognitive-artifact-design.md)
 - [knowledge-base](knowledge-base.md)

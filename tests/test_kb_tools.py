@@ -16,7 +16,7 @@ TOOL = Path(__file__).resolve().parents[1] / "o3" / "kb_tools.py"
 
 CORE = runpy.run_path(str(TOOL))
 
-NODE = "---\nstato: maturo\nmondo: {mondo}\n---\n\n# {name}\n\nConnessioni:\n\n- [{other}]({other}.md)\n"
+NODE = "---\nstatus: mature\nmondo: {mondo}\n---\n\n# {name}\n\nConnections:\n\n- [{other}]({other}.md)\n"
 
 DOMAIN = '''
 def facts(root, core):
@@ -171,8 +171,10 @@ class KbToolsRootTest(unittest.TestCase):
     def test_maturita_fuori_dominio_col_default(self) -> None:
         self.profile('catalog = "kb/indice.md"\n')
         node = self.root / "kb" / "alfa.md"
-        node.write_text(node.read_text().replace("stato: maturo", "stato: finito"))
-        self.assertTrue(any("stato: finito" in item for item in self.audit()["facet_violations"]))
+        node.write_text(node.read_text().replace("status: mature", "status: finished"))
+        self.assertTrue(
+            any("status: finished" in item for item in self.audit()["facet_violations"])
+        )
 
     def test_chiave_sconosciuta_nel_profilo_ferma(self) -> None:
         self.profile('catalogo = "kb/indice.md"\n')

@@ -1,5 +1,5 @@
 ---
-stato: bozza
+status: draft
 ---
 
 # Affordance and signifier
@@ -99,7 +99,7 @@ it. The stable function name takes precedence when inheriting the producer's
 would create a collision or ambiguity: a new but ambiguous signifier is no
 more honest than a stable one.
 
-## Riferimenti
+## References
 
 - Donald Norman, _The Design of Everyday Things_, Revised and Expanded Edition
   (Basic Books, 2013), Ch. 1 "The Psychopathology of Everyday Things",
@@ -113,7 +113,7 @@ more honest than a stable one.
   the distillation is not observable in the current local surface: verbatim
   quotes require restoring a readable primary copy.
 
-Connessioni:
+Connections:
 
 - [action-cycle](action-cycle.md)
 - [system-image](system-image.md)

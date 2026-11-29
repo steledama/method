@@ -1,5 +1,5 @@
 ---
-stato: maturo
+status: mature
 ---
 
 # Zettelkasten
@@ -64,7 +64,7 @@ overviews have other functions and surfaces of their own. This is the
 discipline adopted by the method, not a ban attributed to Luhmann on every
 form of synthesis.
 
-## Riferimenti
+## References
 
 - Niklas Luhmann, «Kommunikation mit Zettelkästen» (1981), source of the
   description of the card file as a communication partner; bibliographic
@@ -76,7 +76,7 @@ form of synthesis.
   edge-notched system and the linking possibilities kept apart from existing
   use; provenance in the `world.md` register.
 
-Connessioni:
+Connections:
 
 - [cognitive-artifact-design](cognitive-artifact-design.md)
 - [knowledge-base](knowledge-base.md)

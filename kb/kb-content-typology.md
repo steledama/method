@@ -1,5 +1,5 @@
 ---
-stato: bozza
+status: draft
 ---
 
 # KB content typology
@@ -97,7 +97,7 @@ knowledge in the KB: it depends on function and duration, and there is no
 obligation to turn every signal into a node. Dated snapshots and comparisons
 of the adopters live in `i2/`, their current judgments in `i3/`.
 
-Connessioni:
+Connections:
 
 - [knowledge-base](knowledge-base.md)
 - [system-image](system-image.md)

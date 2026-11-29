@@ -60,6 +60,6 @@ Il custode ha deciso se il ricordo entra nel canone, con quali modi
 d'accesso, e la regola di `CLAUDE.md` è aggiornata di conseguenza; oppure ha
 deciso di tenerla com'è, col motivo.
 
-Connessioni:
+Connections:
 
 - [chat-del-coordinatore](chat-del-coordinatore.md)

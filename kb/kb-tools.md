@@ -1,5 +1,5 @@
 ---
-stato: maturo
+status: mature
 ---
 
 # KB tools
@@ -104,7 +104,7 @@ The intended scope is the structure of the KB and of the supported documents.
 The quality of decisions, routers and prescriptions remains a qualitative
 assessment (`cognitive-fidelity`).
 
-Connessioni:
+Connections:
 
 - [knowledge-base](knowledge-base.md)
 - [node](node.md)

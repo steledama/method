@@ -1,5 +1,5 @@
 ---
-stato: bozza
+status: draft
 ---
 
 # Interpret (i2)
@@ -11,7 +11,7 @@ the synthesis from becoming persuasion.
 
 `i2/` gathers multi-node syntheses that interpret the signals; the curated
 account of the artifact lives in `presentation/` (`presentation`). A KB node
-in the `bozza` state can instead host a concept still maturing. The passage to
+in the `draft` state can instead host a concept still maturing. The passage to
 `compare` requires judgment: no interpretation becomes stable knowledge
 automatically.
 
@@ -48,7 +48,7 @@ about the datum. The typical case is a causal thesis written in a task as an
 obvious explanation and refuted by the datum of the next round, without either
 round recording it as an interpretation.
 
-Connessioni:
+Connections:
 
 - [input](input.md)
 - [perceive](perceive.md)

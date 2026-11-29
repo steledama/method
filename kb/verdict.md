@@ -1,5 +1,5 @@
 ---
-stato: maturo
+status: mature
 ---
 
 # Verdict
@@ -53,7 +53,7 @@ lives:
   the rule and into the commit message; the thread closes;
 - a carved hypothesis waiting for use can stay in the relevant node or
   reading, with horizon, check with source and reachability by `eval`: the
-  `stato: bozza` alone does not guard its review;
+  `status: draft` alone does not guard its review;
 - the follow-up of a prescription in the adopters is measured by the
   alignment marker and the declared version (`method-development`,
   «Versioni»);
@@ -73,7 +73,7 @@ The `eval compare` skill periodically reviews threads, signals and coverage of
 the goals. The `commit` gate instead checks whether the single current change
 requires updating a verdict.
 
-Connessioni:
+Connections:
 
 - [compare](compare.md)
 - [interpret](interpret.md)

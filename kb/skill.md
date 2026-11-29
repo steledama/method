@@ -1,5 +1,5 @@
 ---
-stato: maturo
+status: mature
 ---
 
 # Skill
@@ -140,7 +140,7 @@ skills and is still to be carried out (`o2/skill-dal-canone.md`); in the
 meantime the existing forks stay operational and align with `method`.
 Conceptual criteria stay in the nodes, without becoming a second procedure.
 
-Connessioni:
+Connections:
 
 - [perceive](perceive.md)
 - [interpret](interpret.md)

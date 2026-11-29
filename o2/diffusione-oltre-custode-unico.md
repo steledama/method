@@ -259,7 +259,7 @@ le tre superfici sono divise in lavori eseguibili: l'osservazione nel
 [canale-in-entrata](canale-in-entrata.md); restano la pubblicazione delle
 viste e il pacchetto versionato.
 
-Connessioni:
+Connections:
 
 - [view-publishing](../kb/view-publishing.md)
 - [method-observatory](../kb/method-observatory.md)

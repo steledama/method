@@ -1,5 +1,5 @@
 ---
-stato: maturo
+status: mature
 ---
 
 # System image
@@ -77,7 +77,7 @@ renderings suited to the different readers means making the same content
 accessible without assuming identity of mental models or of paths of
 understanding.
 
-## Riferimenti
+## References
 
 - Donald Norman, _The Design of Everyday Things_, Revised and Expanded Edition
   (Basic Books, 2013), Ch. 1 "The Psychopathology of Everyday Things",
@@ -87,7 +87,7 @@ understanding.
   the distillation is not observable in the current local surface: before
   using the verbatim formulations a readable primary copy must be restored.
 
-Connessioni:
+Connections:
 
 - [affordance-signifier](affordance-signifier.md)
 - [cognitive-system](cognitive-system.md)

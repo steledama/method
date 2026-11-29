@@ -1,5 +1,5 @@
 ---
-stato: bozza
+status: draft
 ---
 
 # Session messaging
@@ -145,7 +145,7 @@ clause: which delegations of the repository the link does not extend
 (production, releases, sends, hosts, other repositories). The protocol is not
 copied: it lives here and is updated once.
 
-Connessioni:
+Connections:
 
 - [agent](agent.md)
 - [consent](consent.md)

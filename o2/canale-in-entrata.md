@@ -65,7 +65,7 @@ Un segnale del gruppo lavoro arriva a `method` come issue o PR, la skill lo
 smista e il canone lo acquisisce o lo scarta senza che `method` abbia letto il
 repo di lavoro.
 
-Connessioni:
+Connections:
 
 - [diffusione-oltre-custode-unico](diffusione-oltre-custode-unico.md)
 - [method-observatory](../kb/method-observatory.md)

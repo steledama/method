@@ -1,5 +1,5 @@
 ---
-stato: bozza
+status: draft
 ---
 
 # Specify (o2)
@@ -20,7 +20,7 @@ The `exec specify` scope checks the quality of the tasks in `o2/`; not all o2
 surfaces are tasks, though. The atom defines the function, while `tasks` and
 `view` describe two of its materializations.
 
-Connessioni:
+Connections:
 
 - [output](output.md)
 - [plan](plan.md)

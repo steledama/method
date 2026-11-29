@@ -1,5 +1,5 @@
 ---
-stato: maturo
+status: mature
 ---
 
 # Goal register
@@ -45,7 +45,7 @@ representation: if it carries the freshest fact, merge it there. Preserve
 keys, desired thresholds, signals and readers, views included; avoid that the
 removal of a copy loses the only evidence.
 
-Connessioni:
+Connections:
 
 - [goal](goal.md)
 - [world-register](world-register.md)

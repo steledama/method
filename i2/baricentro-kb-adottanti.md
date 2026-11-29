@@ -1,5 +1,5 @@
 ---
-stato: bozza
+status: draft
 ciclo: runtime
 ---
 
@@ -272,7 +272,7 @@ regioni, O e S come forme laterali, il baricentro come diagnosi. È connessa a
 [world](../kb/world.md). Il nodo resta `bozza`: la lacuna interna è risolta, ma
 un secondo specimen esterno indipendente dal custode non è ancora disponibile.
 
-## Riferimenti
+## References
 
 - Cataloghi `kb/` dei quattro adottanti (`economia`, `nixos`, `bi`, `salute`),
   letti il 2026-06-20 dai checkout dichiarati nel territorio di `world.md`;

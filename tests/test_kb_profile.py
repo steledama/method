@@ -10,22 +10,22 @@ SPEC = importlib.util.spec_from_file_location(
 )
 MODULE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(MODULE)
-STATES = {"bozza", "iniziale", "maturo"}
+STATES = {"draft", "initial", "mature"}
 
 
 class ProfileTests(unittest.TestCase):
     def test_frontmatter_not_body_and_invalid_states(self):
-        state, issues = MODULE.maturity("# Nodo\n\nstato: maturo\n", STATES)
+        state, issues = MODULE.maturity("# Nodo\n\nstatus: mature\n", STATES)
         self.assertIsNone(state)
         self.assertTrue(issues)
         self.assertEqual(
-            MODULE.maturity("---\nstato: 'maturo' # commento\n---\n", STATES),
-            ("maturo", []),
+            MODULE.maturity("---\nstatus: 'mature' # commento\n---\n", STATES),
+            ("mature", []),
         )
-        for header in ("stato: ignoto", "stato: bozza\nstato: maturo", "stato: [maturo]"):
+        for header in ("status: ignoto", "status: draft\nstatus: mature", "status: [mature]"):
             self.assertTrue(MODULE.maturity(f"---\n{header}\n---\n", STATES)[1])
-        self.assertTrue(MODULE.maturity("---\nstato: maturo\n", STATES)[1])
-        self.assertTrue(MODULE.maturity("---\nstato: iniziale\n---", {"bozza", "maturo"})[1])
+        self.assertTrue(MODULE.maturity("---\nstatus: mature\n", STATES)[1])
+        self.assertTrue(MODULE.maturity("---\nstatus: initial\n---", {"draft", "mature"})[1])
 
     def test_corpus_excludes_catalog_hidden_and_symlinks(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -34,7 +34,7 @@ class ProfileTests(unittest.TestCase):
             kb.mkdir()
             (kb / "nested").mkdir()
             (kb / ".hidden").mkdir()
-            text = "---\nstato: maturo\n---\n# Nodo\n"
+            text = "---\nstatus: mature\n---\n# Nodo\n"
             for name in ("a.md", "kb.md", ".hidden.md", ".hidden/x.md", "nested/b.md"):
                 (kb / name).write_text(text)
             try:

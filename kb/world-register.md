@@ -1,5 +1,5 @@
 ---
-stato: maturo
+status: mature
 ---
 
 # World register
@@ -28,7 +28,7 @@ provenance, availability and limits of verification.
 Every artifact has a World register, even when the territory is small. Size
 and medium change with the domain; the contract of the pole stays the same.
 
-Connessioni:
+Connections:
 
 - [world](world.md)
 - [goal-register](goal-register.md)

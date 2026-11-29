@@ -1,5 +1,5 @@
 ---
-stato: maturo
+status: mature
 ---
 
 # Plan
@@ -352,7 +352,7 @@ relation, and closes with the next task, confirmed or changed, in the
 `Prossimo:` trailer of the commit (`skill`); the generator checks the contract
 between table, index and `o2/` files.
 
-Connessioni:
+Connections:
 
 - [tasks](tasks.md)
 - [development-goal](development-goal.md)
