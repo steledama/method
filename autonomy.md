@@ -79,7 +79,7 @@ record the decision and date in the body.
 The first check is the cycle report with inspectable diff and commit; frequent
 agreement reported by the custodian motivates reducing friction, but does not
 certify quality. Sample reviews compare reconstructions with sources, following
-the [delegable reconstruction](i3/verdetto-piu-sicuro-del-materiale.md) thread.
+the [delegable reconstruction](i3/delegable-reconstruction.md) thread.
 
 `delegated-cycle` concerns cycles started by the custodian and does not cover
 `/method`: adoption of the canon in adopters keeps its own confirmation gate.

@@ -30,7 +30,8 @@ contents and filenames still need translation. The o3 index and the incoming
 channel, group memory and skill streamlining tasks and filenames are also in
 English; references to those files have been updated. The canonical skills,
 coordinator chat and English translation task filenames are English as well,
-and the first two task bodies have been translated.
+and the first two task bodies have been translated. All current i3 threads and
+their filenames are in English, with references updated.
 
 ## Remaining work
 

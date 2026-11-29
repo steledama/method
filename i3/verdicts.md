@@ -19,7 +19,7 @@ Each thread declares `cycle` and `objective` in frontmatter, checked against
 `goal.md` (`kb/verdict.md`, «What a thread is»). The index carries only the
 thread's question: state, dates and outcomes live in the file, updated in place.
 
-- [skill-per-arco-tripartito.md](skill-per-arco-tripartito.md) — does the three-way division of `eval` and `exec` hold?
-- [maturazione-nodi-fondativi.md](maturazione-nodi-fondativi.md) — canon hypotheses awaiting a decisive case.
-- [toolchain-builder-presentazione.md](toolchain-builder-presentazione.md) — how much of the host toolchain may the builders assume?
-- [verdetto-piu-sicuro-del-materiale.md](verdetto-piu-sicuro-del-materiale.md) — where is the boundary of reconstruction delegable to the agent?
+- [tripartite-skill-arms.md](tripartite-skill-arms.md) — does the three-way division of `eval` and `exec` hold?
+- [foundational-node-maturation.md](foundational-node-maturation.md) — canon hypotheses awaiting a decisive case.
+- [presentation-builder-toolchain.md](presentation-builder-toolchain.md) — how much of the host toolchain may the builders assume?
+- [delegable-reconstruction.md](delegable-reconstruction.md) — where is the boundary of reconstruction delegable to the agent?

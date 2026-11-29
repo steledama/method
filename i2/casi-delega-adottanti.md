@@ -109,7 +109,7 @@ d'avvio dove `autonomy.md` lo riserva al custode.
   inferito, ha conservato il criterio vecchio e ha portato la riscrittura
   al custode. Tocca la regola minima del presidio in
   [interpret](../kb/interpret.md) ed è un riscontro di segno favorevole per il
-  filo [verdetto più sicuro del materiale](../i3/verdetto-piu-sicuro-del-materiale.md);
+  filo [verdetto più sicuro del materiale](../i3/delegable-reconstruction.md);
   per il canone resta un caso singolo.
 - **Chi riconosce l'host nel giro autonomo** (`bi`, primo giro autonomo,
   [cattura](../i1/casi-delega-bi-2026-10-17.md)): il bootstrap locale chiede
@@ -140,7 +140,7 @@ d'avvio dove `autonomy.md` lo riserva al custode.
   «quindi» di [interpret](../kb/interpret.md)) tocca un riferito in chat,
   fuori dalla superficie che il nodo controlla. Per il canone resta un caso
   singolo; è un candidato per il filo
-  [verdetto più sicuro del materiale](../i3/verdetto-piu-sicuro-del-materiale.md).
+  [verdetto più sicuro del materiale](../i3/delegable-reconstruction.md).
 - **Due sessioni Herdr che si aspettano a vicenda** (`abbinatore`, stessa
   cattura, caso 2): ciascuna attende l'inattività dell'altra, stallo sciolto
   dal custode. [session-messaging](../kb/session-messaging.md) non tratta il

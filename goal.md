@@ -13,7 +13,7 @@ The `kb/` nodes carry the weight of the method: atomic, connected and
 verifiable against World sources.
 
 - **Healthy, verified node network** — signals: `o3/kb_tools.py` audit (`/kb`)
-  and the [foundational node maturation](i3/maturazione-nodi-fondativi.md)
+  and the [foundational node maturation](i3/foundational-node-maturation.md)
   thread. Source provenance and limits are checked in [World](world.md#sources).
   A structural audit does not replace semantic and source verification.
 
@@ -52,8 +52,8 @@ purposes, territory and delegation ([autonomy](autonomy.md)); **low reading
 friction** (a lean compass, views that are easy to consult and reproduce from
 sources), a coherent reflective KB, and a propagation loop that closes.
 
-Signals: [delegable reconstruction](i3/verdetto-piu-sicuro-del-materiale.md),
-[view toolchain](i3/toolchain-builder-presentazione.md), audit and
+Signals: [delegable reconstruction](i3/delegable-reconstruction.md),
+[view toolchain](i3/presentation-builder-toolchain.md), audit and
 `o3/view/build.py --check`. The work is reachable from column `Obj. S` in the
 [plan](o1/plan.md).
 
