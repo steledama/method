@@ -46,8 +46,9 @@ Il custode decide il nuovo ordine lo stesso giorno, su proposta dell'agente:
   nasceva da «una rinomina sola prima del pacchetto», ma è il pacchetto ad
   aver bisogno di entrambi. Rinominare dopo è una sostituzione quasi
   meccanica, e il nome si sceglie meglio sul canone già in inglese;
-- **i nomi dei file si decidono prima del primo lotto** e si cambiano con
-  quel lotto e una prescrizione, senza aspettare il nome.
+- **i nomi dei file passano all'inglese**, deciso dal custode lo stesso
+  giorno, e si cambiano con il primo lotto e una prescrizione, senza
+  aspettare il nome.
 
 ## Da fare, su indicazione del custode
 
@@ -67,10 +68,11 @@ La pausa legata all'osservazione del ciclo senza custode è finita il
   si rompa.
 - **Nomi dei file.** Oggi convivono indici in inglese (`prescriptions.md`,
   `verdicts.md`) e strumenti in italiano (`prescrizioni.py`, `scadenze.py`,
-  `lanciatore.py`), e item delle collezioni in italiano. Da decidere prima
-  del primo lotto se i nomi passano all'inglese: gli script sono path che
-  host e adottanti lanciano, quindi una rinomina chiede una prescrizione
-  (rilievo della revisione del 2026-11-13).
+  `lanciatore.py`), e item delle collezioni in italiano. Il 2026-11-29 il
+  custode decide che passano tutti all'inglese, script e item. Gli script
+  sono path che host e adottanti lanciano, quindi la rinomina va col primo
+  lotto e una prescrizione in `o3/` (rilievo della revisione del
+  2026-11-13).
 - **Adottanti.** Il cambio di lingua del canone si recepisce con il normale
   `/method` di ciascun adottante: la delega di questo repo non li copre.
   Quando i primi nodi passano all'inglese, una prescrizione in `o3/` lo
