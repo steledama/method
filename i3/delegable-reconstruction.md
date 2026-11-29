@@ -24,7 +24,7 @@ is in the node and Git.
   A second episode in another adopter would decide whether to record a
   qualification in `goal`/`agent` or treat it as local to low-delegability
   domains. Candidate, 2026-11-20, in `abbinatore`
-  ([capture](../i1/casi-delega-abbinatore-2026-11-20.md), case 1): a comparison
+  ([capture](../i1/delegation-cases-abbinatore-2026-11-20.md), case 1): a comparison
   sampled but reported as complete («the 19 lines only add…»), a claim beyond
   the material read and toward the cleaner story. It differs in two ways: it
   was an in-session report, not a round reconstruction, and another session's
