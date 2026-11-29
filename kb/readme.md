@@ -33,9 +33,18 @@ autonomo: conta il rapporto fra orientamento e dettaglio accumulato.
 La sezione `## Metodo` dichiara una volta la dipendenza generale dal canone:
 
 - breve descrizione del cognitive artifact design;
-- symlink `method/` verso i nodi canonici;
-- hub stabile `method/cognitive-artifact-design.md`;
+- il canone alla versione adottata: un tag pubblicato di `method`, col link
+  al repo che funziona per ogni lettore, anche su un repo pubblico;
+- hub stabile `cognitive-artifact-design.md`;
 - register locali `goal.md` e `world.md`.
+
+Il symlink `method/` verso `main` è l'eccezione dei repository del custode
+che fanno dogfooding sull'host di sviluppo: si aggiunge al riferimento
+versionato senza sostituirlo, e chi è mantenuto da altri legge un checkout
+fermo sul tag (cfr. `method-development`, «Versioni»).
+
+Il catalogo dei nodi non entra nella sezione né altrove nel README, neanche
+per una kb piccola: sta nel register del suo stadio, e il README vi rimanda.
 
 Non elenca i nodi interni del metodo. Altrove un link canonico resta soltanto
 quando esprime una dipendenza semantica o operativa reale.

@@ -5,7 +5,7 @@ Nato come gesto concesso al giro autonomo di `method`, che non scriveva in
 tutti hanno recepito. Il giro è uscito dal canone il 2026-11-23; lo script
 resta il gesto della sessione.
 `verifica <nome>` dice per ogni adottante di `world.md` se il marker
-`i3/allineamento-metodo.md` la dà recepita, su HEAD o su `origin/main`. Un
+`i3/method-alignment.md` (o il vecchio `i3/allineamento-metodo.md`) la dà recepita, su HEAD o su `origin/main`. Un
 adottante dichiarato su un altro host non si legge: per lui fa fede la
 versione del canone che dichiara (`kb/method-development.md`, «Versioni»), e
 non ferma la chiusura. La ferma invece chi è dichiarato su questo host senza
@@ -29,7 +29,8 @@ from adottanti import FUORI, adottanti, git, mancanti
 
 ROOT = Path(__file__).resolve().parents[1]
 INDICE = ROOT / "o3" / "prescriptions.md"
-MARKER = "i3/allineamento-metodo.md"
+# Il nome inglese prevale; quello italiano resta letto finché gli adottanti migrano.
+MARKERS = ("i3/method-alignment.md", "i3/allineamento-metodo.md")
 NOME = re.compile(r"^[a-z0-9-]+$")
 RECEPITA = re.compile(r"(\bnon\s+(?:(?:è|ancora|risulta)\s+)?)?recepit", re.IGNORECASE)
 INIZIO_VOCE = re.compile(r"^\s*(?:[-*+]|\d+[.)]|#+)\s")
@@ -68,7 +69,11 @@ def esiti(nome: str, istanza: Path | None = None) -> dict[str, bool | str]:
     world = (istanza or ROOT) / "world.md"
     trovati: dict[str, bool | str] = {}
     for adottante, checkout in adottanti(world, istanza=istanza).items():
-        testi = (git(checkout, "show", f"{ref}:{MARKER}").stdout for ref in ("HEAD", "origin/main"))
+        testi = (
+            git(checkout, "show", f"{ref}:{marker}").stdout
+            for ref in ("HEAD", "origin/main")
+            for marker in MARKERS
+        )
         trovati[adottante] = any(recepita(t, nome) for t in testi)
     return trovati | mancanti(world)
 

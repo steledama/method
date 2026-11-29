@@ -194,6 +194,20 @@ Attriti:
 8. **«custode» in inglese**: `sdr` usa «custodian»; il glossario della
    traduzione deve fissarlo.
 
+Decisioni del custode, stesso giorno:
+
+- **symlink** (attrito 3): è l'eccezione dei repo di sviluppo del custode su
+  questo host, non la forma dell'adozione. Come i repo di lavoro, ogni
+  adottante si riferisce al canone a una versione pubblicata, col link al
+  repo; il symlink si aggiunge dove si fa dogfooding (`kb/readme.md`,
+  «Sezione Metodo negli adottanti»);
+- **catalogo** (attrito 4): nessuna eccezione. Il catalogo sta nel register
+  del suo stadio e il README vi rimanda; in `sdr` va creato, in inglese;
+- **marker** (attrito 5): obbligatorio anche nell'adozione minima, col nome
+  inglese `i3/method-alignment.md`. Gli strumenti leggono già entrambi i nomi;
+  i marker esistenti si rinominano con la traduzione
+  (`o3/ingresso-adottante.md`).
+
 ## Dipendenze
 
 La via è decisa il 2026-11-24: il metodo tiene un ingresso proprio, sito di

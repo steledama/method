@@ -102,6 +102,20 @@ class PublishTest(unittest.TestCase):
             status["served_marker"], {"method_version": "v0.4.0", "method_commit": "a" * 40}
         )
 
+    def test_marker_inglese_prevale(self) -> None:
+        (self.repo / "i3").mkdir()
+        for name, version in (
+            ("allineamento-metodo.md", "v0.3.0"),
+            ("method-alignment.md", "v0.4.0"),
+        ):
+            (self.repo / "i3" / name).write_text(
+                f"---\nmethod_version: {version}\n---\n\n# M\n", encoding="utf-8"
+            )
+        commit(self.repo, "uno")
+        self.assertEqual(self.run_publish(), 0)
+        status = json.loads((self.dest / "status.json").read_text(encoding="utf-8"))
+        self.assertEqual(status["served_marker"], {"method_version": "v0.4.0"})
+
     def test_tiene_corrente_e_precedente(self) -> None:
         for text in ("uno", "due", "tre"):
             commit(self.repo, text)

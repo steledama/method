@@ -26,7 +26,11 @@ locali che richiedono giudizio.
 
 ## Marker versionato
 
-Il marker vive in `i3/allineamento-metodo.md` nell'adottante — non in root:
+Il marker vive in `i3/method-alignment.md` nell'adottante — non in root. Il
+nome inglese vale dal 2026-11-29; un adottante che ha ancora
+`i3/allineamento-metodo.md` lo rinomina quando recepisce la traduzione, e
+gli strumenti leggono entrambi finché la migrazione non è chiusa. Più sotto
+«il marker» indica l'uno o l'altro:
 la root ospita il symlink `method` verso il canone (`../method/kb`), e un
 marker con nome simile accanto ad esso è un signifier ambiguo, non un ledger
 onesto (`i3/allineamento-marker-stadio.md` nel repo `method`). È insieme

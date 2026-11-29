@@ -15,7 +15,10 @@ non autorizza nessuno a governare la coda del nuovo repository
 - verifica l'adozione locale: commit esatto, canone letto (symlink `method/`
   per i repo del custode, checkout a un tag per chi è mantenuto da altri),
   register `goal.md` e `world.md`, sezione README canonica e marker
-  `i3/allineamento-metodo.md` con la versione o il commit recepito;
+  `i3/method-alignment.md` con la versione o il commit recepito, obbligatorio
+  anche nell'adozione minima perché è l'interfaccia che il coordinatore
+  legge (gli adottanti già presenti hanno ancora `i3/allineamento-metodo.md`,
+  letto finché migrano);
 - leggi dal marker adattamenti intenzionali e limiti di verifica: `aligned`
   certifica l'allineamento documentale dichiarato, non il runtime esterno;
 - rileggi insieme il quartetto README, CLAUDE, Goal e World contro i nodi

@@ -45,6 +45,7 @@ INTERFACCIA = [
     "CLAUDE.md",
     "AGENTS.md",
     "autonomy.md",
+    "i3/method-alignment.md",
     "i3/allineamento-metodo.md",
     ".claude/settings.json",
     ".claude/skills/*/SKILL.md",

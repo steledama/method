@@ -35,8 +35,10 @@ Le sei collezioni del ciclo hanno un indice interno:
 
 `goal.md` e `world.md` sono register, non collezioni: sintetizzano i due confini
 del ciclo e forniscono alla home le rispettive intro. `autonomy.md` è il
-register dell'autorità: si legge prima di agire e non aggiunge uno stadio. `method/` espone negli
-adottanti i nodi canonici tramite symlink. Le superfici esterne concrete
+register dell'autorità: si legge prima di agire e non aggiunge uno stadio. Gli adottanti leggono
+i nodi canonici a una versione pubblicata di `method`; nei repo di sviluppo
+del custode `method/` li espone tramite symlink su `main`
+(`method-development`, «Versioni»). Le superfici esterne concrete
 (`gdrive/`, mount, sync, servizi) sono dichiarate in `world.md`, gitignorate
 quando locali e chiamate per ciò che sono. Il grezzo di percezione senza
 significato fuori dal ciclo resta invece in `i1/`, gitignorato (cfr. `perceive`).
