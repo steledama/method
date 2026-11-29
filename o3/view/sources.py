@@ -438,10 +438,10 @@ def check_plan_contract(root: Path, rows: list[PlanRow]) -> None:
 
     for relative in indexed:
         if not (root / relative).exists():
-            errors.append(f"{relative}: voce di o2/tasks.md senza file")
+            errors.append(f"{relative}: o2/tasks.md entry without a file")
     for relative in on_disk:
         if relative not in indexed:
-            errors.append(f"{relative}: file non indicizzato in o2/tasks.md")
+            errors.append(f"{relative}: file not indexed in o2/tasks.md")
 
     bound: dict[str, list[str]] = {}
     for row in rows:
@@ -450,12 +450,12 @@ def check_plan_contract(root: Path, rows: list[PlanRow]) -> None:
     for relative in on_disk:
         if relative not in bound:
             errors.append(
-                f"{relative}: nessuna riga di o1/plan.md risolve a questo file "
-                f"(titolo «{parse_task(root, relative).title}»)"
+                f"{relative}: no o1/plan.md row resolves to this file "
+                f"(title «{parse_task(root, relative).title}»)"
             )
         elif len(bound[relative]) > 1:
             errors.append(
-                f"{relative}: risolto da più righe del plan ({', '.join(bound[relative])})"
+                f"{relative}: resolved by multiple plan rows ({', '.join(bound[relative])})"
             )
 
     for row in rows:
@@ -464,7 +464,7 @@ def check_plan_contract(root: Path, rows: list[PlanRow]) -> None:
         detail_ciclo = parse_task(root, row.source).ciclo
         if detail_ciclo != row.ciclo:
             errors.append(
-                f"{row.source}: ciclo divergente — plan «{row.ciclo}», frontmatter «{detail_ciclo}»"
+                f"{row.source}: cycle mismatch — plan «{row.ciclo}», frontmatter «{detail_ciclo}»"
             )
 
     errors += _check_direzione(root)
@@ -473,7 +473,7 @@ def check_plan_contract(root: Path, rows: list[PlanRow]) -> None:
     errors += _check_ricorrenze(root)
 
     if errors:
-        raise SystemExit("contratto plan × o2 violato:\n- " + "\n- ".join(errors))
+        raise SystemExit("plan × o2 contract violated:\n- " + "\n- ".join(errors))
 
 
 @dataclass(frozen=True)
@@ -524,25 +524,27 @@ def check_verdict_contract(root: Path) -> list[Thread]:
     on_disk = sorted(path.name for path in (root / "i3").glob("*.md") if path.name != "verdicts.md")
     for name in indexed:
         if name not in on_disk:
-            errors.append(f"i3/{name}: voce di i3/verdicts.md senza file")
+            errors.append(f"i3/{name}: i3/verdicts.md entry without a file")
     for name in on_disk:
         if name not in indexed:
-            errors.append(f"i3/{name}: file non indicizzato in i3/verdicts.md")
+            errors.append(f"i3/{name}: file not indexed in i3/verdicts.md")
     keys = goal_keys(root)
     threads: list[Thread] = []
     for name in (name for name in indexed if name in on_disk):
         thread = parse_thread(root, name)
         if thread.ciclo not in {"dev", "runtime"}:
-            errors.append(f"i3/{name}: frontmatter ciclo «{thread.ciclo}» non è dev|runtime")
+            errors.append(f"i3/{name}: frontmatter cycle «{thread.ciclo}» is not dev|runtime")
         if not thread.obiettivo:
             errors.append(f"i3/{name}: no objective in the frontmatter (objective:)")
         else:
             unknown = [k.strip() for k in thread.obiettivo.split(",") if k.strip() not in keys]
             if unknown:
-                errors.append(f"i3/{name}: obiettivi assenti dal register ({', '.join(unknown)})")
+                errors.append(
+                    f"i3/{name}: objectives missing from the register ({', '.join(unknown)})"
+                )
         threads.append(thread)
     if errors:
-        raise SystemExit("contratto i3 × goal violato:\n- " + "\n- ".join(errors))
+        raise SystemExit("i3 × goal contract violated:\n- " + "\n- ".join(errors))
     return threads
 
 
@@ -644,7 +646,7 @@ def _inside(folder: Path, target: str) -> bool:
 def close_links(value: object, folder: Path, source: str) -> object:
     """Chiude l'AST del deck dentro `view/`: il compartimento stagno.
 
-    Un link che esce dalla cartella diventa la sua etichetta; un'immagine,
+    Un link che leaves the directory diventa la sua etichetta; un'immagine,
     anche di sfondo, deve stare nella cartella, altrimenti la build rompe:
     una tavola che manca non si rende in silenzio (`kb/view.md`).
     """
@@ -667,11 +669,11 @@ def close_links(value: object, folder: Path, source: str) -> object:
     if kind == "Image":
         target = value["c"][-1][0]
         if not is_external(target) and not _inside(folder, target):
-            raise SystemExit(f"{source}: immagine fuori da view/ o assente — «{target}»")
+            raise SystemExit(f"{source}: image outside view/ or missing — «{target}»")
     if kind == "Header":
         for key, target in value["c"][1][2]:
             if key == "data-background-image" and not _inside(folder, target):
-                raise SystemExit(f"{source}: tavola fuori da view/ o assente — «{target}»")
+                raise SystemExit(f"{source}: slide image outside view/ or missing — «{target}»")
     return {key: close_links(child, folder, source) for key, child in value.items()}
 
 
@@ -691,11 +693,11 @@ def check_closed(folder: Path) -> None:
             path = urlsplit(target).path
             resolved = (base / path).resolve()
             if folder.resolve() not in resolved.parents and resolved != folder.resolve():
-                errors.append(f"{page.relative_to(folder)}: esce dalla cartella — «{target}»")
+                errors.append(f"{page.relative_to(folder)}: leaves the directory — «{target}»")
             elif not resolved.exists():
-                errors.append(f"{page.relative_to(folder)}: destinazione assente — «{target}»")
+                errors.append(f"{page.relative_to(folder)}: target missing — «{target}»")
     if errors:
-        raise SystemExit("view/ non è chiusa su se stessa:\n- " + "\n- ".join(errors))
+        raise SystemExit("view/ is not self-contained:\n- " + "\n- ".join(errors))
 
 
 def register_intro(root: Path, name: str) -> str:
@@ -708,7 +710,7 @@ def register_intro(root: Path, name: str) -> str:
     pattern = re.compile(r"^# .+?\n(?P<body>.*?)(?=^## |\Z)", re.MULTILINE | re.DOTALL)
     match = pattern.search(text)
     if not match or not match.group("body").strip():
-        raise SystemExit(f"{name}.md: intro del register mancante (H1 → primo H2)")
+        raise SystemExit(f"{name}.md: register intro missing (H1 → first H2)")
     return match.group("body").strip()
 
 
@@ -730,9 +732,7 @@ def deck_exit() -> str:
 def check_deck_exit(page: str) -> None:
     """Un deck senza il frammento non si pubblica: resterebbe senza uscita."""
     if deck_exit() not in page:
-        raise SystemExit(
-            "deck: manca l'uscita alle viste, includi sources.deck_exit() nella pagina"
-        )
+        raise SystemExit("deck: exit to views missing; include sources.deck_exit() in the page")
 
 
 def reveal_page(markdown: str, source: str, title: str, reveal_url: str, folder: Path) -> str:

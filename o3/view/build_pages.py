@@ -93,7 +93,7 @@ def perimeter(root: Path) -> list[str]:
         sources.add(relative)
     for collection, index in INDEXES.items():
         if f"{collection}/{index}" not in sources:
-            raise SystemExit(f"{collection}/{index}: indice della collezione assente o escluso")
+            raise SystemExit(f"{collection}/{index}: collection index missing or excluded")
     return sorted(sources)
 
 
@@ -223,9 +223,9 @@ class Rewriter:
         relative = resolved[0] if resolved else ""
         path = self.root / relative
         if not relative or not IMAGE.search(relative) or not path.is_file():
-            raise SystemExit(f"{self.source}: immagine fuori dal repo o assente — «{target}»")
+            raise SystemExit(f"{self.source}: image outside the repo or missing — «{target}»")
         if _excluded(relative):
-            raise SystemExit(f"{self.source}: immagine esclusa da project.py — «{target}»")
+            raise SystemExit(f"{self.source}: image excluded by project.py — «{target}»")
         self.images[relative] = path
         return posixpath.relpath(relative, self.base or ".")
 

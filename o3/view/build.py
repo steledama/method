@@ -15,8 +15,8 @@ esito riuscito: un errore, anche tardivo, lascia intatta la vista precedente.
 - `--root DIR`: rende un altro repo coi builder di questo checkout; lo usa
   l'adottante che non li copia (`repo_root.py`);
 - `--check`: verifica contratti e resa senza toccare `view/`;
-- `--out DIR`: rende in una cartella nuova (lo usa la pubblicazione);
-- `--publish DIR`: pubblica da un commit pulito (`--rev`, default `HEAD`)
+- `--out DIR`: render to a new directory (lo usa la pubblicazione);
+- `--publish DIR`: publish from a clean commit (`--rev`, default `HEAD`)
   nella cartella di pubblicazione dell'host, conservando l'ultima vista
   buona (`publish.py`).
 """
@@ -63,7 +63,7 @@ PRESENTATION = ROOT / "presentation"
 def require(tool: str) -> str:
     path = shutil.which(tool)
     if not path:
-        raise SystemExit(f"build: «{tool}» non trovato nel PATH")
+        raise SystemExit(f"build: «{tool}» not found in PATH")
     return path
 
 
@@ -88,7 +88,7 @@ def revealjs_url() -> str:
     ).stdout.splitlines()[0]
     match = re.match(r"\S+\s+(\d+)\.(\d+)", first)
     if not match:
-        raise SystemExit(f"build: versione di pandoc non riconosciuta: «{first}»")
+        raise SystemExit(f"build: unrecognized pandoc version: «{first}»")
     major, minor = int(match.group(1)), int(match.group(2))
     if (major, minor) >= (3, 12):
         return "https://cdn.jsdelivr.net/npm/reveal.js@6.0.2"
@@ -137,13 +137,13 @@ def deck_page(reveal_url: str, out: Path) -> str | None:
     presidio finale vale anche per questa pagina.
     """
     if project.DECK and project.DECK_BUILDER:
-        raise SystemExit("project.py: DECK e DECK_BUILDER sono alternativi, dichiarane uno")
+        raise SystemExit("project.py: DECK and DECK_BUILDER are alternatives; declare one")
     if project.DECK_BUILDER:
         builder = importlib.import_module(project.DECK_BUILDER).render
         if len(inspect.signature(builder).parameters) < 3:
             raise SystemExit(
-                f"{project.DECK_BUILDER}.render deve accettare la cartella di uscita: "
-                "render(root, reveal_url, folder) (cfr. la prescrizione viste-fuori-da-git)"
+                f"{project.DECK_BUILDER}.render must accept the output directory: "
+                "render(root, reveal_url, folder) (see the views-outside-Git prescription)"
             )
         return builder(ROOT, reveal_url, out)
     if project.DECK:
@@ -243,14 +243,14 @@ def sync(staged: Path, target: Path) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Rigenera le viste in view/")
     mode = parser.add_mutually_exclusive_group()
-    mode.add_argument("--check", action="store_true", help="verifica senza toccare view/")
-    mode.add_argument("--out", type=Path, help="rende in una cartella nuova")
-    mode.add_argument("--publish", type=Path, metavar="DIR", help="pubblica da un commit pulito")
-    parser.add_argument("--rev", default="HEAD", help="revisione da pubblicare (con --publish)")
+    mode.add_argument("--check", action="store_true", help="check without modifying view/")
+    mode.add_argument("--out", type=Path, help="render to a new directory")
+    mode.add_argument("--publish", type=Path, metavar="DIR", help="publish from a clean commit")
+    parser.add_argument("--rev", default="HEAD", help="revision to publish (with --publish)")
     parser.add_argument(
         "--root",
         type=Path,
-        help="repo da rendere, se non è quello dei builder (repo_root.py)",
+        help="repository to render, if different from the builders’ (repo_root.py)",
     )
     parser.add_argument("--commit", help=argparse.SUPPRESS)
     parser.add_argument("--canon", help=argparse.SUPPRESS)
@@ -263,7 +263,7 @@ def main() -> None:
     try:
         if args.out:
             if args.out.exists():
-                raise SystemExit(f"build: {args.out} esiste già, serve una cartella nuova")
+                raise SystemExit(f"build: {args.out} already exists; a new directory is required")
             render(args.out.resolve(), args.commit, args.canon)
             return
         with tempfile.TemporaryDirectory(prefix="view-") as tmp:
@@ -274,7 +274,7 @@ def main() -> None:
     except subprocess.CalledProcessError as error:
         tool = Path(str(error.cmd[0])).name
         raise SystemExit(
-            f"build: {tool} è uscito con codice {error.returncode}; nessuna vista sostituita"
+            f"build: {tool} exited with code {error.returncode}; no views replaced"
         ) from None
 
 

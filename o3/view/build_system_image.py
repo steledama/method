@@ -68,7 +68,7 @@ def readme_title(root: Path) -> str:
     for line in (root / "README.md").read_text(encoding="utf-8").splitlines():
         if line.startswith("# "):
             return line[2:].strip()
-    raise SystemExit("README.md: H1 mancante")
+    raise SystemExit("README.md: H1 missing")
 
 
 _INCIPIT = re.compile(r"<!--\s*incipit\s*-->(?P<body>.*?)<!--\s*/incipit\s*-->", re.DOTALL)

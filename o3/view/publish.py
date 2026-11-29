@@ -313,7 +313,7 @@ def publish(repo: Path, dest: Path, rev: str = "HEAD", builder: Builder | None =
     (dest / RELEASES).mkdir(parents=True, exist_ok=True)
     if not acquire(dest):
         (dest / PENDING).touch()
-        print(f"publish: pubblicazione già in corso in {dest}, richiesta accodata")
+        print(f"publish: publication already in progress in {dest}; request queued")
         return 0
     # systemd ferma la unit con SIGTERM: diventa un'uscita che passa dal finally.
     previous_handler = signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
@@ -330,7 +330,7 @@ def publish(repo: Path, dest: Path, rev: str = "HEAD", builder: Builder | None =
                 return 1
             if served_identity(dest) == (commit, canon):
                 write_status(dest, ok=True, requested=commit)
-                print(f"publish: {commit[:12]} già servito")
+                print(f"publish: {commit[:12]} already served")
                 result = 0
             else:
                 try:
@@ -338,19 +338,19 @@ def publish(repo: Path, dest: Path, rev: str = "HEAD", builder: Builder | None =
                 except Exception as error:  # noqa: BLE001 — l'errore va nello stato, non perso
                     write_status(dest, ok=False, requested=commit, error=str(error))
                     print(
-                        f"publish: build di {commit[:12]} fallita, resta servita "
-                        f"{current(dest) or 'nessuna versione'}\n{error}",
+                        f"publish: build of {commit[:12]} failed; still serving "
+                        f"{current(dest) or 'no version'}\n{error}",
                         file=sys.stderr,
                     )
                     result = 1
                 except BaseException:
                     # SIGTERM o Ctrl-C: la versione servita resta, ma lo stato
                     # dice che la richiesta non è arrivata.
-                    write_status(dest, ok=False, requested=commit, error="pubblicazione interrotta")
+                    write_status(dest, ok=False, requested=commit, error="publication interrupted")
                     raise
                 else:
                     write_status(dest, ok=True, requested=commit)
-                    print(f"publish: pubblicata {name}")
+                    print(f"publish: published {name}")
                     result = 0
             # Un commit arrivato durante la build si pubblica ora, anche se
             # la build appena chiusa è fallita.

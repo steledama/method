@@ -188,7 +188,7 @@ class PublishTest(unittest.TestCase):
         status = json.loads((self.dest / "status.json").read_text(encoding="utf-8"))
         self.assertFalse(status["ok"])
         self.assertEqual(status["requested"], sha)
-        self.assertEqual(status["error"], "pubblicazione interrotta")
+        self.assertEqual(status["error"], "publication interrupted")
         self.assertEqual(served(self.dest), "uno")
         self.assertFalse((self.dest / ".lock").exists())
 
