@@ -4,66 +4,66 @@ stato: maturo
 
 # Constraint
 
-Una limitazione progettata che riduce le azioni possibili a quelle valide.
-Norman lo elenca tra i meccanismi con cui il design risponde alle domande
-dell'utente — accanto a mapping, significanti, modelli concettuali, feedback e
-visibilità — ed è ciò che nei progetti si chiama spesso _guardrail_. La sua
-forza sta nel livello a cui opera: dove un check riflessivo (ricordarsi di fare
-X) può saltare, il vincolo rende l'azione sbagliata impossibile, oppure
-rumorosa. Un vincolo automatico riduce la dipendenza dall'attenzione; una
-convenzione culturale o semantica richiede invece di essere compresa e seguita.
+A designed limitation that reduces the possible actions to the valid ones.
+Norman lists it among the mechanisms with which design answers the user's
+questions — next to mapping, signifiers, conceptual models, feedback and
+visibility — and it is what projects often call a _guardrail_. Its strength
+lies in the level at which it works: where a reflective check (remembering to
+do X) can be skipped, the constraint makes the wrong action impossible, or
+noisy. An automatic constraint reduces the dependence on attention; a cultural
+or semantic convention instead needs to be understood and followed.
 
-Norman distingue quattro tipi. I vincoli _fisici_ limitano per geometria (un
-pezzo entra in un solo verso). I _culturali_ poggiano su convenzioni condivise.
-I _semantici_ derivano dal significato della situazione. I _logici_ escludono
-per deduzione le alternative impossibili. Le _forcing function_ sono il caso
-forte: impediscono di proseguire finché un passo necessario non è compiuto.
+Norman distinguishes four types. _Physical_ constraints limit by geometry (a
+piece fits in only one way). _Cultural_ ones rest on shared conventions.
+_Semantic_ ones derive from the meaning of the situation. _Logical_ ones
+exclude impossible alternatives by deduction. _Forcing functions_ are the
+strong case: they prevent going on until a necessary step is done.
 
-Nel metodo il vincolo è un componente che si _progetta e si costruisce_; la sua
-efficacia è anche un criterio di revisione della superficie. Le sue incarnazioni
-ricorrono cross-progetto: i guardrail sulla freschezza degli input; la
-configurazione dichiarativa che rende irrappresentabili gli stati invalidi; gli
-schemi e i test che rifiutano dati malformati; il generatore di una vista che
-rompe la build quando le fonti da cui deriva si contraddicono (`view`). Un audit
-che emette un report segnala il problema, ma non impedisce da solo di
-committare. Il gate operativo deve far usare quel segnale; la revisione
-semantica richiede inoltre un giudizio che lo script non può sostituire.
+In the method the constraint is a component that is _designed and built_; its
+effectiveness is also a review criterion of the surface. Its embodiments recur
+across projects: guardrails on the freshness of inputs; declarative
+configuration that makes invalid states unrepresentable; schemas and tests
+that reject malformed data; the generator of a view that breaks the build when
+the sources it derives from contradict each other (`view`). An audit that
+emits a report flags the problem, but does not on its own prevent committing.
+The operational gate must make that signal used; semantic review also
+requires a judgment the script cannot replace.
 
-Un vincolo installato in un artefatto che ha già storia paga anche all'indietro:
-al primo giro non previene, **rivela** — fa emergere in un colpo il drift
-accumulato nel tempo in cui non c'era. Il costo evitato resta una valutazione
-delle conseguenze, non si deduce dall'età del difetto. Portare un vincolo in un
-progetto esistente è quindi un atto diagnostico oltre che di allineamento, e il
-lavoro che ne esce non è lavoro nuovo creato dal vincolo: è lavoro dovuto che
-diventa esigibile.
+A constraint installed in an artifact that already has a history pays back
+too: on the first round it does not prevent, it **reveals** — it brings up in
+one stroke the drift accumulated during the time it was absent. The cost
+avoided remains an assessment of the consequences; it is not deduced from the
+age of the defect. Bringing a constraint into an existing project is thus a
+diagnostic act as well as an alignment, and the work that comes out of it is
+not new work created by the constraint: it is due work that becomes
+enforceable.
 
-Un vincolo automatico presidia l'errore anche quando manca l'attenzione. Nel
-metodo, trasformare un «ricordarsi di» in una condizione controllata dalla
-macchina riduce la dipendenza dal ricordo; questa forza non va attribuita
-indistintamente a ogni convenzione o revisione umana. Se una sorgente rinominata
-può lasciare una copia servita divergente, il rapporto va reso meccanico con un
-unico path, un test che fallisce o uno schema. Dove un errore conta, non
-affidarsi alla memoria di un agente: costruire il vincolo che lo rende
-impossibile o rumoroso.
+An automatic constraint guards against error even when attention is missing.
+In the method, turning a «remember to» into a condition checked by the machine
+reduces the dependence on memory; this strength must not be attributed
+indiscriminately to every convention or human review. If a renamed source can
+leave a divergent served copy, the relation must be made mechanical with a
+single path, a failing test or a schema. Where an error matters, do not rely
+on an agent's memory: build the constraint that makes it impossible or noisy.
 
-Per l'agente il deny dei permessi è un vincolo fisico, e un divieto scritto
-nella skill è un vincolo culturale: regge solo se viene letto e seguito a ogni
-run, da un lettore che non ricorda il giro precedente. Un deny che scatta è
-quindi una percezione da classificare, vincolo voluto, lacuna o attrito
-dell'harness, e una lacuna
-si chiude sul permesso o sullo strumento, non con un'istruzione in più
-(`agent-as-user`).
+For the agent the deny of permissions is a physical constraint, and a ban
+written in the skill is a cultural constraint: it holds only if it is read and
+followed at every run, by a reader who does not remember the previous round. A
+deny that fires is therefore a perception to classify, as an intended
+constraint, a gap or a friction of the harness, and a gap is closed on the
+permission or on the tool, not with one more instruction (`agent-as-user`).
 
 ## Riferimenti
 
 - Donald Norman, _The Design of Everyday Things_, Revised and Expanded Edition
-  (2013), Cap. 4 «Knowing What to Do: Constraints, Discoverability, and
-  Feedback» — tipi di vincolo e forcing function. Provenienza e limite della
-  copia locale nel register `world.md`; l'indice pubblicato dall'autore conferma
-  l'articolazione del capitolo, non sostituisce il testo completo.
+  (2013), Ch. 4 «Knowing What to Do: Constraints, Discoverability, and
+  Feedback» — types of constraint and forcing functions. Provenance and limit
+  of the local copy in the `world.md` register; the index published by the
+  author confirms the structure of the chapter, it does not replace the full
+  text.
 - Donald Norman, «Affordance, Conventions and Design (Part 2)», JND.org, 2008 —
-  testo d'autore che distingue vincoli fisici da vincoli logici e culturali, che
-  possono essere ignorati o violati.
+  author's text that distinguishes physical constraints from logical and
+  cultural ones, which can be ignored or violated.
 
 Connessioni:
 

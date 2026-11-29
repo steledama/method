@@ -4,88 +4,89 @@ stato: maturo
 
 # Cognitive artifact
 
-Concetto di Donald Norman che dà il nome a ciò che il metodo coltiva. Un
-artefatto cognitivo è uno strumento cognitivo — un'entità esterna progettata per
-amplificare le capacità della mente umana. La tesi di Norman è radicale: «The
-power of the unaided mind is highly overrated». Senza ausili esterni, memoria,
-pensiero e ragionamento sono vincolati; la potenza reale viene dal progettare
-ausili che migliorano le capacità cognitive. È la ragione per cui esiste una KB.
+Donald Norman's concept that gives its name to what the method cultivates. A
+cognitive artifact is a cognitive tool — an external entity designed to
+amplify the capabilities of the human mind. Norman's thesis is radical: «The
+power of the unaided mind is highly overrated». Without external aids, memory,
+thought and reasoning are constrained; real power comes from designing aids
+that improve cognitive capabilities. It is the reason a KB exists.
 
-Il potere dell'artefatto cognitivo viene dalla _rappresentazione_: «The powers
-of cognition come from abstraction and representation: the ability to represent
-perceptions, experiences, and thoughts in some medium other than that in which
-they have occurred, abstracted away from irrelevant details». Un sistema di
-rappresentazione ha due componenti: il _represented world_ (ciò che va
-rappresentato) e il _representing world_ (il sistema di simboli che vi si
-riferisce). L'artefatto è il supporto fisico che rende possibile il representing
-world — matita, carta, tabella, nodo di testo.
+The power of the cognitive artifact comes from _representation_: «The powers
+of cognition come from abstraction and representation: the ability to
+represent perceptions, experiences, and thoughts in some medium other than that
+in which they have occurred, abstracted away from irrelevant details». A
+representation system has two components: the _represented world_ (what must
+be represented) and the _representing world_ (the system of symbols that
+refers to it). The artifact is the physical medium that makes the representing
+world possible — pencil, paper, table, text node.
 
-## Cognizione esperienziale e riflessiva
+## Experiential and reflective cognition
 
-La distinzione centrale per progettare artefatti è tra cognizione esperienziale
-e riflessiva. La cognizione esperienziale è percettiva, diretta: l'informazione
-emerge per ispezione visiva senza calcolo — «just look at the board and see the
-proper move». La cognizione riflessiva richiede sforzo mentale: computa,
-confronta, trasforma simboli interni.
+The central distinction for designing artifacts is between experiential and
+reflective cognition. Experiential cognition is perceptual, direct:
+information emerges by visual inspection without calculation — «just look at
+the board and see the proper move». Reflective cognition requires mental
+effort: it computes, compares, transforms internal symbols.
 
-Norman usa il gioco del 15 e il tris come caso paradigmatico: i due giochi sono
-isomorfi (la stessa struttura matematica) ma il tris è esperienziale, il 15 è
-riflessivo. La differenza sta solo nella rappresentazione — non nel problema. Lo
-stesso esempio si ripete sulla prescrizione medica (lista per farmaco vs matrice
-per ora del giorno), sull'orario aereo (tabella OAG vs grafico allineato), sui
-numeri romani vs arabi per operazioni diverse.
+Norman uses the game of 15 and tic-tac-toe as the paradigmatic case: the two
+games are isomorphic (the same mathematical structure) but tic-tac-toe is
+experiential, 15 is reflective. The difference lies only in the
+representation — not in the problem. The same example recurs for the medical
+prescription (list by drug vs. matrix by time of day), for the airline
+timetable (OAG table vs. aligned chart), for Roman vs. Arabic numerals for
+different operations.
 
-Norman chiama questo il principio di naturalezza: «Experiential cognition is
-aided when the properties of the representation match the properties of the
-thing being represented». Norman cita Simon (1981) per condensare il punto:
-«Solving a problem simply means representing it so as to make the solution
+Norman calls this the naturalness principle: «Experiential cognition is aided
+when the properties of the representation match the properties of the thing
+being represented». Norman quotes Simon (1981) to condense the point: «Solving
+a problem simply means representing it so as to make the solution
 transparent».
 
-La scelta della rappresentazione non è neutra: può trasformare un compito
-riflessivo in esperienziale o viceversa. Nelle notazioni _additive_, come i
-tally marks, si aumenta il valore aggiungendo segni; nei tally marks anche
-l'estensione visiva è proporzionale al valore e facilita il confronto
-percettivo. Nelle notazioni _sostitutive_, come le cifre arabe, si sostituiscono
-i simboli: la loro lunghezza non rende direttamente il rapporto fra valori.
-Norman riconosce anche ai numeri romani un carattere additivo, senza attribuire
-alle loro lunghezze proporzionalità esatta. Il vantaggio dipende dal compito:
-i tally marks aiutano a contare e confrontare piccole quantità, le cifre arabe
-facilitano i calcoli. Non esiste una rappresentazione migliore per ogni uso.
+The choice of representation is not neutral: it can turn a reflective task
+into an experiential one or vice versa. In _additive_ notations, such as tally
+marks, one increases the value by adding signs; in tally marks the visual
+extent is also proportional to the value and helps perceptual comparison. In
+_substitutive_ notations, such as Arabic digits, symbols are replaced: their
+length does not directly render the ratio between values. Norman also
+recognizes an additive character in Roman numerals, without attributing exact
+proportionality to their lengths. The advantage depends on the task: tally
+marks help count and compare small quantities, Arabic digits make
+calculations easier. There is no representation best for every use.
 
-Il metodo accosta i **due modi** del 1993 ai **tre livelli** descritti in
-_Emotional Design_ (2004), trattati in `processing-layers`. È una lente
-progettuale: qui non si assume che l'esperienziale si divida semplicemente in
-viscerale e behavioral, né che i due modelli siano equivalenti. La KB sostiene
-la riflessione; una rappresentazione operativa può rendere percepibili relazioni
-che altrimenti richiederebbero calcolo.
+The method sets the **two modes** of 1993 beside the **three levels**
+described in _Emotional Design_ (2004), treated in `processing-layers`. It is
+a design lens: here it is not assumed that the experiential simply splits into
+visceral and behavioral, nor that the two models are equivalent. The KB
+supports reflection; an operational representation can make perceivable
+relations that would otherwise require calculation.
 
-## La KB come artefatto cognitivo
+## The KB as a cognitive artifact
 
-Nel metodo la KB è un artefatto cognitivo in senso normano. I nodi non sono
-corretti solo se fattualmente accurati — sono ben progettati se la forma della
-rappresentazione corrisponde al compito di chi li usa. Un nodo-quadro ben
-costruito o una vista derivata fa vedere a colpo d'occhio cosa è fuori soglia
-(cognizione esperienziale); un nodo mal strutturato costringe a calcolare
-confronti tra valori (cognizione riflessiva). È il criterio che governa lo
-strato output: aggiungere signifier e ridisegnare la rappresentazione finché la
-risposta giusta emerge per ispezione.
+In the method the KB is a cognitive artifact in Norman's sense. Nodes are not
+correct only if factually accurate — they are well designed if the form of the
+representation matches the task of whoever uses them. A well-built dashboard
+node or a derived view shows at a glance what is out of threshold
+(experiential cognition); a badly structured node forces one to calculate
+comparisons between values (reflective cognition). It is the criterion that
+governs the output layer: adding signifiers and redrawing the representation
+until the right answer emerges by inspection.
 
-L'artefatto cognitivo si distingue dal _sistema cognitivo_ in cui opera.
-L'artefatto è la rappresentazione esterna: progettata, persistente, portabile —
-sopravvive al cambio di modello o harness. Il sistema cognitivo è
-l'accoppiamento dinamico tra artefatto, umano e LLM: emerge dall'uso, non è
-portabile. Il metodo coltiva l'artefatto; il sistema è ciò che ne nasce a ogni
-sessione.
+The cognitive artifact is distinct from the _cognitive system_ in which it
+works. The artifact is the external representation: designed, persistent,
+portable — it survives a change of model or harness. The cognitive system is
+the dynamic coupling of artifact, human and LLM: it emerges from use, it is
+not portable. The method cultivates the artifact; the system is what arises
+from it in every session.
 
 ## Riferimenti
 
-- Donald Norman, _Things That Make Us Smart_ (Addison-Wesley, 1993): Cap. 2
-  «Experiential and Reflective Cognition» (i due modi, accostati dal metodo a
-  `processing-layers`) e Cap. 3 «The Power of Representation». Volume integrale
-  disponibile; citare per **capitolo**, non per pagina (la riedizione 2014
-  ripagina l'originale 1993).
-- Fonte grezza (`gdrive/`, su Drive): EPUB integrale (`TTMUS.txt` la superficie
-  di lavoro); provenienza nel register `world.md` (sezione fonti).
+- Donald Norman, _Things That Make Us Smart_ (Addison-Wesley, 1993): Ch. 2
+  «Experiential and Reflective Cognition» (the two modes, set by the method
+  beside `processing-layers`) and Ch. 3 «The Power of Representation». Full
+  volume available; cite by **chapter**, not by page (the 2014 reissue
+  repaginates the 1993 original).
+- Raw source (`gdrive/`, on Drive): full EPUB (`TTMUS.txt` the working
+  surface); provenance in the `world.md` register (sources section).
 
 Connessioni:
 

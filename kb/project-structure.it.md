@@ -118,5 +118,5 @@ Connessioni:
 - [pace-layering](pace-layering.md)
 - [presentation](presentation.md)
 - [view](view.md)
-- [system-image](system-image.md)
+- [system-image](system-image.it.md)
 - [adoption](adoption.it.md)

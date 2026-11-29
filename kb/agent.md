@@ -4,41 +4,42 @@ stato: bozza
 
 # Agent
 
-L'agente è l'attore che agisce nell'artefatto cognitivo e con esso: chi legge la
-knowledge base, la interroga, la modifica e la usa per agire sul mondo. È
-distinto dal file AGENTS.md, che è solo il punto di ingresso operativo verso le
-istruzioni: quello indirizza gli agenti, questo nodo descrive chi sono e quanti
-livelli possono avere. È il registro teorico: nel lessico operativo del
-metodo «agente» è l'IA che opera nel repository e l'umano che decide Goal,
-Mondo e autorizzazioni è il **custode**, un ruolo che una persona ricopre.
+The agent is the actor that acts in and with the cognitive artifact: whoever
+reads the knowledge base, queries it, changes it and uses it to act on the
+world. It is distinct from the AGENTS.md file, which is only the operational
+entry point to the instructions: that one addresses the agents, this node
+describes who they are and how many levels they can have. This is the
+theoretical register: in the operational vocabulary of the method «agent» is
+the AI working in the repository, and the human who decides Goal, World and
+authorizations is the **custodian**, a role a person holds.
 
-Il governo operativo del ciclo può essere delegato all'agente. La custodia
-resta la decisione su scopi, territorio e condizioni della delega, compresa
-la sua revoca; la presenza umana in ogni passaggio non ne è un requisito
-(`consent`).
+The operational governance of the cycle can be delegated to the agent. Custody
+remains the decision on purposes, territory and conditions of the delegation,
+including its revocation; human presence in every step is not a requirement of
+it (`consent`).
 
-Il caso umano/LLM presenta un'asimmetria: l'umano integra l'artefatto con
-esperienza e memoria personale; l'LLM ricostruisce il contesto di progetto
-soprattutto dall'artefatto persistente, insieme a richiesta corrente, strumenti
-e segnali del Mondo. La KB ne è il nucleo formalizzato, non il modello intero.
+The human/LLM case presents an asymmetry: the human integrates the artifact
+with personal experience and memory; the LLM rebuilds the context of the
+project mostly from the persistent artifact, together with the current
+request, tools and signals from the World. The KB is its formalized core, not
+the whole model.
 
-Il binomio è un caso particolare di una popolazione di agenti. Le macchine
-possono differire per capacità, costo, località e fiducia; un agente che
-pianifica e uno che esegue possono aver bisogno di superfici diverse anche
-quando leggono la stessa KB. Questa articolazione è una proposta del metodo, da
-stabilizzare nell'uso.
+The pair is a particular case of a population of agents. Machines can differ
+in capability, cost, locality and trust; an agent that plans and one that
+executes may need different surfaces even when they read the same KB. This
+articulation is a proposal of the method, to be stabilized in use.
 
-Riconoscere la popolazione di agenti invece del binomio ha una conseguenza sul
-metodo: la divisione del lavoro non passa solo tra umano e LLM, ma tra livelli
-di agente per capacità, per stadio del ciclo dell'azione e per fiducia nel
-trattamento dei dati. Lo stadio di specifica — i dettagli operativi che vivono
-in `o2/` — diventa allora anche l'interfaccia con cui un agente alto prepara il
-lavoro per un agente esecutore. Il nodo resta in bozza perché una gerarchia
-operativa va stabilizzata quando emerge dall'uso reale.
+Recognizing the population of agents instead of the pair has a consequence for
+the method: the division of labor runs not only between human and LLM, but
+between levels of agent by capability, by stage of the action cycle and by
+trust in handling the data. The specification stage — the operational details
+that live in `o2/` — then becomes also the interface with which a high-level
+agent prepares the work for an executing agent. The node stays a draft because
+an operational hierarchy must be stabilized when it emerges from real use.
 
-Questo nodo descrive attori, livelli e divisione del lavoro. L'effetto del loro
-accoppiamento sulla cognizione della sessione e l'asimmetria fra modello umano e
-modello ricostruito dall'LLM appartengono invece a `cognitive-system`.
+This node describes actors, levels and division of labor. The effect of their
+coupling on the cognition of the session and the asymmetry between the human
+model and the model rebuilt by the LLM belong instead to `cognitive-system`.
 
 Connessioni:
 

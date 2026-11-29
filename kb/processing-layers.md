@@ -4,34 +4,37 @@ stato: maturo
 
 # Processing layers
 
-Norman distingue tre livelli di elaborazione che ogni design intreccia:
+Norman distinguishes three levels of processing that every design weaves
+together:
 
-- **visceral** — reazione immediata a percezione e apparenza;
-- **behavioral** — operazione appresa, efficace e spesso automatica;
-- **reflective** — pensiero cosciente, concetti e generalizzazioni.
+- **visceral** — immediate reaction to perception and appearance;
+- **behavioral** — learned operation, effective and often automatic;
+- **reflective** — conscious thought, concepts and generalizations.
 
-Il livello riflessivo non percepisce né agisce direttamente: orienta il
-behavioral. Per il metodo questa distinzione spiega perché una KB ricca non
-basta. La KB formalizza conoscenza riflessiva; servono superfici operative e
-feedback perché quella conoscenza raggiunga l'azione e impari dal suo esito.
+The reflective level neither perceives nor acts directly: it orients the
+behavioral one. For the method this distinction explains why a rich KB is not
+enough. The KB formalizes reflective knowledge; operational surfaces and
+feedback are needed so that this knowledge reaches action and learns from its
+outcome.
 
-I livelli offrono una lettura, non una partizione rigida, dell'altezza del
-ciclo: o3↔i1 è vicino al viscerale e al Mondo; o2↔i2 sostiene decisione e
-interpretazione behavioral; o1↔i3 opera vicino al livello riflessivo e al Goal.
-Il `system-image` resta invece l'intero artefatto attraversato da tutti i
-livelli.
+The levels offer a reading, not a rigid partition, of the altitude of the
+cycle: o3↔i1 is close to the visceral and to the World; o2↔i2 supports
+behavioral decision and interpretation; o1↔i3 works close to the reflective
+level and to the Goal. The `system-image` instead remains the whole artifact
+crossed by all the levels.
 
-Conseguenza di design: una superficie di decisione deve essere comprensibile e
-anche rendere percepibile cosa fare. Visibilità, efficacia e significato vanno
-valutati insieme; l'estetica conta soltanto quando riduce attrito o sostiene il
-coinvolgimento, non come ornamento.
+Design consequence: a decision surface must be understandable and also make
+perceivable what to do. Visibility, effectiveness and meaning must be assessed
+together; aesthetics matters only when it reduces friction or supports
+engagement, not as ornament.
 
 ## Riferimenti
 
-- Donald Norman, _Emotional Design_ (Basic Books, 2004) — i tre livelli di
-  elaborazione, modello sviluppato con Andrew Ortony e William Revelle.
-  Provenienza nella sezione fonti del register `world.md`; la copia primaria
-  usata per la distillazione non è osservabile nella superficie locale corrente.
+- Donald Norman, _Emotional Design_ (Basic Books, 2004) — the three levels of
+  processing, a model developed with Andrew Ortony and William Revelle.
+  Provenance in the sources section of the `world.md` register; the primary
+  copy used for the distillation is not observable in the current local
+  surface.
 
 Connessioni:
 

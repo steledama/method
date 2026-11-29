@@ -4,157 +4,159 @@ stato: bozza
 
 # Agent as user
 
-L'agente è un utilizzatore a pieno titolo dello strumento, quanto il lettore
-umano. Usa skill, prompt, `CLAUDE.md`, permessi dell'harness, script, codici di
-uscita e messaggi d'errore come il custode usa viste e nodi: sono la sua parte
-del system image. I criteri di design di Norman, affordance, signifier,
-vincolo e feedback, si applicano anche a lui, e non solo agli artefatti letti
-dall'umano. Progettare l'artefatto significa progettare anche la superficie su
-cui l'agente agisce, con la stessa cura e con criteri di revisione propri.
+The agent is a full user of the tool, as much as the human reader. It uses
+skills, prompts, `CLAUDE.md`, harness permissions, scripts, exit codes and
+error messages as the custodian uses views and nodes: they are its part of the
+system image. Norman's design criteria, affordance, signifier, constraint and
+feedback, apply to it too, and not only to the artifacts read by the human.
+Designing the artifact means designing also the surface on which the agent
+acts, with the same care and with review criteria of its own.
 
-## Le specificità dell'agente
+## The specifics of the agent
 
-L'agente non è un lettore umano più veloce. Tre tratti cambiano il design:
+The agent is not a faster human reader. Three traits change the design:
 
-- rilegge tutto a ogni run: ogni riga di una skill o di un prompt si paga a
-  ogni invocazione, non una volta sola. Una skill lunga è un costo ricorrente;
-  la forma adatta è un nucleo breve con i rami in file separati, letti solo
-  quando il ramo è dovuto. Anche l'elenco delle skill si paga: ogni skill
-  disponibile porta la sua descrizione in ogni sessione, usata o no;
-- non ricorda fra le sessioni: ciò che impara in un giro non c'è nel giro
-  successivo. Una lezione dura solo se diventa struttura, cioè uno strumento,
-  un permesso, uno schema o un test. Un'istruzione scritta va riletta per
-  sempre e funziona solo se viene letta e seguita ogni volta;
-- paga ogni diniego in turni: un comando negato costa almeno un giro di
-  tentativo e ripiego, e un comando composto con un solo pezzo non concesso è
-  negato per intero.
+- it rereads everything at every run: every line of a skill or of a prompt is
+  paid at every invocation, not once. A long skill is a recurring cost; the
+  suitable form is a short core with the branches in separate files, read only
+  when the branch is due. The list of skills is paid too: every available
+  skill brings its description into every session, used or not;
+- it does not remember across sessions: what it learns in one round is not
+  there in the next. A lesson lasts only if it becomes structure, that is a
+  tool, a permission, a schema or a test. A written instruction must be
+  reread forever and works only if it is read and followed every time;
+- it pays every denial in turns: a denied command costs at least one round of
+  attempt and fallback, and a compound command with a single piece not
+  granted is denied as a whole.
 
-Un segnale reso solo per l'occhio umano è muto per l'agente che legge testo.
-Il colore, il grigio attenuato di un suggerimento, la posizione su uno schermo
-spariscono nella forma testuale: un suggerimento dell'harness nel campo di
-input si confonde allora con un messaggio scritto e non inviato. Il segnale
-va cercato nella forma che lo conserva, per esempio i codici ANSI di un
-terminale, oppure reso esplicito; dove non lo si percepisce vale la lettura
-prudente (`session-messaging`).
+A signal rendered only for the human eye is mute for the agent that reads
+text. Color, the dimmed grey of a suggestion, the position on a screen
+disappear in the textual form: a harness suggestion in the input field then
+gets confused with a message written and not sent. The signal must be sought
+in the form that keeps it, for example the ANSI codes of a terminal, or made
+explicit; where it cannot be perceived, the prudent reading applies
+(`session-messaging`).
 
-## Il diniego è una percezione
+## The denial is a perception
 
-Un diniego dei permessi è il feedback che l'agente riceve dallo strumento, nel
-senso di Norman: dice che l'azione tentata non è ammessa. Per l'artefatto è
-una percezione del ciclo, non un incidente da assorbire. Ogni diniego si
-classifica in uno di tre modi:
+A permission denial is the feedback the agent receives from the tool, in
+Norman's sense: it says that the attempted action is not allowed. For the
+artifact it is a perception of the cycle, not an incident to absorb. Every
+denial is classified in one of three ways:
 
-- vincolo voluto: il guardrail ha funzionato, l'azione era davvero da
-  impedire. Il vincolo resta; al più si migliora il feedback, con un messaggio
-  più chiaro o un segnale nel punto d'uso che fa risparmiare il turno;
-- lacuna: il gesto era legittimo e lo strumento non l'ha previsto. Si allarga
-  il permesso o si dà uno strumento dedicato, consentito, che compie il gesto
-  in modo sicuro;
-- attrito dell'harness: il gesto era legittimo, ma il deny viene dalla
-  grammatica dei permessi dell'harness, non da una regola del repository, e
-  nessun allow lo apre. Il caso è la brace expansion, che Claude Code in
-  modalità `dontAsk` negava anche col comando negli allow (2.1.303); su
-  2.1.311 una graffa fra virgolette passa (`nixos` `91f6ef2`): l'attrito
-  segue la versione, e la classe si riverifica quando cambia. Non è un
-  vincolo voluto, perché non protegge niente, né una lacuna chiudibile sul
-  permesso. Si registra col suo costo in turni: se il rilancio riesce al
-  primo tentativo il feedback del diniego basta; se ricorre, un segnale nel
-  punto d'uso è legittimo, perché dietro c'è un vincolo vero, oppure lo
-  strumento dedicato rende superflua la grafia che l'harness ferma.
-  Una ricorrenza verificata dopo il recepimento può chiedere uno strumento,
-  non un'altra frase: il caso è `o3/last_round.py`, nato dalle
-  parentesi non quotate nei `git log` che aprono il giro, negate in tredici
-  giri di quattro repository in una settimana di novembre 2026.
+- intended constraint: the guardrail worked, the action really had to be
+  prevented. The constraint stays; at most the feedback is improved, with a
+  clearer message or a signal at the point of use that saves the turn;
+- gap: the gesture was legitimate and the tool did not foresee it. The
+  permission is widened or a dedicated, allowed tool is provided that performs
+  the gesture safely;
+- harness friction: the gesture was legitimate, but the deny comes from the
+  permission grammar of the harness, not from a rule of the repository, and no
+  allow opens it. The case is brace expansion, which Claude Code in `dontAsk`
+  mode denied even with the command among the allows (2.1.303); on 2.1.311 a
+  quoted brace passes (`nixos` `91f6ef2`): the friction follows the version,
+  and the class is rechecked when it changes. It is not an intended
+  constraint, because it protects nothing, nor a gap that can be closed on the
+  permission. It is recorded with its cost in turns: if the relaunch succeeds
+  at the first attempt the feedback of the denial is enough; if it recurs, a
+  signal at the point of use is legitimate, because there is a real
+  constraint behind it, or the dedicated tool makes superfluous the spelling
+  the harness stops. A recurrence verified after the adoption can ask for a
+  tool, not another sentence: the case is `o3/last_round.py`, born from the
+  unquoted parentheses in the `git log` calls that open the round, denied in
+  thirteen rounds of four repositories in one week of November 2026.
 
-La classe dipende dal contesto, non dal comando. L'affordance è una relazione
-tra agente e artefatto, e lo stesso deny può essere vincolo in un contesto e
-lacuna in un altro. Un atto sul Mondo negato a un agente esecutore può
-essere il gesto legittimo di una sessione col custode. La classificazione si
-fa quindi per contesto d'uso: sessione col custode, ciclo delegato, agente
-esecutore.
+The class depends on the context, not on the command. Affordance is a relation
+between agent and artifact, and the same deny can be a constraint in one
+context and a gap in another. An act on the World denied to an executing
+agent can be the legitimate gesture of a session with the custodian.
+Classification is therefore done by context of use: session with the
+custodian, delegated cycle, executing agent.
 
-La classe poggia su una causa accertata, non intuita. Il deny scatta su una
-grafia, e la grafia che l'agente crede di aver usato non è sempre quella che
-ha fermato il comando: il riscontro è il tentativo riuscito che segue, e la
-differenza fra il comando negato e quello passato isola la causa. Il caso è
-il giro di nixos del 2026-10-22: un diniego registrato come «`cd` composto,
-errore dell'agente» su un comando senza `cd`, nello stesso giro in cui un
-`cd … &&` era passato; il rilancio riuscito scioglieva nei path la brace
-expansion `{eval,exec,…}` e toglieva il `cat` finale, che è negli allow. La
-prova isolata coi soli allow `wc *` e `cat *` (Claude Code 2.1.303,
-`dontAsk`) ha negato i due comandi con le graffe e lasciato passare gli
-altri, con o senza `&& cat`: la causa è la brace, un attrito dell'harness.
-Una classe data su una causa
-intuita scrive nel task una diagnosi falsa, che il giro dopo legge come
-fatto.
+The class rests on an established cause, not an intuited one. The deny fires
+on a spelling, and the spelling the agent believes it used is not always the
+one that stopped the command: the check is the successful attempt that
+follows, and the difference between the denied command and the one that
+passed isolates the cause. The case is the nixos round of 2026-10-22: a denial
+recorded as «compound `cd`, agent's error» on a command without `cd`, in the
+same round in which a `cd … &&` had passed; the successful relaunch expanded
+the brace expansion `{eval,exec,…}` into the paths and dropped the final
+`cat`, which is among the allows. The isolated test with only the allows
+`wc *` and `cat *` (Claude Code 2.1.303, `dontAsk`) denied the two commands
+with braces and let the others pass, with or without `&& cat`: the cause is
+the brace, a harness friction. A class given on an intuited cause writes a
+false diagnosis into the task, which the next round reads as fact.
 
-Un gesto abbandonato non ha un tentativo riuscito da cui leggere la causa:
-l'agente prende il diniego e rinuncia. Se il gesto era legittimo, la perdita
-non è il turno ma la percezione che il gesto avrebbe dato, e il diniego vale
-come lacuna probabile, con la causa come ipotesi dichiarata, finché una
-prova isolata non la accerta: nel giro seguente, che ne lancia i pezzi uno
-per volta, o in sessione col custode. Il caso è il giro di nixos del
-2026-10-24: `home-manager generations | head -2; cd … && jq …` negato e mai
-riprovato, mentre la home di `deck` era indietro di un commit e nessun altro
-strumento del giro poteva vederlo.
+An abandoned gesture has no successful attempt from which to read the cause:
+the agent takes the denial and gives up. If the gesture was legitimate, the
+loss is not the turn but the perception the gesture would have given, and the
+denial counts as a probable gap, with the cause as a declared hypothesis,
+until an isolated test establishes it: in the following round, which launches
+its pieces one at a time, or in session with the custodian. The case is the
+nixos round of 2026-10-24: `home-manager generations | head -2; cd … && jq …`
+denied and never retried, while the home on `deck` was one commit behind and
+no other tool of the round could see it.
 
-Anche il resoconto del giro classifica con queste tre classi, con la causa
-accertata o l'ipotesi. Un'etichetta fuori classe, come «errori miei», arriva
-al giro seguente già scritta e prende il posto della diagnosi: la
-percezione la rilegge come ipotesi e riclassifica sulla trascrizione.
+The report of the round also classifies with these three classes, with the
+established cause or the hypothesis. A label outside the classes, such as «my
+errors», reaches the next round already written and takes the place of the
+diagnosis: perception rereads it as a hypothesis and reclassifies on the
+transcript.
 
-## Il cartello
+## The sign
 
-Una lacuna non si chiude mai con un cartello nella skill che chiede all'agente
-di adattarsi. Sarebbe la scritta SPINGERE sulla porta: il segnale compensa un
-design che non comunica da sé, e per un lettore senza memoria è il caso
-peggiore, perché si paga a ogni run e regge solo finché viene letto e seguito.
-Il confine è netto. Una riga che annuncia un vincolo voluto, nel punto in cui
-il gesto si compie, è un signifier legittimo: fa risparmiare un turno e ha
-dietro un vincolo vero che regge anche se la riga non viene letta. Un divieto
-scritto senza un vincolo dietro, o un'istruzione che chiede di aggirare un
-gesto legittimo negato, è un cartello e indica una lacuna da chiudere sullo
-strumento.
+A gap is never closed with a sign in the skill that asks the agent to adapt.
+It would be the word PUSH on the door: the signal compensates for a design
+that does not communicate by itself, and for a reader without memory it is the
+worst case, because it is paid at every run and holds only as long as it is
+read and followed. The boundary is sharp. A line that announces an intended
+constraint, at the point where the gesture is performed, is a legitimate
+signifier: it saves a turn and has a real constraint behind it that holds even
+if the line is not read. A ban written without a constraint behind it, or an
+instruction that asks to work around a legitimate but denied gesture, is a
+sign and points to a gap to close on the tool.
 
-## Criteri di revisione
+## Review criteria
 
-Per skill, prompt, permessi e script:
+For skills, prompts, permissions and scripts:
 
-- ogni gesto che la skill o il prompt richiedono è concesso nel contesto in
-  cui la skill gira?
-- ogni divieto scritto ha dietro un vincolo vero, o copre una lacuna?
-- il deny presidia il gesto o solo una sua grafia? Se una forma equivalente
-  passa, il deny costa dinieghi senza proteggere ed è un cartello travestito
-  da vincolo: si toglie, e il presidio va dove il gesto si decide. Il caso è
-  lo staging intero, negato come `git add -A` e concesso come `git add` di
-  una cartella; il controllo vero è il confronto di `git status` prima dello
-  staging;
-- i dinieghi registrati sono classificati, e ciascuno è chiuso sul vincolo o
-  sullo strumento?
-- quanto pesa la skill a ogni run, e quali rami possono vivere in file letti
-  solo quando servono?
-- un gesto ricorrente e fragile, come una scrittura composta su un registro,
-  ha uno script dedicato con nome e uscita che ne segnalano la funzione?
-- il feedback di un vincolo voluto dice all'agente cosa fare invece?
-- uno strumento che emette un orario lo dà nell'ora locale in cui si
-  scrivono resoconti e commit, da sola o accanto all'UTC? La `Z` finale è un
-  segnale che l'agente perde: il giro di `salute` del 2026-10-28 ha letto un
-  `modified_at` in UTC come ora locale e ha scritto le 2:00 al posto delle
-  3:00. La correzione sta nell'output dello strumento, non in un'istruzione
-  che chiede di convertire.
+- is every gesture the skill or the prompt requires granted in the context in
+  which the skill runs?
+- does every written ban have a real constraint behind it, or does it cover a
+  gap?
+- does the deny guard the gesture or only one of its spellings? If an
+  equivalent form passes, the deny costs denials without protecting and is a
+  sign disguised as a constraint: it is removed, and the guard goes where the
+  gesture is decided. The case is full staging, denied as `git add -A` and
+  granted as `git add` of a folder; the real check is the comparison of
+  `git status` before staging;
+- are the recorded denials classified, and is each one closed on the
+  constraint or on the tool?
+- how much does the skill weigh at every run, and which branches can live in
+  files read only when needed?
+- does a recurring and fragile gesture, such as a compound write on a
+  register, have a dedicated script with a name and an exit that signal its
+  function?
+- does the feedback of an intended constraint tell the agent what to do
+  instead?
+- does a tool that emits a time give it in the local time in which reports and
+  commits are written, alone or next to UTC? The final `Z` is a signal the
+  agent loses: the `salute` round of 2026-10-28 read a `modified_at` in UTC as
+  local time and wrote 2:00 instead of 3:00. The fix lies in the tool's
+  output, not in an instruction that asks to convert.
 
-La revisione appartiene a chi progetta l'artefatto, in sessione col custode
-quando tocca permessi o prescrizioni. L'agente percepisce e propone; non
-allarga da sé il proprio perimetro.
+The review belongs to whoever designs the artifact, in session with the
+custodian when it touches permissions or prescriptions. The agent perceives
+and proposes; it does not widen its own perimeter by itself.
 
 ## Riferimenti
 
 - Donald Norman, _The Design of Everyday Things_, Revised and Expanded Edition
-  (Basic Books, 2013), Cap. 1 «The Psychopathology of Everyday Things»: la
-  porta che ha bisogno di un'etichetta per essere usata come segnale di un
-  design che non comunica; signifier e feedback. Cap. 4 «Knowing What to Do:
-  Constraints, Discoverability, and Feedback». Provenienza e limite della
-  copia locale nel register `world.md`.
+  (Basic Books, 2013), Ch. 1 «The Psychopathology of Everyday Things»: the
+  door that needs a label to be used as the sign of a design that does not
+  communicate; signifier and feedback. Ch. 4 «Knowing What to Do:
+  Constraints, Discoverability, and Feedback». Provenance and limit of the
+  local copy in the `world.md` register.
 
 Connessioni:
 

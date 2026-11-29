@@ -4,86 +4,88 @@ stato: maturo
 
 # System image
 
-Concetto di Donald Norman per spiegare come la comprensione di un sistema si
-forma a distanza, senza che chi l'ha progettato e chi lo usa possano parlarsi.
-Il _system image_ comprende tutta l'informazione che la struttura costruita
-lascia percepire: forma, comportamento, documentazione, signifier. È il vertice
-che porta l'intero peso della comunicazione tra due menti che non si incontrano.
-Per il metodo è il concetto cardine dello strato condiviso: l'**artefatto** _è_
-il system image attraverso cui due agenti — l'umano nel tempo e l'LLM tra le
-sessioni — formano la propria comprensione del lavoro, perché è il loro canale
-persistente condiviso; la KB ne è il nucleo di conoscenza formalizzata, non il
-sinonimo.
+Donald Norman's concept for explaining how the understanding of a system forms
+at a distance, without the designer and the user being able to talk to each
+other. The _system image_ comprises all the information the built structure
+lets one perceive: form, behavior, documentation, signifiers. It is the vertex
+that carries the whole weight of the communication between two minds that do
+not meet. For the method it is the key concept of the shared layer: the
+**artifact** _is_ the system image through which two agents — the human over
+time and the LLM across sessions — form their understanding of the work,
+because it is their persistent shared channel; the KB is its core of
+formalized knowledge, not its synonym.
 
-Norman costruisce il concetto su due strati. Un _conceptual model_ è una
-spiegazione semplificata di come qualcosa funziona, utile senza doverne
-riprodurre tutta la struttura — le cartelle e le icone sullo schermo sono un
-modello efficace, anche se dentro il computer non esiste nessuna cartella. Un
-_mental model_ è il modello concettuale nella mente di chi usa. Persone diverse
-tengono modelli diversi dello stesso oggetto, e una stessa persona può tenerne
-più d'uno, anche in conflitto.
+Norman builds the concept on two layers. A _conceptual model_ is a simplified
+explanation of how something works, useful without having to reproduce its
+whole structure — the folders and icons on the screen are an effective model,
+even though there is no folder inside the computer. A _mental model_ is the
+conceptual model in the mind of whoever uses it. Different people hold
+different models of the same object, and the same person can hold more than
+one, even in conflict.
 
-## Il triangolo: design model, system image, user's model
+## The triangle: design model, system image, user's model
 
-Norman dispone tre vertici. Il _design model_ è la concezione che il progettista
-ha del prodotto. Il prodotto, una volta costruito, è isolato da lui — sta sul
-bancone della cucina dell'utente. Il _system image_ è ciò che si può percepire
-dalla struttura fisica costruita, documentazione e signifier inclusi. Lo _user's
-model_ nasce dal system image, attraverso l'interazione con il prodotto.
+Norman arranges three vertices. The _design model_ is the designer's
+conception of the product. The product, once built, is isolated from them — it
+sits on the user's kitchen counter. The _system image_ is what can be
+perceived from the physical structure built, documentation and signifiers
+included. The _user's model_ arises from the system image, through
+interaction with the product.
 
-Il progettista vorrebbe che il modello dell'utente coincidesse col proprio, ma
-non può comunicarglielo direttamente: l'intero peso della comunicazione cade sul
-system image. Tutto ciò che voleva dire deve essere leggibile nell'artefatto.
-Quando il system image è incoerente, incompleto o contraddittorio, l'utente non
-riesce a usare il sistema. Buoni modelli concettuali dipendono quindi da una
-buona comunicazione incorporata nel prodotto.
+The designer would like the user's model to coincide with their own, but
+cannot communicate it directly: the whole weight of the communication falls on
+the system image. Everything they wanted to say must be readable in the
+artifact. When the system image is inconsistent, incomplete or contradictory,
+the user cannot use the system. Good conceptual models therefore depend on
+good communication built into the product.
 
-## Modelli semplificati e assunzioni
+## Simplified models and assumptions
 
-Un modello concettuale è utile proprio perché semplifica, ma soltanto finché
-reggono le assunzioni che lo sostengono. L'esempio di Norman è il cloud — il
-modello "il documento è sul mio schermo" funziona finché la connessione regge;
-quando cade, il modello non sa più spiegare nulla. Un buon modello concettuale
-serve soprattutto a capire cosa fare quando le cose non vanno come previsto:
-senza, si opera a memoria, alla cieca, e quando arriva la situazione nuova non
-si sa reagire.
+A conceptual model is useful precisely because it simplifies, but only as long
+as the assumptions that hold it up hold. Norman's example is the cloud — the
+model "the document is on my screen" works as long as the connection holds;
+when it drops, the model can no longer explain anything. A good conceptual
+model serves above all to understand what to do when things do not go as
+expected: without it, one operates by rote, blindly, and when the new
+situation comes one does not know how to react.
 
-Una regola di classificazione può smettere di valere quando cambiano i dati. Il
-presidio consiste nel rendere esplicita l'assunzione che la sostiene e la
-condizione che richiede di rivederla (`cognitive-fidelity`). Il lettore può così
-capire se la regola sia ancora applicabile anche senza chi l'ha scritta.
+A classification rule can stop holding when the data change. The safeguard is
+to make explicit the assumption that holds it up and the condition that
+requires revisiting it (`cognitive-fidelity`). The reader can thus understand
+whether the rule is still applicable even without whoever wrote it.
 
-## Perché conta per il metodo
+## Why it matters for the method
 
-Nel metodo il system image comprende l'intero artefatto: README, register,
-collezioni del ciclo, KB e viste. La KB ne è il nucleo di conoscenza
-formalizzata; non coincide con l'intero medium. I livelli di elaborazione di
-`processing-layers` sono una lente sull'uso delle superfici, non una partizione
-che confina il system image a una quota del ciclo.
+In the method the system image comprises the whole artifact: README,
+registers, cycle collections, KB and views. The KB is its core of formalized
+knowledge; it does not coincide with the whole medium. The processing levels
+of `processing-layers` are a lens on the use of the surfaces, not a partition
+that confines the system image to one altitude of the cycle.
 
-Umano e LLM possono comunicare durante la sessione, ma la continuità del lavoro
-non deve dipendere da quella conversazione. L'artefatto rende ricostruibili
-assunzioni, contesto e ragioni delle decisioni. Git conserva anche messaggi e
-razionali: non è estraneo al sistema, ma un motivo necessario al lavoro corrente
-va esposto nei nodi o nei fili aperti, senza obbligare il lettore a ricostruirne
-la storia.
+Human and LLM can communicate during the session, but the continuity of the
+work must not depend on that conversation. The artifact makes assumptions,
+context and reasons for decisions rebuildable. Git also keeps messages and
+rationales: it is not foreign to the system, but a reason needed by the
+current work must be exposed in the nodes or in the open threads, without
+forcing the reader to rebuild its history.
 
-La distinzione fra system image e modello del lettore vale per entrambi gli
-agenti. L'LLM usa l'artefatto come principale contesto persistente del progetto,
-integrandolo con richiesta, strumenti e segnali; l'umano vi aggiunge esperienza
-e memoria personale (`cognitive-system`). Progettare rese adatte ai diversi
-lettori significa rendere accessibile lo stesso contenuto senza presumere
-identità dei modelli mentali o dei percorsi di comprensione.
+The distinction between system image and reader's model holds for both
+agents. The LLM uses the artifact as the main persistent context of the
+project, integrating it with request, tools and signals; the human adds
+personal experience and memory to it (`cognitive-system`). Designing
+renderings suited to the different readers means making the same content
+accessible without assuming identity of mental models or of paths of
+understanding.
 
 ## Riferimenti
 
 - Donald Norman, _The Design of Everyday Things_, Revised and Expanded Edition
-  (Basic Books, 2013), Cap. 1 "The Psychopathology of Everyday Things", sezioni
-  _Conceptual Models_ e _The System Image_ (Figura 1.11, il triangolo design
-  model / system image / user's model).
-- Provenienza nel register `world.md` (sezione fonti). L'EPUB usato per la
-  distillazione non è osservabile nella superficie locale corrente: prima di
-  usare le formulazioni verbatim va ripristinata una copia primaria leggibile.
+  (Basic Books, 2013), Ch. 1 "The Psychopathology of Everyday Things",
+  sections _Conceptual Models_ and _The System Image_ (Figure 1.11, the
+  triangle design model / system image / user's model).
+- Provenance in the `world.md` register (sources section). The EPUB used for
+  the distillation is not observable in the current local surface: before
+  using the verbatim formulations a readable primary copy must be restored.
 
 Connessioni:
 

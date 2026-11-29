@@ -75,4 +75,4 @@ Connessioni:
 - [node](node.it.md)
 - [kb-tools](kb-tools.it.md)
 - [source-of-truth](source-of-truth.md)
-- [action-cycle](action-cycle.md)
+- [action-cycle](action-cycle.it.md)

@@ -45,7 +45,7 @@ criteri progettuali in [design-principles](kb/design-principles.it.md).
 
 Il lessico ha due registri. Nella **teoria** (cognizione distribuita, Norman)
 «agente» è chiunque agisca con l'artefatto, umano o macchina, e umano e LLM
-sono le due categorie del sistema cognitivo ([agent](kb/agent.md)). Nel
+sono le due categorie del sistema cognitivo ([agent](kb/agent.it.md)). Nel
 lessico **operativo**, chi fa cosa nel repository:
 
 - **agente** è l'IA che opera nel repository; dove servono tutti e due si dice

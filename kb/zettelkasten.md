@@ -4,75 +4,77 @@ stato: maturo
 
 # Zettelkasten
 
-Metodo di gestione della conoscenza basato su unità interconnesse, associato al
-lavoro del sociologo Niklas Luhmann. Il nome significa letteralmente "scatola di
-appunti". Luhmann descrive lo schedario come un partner di comunicazione: ogni
-unità acquista valore attraverso riferimenti e percorsi che permettono
-combinazioni non previste in anticipo. Nel metodo questa idea viene tradotta
-nella disciplina dei nodi atomici e della struttura emergente.
+A knowledge management method based on interconnected units, associated with
+the work of the sociologist Niklas Luhmann. The name literally means "box of
+notes". Luhmann describes the card file as a communication partner: every unit
+gains value through references and paths that allow combinations not foreseen
+in advance. In the method this idea is translated into the discipline of
+atomic nodes and emergent structure.
 
-Robert Pirsig descrive in _Lila_ una pratica affine di schede riorganizzabili. È
-un esempio letterario della manipolazione materiale delle idee, non la fonte del
-modello né la prova di una discendenza diretta da Luhmann.
+Robert Pirsig describes in _Lila_ a kindred practice of rearrangeable cards. It
+is a literary example of the material manipulation of ideas, not the source of
+the model nor proof of a direct descent from Luhmann.
 
-Una pratica affine è descritta da Douglas Engelbart in _Augmenting Human
-Intellect_ (1962, §III-A-3): le schede edge-notched raccolgono piccole unità di
-pensiero, descrittori e provenienza, selezionabili con aghi attraverso le tacche
-sul bordo. I collegamenti associativi sono invece discussi come possibilità di
-estensione, distinguendoli dal sistema già usato. Il metodo riconosce qui una
-parentela funzionale con i nodi; non ne ricava una genealogia dello Zettelkasten
-né attribuisce alle schede tutte le proprietà della rete contemporanea
-(`augmentation-system`).
+A kindred practice is described by Douglas Engelbart in _Augmenting Human
+Intellect_ (1962, §III-A-3): edge-notched cards gather small units of thought,
+descriptors and provenance, selectable with needles through the notches on the
+edge. Associative links are instead discussed as possibilities of extension,
+kept apart from the system already in use. The method recognizes here a
+functional kinship with the nodes; it does not derive a genealogy of the
+Zettelkasten from it nor attribute to the cards all the properties of the
+contemporary network (`augmentation-system`).
 
-Caratteristiche:
+Characteristics:
 
-- principio di atomicità: ogni nodo contiene un'unica idea, espressa in modo
-  autonomo
-- interconnessione: i nodi si collegano tra loro creando una rete di relazioni
-- struttura emergente: l'organizzazione nasce dal basso, dalle connessioni, non
-  da categorie predefinite
-- crescita organica: il sistema si sviluppa gradualmente con l'aggiunta di nuovi
-  nodi e nuovi collegamenti
-- separazione tra raccolta e organizzazione: le idee vengono prima catturate,
-  poi integrate nella rete
-- dialogo con il sistema: rileggere e attraversare i collegamenti stimola
-  connessioni inattese
-- strumento di creatività: la giustapposizione di idee diverse genera nuove
-  possibilità
-- supporto al pensiero critico: riformulare le idee con parole proprie obbliga a
-  comprenderle in profondità
-- apprendimento attivo: scrivere e collegare è un modo di pensare, non solo di
-  archiviare
+- principle of atomicity: each node holds a single idea, expressed
+  autonomously
+- interconnection: the nodes link to each other creating a network of
+  relations
+- emergent structure: organization arises from below, from the connections,
+  not from predefined categories
+- organic growth: the system develops gradually with the addition of new nodes
+  and new links
+- separation between collecting and organizing: ideas are first captured, then
+  integrated into the network
+- dialogue with the system: rereading and walking the links stimulates
+  unexpected connections
+- tool of creativity: the juxtaposition of different ideas generates new
+  possibilities
+- support for critical thinking: rephrasing ideas in one's own words forces
+  understanding them in depth
+- active learning: writing and linking is a way of thinking, not only of
+  archiving
 
-Adattamento operativo:
+Operational adaptation:
 
-- i nodi non sono categorie, ma unità interrogabili
-- il catalogo `kb/kb.md` è una mappa di accesso, non una gerarchia rigida
-- i cluster dell'indice possono cambiare senza rinominare i nodi
-- i task aperti non sono nodi: vivono in `o1/plan.md` e `o2/`
-- le fonti non sono nodi: alimentano la creazione o revisione dei nodi
-- i fili `i3/` non sono nodi: registrano il verdetto attuale per filo aperto,
-  non un concetto stabile
+- nodes are not categories, but queryable units
+- the `kb/kb.md` catalog is an access map, not a rigid hierarchy
+- the clusters of the index can change without renaming the nodes
+- open tasks are not nodes: they live in `o1/plan.md` and `o2/`
+- sources are not nodes: they feed the creation or revision of nodes
+- the `i3/` threads are not nodes: they record the current verdict per open
+  thread, not a stable concept
 
-Dove va ciò che non è un nodo lo dice il criterio di collocazione di
+Where what is not a node goes is said by the placement criterion of
 `project-structure`.
 
-La distinzione è operativa: un nodo può sintetizzare più fonti mantenendo una
-responsabilità autonoma. Dashboard, backlog e panoramiche trasversali hanno
-altre funzioni e superfici proprie. Questa è la disciplina adottata dal metodo,
-non un divieto attribuito a Luhmann su ogni forma di sintesi.
+The distinction is operational: a node can synthesize several sources while
+keeping an autonomous responsibility. Dashboards, backlogs and cross-cutting
+overviews have other functions and surfaces of their own. This is the
+discipline adopted by the method, not a ban attributed to Luhmann on every
+form of synthesis.
 
 ## Riferimenti
 
-- Niklas Luhmann, «Kommunikation mit Zettelkästen» (1981), fonte della
-  descrizione dello schedario come partner di comunicazione; provenienza
-  bibliografica registrata, testo primario non disponibile localmente.
-- Robert M. Pirsig, _Lila: An Inquiry into Morals_ (1991), descrizione della
-  pratica delle schede; provenienza bibliografica registrata, testo primario non
-  disponibile localmente.
-- Douglas C. Engelbart, _Augmenting Human Intellect_ (1962), §III-A-3, per il
-  sistema edge-notched e le possibilità di collegamento distinte dall'uso
-  esistente; provenienza nel register `world.md`.
+- Niklas Luhmann, «Kommunikation mit Zettelkästen» (1981), source of the
+  description of the card file as a communication partner; bibliographic
+  provenance recorded, primary text not available locally.
+- Robert M. Pirsig, _Lila: An Inquiry into Morals_ (1991), description of the
+  card practice; bibliographic provenance recorded, primary text not available
+  locally.
+- Douglas C. Engelbart, _Augmenting Human Intellect_ (1962), §III-A-3, for the
+  edge-notched system and the linking possibilities kept apart from existing
+  use; provenance in the `world.md` register.
 
 Connessioni:
 

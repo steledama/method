@@ -4,74 +4,72 @@ stato: bozza
 
 # Augmentation system
 
-La cornice di sistema in cui il metodo si inscrive, distillata da Douglas
-Engelbart. Ciò che aumenta l'intelletto umano non è uno strumento ma un intero
-sistema: **H-LAM/T** — _Human using Language, Artifacts, Methodology, in which
-he is Trained_. L'intelligenza non sta in nessun componente singolo: è
-**synergism** distribuito nel sistema accoppiato — _intelligence amplification_,
-non un motore più potente. È la lettura che tiene insieme l'anatomia del metodo:
-umano + LLM + artefatto sono _un_ sistema di augmentation, non tre componenti
-giustapposti.
+The system frame in which the method is inscribed, distilled from Douglas
+Engelbart. What augments the human intellect is not a tool but a whole
+system: **H-LAM/T** — _Human using Language, Artifacts, Methodology, in which
+he is Trained_. Intelligence does not sit in any single component: it is
+**synergism** distributed in the coupled system — _intelligence
+amplification_, not a more powerful engine. This is the reading that holds the
+anatomy of the method together: human + LLM + artifact are _one_ augmentation
+system, not three juxtaposed components.
 
-Il metodo propone questa mappatura dei quattro _augmentation means_. Gli
-**Artifacts** sono il repository e la KB — la rappresentazione esterna
-persistente. Il **Language** sono i nodi e la terminologia, lo
-_symbol-structuring_ che dà forma a ciò che si può pensare (l'ipotesi
-Neo-Whorfiana di Engelbart: il modo di simbolizzare condiziona il pensabile). La
-**Methodology** è il metodo stesso, la pratica con cui si coltiva l'artefatto.
-Il **Training** comprende l'apprendimento della pratica nell'uso; il bootstrap —
-`CLAUDE.md` e l'ordine di lettura — ne sostiene l'ingresso senza esaurirlo. Il
-synergism è la conseguenza: l'augmentation viene dall'accoppiamento dei quattro
-means, non dal potenziare una parte sola.
+The method proposes this mapping of the four _augmentation means_. The
+**Artifacts** are the repository and the KB — the persistent external
+representation. The **Language** is the nodes and the terminology, the
+_symbol-structuring_ that gives form to what can be thought (Engelbart's
+Neo-Whorfian hypothesis: the way of symbolizing conditions what is thinkable).
+The **Methodology** is the method itself, the practice with which the artifact
+is cultivated. The **Training** comprises learning the practice in use; the
+bootstrap — `CLAUDE.md` and the reading order — supports the entry without
+exhausting it. Synergism is the consequence: augmentation comes from coupling
+the four means, not from strengthening a single part.
 
-## La lettura del metodo
+## The method's reading
 
-Il metodo usa H-LAM/T come cornice per mettere in relazione contributi diversi:
-lo Zettelkasten sostiene l'organizzazione delle unità di conoscenza; il ciclo di
-Norman collega intenzione, azione e valutazione; la manutenzione assistita
-dall'LLM aggiorna l'artefatto. Hutchins e Clark offrono prospettive sulla
-cognizione distribuita ed estesa (`cognitive-system`). Questa mappatura è una
-scelta interpretativa del metodo, non una tassonomia formulata da Engelbart.
+The method uses H-LAM/T as a frame to relate different contributions: the
+Zettelkasten supports the organization of the units of knowledge; Norman's
+cycle links intention, action and evaluation; LLM-assisted maintenance updates
+the artifact. Hutchins and Clark offer perspectives on distributed and
+extended cognition (`cognitive-system`). This mapping is an interpretive
+choice of the method, not a taxonomy formulated by Engelbart.
 
-## Il bootstrap: l'antenato del 1962
+## The bootstrap: the 1962 ancestor
 
-La mossa più profonda di Engelbart è il **bootstrap**: il sistema di
-augmentation applica i propri means a migliorare sé stesso (§IV-D, «Basic
-Regenerative Feature»), e nelle raccomandazioni di ricerca l'attività che
-lo sviluppa va «lifting itself by the bootstraps». È l'antenato del
-1962 di due strutture del metodo: il **dogfooding** (il metodo si sviluppa con
-il metodo) e il **development meta-cycle** (`development-meta-cycle`: il Mondo
-di sviluppo, una volta costruito, diventa la macchina che esegue il runtime). La
-stessa distinzione e lo stesso avvertimento sulla confusione terminologica
-della §IV-E, «Tools Developed and Tools Used», riecheggiano
-nell'avvertimento di `development-meta-cycle` contro l'affiancamento tra
-runtime e dev.
+Engelbart's deepest move is the **bootstrap**: the augmentation system applies
+its own means to improving itself (§IV-D, «Basic Regenerative Feature»), and
+in the research recommendations the activity that develops it goes «lifting
+itself by the bootstraps». It is the 1962 ancestor of two structures of the
+method: **dogfooding** (the method is developed with the method) and the
+**development meta-cycle** (`development-meta-cycle`: the development World,
+once built, becomes the machine that runs the runtime). The same distinction
+and the same warning about terminological confusion in §IV-E, «Tools Developed
+and Tools Used», echo in the warning of `development-meta-cycle` against
+juxtaposing runtime and dev.
 
-## Pratiche descritte e possibilità progettate
+## Practices described and possibilities designed
 
-Nella §III-A-3 Engelbart descrive un sistema di schede edge-notched già usato:
-unità piccole, descrittori per selezionarle e riferimenti alla provenienza.
-Distingue poi, nella sottosezione «Associative-Linking Possibilities», i
-collegamenti associativi che il sistema esistente non offriva comodamente e che
-un'estensione avrebbe potuto rendere possibili.
+In §III-A-3 Engelbart describes an edge-notched card system already in use:
+small units, descriptors to select them and references to their provenance. He
+then distinguishes, in the subsection «Associative-Linking Possibilities», the
+associative links the existing system did not offer conveniently and that an
+extension could have made possible.
 
-La dimostrazione immaginata della Sez. III descrive anche lettura, scomposizione
-e integrazione delle fonti in strutture condivise, insieme a processi di
-revisione e collaborazione. Il metodo vi riconosce affinità con ingest,
-valutazione e memoria delle tensioni. Queste corrispondenze aiutano a
-progettare, ma non provano che i suoi sei stadi o i link tipizzati fossero già
-realizzati nel sistema di schede.
+The demonstration imagined in Sec. III also describes reading, decomposing and
+integrating sources into shared structures, together with processes of review
+and collaboration. The method recognizes affinities with ingest, evaluation
+and the memory of tensions. These correspondences help design, but do not
+prove that its six stages or typed links were already realized in the card
+system.
 
 ## Riferimenti
 
 - Douglas C. Engelbart, _Augmenting Human Intellect: A Conceptual Framework_,
-  SRI Summary Report AFOSR-3223 (Stanford Research Institute, ottobre 1962),
-  Sez. I-IV. Provenienza e qualità OCR nella sezione fonti del register
-  `world.md`; citare per **sezione**, non per pagina. La cornice H-LAM/T è in
-  Sez. II; il bootstrap in §IV-D, con la terminologia «Tools Developed and
-  Tools Used» in §IV-E; le schede
-  edge-notched, la mossa «orange rind» e la cooperazione collaborativa in Sez.
-  III.
+  SRI Summary Report AFOSR-3223 (Stanford Research Institute, October 1962),
+  Sec. I-IV. Provenance and OCR quality in the sources section of the
+  `world.md` register; cite by **section**, not by page. The H-LAM/T frame is
+  in Sec. II; the bootstrap in §IV-D, with the terminology «Tools Developed and
+  Tools Used» in §IV-E; the edge-notched cards, the «orange rind» move and
+  collaborative cooperation in Sec. III.
 
 Connessioni:
 

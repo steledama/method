@@ -98,10 +98,10 @@ confronti degli adottanti vivono in `i2/`, i loro giudizi correnti in `i3/`.
 Connessioni:
 
 - [knowledge-base](knowledge-base.it.md)
-- [system-image](system-image.md)
+- [system-image](system-image.it.md)
 - [development-meta-cycle](development-meta-cycle.md)
 - [goal](goal.md)
 - [world](world.md)
-- [processing-layers](processing-layers.md)
+- [processing-layers](processing-layers.it.md)
 - [action-cycle-matrix](action-cycle-matrix.md)
 - [cognitive-fidelity](cognitive-fidelity.it.md)

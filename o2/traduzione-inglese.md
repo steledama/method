@@ -69,9 +69,11 @@ manutenzione» del catalogo (`node`, `knowledge-base`, `kb-content-typology`,
 `cognitive-fidelity`, `translation`, `design-principles`), coi gemelli. I
 link dei gemelli puntano agli altri gemelli quando esistono.
 
-Prossimi lotti, a gruppi del catalogo: «Fondamenti teorici», «Poli, archi e
-rappresentazioni», «Sviluppo e governo», «Componenti della ricetta»; poi il
-catalogo `kb/kb.md` e il deck.
+Terzo lotto, stesso giorno: «Fondamenti teorici», dodici nodi coi gemelli.
+
+Prossimi lotti, a gruppi del catalogo: «Poli, archi e rappresentazioni»,
+«Sviluppo e governo», «Componenti della ricetta»; poi il catalogo `kb/kb.md`
+e il deck.
 
 ## Da fare, su indicazione del custode
 

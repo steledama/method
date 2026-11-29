@@ -4,67 +4,68 @@ stato: maturo
 
 # Action cycle
 
-Il metodo adatta il ciclo d'azione di Donald Norman al sistema umano+LLM che
-opera attraverso un artefatto versionato. Tra i poli Goal e Mondo corrono sei
-atti:
+The method adapts Donald Norman's action cycle to the human+LLM system that
+works through a versioned artifact. Between the Goal and World poles run six
+acts:
 
-1. **Plan (o1)** — scegliere la direzione;
-2. **Specify (o2)** — rendere concrete azioni e vincoli;
-3. **Perform (o3)** — predisporre ed eseguire l'atto;
-4. **Perceive (i1)** — catturare il segnale;
-5. **Interpret (i2)** — attribuirgli significato;
-6. **Compare (i3)** — giudicarlo rispetto al Goal.
+1. **Plan (o1)** — choose the direction;
+2. **Specify (o2)** — make actions and constraints concrete;
+3. **Perform (o3)** — set up and carry out the act;
+4. **Perceive (i1)** — capture the signal;
+5. **Interpret (i2)** — give it meaning;
+6. **Compare (i3)** — judge it against the Goal.
 
-Goal e Mondo sono stati ai bordi, non operazioni. I sei atti formano due archi:
-`output` scende dal Goal al Mondo come feedforward; `input` risale come
-feedback. L'artefatto conserva i prodotti intermedi affinché l'LLM possa
-riprendere il lavoro e l'umano possa ispezionarlo.
+Goal and World are states at the edges, not operations. The six acts form two
+arcs: `output` goes down from the Goal to the World as feedforward; `input`
+goes back up as feedback. The artifact keeps the intermediate products so that
+the LLM can resume the work and the human can inspect it.
 
-Le coppie speculari sono ordinate per distanza dai poli: o1↔i3 vicino al Goal,
-o2↔i2 al centro, o3↔i1 alla membrana del Mondo. I numeri non si accoppiano
-perché i due archi procedono in versi opposti.
+The mirror pairs are ordered by distance from the poles: o1↔i3 near the Goal,
+o2↔i2 in the middle, o3↔i1 at the membrane of the World. The numbers do not
+pair up because the two arcs run in opposite directions.
 
-Il modello riduce due distanze cognitive. Il _gulf of execution_ separa
-l'intenzione dalla possibilità di agire; plan, specifica e prescrizione lo
-attraversano. Il _gulf of evaluation_ separa l'esito dal suo significato;
-percezione, interpretazione e confronto lo attraversano.
+The model reduces two cognitive distances. The _gulf of execution_ separates
+intention from the possibility of acting; plan, specification and prescription
+cross it. The _gulf of evaluation_ separates the outcome from its meaning;
+perception, interpretation and comparison cross it.
 
-## Risalire prima di scendere
+## Go up before going down
 
-Una notizia del Mondo non tocca plan e task direttamente. Prima si chiede quale
-lettura `i2/` la spiega, se la conferma, la smentisce o ne chiede una nuova; poi
-quale verdetto `i3/` cambia, contro quale obiettivo. Solo un verdetto mosso
-muove coda e task, e la modifica nomina la catena che l'ha mossa. Attraversare
-uno stadio non obbliga a scrivere: basta che una lettura e un verdetto
-esistenti coprano la notizia, e la modifica li cita. Il salto è un guasto
-quando nessuno la copre, perché l'assunto finisce nel task, dove nessun
-riesame lo rilegge (`interpret`). Vale per l'umano come per l'agente, e la
-spinta a correggere il piano appena arriva una mail, un log o un dato è il
-segnale per fermarsi a chiederlo.
+A piece of news from the World does not touch plan and tasks directly. First
+one asks which `i2/` reading explains it, whether it confirms it, refutes it or
+asks for a new one; then which `i3/` verdict changes, against which objective.
+Only a verdict that moves moves the queue and the tasks, and the change names
+the chain that moved it. Crossing a stage does not require writing: it is
+enough that an existing reading and verdict cover the news, and the change
+cites them. The jump is a failure when nobody covers it, because the
+assumption ends up in the task, where no review rereads it (`interpret`). This
+holds for the human as for the agent, and the urge to correct the plan as soon
+as an email, a log or a datum arrives is the signal to stop and ask.
 
-Se un anello manca, il lavoro è proprio quello: rendere esplicita
-l'interpretazione o la valutazione che il salto darebbe per scontata. È il
-contributo più alto dell'agente, ed entro la delega del ciclo lo esercita da
-sé, perché una lettura dichiarata con la sua smentita è reversibile e
-ispezionabile. L'interpretazione formalizzata porta provenienza, cosa la
-smentirebbe e orizzonte: serve a capire la notizia, non a giustificare una
-modifica già decisa. Sul Goal l'agente propone soltanto.
+If a link is missing, that is exactly the work: making explicit the
+interpretation or the evaluation that the jump would take for granted. It is
+the highest contribution of the agent, and within the delegation of the cycle
+it exercises it by itself, because a reading declared with its refutation is
+reversible and inspectable. The formalized interpretation carries provenance,
+what would refute it and horizon: it serves to understand the news, not to
+justify a change already decided. On the Goal the agent only proposes.
 
-La qualità di ogni prodotto si giudica chiedendo se fornisce l'informazione
-necessaria al proprio atto. Per le superfici di decisione valgono in particolare
-visibilità, feedback, mapping e constraint.
+The quality of every product is judged by asking whether it provides the
+information needed for its own act. For decision surfaces, visibility,
+feedback, mapping and constraint apply in particular.
 
-Lo stesso schema opera nel dominio reale e nello sviluppo dell'artefatto. Il
-rapporto tra ciclo runtime e meta-ciclo vive in `development-meta-cycle`; la sua
-verifica empirica in `action-cycle-matrix`.
+The same scheme works in the real domain and in the development of the
+artifact. The relation between runtime cycle and meta-cycle lives in
+`development-meta-cycle`; its empirical verification in `action-cycle-matrix`.
 
 ## Riferimenti
 
 - Donald Norman, _The Design of Everyday Things_, Revised and Expanded Edition
-  (Basic Books, 2013), Cap. 2 "The Psychology of Everyday Actions" — il ciclo a
-  sette stadi, i due gulf e le proprietà cardine della superficie di decisione.
-  Provenienza nella sezione fonti del register `world.md`; la copia primaria
-  usata per la distillazione non è osservabile nella superficie locale corrente.
+  (Basic Books, 2013), Ch. 2 "The Psychology of Everyday Actions" — the
+  seven-stage cycle, the two gulfs and the key properties of the decision
+  surface. Provenance in the sources section of the `world.md` register; the
+  primary copy used for the distillation is not observable in the current
+  local surface.
 
 Connessioni:
 

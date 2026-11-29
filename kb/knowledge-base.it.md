@@ -37,5 +37,5 @@ Connessioni:
 - [kb-tools](kb-tools.it.md)
 - [cognitive-fidelity](cognitive-fidelity.it.md)
 - [project-structure](project-structure.it.md)
-- [system-image](system-image.md)
+- [system-image](system-image.it.md)
 - [kb-content-typology](kb-content-typology.it.md)

@@ -58,7 +58,7 @@ partire da questa tavola.
 
 Connessioni:
 
-- [action-cycle](action-cycle.md)
+- [action-cycle](action-cycle.it.md)
 - [project-structure](project-structure.it.md)
 - [method-development](method-development.md)
 - [node](node.it.md)

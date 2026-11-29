@@ -4,60 +4,61 @@ stato: maturo
 
 # Karpathy pattern
 
-Il pattern Karpathy è il nome operativo con cui il metodo indica la manutenzione
-di una KB persistente assistita dall'LLM: le fonti vengono interpretate e
-integrate in nodi che si correggono e si collegano nel tempo. La provenienza
-originaria del nome non ha ancora una fonte primaria identificata nel register
-`world.md`. Questo nodo descrive quindi una formalizzazione locale, non
-attribuisce a Karpathy le singole regole.
+The Karpathy pattern is the operational name the method uses for the
+LLM-assisted maintenance of a persistent KB: sources are interpreted and
+integrated into nodes that correct and link themselves over time. The original
+provenance of the name does not yet have an identified primary source in the
+`world.md` register. This node therefore describes a local formalization; it
+does not attribute the single rules to Karpathy.
 
-La funzione del pattern è mantenere il sistema di conoscenza. Il metodo la legge
-nella cornice di augmentation di Engelbart (`augmentation-system`), come
-applicazione contemporanea di metodologia e apprendimento nell'uso. La cornice
-teorica e questa pratica locale hanno responsabilità distinte.
+The function of the pattern is to maintain the knowledge system. The method
+reads it in Engelbart's augmentation frame (`augmentation-system`), as a
+contemporary application of methodology and learning in use. The theoretical
+frame and this local practice have distinct responsibilities.
 
-Quando entra una fonte, l'LLM ne estrae i concetti, aggiorna i nodi pertinenti,
-segnala tensioni e propone nuove unità soltanto quando hanno una funzione
-autonoma. Il custode tiene senso, direzione e stile; l'agente opera entro
-l'autorità concessa. La conoscenza utile non resta dispersa nella chat.
+When a source comes in, the LLM extracts its concepts, updates the relevant
+nodes, flags tensions and proposes new units only when they have an autonomous
+function. The custodian keeps meaning, direction and style; the agent works
+within the authority granted. Useful knowledge does not stay scattered in the
+chat.
 
-La collocazione segue la funzione: le sintesi interpretative vivono in `i2/`, le
-specifiche che preparano una decisione in `o2/`, le rappresentazioni derivate in
-`view/`. Nella KB risale la conoscenza riusabile, anche quando nasce da
-una sintesi. L'atomicità limita le responsabilità del nodo, non vieta di
-integrare più fonti sullo stesso concetto.
+Placement follows function: interpretive syntheses live in `i2/`, the
+specifications that prepare a decision in `o2/`, derived representations in
+`view/`. Reusable knowledge goes up into the KB, even when it arises from a
+synthesis. Atomicity limits the responsibilities of the node; it does not
+forbid integrating several sources on the same concept.
 
-La forma segue la domanda: testo, tabella, grafico, slide o canvas si scelgono
-per ciò che devono rendere comprensibile. Una vista a slide è adatta a una
-sintesi da scorrere, senza essere il default di ogni specifica (`view`).
+Form follows the question: text, table, chart, slide or canvas are chosen for
+what they must make understandable. A slide view suits a synthesis to scroll
+through, without being the default for every specification (`view`).
 
-Operazioni:
+Operations:
 
-- ingest: una fonte entra nel sistema, viene sintetizzata, trasformata in nodi o
-  usata per aggiornare nodi esistenti
-- query: una domanda attraversa la KB e può produrre una risposta temporanea o
-  un nuovo nodo stabile
-- lint: la KB viene controllata periodicamente per link rotti, orfani, concetti
-  mancanti, cluster isolati e incoerenze
-- filing back: le sintesi nate in chat non restano effimere ma vengono riportate
-  nella KB quando hanno valore durevole
+- ingest: a source enters the system, is synthesized, turned into nodes or
+  used to update existing nodes
+- query: a question crosses the KB and can produce a temporary answer or a new
+  stable node
+- lint: the KB is checked periodically for broken links, orphans, missing
+  concepts, isolated clusters and inconsistencies
+- filing back: syntheses born in chat do not stay ephemeral but are brought
+  back into the KB when they have durable value
 
-Rapporto con il recupero delle fonti:
+Relation with source retrieval:
 
-- il recupero al momento della domanda e la manutenzione di conoscenza
-  persistente sono funzioni complementari;
-- una KB interpretata non sostituisce le fonti: le affermazioni ad alta deriva
-  devono restare verificabili;
-- la risposta di sessione diventa conoscenza condivisa solo dopo averne valutato
-  durata, collocazione e affidabilità.
+- retrieval at question time and maintenance of persistent knowledge are
+  complementary functions;
+- an interpreted KB does not replace the sources: high-drift claims must stay
+  verifiable;
+- the session answer becomes shared knowledge only after its duration,
+  placement and reliability have been assessed.
 
-Rischi:
+Risks:
 
-- accumulo meccanico di nodi senza reale comprensione
-- eccessiva delega all'LLM con perdita dell'authorship umana
-- struttura operativa troppo pesante rispetto al valore dei contenuti
-- falsa precisione dei controlli automatici: gli script trovano problemi
-  strutturali, non decidono il significato
+- mechanical accumulation of nodes without real understanding
+- excessive delegation to the LLM with loss of human authorship
+- an operational structure too heavy for the value of the content
+- false precision of automatic checks: scripts find structural problems, they
+  do not decide meaning
 
 Connessioni:
 

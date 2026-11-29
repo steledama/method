@@ -4,111 +4,114 @@ stato: bozza
 
 # Affordance and signifier
 
-Distinzione di Donald Norman tra ciò che un artefatto rende _possibile_ e ciò
-che _comunica_ su dove e come agire. La revisione 2013 di _The Design of
-Everyday Things_ esplicita questa distinzione nel capitolo iniziale. Completa il
-vocabolario del ciclo di azione: i sette stadi descrivono il _processo_
-dell'interazione, affordance e signifier descrivono come l'artefatto la
-_invita_. Per il metodo è il criterio che governa lo strato output prima ancora
-che l'utente decida di agire: un nodo o una vista non sono corretti solo perché
-ben formati, lo sono se segnalano l'azione possibile a chi li legge.
+Donald Norman's distinction between what an artifact makes _possible_ and what
+it _communicates_ about where and how to act. The 2013 revision of _The Design
+of Everyday Things_ makes this distinction explicit in the opening chapter. It
+completes the vocabulary of the action cycle: the seven stages describe the
+_process_ of interaction, affordance and signifier describe how the artifact
+_invites_ it. For the method it is the criterion that governs the output layer
+even before the user decides to act: a node or a view is not correct just
+because it is well formed, it is correct if it signals the possible action to
+whoever reads it.
 
-Norman riprende _affordance_ da J. J. Gibson e la piega a uso proprio: non una
-proprietà dell'oggetto ma una _relazione_ tra oggetto e agente. Proprio questa
-natura relazionale è la sorgente di gran parte della confusione sul termine. Il
-_signifier_ è la parte che segnala: Norman ne discute già nel 2008 perché la
-comunità del design aveva piegato "affordance" a indicare il _segnale_ (l'icona
-da toccare su uno schermo), collassando due cose distinte: l'azione possibile e
-l'indicazione di dove compierla.
+Norman takes _affordance_ from J. J. Gibson and bends it to his own use: not a
+property of the object but a _relation_ between object and agent. This
+relational nature is exactly the source of much of the confusion about the
+term. The _signifier_ is the part that signals: Norman discusses it already in
+2008 because the design community had bent "affordance" to mean the _signal_
+(the icon to tap on a screen), collapsing two distinct things: the possible
+action and the indication of where to perform it.
 
-## Affordance: una relazione, non una proprietà
+## Affordance: a relation, not a property
 
-L'affordance raccoglie le possibilità d'interazione tra un agente e qualcosa nel
-mondo. Non vive nell'oggetto né nell'agente, ma nel loro accoppiamento: una
-superficie piatta a mezz'altezza _affords_ l'appoggio per un essere umano
-adulto, non per un neonato. Le affordance esistono anche quando non sono
-percepibili, e per il design conta la loro _visibilità_: un'affordance percepita
-aiuta a capire quali azioni sono possibili senza bisogno di etichette o
-istruzioni.
+Affordance gathers the possibilities of interaction between an agent and
+something in the world. It lives neither in the object nor in the agent, but
+in their coupling: a flat surface at half height _affords_ leaning for an
+adult human, not for an infant. Affordances exist even when they are not
+perceivable, and for design what matters is their _visibility_: a perceived
+affordance helps understand which actions are possible without needing labels
+or instructions.
 
-Due casi limite chiariscono il concetto. L'_anti-affordance_ impedisce un'azione
-(un muro che blocca la caduta nella tromba delle scale). La _perceived
-affordance_ può essere falsa: una superficie può sembrare premibile senza
-esserlo — è un signifier ingannevole, talvolta accidentale, talvolta deliberato
-(i giochi vivono di questo).
+Two limit cases clarify the concept. The _anti-affordance_ prevents an action
+(a wall that blocks the fall into the stairwell). The _perceived affordance_
+can be false: a surface can look pressable without being so — it is a
+misleading signifier, sometimes accidental, sometimes deliberate (games live on
+this).
 
-## Signifier: dove e come agire
+## Signifier: where and how to act
 
-Il signifier è un indicatore percepibile che comunica il comportamento
-appropriato. La distinzione cardine è che l'affordance determina quali azioni
-sono possibili, mentre il signifier comunica dove compierle. L'affordance dice
-_cosa_ è possibile; il signifier dice _dove e come_ farlo.
+The signifier is a perceivable indicator that communicates the appropriate
+behavior. The key distinction is that the affordance determines which actions
+are possible, while the signifier communicates where to perform them. The
+affordance says _what_ is possible; the signifier says _where and how_ to do
+it.
 
-I signifier possono essere deliberati (la scritta PUSH su una porta) o
-accidentali (il segnaposto in un libro segnala la propria posizione, ma anche —
-senza intenzione — quanto manca alla fine; un lettore lo usa per regolarsi). Per
-chi riceve il segnale conta la sua utilità, non se sia stato collocato
-intenzionalmente. Ciò che un buon design deve garantire è la comunicazione di
-scopo, struttura e funzionamento dell'oggetto a chi lo usa: quello è il ruolo
-del signifier.
+Signifiers can be deliberate (the word PUSH on a door) or accidental (a
+bookmark in a book signals its own position, but also — without intent — how
+much is left to the end; a reader uses it to pace themselves). For whoever
+receives the signal what matters is its usefulness, not whether it was placed
+intentionally. What good design must ensure is the communication of the
+purpose, structure and operation of the object to whoever uses it: that is the
+role of the signifier.
 
-## Perché conta per il metodo
+## Why it matters for the method
 
-Un artefatto del metodo — un nodo `kb/`, un quadro, una vista di output — ha
-_affordance_ (quali azioni rende possibili a chi lo legge) e ha bisogno di
-_signifier_ (cosa dice al lettore dove e come agire). Gran parte del lavoro
-dello strato output, soprattutto nella resa destinata al lettore umano, è
-aggiunta di signifier: il termometro, lo schema, la raccomandazione accanto allo
-stato rendono riconoscibili azioni già possibili. Quando un'azione desiderata
-non avviene, si verifica se manchi l'affordance o il signifier. Attendere o
-rinunciare consapevolmente può invece essere una decisione corretta.
+An artifact of the method — a `kb/` node, a dashboard, an output view — has
+_affordances_ (which actions it makes possible to whoever reads it) and needs
+_signifiers_ (what it tells the reader about where and how to act). Much of the
+work of the output layer, especially in the rendering meant for the human
+reader, is adding signifiers: the thermometer, the diagram, the recommendation
+next to the state make already possible actions recognizable. When a desired
+action does not happen, one checks whether the affordance or the signifier is
+missing. Waiting or consciously giving up can instead be a correct decision.
 
-Che l'affordance sia una _relazione_ e non una proprietà non è un dettaglio
-terminologico: suggerisce al metodo un confronto con l'accoppiamento
-agente-artefatto studiato da Hutchins e Clark (`cognitive-system`). La
-corrispondenza è interpretativa, non un'identità fra le teorie. Il signifier è
-allora ciò che rende _percepibile_ quella relazione dentro il sistema di
-augmentation — il means che porta l'azione possibile alla soglia dell'atto.
+That the affordance is a _relation_ and not a property is not a terminological
+detail: it suggests to the method a comparison with the agent–artifact
+coupling studied by Hutchins and Clark (`cognitive-system`). The
+correspondence is interpretive, not an identity between the theories. The
+signifier is then what makes that relation _perceivable_ inside the
+augmentation system — the means that brings the possible action to the
+threshold of the act.
 
-Nel caso umano/LLM il metodo progetta affordance e signifier per entrambi i
-lettori. Da questa scelta deriva la possibilità di rese diverse dello stesso
-contenuto; la loro utilità va verificata per ciascun lettore. La resa per
-l'agente porta i signifier di cui quello ha bisogno — fatti
-strutturati, scadenze esplicite, stato leggibile senza inferenza; la resa per
-il lettore umano porta i suoi — una vista comprensibile a colpo d'occhio. Un nodo
-ben _segnalato_ per l'umano può essere muto per la macchina, e viceversa. La
-distinzione affordance/signifier dà il criterio per progettare entrambe senza
-confonderle, ed è il completamento naturale delle quattro proprietà cardine già
-usate come criteri di qualità della resa umana.
+In the human/LLM case the method designs affordances and signifiers for both
+readers. From this choice follows the possibility of different renderings of
+the same content; their usefulness must be checked for each reader. The
+rendering for the agent carries the signifiers it needs — structured facts,
+explicit deadlines, state readable without inference; the rendering for the
+human reader carries theirs — a view understandable at a glance. A node well
+_signaled_ for the human can be mute for the machine, and vice versa. The
+affordance/signifier distinction gives the criterion for designing both
+without confusing them, and it is the natural completion of the four key
+properties already used as quality criteria of the human rendering.
 
-L'agente non legge solo nodi e viste: usa skill, prompt, permessi e script, e
-anche lì affordance e signifier vanno progettati per lui. Il diniego di un
-permesso è il suo feedback, e la scritta che gli chiede di adattarsi a un
-gesto legittimo negato è un signifier che compensa un'affordance mancante. Le
-specificità di questo utilizzatore e i criteri di revisione vivono in
-`agent-as-user`.
+The agent does not read only nodes and views: it uses skills, prompts,
+permissions and scripts, and there too affordances and signifiers must be
+designed for it. The denial of a permission is its feedback, and the text that
+asks it to adapt to a legitimate but denied gesture is a signifier that
+compensates for a missing affordance. The specifics of this user and the
+review criteria live in `agent-as-user`.
 
-## Corollario: il nome rende riconoscibile la funzione
+## Corollary: the name makes the function recognizable
 
-Quando un file di output ha un produttore singolo e deterministico, nome,
-posizione ed estensione dovrebbero renderne riconoscibili funzione e origine
-senza aprirlo. Il nome-funzione stabile ha precedenza quando ereditare quello
-del produttore creerebbe collisione o ambiguità: un signifier nuovo ma ambiguo
-non è più onesto di uno stabile.
+When an output file has a single, deterministic producer, name, position and
+extension should make its function and origin recognizable without opening
+it. The stable function name takes precedence when inheriting the producer's
+would create a collision or ambiguity: a new but ambiguous signifier is no
+more honest than a stable one.
 
 ## Riferimenti
 
 - Donald Norman, _The Design of Everyday Things_, Revised and Expanded Edition
-  (Basic Books, 2013), Cap. 1 "The Psychopathology of Everyday Things", sezioni
-  _Affordances_ e _Signifiers_. Il signifier è l'aggiunta principale dichiarata
-  dell'edizione 2013; l'affordance era già nella prima edizione (1988), dove
-  Norman introdusse il termine nel mondo del design.
+  (Basic Books, 2013), Ch. 1 "The Psychopathology of Everyday Things",
+  sections _Affordances_ and _Signifiers_. The signifier is the main declared
+  addition of the 2013 edition; the affordance was already in the first
+  edition (1988), where Norman introduced the term into the world of design.
 - Donald Norman, «Signifiers, not affordances», _Interactions_ 15(6), 2008, DOI
-  10.1145/1409040.1409044; testo d'autore su JND.org. Sostiene la distinzione e
-  ne documenta l'uso prima della revisione del libro.
-- Provenienza nel register `world.md` (sezione fonti). L'EPUB usato per la
-  distillazione non è osservabile nella superficie locale corrente: le citazioni
-  verbatim richiedono il ripristino di una copia primaria leggibile.
+  10.1145/1409040.1409044; author's text on JND.org. It supports the
+  distinction and documents its use before the revision of the book.
+- Provenance in the `world.md` register (sources section). The EPUB used for
+  the distillation is not observable in the current local surface: verbatim
+  quotes require restoring a readable primary copy.
 
 Connessioni:
 

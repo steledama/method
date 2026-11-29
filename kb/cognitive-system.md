@@ -4,139 +4,142 @@ stato: bozza
 
 # Cognitive system
 
-Unità di analisi proposta da Edwin Hutchins per studiare la cognizione dove
-accade davvero: non dentro la testa di un singolo individuo, ma
-nell'accoppiamento tra persone, artefatti e ambiente. Un sistema cognitivo
-comprende individui, artefatti e le relazioni che li legano in una pratica di
-lavoro. La tesi di Hutchins è che la cognizione è _distribuita_ — non solo tra
-le persone di un gruppo, ma tra persone e strumenti, tra mente e mondo.
+The unit of analysis proposed by Edwin Hutchins to study cognition where it
+really happens: not inside the head of a single individual, but in the
+coupling between people, artifacts and environment. A cognitive system
+comprises individuals, artifacts and the relations that bind them in a work
+practice. Hutchins's thesis is that cognition is _distributed_ — not only
+among the people of a group, but between people and tools, between mind and
+world.
 
-Cosa si distribuisce non è solo l'informazione ma anche i processi:
-rappresentazioni e trasformazioni si propagano attraverso agenti e artefatti in
-sequenza. Hutchins lo dimostra sulla navigazione navale — tracciare una rotta
-non è il lavoro di nessuna mente singola, ma del sistema composto da equipaggio,
-grafici, strumenti e procedure condivise. Non è quindi rinchiusa nella mente
-individuale: va analizzata nella propagazione delle rappresentazioni attraverso
-persone, strumenti e contesto.
+What is distributed is not only information but also processes:
+representations and transformations propagate through agents and artifacts in
+sequence. Hutchins shows it on ship navigation — plotting a course is not the
+work of any single mind, but of the system made of crew, charts, instruments
+and shared procedures. It is therefore not enclosed in the individual mind: it
+must be analyzed in the propagation of representations across people, tools
+and context.
 
-Norman converge sulla stessa conclusione, ed è una convergenza interna alla
-stessa famiglia UCSD: persona e artefatto formano un sistema le cui capacità
-possono superare quelle dell'individuo isolato. In questa lettura l'artefatto è
-un componente che trasforma i compiti e le capacità del sistema. In _Things That
-Make Us Smart_ (Cap. 6) Norman tratta la cognizione distribuita _citando
-Hutchins_: il mondo ricorda per noi trattenendo lo stato — eco diretta della
-membrana `world` — e gli errori condivisi nel sistema diventano occasione di
-apprendimento rigenerativo.
+Norman converges on the same conclusion, and it is a convergence within the
+same UCSD family: person and artifact form a system whose capabilities can
+exceed those of the isolated individual. In this reading the artifact is a
+component that transforms the tasks and the capabilities of the system. In
+_Things That Make Us Smart_ (Ch. 6) Norman treats distributed cognition
+_citing Hutchins_: the world remembers for us by holding the state — a direct
+echo of the `world` membrane — and the errors shared in the system become an
+occasion for regenerative learning.
 
-## Cognizione distribuita e mente estesa
+## Distributed cognition and extended mind
 
-La **mente estesa** di Clark e Chalmers sostiene che, in determinate condizioni
-di accoppiamento, processi esterni possano essere parte della cognizione: il
-taccuino di Otto illustra il _parity principle_ e l'_active externalism_. Questa
-tesi è distinta dall'analisi di Hutchins della propagazione delle
-rappresentazioni; il metodo usa entrambe senza trattarle come una dimostrazione
-unica o attribuire capacità cognitive a ogni deposito.
+The **extended mind** of Clark and Chalmers holds that, under certain
+conditions of coupling, external processes can be part of cognition: Otto's
+notebook illustrates the _parity principle_ and _active externalism_. This
+thesis is distinct from Hutchins's analysis of the propagation of
+representations; the method uses both without treating them as a single
+demonstration or attributing cognitive capabilities to every store.
 
-In _Being There_, Clark analizza corpo, ambiente e _scaffolding_. Il «007
-principle» invita a sfruttare l'informazione disponibile nel mondo invece di
-ricostruirla tutta internamente. La critica del modello mentale come archivio
-passivo suggerisce al metodo un criterio di progetto: la KB deve sostenere
-comprensione e decisioni nella pratica, compresa una scelta motivata di
-attendere. La semplice presenza di file o l'assenza di un'azione immediata non
-bastano a giudicare l'accoppiamento cognitivo.
+In _Being There_, Clark analyzes body, environment and _scaffolding_. The «007
+principle» invites one to exploit the information available in the world
+instead of rebuilding it all internally. The critique of the mental model as a
+passive archive suggests a design criterion to the method: the KB must support
+understanding and decisions in practice, including a reasoned choice to wait.
+The mere presence of files or the absence of an immediate action are not
+enough to judge the cognitive coupling.
 
-## Il sistema cognitivo del metodo
+## The method's cognitive system
 
-Nel metodo il sistema cognitivo è l'accoppiamento che prende vita a ogni
-sessione: artefatto (la KB, lo strato output, lo strato input) + umano + LLM +
-harness tecnico. È dove la cognizione del metodo accade. Non è portabile —
-emerge dall'uso e viene ricomposto quando cambiano sessione, agenti o harness.
+In the method the cognitive system is the coupling that comes to life in every
+session: artifact (the KB, the output layer, the input layer) + human + LLM +
+technical harness. It is where the cognition of the method happens. It is not
+portable — it emerges from use and is recomposed when session, agents or
+harness change.
 
-Questo lo distingue dall'artefatto cognitivo, che invece è portabile: il repo
-sopravvive al cambio di modello, al cambio di harness, al cambio di utente. Il
-metodo coltiva l'artefatto _perché_ il sistema funzioni; ma l'artefatto e il
-sistema non sono la stessa cosa.
+This sets it apart from the cognitive artifact, which instead is portable: the
+repository survives a change of model, of harness, of user. The method
+cultivates the artifact _so that_ the system works; but artifact and system
+are not the same thing.
 
-## L'asimmetria umano / LLM
+## The human / LLM asymmetry
 
-Il sistema cognitivo del metodo ha un'asimmetria strutturale tra gli agenti che
-leggono l'artefatto. Questo nodo tratta l'effetto dell'asimmetria sul sistema;
-la popolazione di agenti, i suoi livelli e la divisione del lavoro vivono in
-`agent`. Per l'umano l'artefatto è impalcatura esterna a un modello mentale che
-possiede già — un promemoria, un ancoraggio. Per l'LLM l'artefatto è il
-principale modello persistente: non porta memoria affidabile tra sessioni e
-integra il repo con richiesta corrente, strumenti e segnali del Mondo. Lo user's
-model di Norman deriva quindi soprattutto dal system image — l'intero artefatto,
-di cui la KB è il nucleo formalizzato — ma non coincide letteralmente con esso.
+The method's cognitive system has a structural asymmetry between the agents
+that read the artifact. This node treats the effect of the asymmetry on the
+system; the population of agents, its levels and the division of labor live
+in `agent`. For the human the artifact is external scaffolding for a mental
+model they already have — a reminder, an anchor. For the LLM the artifact is
+the main persistent model: it carries no reliable memory across sessions and
+integrates the repository with the current request, tools and signals from the
+World. Norman's user's model thus derives mostly from the system image — the
+whole artifact, of which the KB is the formalized core — but does not
+literally coincide with it.
 
-L'asimmetria ha conseguenze di progetto: l'artefatto deve essere
-sufficientemente esplicito per ricostruire il contesto di progetto, senza
-richiedere la memoria di sessioni precedenti né ripetere ogni conoscenza
-generale già disponibile. Non è un equilibrio facile — è la tensione che motiva
-lo sdoppiamento dello strato output nelle due rese per l'agente e per il
-lettore umano (cfr. `affordance-signifier`), e che richiede che certe cose
-(assunzioni, contesto, ragioni di una decisione) siano esplicite nell'artefatto
-anche quando l'umano le ricorderebbe.
+The asymmetry has design consequences: the artifact must be explicit enough to
+rebuild the context of the project, without requiring the memory of previous
+sessions nor repeating every general knowledge already available. It is not an
+easy balance — it is the tension that motivates the doubling of the output
+layer into the two renderings for the agent and for the human reader (cf.
+`affordance-signifier`), and that requires certain things (assumptions,
+context, reasons for a decision) to be explicit in the artifact even when the
+human would remember them.
 
-## Genus e species
+## Genus and species
 
-Il sistema cognitivo del metodo si struttura su due gerarchie ortogonali da non
-sovrapporre.
+The method's cognitive system is structured on two orthogonal hierarchies not
+to be overlapped.
 
-_(A) Stack di messa-in-opera_ — il sistema cognitivo per sessione: l'agente
-(l'LLM), l'infrastruttura (l'harness) e l'artefatto (l'istanza-di-metodo). I tre
-livelli non sono tre "artefatti" dello stesso tipo — sono un agente,
-un'infrastruttura e una rappresentazione. Chiamarli tutti con lo stesso nome
-cancellerebbe la tesi di portabilità, che vive nel distinguere cosa è portabile
-(la rappresentazione) da cosa è sostituibile (agente + harness).
+_(A) Deployment stack_ — the cognitive system per session: the agent (the
+LLM), the infrastructure (the harness) and the artifact (the method instance).
+The three levels are not three "artifacts" of the same type — they are an
+agent, an infrastructure and a representation. Calling them all by the same
+name would erase the portability thesis, which lives in telling what is
+portable (the representation) from what is replaceable (agent + harness).
 
-_(B) Discendenza degli artefatti_ — genus → species: il metodo è il genere
-(pattern d'artefatto portabile), i progetti adottanti sono le specie (lo stesso
-pattern applicato a un dominio specifico). Ogni specie è un artefatto cognitivo
-con i propri goal e i propri cicli d'azione. Auto-riferimento: `method` è un
-artefatto cognitivo il cui dominio è "costruire artefatti cognitivi di dominio"
-— di secondo ordine, si applica a sé stesso, ed è insieme il genere e una specie
-su cui si può lavorare.
+_(B) Descent of the artifacts_ — genus → species: the method is the genus (a
+portable artifact pattern), the adopting projects are the species (the same
+pattern applied to a specific domain). Every species is a cognitive artifact
+with its own goals and its own action cycles. Self-reference: `method` is a
+cognitive artifact whose domain is "building domain cognitive artifacts" — of
+second order, it applies to itself, and it is both the genus and a species one
+can work on.
 
-Il legame: l'artefatto nello stack (A) non è una cosa sola — è un _tipo_ con
-istanze, cioè la gerarchia (B). Questo dà il vocabolario all'osservatorio
-cross-repo: il genere è ciò che generalizza, i tratti di specie sono ciò che
-resta locale. La domanda "cosa generalizzare, cosa lasciare locale" del README
-diventa precisa.
+The link: the artifact in stack (A) is not a single thing — it is a _type_
+with instances, that is hierarchy (B). This gives vocabulary to the cross-repo
+observatory: the genus is what generalizes, the traits of the species are what
+stays local. The README's question "what to generalize, what to keep local"
+becomes precise.
 
-## Tripartizione
+## Tripartition
 
-I tre concetti — artefatto, sistema, metodo — si dividono il lavoro in modo
-netto:
+The three concepts — artifact, system, method — divide the work sharply:
 
-- _artefatto cognitivo_: la rappresentazione esterna progettata e persistente;
-  ciò che il metodo coltiva; portabile
-- _sistema cognitivo_: l'accoppiamento dinamico tra artefatto, umano e LLM in
-  una sessione; dove la cognizione accade; non portabile
-- _metodo_: la pratica con cui si coltiva l'artefatto perché il sistema performi
+- _cognitive artifact_: the designed and persistent external representation;
+  what the method cultivates; portable
+- _cognitive system_: the dynamic coupling of artifact, human and LLM in a
+  session; where cognition happens; not portable
+- _method_: the practice with which the artifact is cultivated so that the
+  system performs
 
-La distinzione è operativa: dire «il metodo è portabile» significa dire
-«l'artefatto è portabile» — il sistema cognitivo no, perché dipende dall'agente
-e dall'harness disponibili in quel momento. La tesi di vendor-neutrality e di
-sopravvivenza al cambio di modello si regge su questa distinzione.
+The distinction is operational: saying «the method is portable» means saying
+«the artifact is portable» — the cognitive system is not, because it depends
+on the agent and the harness available at that moment. The thesis of vendor
+neutrality and of survival across model changes rests on this distinction.
 
 ## Riferimenti
 
-- Edwin Hutchins, _Cognition in the Wild_ (MIT Press, 1995) — fonte primaria sul
-  sistema cognitivo come unità di analisi (cfr. la sezione fonti di `world.md`,
-  qualità OCR media: verificare le citazioni verbatim sulla scansione). Citare
-  per capitolo; cap. 9 per la sintesi (non scambiare le proprietà del sistema
-  socioculturale per quelle della mente individuale).
+- Edwin Hutchins, _Cognition in the Wild_ (MIT Press, 1995) — primary source
+  on the cognitive system as a unit of analysis (cf. the sources section of
+  `world.md`, medium OCR quality: check verbatim quotes on the scan). Cite by
+  chapter; ch. 9 for the synthesis (do not mistake the properties of the
+  sociocultural system for those of the individual mind).
 - Andy Clark & David J. Chalmers, «The Extended Mind», _Analysis_ 58(1):7-19,
-  1998; Andy Clark, _Being There_ (MIT Press, 1997) — pavimento ontologico della
-  mente estesa: active externalism, parity, scaffolding, 007 principle,
-  mente-come-controllore. Provenienza nella sezione fonti di `world.md`.
+  1998; Andy Clark, _Being There_ (MIT Press, 1997) — ontological floor of the
+  extended mind: active externalism, parity, scaffolding, 007 principle,
+  mind-as-controller. Provenance in the sources section of `world.md`.
 - Donald Norman, «Cognitive Artifacts», in J. Carroll (ed.), _Designing
-  Interaction_ (Cambridge University Press, 1991) — definizione dell'artefatto
-  cognitivo e della persona-più-artefatto come sistema.
-- Donald Norman, _Things That Make Us Smart_ (Addison-Wesley, 1993), Cap. 3
-  (rappresentazione, cfr. `kb/cognitive-artifact.md`) e Cap. 6 «Distributed
-  Cognition» (la cognizione distribuita di Norman stesso, che cita Hutchins).
+  Interaction_ (Cambridge University Press, 1991) — definition of the
+  cognitive artifact and of person-plus-artifact as a system.
+- Donald Norman, _Things That Make Us Smart_ (Addison-Wesley, 1993), Ch. 3
+  (representation, cf. `kb/cognitive-artifact.md`) and Ch. 6 «Distributed
+  Cognition» (Norman's own distributed cognition, citing Hutchins).
 
 Connessioni:
 

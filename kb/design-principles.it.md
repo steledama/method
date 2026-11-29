@@ -104,5 +104,5 @@ Connessioni:
 - [project-structure](project-structure.it.md)
 - [cognitive-fidelity](cognitive-fidelity.it.md)
 - [output](output.md)
-- [action-cycle](action-cycle.md)
+- [action-cycle](action-cycle.it.md)
 - [consent](consent.md)

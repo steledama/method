@@ -164,7 +164,7 @@ Regole di creazione:
 Connessioni:
 
 - [cognitive-artifact-design](cognitive-artifact-design.it.md)
-- [zettelkasten](zettelkasten.md)
+- [zettelkasten](zettelkasten.it.md)
 - [knowledge-base](knowledge-base.it.md)
 - [cognitive-fidelity](cognitive-fidelity.it.md)
 - [connection](connection.md)
