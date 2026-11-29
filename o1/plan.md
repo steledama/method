@@ -44,7 +44,7 @@ already streamlined skills so adopters receive them once; `/cycle` from chat
 waits for canonical skills, and group memory starts from its episodes.
 Translation was brought forward on 2026-11-29 because `sdr`, a public English
 adopter, reads `kb/`: README, nodes, skills and registers are in English;
-collections and parts of the code remain. The name does not block language,
+the deck illustrations remain. The name does not block language,
 only the package: distribution awaits both. The shared canon is decided; the
 migration follows the stages.
 
