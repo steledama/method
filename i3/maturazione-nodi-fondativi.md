@@ -39,6 +39,6 @@ Cinque ipotesi sperimentali, ciascuna con il caso che la deciderebbe:
 I limiti delle fonti restano dichiarati nel register `world.md`. Il filo si
 chiude quando le ipotesi sono decise, oppure quando il loro presidio è
 trasferito in una destinazione raggiungibile da `eval`, con orizzonte e
-riscontro con fonte. Il solo `stato` dei nodi non conserva la verifica. Il
-audit `/adottanti` riesamina i casi attesi; l'assenza di un caso nuovo non
-conferma le ipotesi.
+riscontro con fonte. Il solo `stato` dei nodi non conserva la verifica. I contributi e i riscontri dei coordinatori alimentano il riesame dei casi
+attesi; l’audit `/adottanti` è ritirato dal 2026-11-23. L’assenza di un caso
+nuovo non conferma le ipotesi.

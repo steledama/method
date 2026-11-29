@@ -167,7 +167,14 @@ d'avvio dove `autonomy.md` lo riserva al custode.
   (filo `audit-adottanti`, «Casi della delega», ritirato il 2026-11-23, in git), e i
   casi arrivati dopo (`abbinatore`, 20/11) non riguardano un checkout
   servito. Rafforzata sul criterio dei casi; le eccezioni nei sette
-  `autonomy.md` non sono state rilette. Prossimo riesame all'audit del
-  2026-12-01.
-- I temi di un solo adottante si riesaminano allo stesso audit; senza un
+  `autonomy.md` non sono state rilette. Prossimo riesame sui contributi e sui riscontri dei coordinatori entro il
+  2026-12-31: l’audit `/adottanti` è stato ritirato il 2026-11-23.
+- I temi di un solo adottante si riesaminano sugli stessi canali; senza un
   secondo adottante restano adattamenti locali.
+- **Atto autorizzato e Goal non riletto**: nel caso dichiarato da `nixos`
+  ([cattura](../i1/casi-delega-nixos-2026-11-27.md), caso 2), un atto
+  esplicitamente autorizzato contraddiceva un obiettivo vigente; il confronto
+  è avvenuto dopo. Un controllo del Goal prima dell’atto potrebbe intercettare
+  il conflitto, ma un solo caso non ne prova l’efficacia. Un secondo caso o
+  una prova d’uso contraria ne rivaluterà l’utilità entro il 2026-12-31,
+  sui contributi e riscontri dei coordinatori.
