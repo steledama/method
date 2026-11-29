@@ -40,6 +40,13 @@ has not adopted this prescription fails the canon's checks until it does.
    `o3/chat/trial_acp.py`, environment variable `ADATTATORE` with `ADAPTER`,
    and prompt fields `testo`/`rifiuta`/`modo` with `text`/`reject`/`mode`.
    JSON Lines log fields and event names are English as well.
+9. If integrating with the interactive chat, migrate its routes from
+   `/sessioni` to `/sessions` and the suffixes `eventi`, `permesso`, `modo`,
+   `annulla`, `chiudi` to `events`, `permission`, `mode`, `cancel`, `close`;
+   event cursor `da` becomes `from`. Request and event fields use `text`,
+   `mode`, `modes`, `kind`, `error`, `instance`, `closed` and `reason`;
+   event names use `opened`, `user`, `permission`, `permission-closed`,
+   `turn-finished`, `closed`. Adapter overrides use `ADAPTER_<HARNESS>`.
 
 ## Adoption criterion
 

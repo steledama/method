@@ -1,6 +1,6 @@
-"""La chat del coordinatore: sessioni ACP, permessi e presidi del server.
+"""La chat del coordinatore: sessions ACP, permessi e presidi del server.
 
-L'adattatore è finto (`ADATTATORE_FINTO` qui sotto): parla ACP su stdin e
+L'adattatore è finto (`ADAPTER_FINTO` qui sotto): parla ACP su stdin e
 stdout come `claude-agent-acp`, così si prova la meccanica della chat senza
 un harness né un abbonamento. Eseguire con python3 -m unittest discover -s tests.
 """
@@ -9,6 +9,7 @@ import http.client
 import importlib.util
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -30,7 +31,7 @@ _spec = importlib.util.spec_from_file_location("chat_serve", CHAT / "serve.py")
 serve = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(serve)
 
-ADATTATORE_FINTO = textwrap.dedent(
+ADAPTER_FINTO = textwrap.dedent(
     """
     import json, sys
     def scrivi(m):
@@ -44,8 +45,8 @@ ADATTATORE_FINTO = textwrap.dedent(
         if metodo == "initialize":
             scrivi({"jsonrpc": "2.0", "id": m["id"], "result": {"protocolVersion": 1}})
         elif metodo == "session/new":
-            modi = {"currentModeId": "default", "availableModes": [{"id": "default", "name": "Default"}, {"id": "plan", "name": "Plan"}]}
-            scrivi({"jsonrpc": "2.0", "id": m["id"], "result": {"sessionId": "s1", "modes": modi}})
+            modes = {"currentModeId": "default", "availableModes": [{"id": "default", "name": "Default"}, {"id": "plan", "name": "Plan"}]}
+            scrivi({"jsonrpc": "2.0", "id": m["id"], "result": {"sessionId": "s1", "modes": modes}})
         elif metodo == "session/set_mode":
             scrivi({"jsonrpc": "2.0", "id": m["id"], "result": {}})
         elif metodo == "session/prompt":
@@ -72,7 +73,7 @@ class TrialClientTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             adapter = root / "adapter.py"
-            adapter.write_text(ADATTATORE_FINTO)
+            adapter.write_text(ADAPTER_FINTO)
             prompts = root / "prompts.json"
             prompts.write_text(json.dumps([{"text": "hello", "reject": ["a.txt"], "mode": "plan"}]))
             log = root / "trial.jsonl"
@@ -97,26 +98,64 @@ class TrialClientTest(unittest.TestCase):
             )
 
 
+class ChatPageTest(unittest.TestCase):
+    @unittest.skipUnless(shutil.which("node"), "node is required to execute the chat page")
+    def test_page_initializes_and_opens_a_session(self):
+        script = r"""
+const fs = require("fs"), vm = require("vm");
+const html = fs.readFileSync(process.argv[1], "utf8");
+const code = html.match(/<script>([\s\S]*?)<\/script>/)[1];
+const elements = new Map(), calls = [];
+function element() {
+  return {value: "", textContent: "", disabled: false, options: [], dataset: {},
+    children: [], append(...nodes) { this.children.push(...nodes); this.firstChild = this.children[0]; },
+    addEventListener() {}, scrollTo() {}};
+}
+const document = {getElementById(id) { if (!elements.has(id)) elements.set(id, element()); return elements.get(id); },
+  createElement() { return element(); }, body: {scrollHeight: 0}};
+const window = {innerHeight: 100, scrollY: 0, scrollTo() {}};
+async function fetch(path, options) {
+  calls.push([path, options.method]);
+  const data = path === "/repo" ? {instance: "home", repo: ["home"], harness: ["claude"]}
+    : options.method === "POST" ? {id: "s1"} : [];
+  return {ok: true, json: async () => data};
+}
+class EventSource { close() {} }
+vm.runInNewContext(code, {document, window, fetch, EventSource, console});
+setTimeout(async () => {
+  await elements.get("apri").onclick();
+  if (!calls.some(([path, method]) => path === "/sessions" && method === "POST")) process.exit(1);
+}, 0);
+"""
+        result = subprocess.run(
+            ["node", "-e", script, str(CHAT / "chat.html")],
+            capture_output=True,
+            text=True,
+            timeout=10,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+
 class Gruppo(unittest.TestCase):
-    """L'istanza e i membri con un checkout accanto."""
+    """L'instance e i membri con un checkout accanto."""
 
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         base = Path(self.tmp.name)
-        self.istanza = base / "casa"
+        self.instance = base / "casa"
         for nome in ("casa", "nixos"):
             (base / nome / ".git").mkdir(parents=True)
-        (self.istanza / "world.md").write_text(
+        (self.instance / "world.md").write_text(
             "# W\n\nIntro.\n\n## Members\n\n- **nixos** — host\n- **salute** — senza checkout\n"
         )
         self.finto = base / "adattatore.py"
-        self.finto.write_text(ADATTATORE_FINTO)
+        self.finto.write_text(ADAPTER_FINTO)
 
     def tearDown(self):
         self.tmp.cleanup()
 
     def test_repo_con_checkout(self):
-        self.assertEqual(list(serve.repo_del_gruppo(self.istanza)), ["casa", "nixos"])
+        self.assertEqual(list(serve.repo_del_gruppo(self.instance)), ["casa", "nixos"])
 
 
 class Sito(Gruppo):
@@ -126,8 +165,8 @@ class Sito(Gruppo):
             "G",
             (serve.Chat,),
             {
-                "istanza": self.istanza,
-                "sessioni": {},
+                "instance": self.instance,
+                "sessions": {},
                 "blocco": threading.Lock(),
                 "comandi": {h: [sys.executable, "-I", str(self.finto)] for h in acp.ADATTATORI},
             },
@@ -139,8 +178,8 @@ class Sito(Gruppo):
         self.porta = self.server.server_address[1]
 
     def tearDown(self):
-        for sessione in self.gestore.sessioni.values():
-            sessione.chiudi()
+        for sessione in self.gestore.sessions.values():
+            sessione.close()
         self.server.shutdown()
         self.server.server_close()
         super().tearDown()
@@ -157,89 +196,93 @@ class Sito(Gruppo):
             "application/json"
         ) else dati
 
-    def aspetta(self, sessione, tipo, timeout=10):
+    def aspetta(self, sessione, kind, timeout=10):
         fine = time.time() + timeout
         while time.time() < fine:
-            trovati = [e for e in sessione.eventi if e["tipo"] == tipo]
+            trovati = [e for e in sessione.events if e["kind"] == kind]
             if trovati:
                 return trovati[-1]
             time.sleep(0.02)
-        self.fail(f"nessun evento {tipo}: {[e['tipo'] for e in sessione.eventi]}")
+        self.fail(f"nessun evento {kind}: {[e['kind'] for e in sessione.events]}")
 
     def test_pagina_e_repo(self):
         status, corpo = self.chiama("GET", "/")
         self.assertEqual(status, 200)
-        self.assertIn(b"Chat del gruppo", corpo)
+        self.assertIn(b"Group chat", corpo)
         status, info = self.chiama("GET", "/repo")
         self.assertEqual(info["repo"], ["casa", "nixos"])
 
     def test_turno_con_permesso_consentito(self):
-        status, aperta = self.chiama("POST", "/sessioni", {"repo": "nixos", "harness": "claude"})
-        self.assertEqual(status, 200, aperta)
-        sessione = self.gestore.sessioni[aperta["id"]]
-        self.assertEqual(self.aspetta(sessione, "aperta")["modi"][1]["id"], "plan")
+        status, opened = self.chiama("POST", "/sessions", {"repo": "nixos", "harness": "claude"})
+        self.assertEqual(status, 200, opened)
+        sessione = self.gestore.sessions[opened["id"]]
+        self.assertEqual(self.aspetta(sessione, "opened")["modes"][1]["id"], "plan")
         self.assertEqual(
-            self.chiama("POST", f"/sessioni/{sessione.id}/prompt", {"testo": "ciao"})[0], 200
+            self.chiama("POST", f"/sessions/{sessione.id}/prompt", {"text": "ciao"})[0], 200
         )
-        permesso = self.aspetta(sessione, "permesso")
-        self.assertEqual(permesso["toolCall"]["content"][0]["newText"], "due")
+        permission = self.aspetta(sessione, "permission")
+        self.assertEqual(permission["toolCall"]["content"][0]["newText"], "due")
         # Un secondo prompt durante il turno è rifiutato.
         self.assertEqual(
-            self.chiama("POST", f"/sessioni/{sessione.id}/prompt", {"testo": "altro"})[0], 409
+            self.chiama("POST", f"/sessions/{sessione.id}/prompt", {"text": "altro"})[0], 409
         )
         # Un'opzione non offerta non passa.
         stato, _ = self.chiama(
-            "POST", f"/sessioni/{sessione.id}/permesso", {"id": permesso["id"], "optionId": "forse"}
+            "POST",
+            f"/sessions/{sessione.id}/permission",
+            {"id": permission["id"], "optionId": "forse"},
         )
         self.assertEqual(stato, 400)
         stato, _ = self.chiama(
-            "POST", f"/sessioni/{sessione.id}/permesso", {"id": permesso["id"], "optionId": "si"}
+            "POST",
+            f"/sessions/{sessione.id}/permission",
+            {"id": permission["id"], "optionId": "si"},
         )
         self.assertEqual(stato, 200)
-        fine = self.aspetta(sessione, "fine-turno")
+        fine = self.aspetta(sessione, "turn-finished")
         self.assertEqual(fine["stopReason"], "end_turn")
-        aggiornamenti = [e["update"] for e in sessione.eventi if e["tipo"] == "update"]
+        aggiornamenti = [e["update"] for e in sessione.events if e["kind"] == "update"]
         self.assertIn("completed", [u.get("status") for u in aggiornamenti])
         self.assertEqual(aggiornamenti[0]["content"]["text"], "eco: ciao")
 
     def test_annulla_chiude_il_permesso(self):
-        _, aperta = self.chiama("POST", "/sessioni", {"repo": "casa", "harness": "codex"})
-        sessione = self.gestore.sessioni[aperta["id"]]
-        self.chiama("POST", f"/sessioni/{sessione.id}/prompt", {"testo": "x"})
-        self.aspetta(sessione, "permesso")
-        self.assertEqual(self.chiama("POST", f"/sessioni/{sessione.id}/annulla", {})[0], 200)
-        self.assertEqual(self.aspetta(sessione, "fine-turno")["stopReason"], "cancelled")
-        self.assertIsNone(self.aspetta(sessione, "permesso-chiuso")["optionId"])
+        _, opened = self.chiama("POST", "/sessions", {"repo": "casa", "harness": "codex"})
+        sessione = self.gestore.sessions[opened["id"]]
+        self.chiama("POST", f"/sessions/{sessione.id}/prompt", {"text": "x"})
+        self.aspetta(sessione, "permission")
+        self.assertEqual(self.chiama("POST", f"/sessions/{sessione.id}/cancel", {})[0], 200)
+        self.assertEqual(self.aspetta(sessione, "turn-finished")["stopReason"], "cancelled")
+        self.assertIsNone(self.aspetta(sessione, "permission-closed")["optionId"])
 
     def test_modo_e_chiusura(self):
-        _, aperta = self.chiama("POST", "/sessioni", {"repo": "casa", "harness": "claude"})
-        sid = aperta["id"]
-        self.assertEqual(self.chiama("POST", f"/sessioni/{sid}/modo", {"modo": "plan"})[0], 200)
-        self.assertEqual(self.chiama("POST", f"/sessioni/{sid}/chiudi", {})[0], 200)
-        self.assertEqual(self.chiama("POST", f"/sessioni/{sid}/prompt", {"testo": "x"})[0], 409)
-        # Il flusso di una sessione chiusa rende tutti gli eventi e si chiude.
-        status, corpo = self.chiama("GET", f"/sessioni/{sid}/eventi?da=0")
+        _, opened = self.chiama("POST", "/sessions", {"repo": "casa", "harness": "claude"})
+        sid = opened["id"]
+        self.assertEqual(self.chiama("POST", f"/sessions/{sid}/mode", {"mode": "plan"})[0], 200)
+        self.assertEqual(self.chiama("POST", f"/sessions/{sid}/close", {})[0], 200)
+        self.assertEqual(self.chiama("POST", f"/sessions/{sid}/prompt", {"text": "x"})[0], 409)
+        # Il flusso di una sessione closed rende tutti gli events e si chiude.
+        status, corpo = self.chiama("GET", f"/sessions/{sid}/events?from=0")
         self.assertEqual(status, 200)
-        self.assertIn(b'"tipo": "chiusa"', corpo)
+        self.assertIn(b'"kind": "closed"', corpo)
 
     def test_repo_e_harness_fuori_dal_gruppo(self):
         self.assertEqual(
-            self.chiama("POST", "/sessioni", {"repo": "salute", "harness": "claude"})[0], 400
+            self.chiama("POST", "/sessions", {"repo": "salute", "harness": "claude"})[0], 400
         )
         self.assertEqual(
-            self.chiama("POST", "/sessioni", {"repo": "casa", "harness": "altro"})[0], 400
+            self.chiama("POST", "/sessions", {"repo": "casa", "harness": "altro"})[0], 400
         )
 
     def test_presidi_host_e_origin(self):
         self.assertEqual(self.chiama("GET", "/repo", intestazioni={"Host": "evil.example"})[0], 403)
         estranea = {"Origin": "http://evil.example"}
         self.assertEqual(
-            self.chiama("POST", "/sessioni", {"repo": "casa", "harness": "claude"}, estranea)[0],
+            self.chiama("POST", "/sessions", {"repo": "casa", "harness": "claude"}, estranea)[0],
             403,
         )
         propria = {"Origin": f"http://127.0.0.1:{self.porta}"}
         self.assertEqual(
-            self.chiama("POST", "/sessioni", {"repo": "salute", "harness": "claude"}, propria)[0],
+            self.chiama("POST", "/sessions", {"repo": "salute", "harness": "claude"}, propria)[0],
             400,
         )
 

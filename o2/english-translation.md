@@ -52,7 +52,8 @@ All current o2 task bodies and filenames are in English.
 - View source-contract, build and publishing diagnostics are in English;
   other internal identifiers and comments in those modules still need work.
 - The ACP trial client is `o3/chat/trial_acp.py` with English inputs and log;
-  the interactive chat protocol and implementation still need translation.
+  the interactive chat routes and event protocol are English. Internal names
+  and comments in the interactive implementation still need translation.
 - Translate or replace the Italian text embedded in the deck's illustrations.
 - Check the repository's links, generators, tests and commit gate after each
   coherent batch; keep the adoption prescription accurate as interfaces change.

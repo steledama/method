@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="it">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -41,13 +41,13 @@
       .stato { color: var(--muted); font-size: .85rem; }
       main { max-width: 52rem; margin: 0 auto; padding: 1rem 1rem 9rem; display: grid; gap: .6rem; }
       .ev { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: .6rem .8rem; white-space: pre-wrap; overflow-wrap: anywhere; }
-      .utente { border-left: 4px solid var(--accent); }
+      .user { border-left: 4px solid var(--accent); }
       .pensiero { color: var(--muted); font-style: italic; }
-      .strumento summary { cursor: pointer; }
-      .strumento .st { font-size: .8rem; color: var(--muted); margin-left: .4rem; }
-      .strumento pre, .permesso pre { white-space: pre-wrap; font-size: .82rem; margin: .4rem 0 0; max-height: 24rem; overflow: auto; }
-      .permesso { background: var(--warn); }
-      .permesso .opzioni { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .5rem; }
+      .tool summary { cursor: pointer; }
+      .tool .st { font-size: .8rem; color: var(--muted); margin-left: .4rem; }
+      .tool pre, .permission pre { white-space: pre-wrap; font-size: .82rem; margin: .4rem 0 0; max-height: 24rem; overflow: auto; }
+      .permission { background: var(--warn); }
+      .permission .opzioni { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .5rem; }
       .diff { font: .82rem/1.4 ui-monospace, monospace; margin-top: .4rem; border: 1px solid var(--line); border-radius: 6px; overflow: auto; max-height: 28rem; }
       .diff div { white-space: pre; padding: 0 .4rem; }
       .diff .a { background: var(--add); }
@@ -67,19 +67,19 @@
       <h1 id="titolo">Chat</h1>
       <select id="repo" aria-label="Repo"></select>
       <select id="harness" aria-label="Harness"></select>
-      <button id="apri" class="primary">Apri sessione</button>
-      <select id="sessioni" aria-label="Sessioni aperte"></select>
+      <button id="apri" class="primary">Open session</button>
+      <select id="sessions" aria-label="Open sessions"></select>
       <span class="spacer"></span>
-      <select id="modo" aria-label="Modo di permesso" disabled></select>
-      <button id="annulla" disabled>Interrompi</button>
-      <button id="chiudi" disabled>Chiudi</button>
-      <span id="stato" class="stato">nessuna sessione</span>
+      <select id="mode" aria-label="Permission mode" disabled></select>
+      <button id="cancel" disabled>Interrupt</button>
+      <button id="close" disabled>Close</button>
+      <span id="stato" class="stato">no session</span>
     </header>
     <main id="flusso"></main>
     <footer>
       <form id="form">
-        <textarea id="testo" placeholder="Scrivi all'agente… (Ctrl+Invio per inviare)" disabled></textarea>
-        <button id="invia" class="primary" disabled>Invia</button>
+        <textarea id="text" placeholder="Write to the agent… (Ctrl+Enter to send)" disabled></textarea>
+        <button id="invia" class="primary" disabled>Send</button>
       </form>
     </footer>
     <script>
@@ -90,10 +90,10 @@
       let ultimoTesto = null; // il blocco a cui si accodano i frammenti dei messaggi
       const strumenti = new Map();
 
-      function el(tag, classe, testo) {
+      function el(tag, classe, text) {
         const e = document.createElement(tag);
         if (classe) e.className = classe;
-        if (testo !== undefined) e.textContent = testo;
+        if (text !== undefined) e.textContent = text;
         return e;
       }
       function aggiungi(e) {
@@ -109,16 +109,16 @@
           body: dati === undefined ? undefined : JSON.stringify(dati),
         });
         const corpo = await r.json().catch(() => ({}));
-        if (!r.ok) throw new Error(corpo.errore || r.statusText);
+        if (!r.ok) throw new Error(corpo.error || r.statusText);
         return corpo;
       }
-      function stato(testo) { $("stato").textContent = testo; }
+      function stato(text) { $("stato").textContent = text; }
       function comandi() {
-        const viva = corrente && !corrente.chiusa;
-        $("testo").disabled = $("invia").disabled = !viva || corrente.inTurno;
-        $("annulla").disabled = !viva || !corrente.inTurno;
-        $("chiudi").disabled = !viva;
-        $("modo").disabled = !viva || $("modo").options.length === 0;
+        const viva = corrente && !corrente.closed;
+        $("text").disabled = $("invia").disabled = !viva || corrente.inTurno;
+        $("cancel").disabled = !viva || !corrente.inTurno;
+        $("close").disabled = !viva;
+        $("mode").disabled = !viva || $("mode").options.length === 0;
       }
 
       // --- diff a righe, per le modifiche proposte -----------------------------
@@ -158,26 +158,26 @@
           } else if (c.type === "content" && c.content && c.content.type === "text") {
             contenitore.append(el("pre", "", c.content.text));
           } else if (c.type === "terminal") {
-            contenitore.append(el("pre", "", "terminale " + c.terminalId));
+            contenitore.append(el("pre", "", "terminal " + c.terminalId));
           }
         }
       }
 
-      // --- eventi della sessione -------------------------------------------------
+      // --- events della sessione -------------------------------------------------
       function testoDi(contenuto) {
         return contenuto && contenuto.type === "text" ? contenuto.text : "";
       }
-      function accoda(tipo, testo) {
-        if (!ultimoTesto || ultimoTesto.dataset.tipo !== tipo) {
-          ultimoTesto = aggiungi(el("div", "ev " + (tipo === "pensiero" ? "pensiero" : "agente")));
-          ultimoTesto.dataset.tipo = tipo;
+      function accoda(kind, text) {
+        if (!ultimoTesto || ultimoTesto.dataset.kind !== kind) {
+          ultimoTesto = aggiungi(el("div", "ev " + (kind === "pensiero" ? "pensiero" : "agente")));
+          ultimoTesto.dataset.kind = kind;
         }
-        ultimoTesto.textContent += testo;
+        ultimoTesto.textContent += text;
       }
-      function strumento(u) {
+      function tool(u) {
         let s = strumenti.get(u.toolCallId);
         if (!s) {
-          const box = el("details", "ev strumento");
+          const box = el("details", "ev tool");
           const sommario = el("summary");
           box.append(sommario);
           s = { box, sommario, corpo: el("div"), dati: {} };
@@ -187,41 +187,41 @@
           ultimoTesto = null;
         }
         Object.assign(s.dati, Object.fromEntries(Object.entries(u).filter(([, v]) => v !== undefined && v !== null)));
-        s.sommario.textContent = s.dati.title || s.dati.kind || "strumento";
+        s.sommario.textContent = s.dati.title || s.dati.kind || "tool";
         s.sommario.append(el("span", "st", s.dati.status || ""));
         s.corpo.textContent = "";
         if (s.dati.rawInput) s.corpo.append(el("pre", "", JSON.stringify(s.dati.rawInput, null, 2)));
         rendiContenuto(s.corpo, s.dati.content);
       }
-      let ultimoPiano = null;
+      let ultimoPlan = null;
       function piano(u) {
         // Il piano si aggiorna sul posto finché non arriva altro dopo di lui.
-        let box = ultimoPiano;
-        if (!box || box !== flusso.lastElementChild) { box = ultimoPiano = aggiungi(el("div", "ev piano")); ultimoTesto = null; }
+        let box = ultimoPlan;
+        if (!box || box !== flusso.lastElementChild) { box = ultimoPlan = aggiungi(el("div", "ev piano")); ultimoTesto = null; }
         box.textContent = "";
-        box.append(el("strong", "", "Piano"));
+        box.append(el("strong", "", "Plan"));
         const ol = el("ol");
         for (const voce of u.entries || []) ol.append(el("li", voce.status, voce.content));
         box.append(ol);
       }
-      function permesso(e) {
+      function permission(e) {
         ultimoTesto = null;
-        const box = aggiungi(el("div", "ev permesso"));
-        box.id = "permesso-" + e.id;
+        const box = aggiungi(el("div", "ev permission"));
+        box.id = "permission-" + e.id;
         const tc = e.toolCall || {};
-        box.append(el("strong", "", "Permesso richiesto: " + (tc.title || tc.kind || "strumento")));
+        box.append(el("strong", "", "Permission requested: " + (tc.title || tc.kind || "tool")));
         if (tc.rawInput) box.append(el("pre", "", JSON.stringify(tc.rawInput, null, 2)));
         rendiContenuto(box, tc.content);
         const opzioni = el("div", "opzioni");
         for (const o of e.options || []) {
           const b = el("button", o.kind && o.kind.startsWith("allow") ? "primary" : "", o.name || o.optionId);
-          b.onclick = () => chiama(`/sessioni/${corrente.id}/permesso`, { id: e.id, optionId: o.optionId }).catch((x) => stato(x.message));
+          b.onclick = () => chiama(`/sessions/${corrente.id}/permission`, { id: e.id, optionId: o.optionId }).catch((x) => stato(x.message));
           opzioni.append(b);
         }
         box.append(opzioni);
       }
-      function modi(lista, scelto) {
-        const s = $("modo");
+      function modes(lista, scelto) {
+        const s = $("mode");
         s.textContent = "";
         for (const m of lista) { const o = el("option", "", m.name || m.id); o.value = m.id; o.title = m.description || ""; s.append(o); }
         if (scelto) s.value = scelto;
@@ -229,46 +229,46 @@
       function evento(e) {
         if (e.n <= corrente.ultimo) return;
         corrente.ultimo = e.n;
-        switch (e.tipo) {
-          case "aperta":
-            modi(e.modi || [], e.modo);
-            aggiungi(el("div", "ev meta", `Sessione ${e.harness} aperta in ${e.repo}.`));
-            stato("pronta");
+        switch (e.kind) {
+          case "opened":
+            modes(e.modes || [], e.mode);
+            aggiungi(el("div", "ev meta", `Session ${e.harness} opened in ${e.repo}.`));
+            stato("ready");
             break;
-          case "utente":
+          case "user":
             ultimoTesto = null;
-            aggiungi(el("div", "ev utente", e.testo));
+            aggiungi(el("div", "ev user", e.text));
             corrente.inTurno = true;
-            stato("l'agente lavora…");
+            stato("agent working…");
             break;
           case "update": {
             const u = e.update || {};
             switch (u.sessionUpdate) {
               case "agent_message_chunk": accoda("agente", testoDi(u.content)); break;
               case "agent_thought_chunk": accoda("pensiero", testoDi(u.content)); break;
-              case "tool_call": case "tool_call_update": strumento(u); break;
+              case "tool_call": case "tool_call_update": tool(u); break;
               case "plan": piano(u); break;
-              case "current_mode_update": $("modo").value = u.currentModeId; break;
+              case "current_mode_update": $("mode").value = u.currentModeId; break;
             }
             break;
           }
-          case "permesso": permesso(e); stato("in attesa di un permesso"); break;
-          case "permesso-chiuso": {
-            const box = $("permesso-" + e.id);
-            if (box) { box.querySelector(".opzioni")?.remove(); box.append(el("div", "meta", e.optionId ? "Risposta: " + e.optionId : "Annullato")); }
-            stato("l'agente lavora…");
+          case "permission": permission(e); stato("waiting for permission"); break;
+          case "permission-closed": {
+            const box = $("permission-" + e.id);
+            if (box) { box.querySelector(".opzioni")?.remove(); box.append(el("div", "meta", e.optionId ? "Response: " + e.optionId : "Cancelled")); }
+            stato("agent working…");
             break;
           }
-          case "fine-turno":
+          case "turn-finished":
             ultimoTesto = null;
             corrente.inTurno = false;
-            if (e.errore) aggiungi(el("div", "ev meta", "Errore: " + e.errore));
-            stato(e.errore ? "turno fallito" : "pronta (" + (e.stopReason || "fine") + ")");
+            if (e.error) aggiungi(el("div", "ev meta", "Error: " + e.error));
+            stato(e.error ? "turn failed" : "ready (" + (e.stopReason || "done") + ")");
             break;
-          case "chiusa":
-            corrente.chiusa = true;
-            aggiungi(el("div", "ev meta", "Sessione chiusa: " + e.motivo));
-            stato("chiusa");
+          case "closed":
+            corrente.closed = true;
+            aggiungi(el("div", "ev meta", "Session closed: " + e.reason));
+            stato("closed");
             corrente.sorgente.close();
             break;
         }
@@ -279,51 +279,51 @@
         flusso.textContent = "";
         strumenti.clear();
         ultimoTesto = null;
-        $("modo").textContent = "";
-        const sorgente = new EventSource(`/sessioni/${id}/eventi?da=0`);
-        corrente = { id, sorgente, ultimo: -1, inTurno: false, chiusa: false };
+        $("mode").textContent = "";
+        const sorgente = new EventSource(`/sessions/${id}/events?from=0`);
+        corrente = { id, sorgente, ultimo: -1, inTurno: false, closed: false };
         sorgente.onmessage = (m) => evento(JSON.parse(m.data));
-        sorgente.onerror = () => { if (!corrente.chiusa) stato("connessione persa, riprovo…"); };
-        $("sessioni").value = id;
+        sorgente.onerror = () => { if (!corrente.closed) stato("connection lost, retrying…"); };
+        $("sessions").value = id;
         comandi();
       }
 
       // --- comandi della pagina --------------------------------------------------
       async function elencoSessioni() {
-        const lista = await chiama("/sessioni");
-        const s = $("sessioni");
+        const lista = await chiama("/sessions");
+        const s = $("sessions");
         s.textContent = "";
-        s.append(el("option", "", lista.length ? "sessioni aperte…" : "nessuna sessione aperta"));
+        s.append(el("option", "", lista.length ? "open sessions…" : "no open sessions"));
         s.firstChild.value = "";
-        for (const x of lista) { const o = el("option", "", `${x.repo} · ${x.harness}${x.chiusa ? " (chiusa)" : ""}`); o.value = x.id; s.append(o); }
+        for (const x of lista) { const o = el("option", "", `${x.repo} · ${x.harness}${x.closed ? " (closed)" : ""}`); o.value = x.id; s.append(o); }
         if (corrente) s.value = corrente.id;
       }
       $("apri").onclick = async () => {
         $("apri").disabled = true;
-        stato("apro la sessione…");
+        stato("opening session…");
         try {
-          const { id } = await chiama("/sessioni", { repo: $("repo").value, harness: $("harness").value });
+          const { id } = await chiama("/sessions", { repo: $("repo").value, harness: $("harness").value });
           await elencoSessioni();
           segui(id);
         } catch (x) { stato(x.message); }
         $("apri").disabled = false;
       };
-      $("sessioni").onchange = () => { if ($("sessioni").value) segui($("sessioni").value); };
-      $("modo").onchange = () => chiama(`/sessioni/${corrente.id}/modo`, { modo: $("modo").value }).catch((x) => stato(x.message));
-      $("annulla").onclick = () => chiama(`/sessioni/${corrente.id}/annulla`, {}).catch((x) => stato(x.message));
-      $("chiudi").onclick = () => chiama(`/sessioni/${corrente.id}/chiudi`, {}).then(elencoSessioni).catch((x) => stato(x.message));
+      $("sessions").onchange = () => { if ($("sessions").value) segui($("sessions").value); };
+      $("mode").onchange = () => chiama(`/sessions/${corrente.id}/mode`, { mode: $("mode").value }).catch((x) => stato(x.message));
+      $("cancel").onclick = () => chiama(`/sessions/${corrente.id}/cancel`, {}).catch((x) => stato(x.message));
+      $("close").onclick = () => chiama(`/sessions/${corrente.id}/close`, {}).then(elencoSessioni).catch((x) => stato(x.message));
       $("form").onsubmit = async (ev) => {
         ev.preventDefault();
-        const testo = $("testo").value.trim();
-        if (!testo || !corrente) return;
-        try { await chiama(`/sessioni/${corrente.id}/prompt`, { testo }); $("testo").value = ""; }
+        const text = $("text").value.trim();
+        if (!text || !corrente) return;
+        try { await chiama(`/sessions/${corrente.id}/prompt`, { text }); $("text").value = ""; }
         catch (x) { stato(x.message); }
       };
-      $("testo").onkeydown = (ev) => { if (ev.key === "Enter" && (ev.ctrlKey || ev.metaKey)) $("form").requestSubmit(); };
+      $("text").onkeydown = (ev) => { if (ev.key === "Enter" && (ev.ctrlKey || ev.metaKey)) $("form").requestSubmit(); };
 
       (async () => {
         const info = await chiama("/repo");
-        $("titolo").textContent = "Chat del gruppo " + info.istanza;
+        $("titolo").textContent = "Group chat: " + info.instance;
         document.title = $("titolo").textContent;
         for (const r of info.repo) { const o = el("option", "", r); o.value = r; $("repo").append(o); }
         for (const h of info.harness) { const o = el("option", "", h); o.value = h; $("harness").append(o); }
