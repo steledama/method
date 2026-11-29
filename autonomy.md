@@ -7,7 +7,7 @@ custode; non concede permessi sugli adottanti o sulle superfici esterne.
 
 ## Ciclo delegato dal custode
 
-Criterio `ciclo-delegato`, ratificato il 2026-10-09 da Stefano.
+Criterio `delegated-cycle`, ratificato il 2026-10-09 da Stefano.
 
 Quando il custode avvia `eval`, `exec` o il ciclo congiunto, l'agente compie
 gli scope richiesti e applica gli esiti ordinari senza conferme intermedie.
@@ -40,14 +40,14 @@ Impatto minimo **basso** per le decisioni dell'agente nel ciclo delegato,
 **medio** quando il ciclo cambia un verdetto, una priorità o il `Next:`,
 o riscrive una specifica: è la decisione che chiede uno sguardo dopo (criterio
 rivisto il 2026-11-23 da Stefano, col ritiro del giro senza custode). Il
-motivo del commit cita `ciclo-delegato` e i fatti che lo rendono applicabile.
+motivo del commit cita `delegated-cycle` e i fatti che lo rendono applicabile.
 Il giudizio può alzarlo. Nel resoconto finale compaiono decisioni, motivazioni, verifiche,
 incertezze e questioni lasciate al custode. La presenza umana in chat non
 trasforma una decisione dell'agente in una decisione concordata.
 
 ## Decisioni riservate e arresto parziale
 
-Criterio `confine-delega`: restano in proposta cambi di scopi, territorio o
+Criterio `delegation-boundary`: restano in proposta cambi di scopi, territorio o
 criteri di autonomia, atti oltre le autorizzazioni vigenti e decisioni con
 incertezza decisiva non risolvibile dalle fonti disponibili. L'agente chiede
 la decisione sul punto e prosegue il lavoro indipendente. Impatto alto per
@@ -68,11 +68,11 @@ decisione con la data.
 ## Casi che delimitano il criterio
 
 - Un riscontro verificato smentisce un filo: correggere filo, letture
-  dipendenti e priorità, verificare e committare; `ciclo-delegato`, medio.
+  dipendenti e priorità, verificare e committare; `delegated-cycle`, medio.
 - Un dato ambiguo non permette di decidere se chiudere un'ipotesi: registrare
   il limite e chiedere sul punto, continuando il resto del ciclo.
 - Una nuova direzione richiede di cambiare Goal o territorio: predisporre
-  la proposta, `confine-delega`, alto; il custode decide.
+  la proposta, `delegation-boundary`, alto; il custode decide.
 - Un task propone un invio, un rilascio o un intervento in un adottante:
   verificare l'autorità specifica. La delega del ciclo non la sostituisce.
 
@@ -84,7 +84,7 @@ dell'attrito, non certifica la qualità. I riesami a campione confrontano le
 ricostruzioni con le fonti, secondo il filo
 [ricostruzione delegabile](i3/verdetto-piu-sicuro-del-materiale.md).
 
-`ciclo-delegato` riguarda i cicli avviati dal custode e non copre `/method`: il
+`delegated-cycle` riguarda i cicli avviati dal custode e non copre `/method`: il
 recepimento del canone negli adottanti conserva il proprio gate di conferma.
 Il ciclo senza custode è ritirato dal 2026-11-23 e la sua storia resta in
 git: un eventuale ritorno è un progetto nuovo, con un'utenza dedicata e

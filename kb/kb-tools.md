@@ -70,7 +70,7 @@ the check the measure would improve by hiding the gestures. Commands and
 prohibitions are also listed in `CLAUDE.md` and `AGENTS.md`. Calls between
 skills are searched with a verb in the line or in the previous one; mentions
 without a verb come out as candidates, because an imperative referral may
-lack one. `classifica` ranks the skills of `method` and of the adopters. It
+lack one. `rank` ranks the skills of `method` and of the adopters. It
 does not depend on the domain, so an adopter launches it from the canon's
 checkout instead of copying it. The judgment on atomicity and composition
 remains with the review (`skill-composition`).

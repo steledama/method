@@ -1,215 +1,224 @@
 ---
 name: kb
-description: Audit strutturale e quantitativo o revisione semantica della knowledge base.
+description: Structural and quantitative audit or semantic review of the knowledge base.
 user-invocable: true
 ---
 
 # kb
 
-Usa `/kb [audit|review]` dalla root del repository; default `audit`.
+Use `/kb [audit|review]` from the root of the repository; default `audit`.
 
-- `audit`: profilo quantitativo e controlli deterministici, senza correzioni;
-- `review`: audit seguito da lettura integrale, verifica delle affermazioni
-  selezionate per rilevanza e giudizio sull'utilità della conoscenza.
+- `audit`: quantitative profile and deterministic checks, without corrections;
+- `review`: audit followed by a full reading, check of the claims selected by
+  relevance and judgment on the usefulness of the knowledge.
 
-Leggi prima [domain.md](domain.md), il profilo del repository: dichiara fonti,
-comandi, convenzioni e prove di dominio. I path operativi sono relativi alla
-root del repository; questo collegamento è relativo alla directory della skill.
+First read [domain.md](domain.md), the profile of the repository: it declares
+sources, commands, conventions and domain tests. Operational paths are
+relative to the root of the repository; this link is relative to the
+directory of the skill.
 
-Questo file è il protocollo comune, mantenuto in `method` e distribuito come
-fork versionato. `domain.md` resta locale, anche in `method`. Nel recepire
-aggiornamenti con `/method`, confronta separatamente protocollo, profilo e
-strumenti; conserva gli adattamenti motivati. Il wrapper Codex rinvia a questa
-skill senza duplicarne le istruzioni.
+This file is the common protocol, maintained in `method` and distributed as a
+versioned fork. `domain.md` stays local, also in `method`. When taking up
+updates with `/method`, compare protocol, profile and tools separately; keep
+the justified adaptations. The Codex wrapper points to this skill without
+duplicating its instructions.
 
-La richiesta di diagnosi non autorizza correzioni. Se il custode ha già chiesto
-anche l'intervento, applicalo dopo aver formulato il giudizio, entro quello
-scope; non richiedere di nuovo un consenso già disponibile. La review di una
-procedura non ne autorizza l'esecuzione sul Mondo.
+A request for diagnosis does not authorize corrections. If the custodian has
+already asked for the intervention too, apply it after formulating the
+judgment, within that scope; do not ask again for a consent already available.
+The review of a procedure does not authorize its execution on the World.
 
 ## Audit
 
-Esegui i comandi dichiarati nel profilo. Registra checkout e modifiche locali
-pertinenti; controlla gli esiti effettivi, non soltanto gli exit code. Se un
-comando o una fonte non è disponibile, dichiara il controllo non eseguito e
-continua quelli indipendenti.
+Run the commands declared in the profile. Record checkout and relevant local
+changes; check the actual outcomes, not only the exit codes. If a command or a
+source is not available, declare the check not run and continue the
+independent ones.
 
-Il profilo quantitativo identifica il corpus, le esclusioni, le dimensioni e
-gli stati di maturità. L'audit locale aggiunge catalogo, rete, riferimenti e
-facet. Per ogni misura riporta oggetto, numeratore/denominatore quando
-applicabile, esclusioni e limite: `coverage` del codice non è copertura delle
-fonti né della conoscenza. Non confrontare percentuali con perimetri diversi.
+The quantitative profile identifies the corpus, the exclusions, the sizes and
+the maturity states. The local audit adds catalog, network, references and
+facets. For every measure report object, numerator/denominator when
+applicable, exclusions and limit: code `coverage` is not coverage of the
+sources nor of the knowledge. Do not compare percentages with different
+perimeters.
 
-Classifica errori, warning e falsi positivi con il loro motivo. Una menzione
-testuale non dimostra documentazione sufficiente; un path esistente non prova
-che il suo contratto sia descritto correttamente. Cluster, backlink, dimensioni,
-maturità dichiarata e termini frequenti orientano l'attenzione, senza soglie di
-qualità o obblighi di creare nodi.
+Classify errors, warnings and false positives with their reason. A textual
+mention does not prove sufficient documentation; an existing path does not
+prove that its contract is described correctly. Clusters, backlinks, sizes,
+declared maturity and frequent terms direct attention, without quality
+thresholds or obligations to create nodes.
 
-Il profilo dichiara anche il guardiano delle skill, `skill_tools.py audit`,
-lanciato dal checkout del canone (`method/../o3/skill_tools.py` in un
-adottante, `~/method/o3/skill_tools.py` su Windows): dimensioni e crescita, rimandi, comandi scritti contro i permessi
-di sessione, divieti scritti con o senza deny, chiamate fra skill,
-esempi di trailer contro il gate, divergenza dalle copie canoniche. Sono candidati: la classificazione resta un
-giudizio (`kb/agent-as-user.md`, `kb/skill-composition.md`).
+The profile also declares the guardian of the skills, `skill_tools.py audit`,
+launched from the canon's checkout (`method/../o3/skill_tools.py` in an
+adopter, `~/method/o3/skill_tools.py` on Windows): size and growth,
+references, commands written against the session permissions, bans written
+with or without deny, calls between skills, trailer examples against the gate,
+divergence from the canonical copies. They are candidates: the classification
+stays a judgment (`kb/agent-as-user.md`, `kb/skill-composition.md`).
 
-Concludi l'audit con corpus, controlli eseguiti/non eseguiti, anomalie e limiti.
-Non avviare implicitamente la review. I controlli leggeri degli ingressi
-eventualmente richiesti dal profilo restano distinti dalla lettura integrale.
+Close the audit with corpus, checks run/not run, anomalies and limits. Do not
+start the review implicitly. The light checks of the entries that the profile
+may require stay distinct from the full reading.
 
 ## Review
 
-### Riferimento e copertura
+### Reference and coverage
 
-Leggi integralmente, nella KB canonica risolta dal profilo:
+Read in full, in the canonical KB resolved by the profile:
 
 - `cognitive-fidelity.md`;
 - `kb-content-typology.md`;
 - `node.md`;
 - `source-of-truth.md`.
 
-Leggi README, CLAUDE, `goal.md`, `world.md`, catalogo e tutti i nodi locali.
-L'inventario viene dal filesystem, non dal solo catalogo: includi i nodi non
-indicizzati. Non campionare una review dichiarata integrale. Puoi leggere per
-gruppi, ma torna sulle relazioni tra gruppi prima del giudizio finale.
+Read README, CLAUDE, `goal.md`, `world.md`, catalog and all the local nodes.
+The inventory comes from the filesystem, not from the catalog alone: include
+the unindexed nodes. Do not sample a review declared full. You can read by
+groups, but come back to the relations between groups before the final
+judgment.
 
-Usa il manifest del profilo per un ledger temporaneo, una voce per nodo:
+Use the manifest of the profile for a temporary ledger, one entry per node:
 
-- path e impronta del contenuto letto; lettura completa oppure ancora parziale;
-- funzione dominante e regione di contenuto, ammettendo contenuti misti;
-- affermazioni rilevanti: tipo, fonte, riscontro e limite della verifica;
-- disposizione proposta e motivazione.
+- path and fingerprint of the content read; full or still partial reading;
+- dominant function and region of content, admitting mixed contents;
+- relevant claims: type, source, check and limit of the verification;
+- proposed disposition and motivation.
 
-La copertura si dimostra riconciliando ledger e manifest, non compilando
-automaticamente giudizi sui file. Rileggi le parti cambiate se il corpus muta
-durante il lavoro. Una review interrotta è parziale: esplicita file non letti e
-verifiche mancanti, senza estendere il verdetto all'intero corpus.
+Coverage is proven by reconciling ledger and manifest, not by automatically
+compiling judgments on the files. Reread the changed parts if the corpus
+changes during the work. An interrupted review is partial: make explicit the
+files not read and the missing checks, without extending the verdict to the
+whole corpus.
 
-Leggere tutti i nodi non significa verificare tutte le loro affermazioni.
-Seleziona quelle da riscontrare per costo dell'errore, incertezza, volatilità
-e importanza fondativa; rendi visibile la selezione. Se una fonte decisiva manca,
-sospendi quel giudizio, continuando le verifiche indipendenti.
+Reading all the nodes does not mean checking all their claims. Select those to
+check by cost of error, uncertainty, volatility and foundational importance;
+make the selection visible. If a decisive source is missing, suspend that
+judgment, continuing the independent checks.
 
-### Affermazioni e fonti
+### Claims and sources
 
-Per le affermazioni selezionate distingui:
+For the selected claims distinguish:
 
-- fatto osservato: oggetto, periodo, condizioni e fonte dell'osservazione;
-- interpretazione o ipotesi: evidenza, passaggio inferenziale e condizioni che
-  potrebbero smentirla;
-- decisione o norma locale: autorità che la stabilisce e campo di applicazione;
-- attribuzione a un autore o tradizione: testo e contesto che la sostengono,
-  distinti dall'uso interpretativo che ne fa il progetto.
+- observed fact: object, period, conditions and source of the observation;
+- interpretation or hypothesis: evidence, inferential step and conditions that
+  could refute it;
+- local decision or norm: authority that establishes it and field of
+  application;
+- attribution to an author or tradition: text and context that support it,
+  distinct from the interpretive use the project makes of it.
 
-Registra riscontri come `confermato`, `contraddetto` o `non verificato`,
-con fonte e limite; il mancato riscontro non è una confutazione. Non trattare
-una sintesi, la sua vista e un testo che la ripete come prove indipendenti.
-Per le fonti esterne distingui disponibilità, effettiva consultazione e
-pertinenza; una citazione bibliografica non equivale a una verifica.
+Record checks as `confirmed`, `contradicted` or `not verified`, with source
+and limit; a missing check is not a refutation. Do not treat a synthesis, its
+view and a text that repeats it as independent proofs. For external sources
+distinguish availability, actual consultation and relevance; a bibliographic
+citation is not a verification.
 
-Prima di segnalare una contraddizione confronta oggetto, tempo, condizioni,
-significato dei termini e autorità delle affermazioni. Conserva osservazioni
-discordanti quando non hai evidenza per risolverle. Distingui configurazione,
-assetto di riferimento e stato realmente osservato.
+Before reporting a contradiction compare object, time, conditions, meaning of
+the terms and authority of the claims. Keep discordant observations when you
+have no evidence to resolve them. Distinguish configuration, reference setup
+and state actually observed.
 
-Cerca anche riferimenti in backtick o testo semplice: il link checker non
-garantisce di coprirli. Un fatto volatile ha una sede documentale di riferimento,
-ma può avere più osservazioni primarie: non cancellarle per imporre unicità.
+Also look for references in backticks or plain text: the link checker does
+not guarantee to cover them. A volatile fact has a documentary home of
+reference, but can have several primary observations: do not delete them to
+impose uniqueness.
 
-### Funzione, accessibilità e lacune
+### Function, accessibility and gaps
 
-Assegna una funzione dominante: modello del dominio o della macchina, norma,
-reference, router, orientamento o conoscenza procedurale. La funzione non è la
-regione di contenuto. Valuta il baricentro sul dominio osservato, non su una
-distribuzione ideale uguale per tutti.
+Assign a dominant function: model of the domain or of the machine, norm,
+reference, router, orientation or procedural knowledge. The function is not
+the region of content. Assess the center of gravity on the observed domain,
+not on an ideal distribution equal for all.
 
-Verifica la distinzione tra README, CLAUDE, register, catalogo e nodi.
-Controlla anche che le descrizioni del catalogo concordino col contenuto.
-Una KB giovane può essere piccola; una rete di concetti brevi può essere ben
-atomizzata; un hub molto collegato può essere un buon ingresso.
+Check the distinction between README, CLAUDE, registers, catalog and nodes.
+Also check that the descriptions of the catalog agree with the content. A
+young KB can be small; a network of short concepts can be well atomized; a
+highly connected hub can be a good entry.
 
-Scegli domande concrete dai goal, dagli attriti osservati e dal profilo locale.
-Per ciascuna percorri ingresso → nodo → fonte/limite → decisione informata.
-Riporta il percorso effettivo e l'eventuale punto in cui manca conoscenza,
-orientamento o evidenza. La lettura di un runbook non richiede eseguirlo.
+Choose concrete questions from the goals, from the observed frictions and from
+the local profile. For each one walk entry → node → source/limit → informed
+decision. Report the actual path and the point, if any, where knowledge,
+orientation or evidence is missing. Reading a runbook does not require running
+it.
 
-Cerca anche conoscenza necessaria ma assente. Prima di proporre un nodo nuovo,
-verifica se basta arricchire un nodo, collegare una fonte o migliorare il router.
-Non convertire una domanda senza risposta in una serie di nodi per copertura
-tematica; stato, segnali e lavoro futuro possono appartenere ad altre collezioni.
+Also look for knowledge needed but absent. Before proposing a new node, check
+whether enriching a node, linking a source or improving the router is enough.
+Do not turn an unanswered question into a series of nodes for thematic
+coverage; state, signals and future work may belong to other collections.
 
-### Storia, confini e potatura
+### History, boundaries and pruning
 
-Separa cronaca redazionale superata e storia del dominio ancora necessaria:
-Git conserva la prima; date cliniche, titoli, riconciliazioni e catene causali
-possono costituire conoscenza corrente. La ricostruibilità in Git non basta
-a giustificare la perdita di una spiegazione usata nelle decisioni.
+Separate outdated editorial chronicle from history of the domain still needed:
+Git keeps the first; clinical dates, titles, reconciliations and causal chains
+can be current knowledge. Rebuildability in Git is not enough to justify the
+loss of an explanation used in decisions.
 
-Conserva invarianti, lezioni, assunzioni e alternative scartate che impediscono
-errori ricorrenti. Distingui conoscenza procedurale riusabile da prescrizioni
-predisposte per un atto specifico; applica il confine locale dichiarato.
-Verdetti correnti stanno in i3, lavoro futuro in o1/o2.
+Keep invariants, lessons, assumptions and discarded alternatives that prevent
+recurring errors. Distinguish reusable procedural knowledge from prescriptions
+set up for a specific act; apply the declared local boundary. Current verdicts
+live in i3, future work in o1/o2.
 
-Valuta responsabilità e uso, non la sola somiglianza lessicale:
+Assess responsibility and use, not mere lexical similarity:
 
-- fondi nodi privi di funzione autonoma;
-- dividi responsabilità consultate separatamente o con ritmi diversi;
-- rendi router i panoramici che duplicano reference e troubleshooting;
-- rifinisci titolo, apertura, lessico ed esempi dove ostacolano l'accesso.
+- merge nodes without an autonomous function;
+- split responsibilities consulted separately or with different rhythms;
+- make router the overviews that duplicate reference and troubleshooting;
+- refine title, opening, vocabulary and examples where they hinder access.
 
-Classifica i nodi `mantieni`, `rifinisci`, `fondi`, `dividi`, `elimina`;
-aggiungi `giudizio sospeso` quando mancano elementi decisivi. Tieni separati
-disposizione editoriale e riscontri fattuali: `mantieni` non certifica tutti i
-fatti. Elenca a parte le lacune, con domanda d'uso e rimedio minimo.
+Classify the nodes `keep`, `refine`, `merge`, `split`, `remove`; add
+`judgment suspended` when decisive elements are missing. Keep editorial
+disposition and factual checks separate: `keep` does not certify all the
+facts. List the gaps apart, with question of use and minimal remedy.
 
-Un contenuto giustifica il proprio peso se informa decisioni, distingue casi,
-comprime regole, conserva evidenza o sostiene un uso reale. Non fissare quote
-di riduzione né usare le righe eliminate come misura della qualità.
+A content justifies its weight if it informs decisions, distinguishes cases,
+compresses rules, keeps evidence or supports a real use. Do not set reduction
+quotas nor use the deleted lines as a measure of quality.
 
-Prima di proporre fusione o eliminazione, verifica la destinazione di ogni
-contenuto ancora utile e i percorsi che vi conducono. Se occorre una nuova
-superficie, proponine la creazione prima della rimozione. Nessuna potatura finché
-la destinazione non esiste ed è fedele. Distingui riferimenti vivi da menzioni
-storiche in i2, i3 o Git: queste ultime non si riscrivono automaticamente.
+Before proposing a merge or a removal, check the destination of every content
+still useful and the paths that lead to it. If a new surface is needed,
+propose its creation before the removal. No pruning until the destination
+exists and is faithful. Distinguish live references from historical mentions
+in i2, i3 or Git: the latter are not rewritten automatically.
 
-### Skill
+### Skills
 
-Leggi le skill locali contro `skill.md`, `skill-composition.md` e
-`agent-as-user.md`, partendo dall'uscita del guardiano. Per ciascuna: compie
-un atto con un contratto di esito dichiarato? È base, composta o ramo, e
-rispetta le due regole di composizione? Le sezioni che non sono procedura
-duplicano un nodo o appartengono a `kb/`, a un register o a uno script? I
-rimandi sono condizionali, legati al punto in cui servono? Ogni divieto
-scritto ha un vincolo vero dietro?
+Read the local skills against `skill.md`, `skill-composition.md` and
+`agent-as-user.md`, starting from the guardian's output. For each one: does it
+perform one act with a declared outcome contract? Is it a base, a composite or
+a branch, and does it respect the two rules of composition? Do the sections
+that are not procedure duplicate a node or belong to `kb/`, to a register or
+to a script? Are the references conditional, tied to the point where they are
+needed? Does every written ban have a real constraint behind it?
 
-## Esito e intervento
+## Outcome and intervention
 
-La review restituisce:
+The review returns:
 
-- corpus e copertura della lettura, fonti consultate e limiti;
-- verdetti distinti su struttura, fatti verificati e utilità semantica;
-- rilievi prioritizzati per conseguenze, con file/riga, evidenza, inferenza
-  e correzione proposta;
-- ledger completo, anche in appendice temporanea, inclusi nodi mantenuti e
-  giudizi sospesi; nessuna certificazione per omissione;
-- prove di navigazione, lacune e nodi ben riusciti da preservare;
-- ordine d'intervento, destinazioni e rischi di perdita informativa.
+- corpus and coverage of the reading, sources consulted and limits;
+- distinct verdicts on structure, checked facts and semantic usefulness;
+- findings prioritized by consequences, with file/line, evidence, inference
+  and proposed correction;
+- the full ledger, also in a temporary appendix, including kept nodes and
+  suspended judgments; no certification by omission;
+- navigation tests, gaps and successful nodes to preserve;
+- order of intervention, destinations and risks of information loss.
 
-Se è richiesta soltanto diagnosi, presenta le correzioni per la decisione del
-custode. Se l'intervento è già autorizzato, correggi prima contraddizioni e
-riferimenti morti, poi lacune e sovrapposizioni; aggiorna il catalogo a confini
-stabilizzati. Non cambiare il goal per rendere coerente la KB.
+If only a diagnosis is requested, present the corrections for the custodian's
+decision. If the intervention is already authorized, first correct
+contradictions and dead references, then gaps and overlaps; update the
+catalog once the boundaries have settled. Do not change the goal to make the
+KB consistent.
 
-Non duplicare documentazione per soddisfare un controllo mal delimitato:
-correggi il controllo quando la fonte appropriata esiste già. Dopo fusioni o
-eliminazioni classifica i riferimenti residui; formatta, rigenera le viste
-pertinenti e ripeti audit e check locali. Confronta conteggi con lo stesso
-perimetro, rendendo esplicite eventuali variazioni.
+Do not duplicate documentation to satisfy a badly bounded check: correct the
+check when the appropriate source already exists. After merges or removals
+classify the residual references; format, regenerate the relevant views and
+repeat audit and local checks. Compare counts with the same perimeter, making
+any variations explicit.
 
-L'output deterministico resta rigenerabile; il ledger è materiale di lavoro
-temporaneo, non un nuovo registro della KB. Non archiviare automaticamente il
-report completo. Durante l'intervento autorizzato conserva invece ciò che
-cambia: conoscenza durevole nei nodi, sintesi interpretative necessarie in i2,
-giudizio corrente nel filo i3, lavoro futuro in o1/o2. Una conclusione semantica
-non è riproducibile come un conteggio; preservane il razionale nella superficie
-pertinente. Il gate `/commit` verifica questo filing back quando richiesto.
+The deterministic output stays regenerable; the ledger is temporary working
+material, not a new register of the KB. Do not automatically archive the full
+report. During the authorized intervention keep instead what changes: durable
+knowledge in the nodes, necessary interpretive syntheses in i2, current
+judgment in the i3 thread, future work in o1/o2. A semantic conclusion is not
+reproducible like a count; preserve its rationale in the relevant surface. The
+`/commit` gate checks this filing back when requested.

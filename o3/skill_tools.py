@@ -45,7 +45,7 @@ ANNUNCIO_PRIMA = re.compile(
     re.IGNORECASE,
 )
 ANNUNCIO_DOPO = re.compile(r"^[^.;:]{0,40}\b(negat\w*|negar\w*|vietat\w*)", re.IGNORECASE)
-COMPONE = re.compile(r"^\s+compone:\s*(.+)$")
+COMPONE = re.compile(r"^\s+composes:\s*(.+)$")
 CARTELLO = re.compile(
     r"\b(non usare|non usarl[oa]|non è concess[oa]|non sono concessi|è negat[oa]|sono negati"
     r"|vietat[oa]|mai usare|non lanciare|non eseguire)\b",
@@ -91,7 +91,7 @@ class Skill:
 
 
 def composizione(righe: list[str]) -> list[str] | None:
-    """Le skill dichiarate in `metadata: compone:` del frontmatter, o None."""
+    """Le skill dichiarate in `metadata: composes:` del frontmatter, o None."""
     if not righe or righe[0] != "---":
         return None
     in_metadata = False
@@ -418,7 +418,7 @@ def audit(root: Path) -> str:
     out += ["### Composizione", ""]
     for s in skills:
         if s.compone is not None:
-            out.append(f"- {s.nome} compone: {', '.join(s.compone)}")
+            out.append(f"- {s.nome} composes: {', '.join(s.compone)}")
     trovati = 0
     menzioni = []
     for s in skills:
@@ -477,7 +477,7 @@ def main(argv: list[str] | None = None) -> int:
     sub = parser.add_subparsers(dest="comando", required=True)
     p_audit = sub.add_parser("audit", help="misure e controlli sulle skill del repo")
     p_audit.add_argument("--root", type=Path, default=Path("."))
-    p_class = sub.add_parser("classifica", help="righe delle skill in method e negli adottanti")
+    p_class = sub.add_parser("rank", help="lines of the skills in method and in the adopters")
     p_class.add_argument("--root", type=Path, default=Path("."))
     args = parser.parse_args(argv)
     print(audit(args.root) if args.comando == "audit" else classifica(args.root))

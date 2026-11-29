@@ -1,128 +1,152 @@
 ---
-description: Crea un git commit seguendo le convenzioni del repo `method`
+description: Creates a git commit following the conventions of the `method` repository
 user-invocable: true
 ---
 
-Crea un git commit seguendo le convenzioni del progetto. Questa è la copia
-canonica della skill: gli adottanti la forkano e la parametrizzano sulle
-proprie fonti di verità. È una base (`kb/skill-composition.md`): dal working
-tree a un commit verificato e pubblicato. La parte deterministica è lo
-strumento `o3/commit_gate.py`, col profilo locale `o3/commit_gate.toml`
-(formatter e controlli del repo); qui resta il giudizio.
+Creates a git commit following the conventions of the project. This is the
+canonical copy of the skill: the adopters fork it and parametrize it on their
+own sources of truth. It is a base (`kb/skill-composition.md`): from the
+working tree to a verified and published commit. The deterministic part is
+the tool `o3/commit_gate.py`, with the local profile `o3/commit_gate.toml`
+(formatters and checks of the repository); the judgment stays here.
 
-## Pre-commit: controlli e confini della delega
+## Pre-commit: checks and limits of the delegation
 
-Leggi `autonomy.md`, richiesta corrente e autorizzazioni operative. I controlli
-necessari e gli aggiornamenti pertinenti già delegati si eseguono senza una
-nuova conferma. Chiedi solo per cambi di scopi, territorio o delega, atti non
-autorizzati o incertezze decisive non risolvibili dalle fonti. Un punto
-sospeso non blocca modifiche indipendenti e verificabili.
+Read `autonomy.md`, the current request and the operational authorizations.
+The necessary checks and the relevant updates already delegated are carried
+out without a new confirmation. Ask only for changes of purposes, territory or
+delegation, unauthorized acts or decisive uncertainties the sources cannot
+resolve. A suspended point does not block independent and verifiable changes.
 
-**1. Controlli deterministici** — Formatter, audit KB quando cambia `kb/`
-(frontmatter, `Connections:`, link e catalogo), verifica delle viste e test
-li lancia il gate al passo 2 della procedura. Risolvi entro il mandato ciò che
-segnala; non avviare implicitamente `kb review`, revisione semantica profonda
-separata dal gate ordinario.
+**1. Deterministic checks** — Formatters, KB audit when `kb/` changes
+(frontmatter, `Connections:`, links and catalog), view check and tests are run
+by the gate at step 3 of the procedure. Resolve within the mandate what it
+reports; do not start `kb review` implicitly, the deep semantic review kept
+apart from the ordinary gate.
 
-**1c. Portabilità del nodo** — Per ogni nodo nuovo in `kb/`: verifica che sia metodologico e applicabile ad almeno due progetti diversi. Un concetto specifico di un singolo dominio non appartiene alla `kb/` del `method`.
+**1c. Portability of the node** — For every new node in `kb/`: check that it
+is methodological and applicable to at least two different projects. A
+concept specific to a single domain does not belong in `method`'s `kb/`.
 
-**1d. Propagazione** — Se un nodo è stato rinominato o spostato, verifica le connessioni intenzionali effettivamente coinvolte, senza ricostruire inventari dei path canonici. Il recepimento avviene nel repository adottante con il suo `/method`; qui si rende leggibile il cambiamento di canone (`kb/method-development.md`).
+**1d. Propagation** — If a node was renamed or moved, check the intentional
+connections actually involved, without rebuilding inventories of the canonical
+paths. The adoption happens in the adopting repository with its `/method`;
+here the change of canon is made readable (`kb/method-development.md`).
 
-**2. Filo in i3/** — Se la modifica cambia un verdetto, aggiorna in place
-il filo pertinente entro la delega vigente: stato corrente e motivo, non log.
-Crea un filo solo per una tensione viva contro un obiettivo. Se si chiude,
-rimuovi file e voce d'indice dopo aver conservato eventuali presidi di ipotesi;
-i cursori e i contratti correnti restano. Chiedi al custode solo quando la
-modifica supera il confine della delega. La semplice manutenzione non richiede
-un aggiornamento rituale del filo.
+**2. Thread in i3/** — If the change alters a verdict, update in place the
+relevant thread within the current delegation: current state and reason, not a
+log. Create a thread only for a live tension against an objective. If it
+closes, remove file and index entry after keeping any hypothesis safeguards;
+current cursors and contracts stay. Ask the custodian only when the change
+goes beyond the limit of the delegation. Plain maintenance requires no ritual
+update of the thread.
 
-**3. I due check del ciclo di valutazione (i2/i3)** — Verifiche da eseguire; eventuali decisioni seguono il confine della delega.
+**3. The two checks of the evaluation cycle (i2/i3)** — Checks to carry out;
+any decisions follow the limit of the delegation.
 
-- **i2 — le viste sono ancora vere?** Non è una domanda di giudizio: la verifica della build (`python3 o3/view/build.py --check`) la lancia il gate. Contratti fra le fonti e presidio del compartimento stagno devono passare; un errore si corregge nelle fonti prima del commit. L'output non entra nel commit: `view/` è ignorata da git e la vista pubblicata la ricostruisce l'host dal commit (cfr. `kb/view.md`, «Freschezza»). Il giudizio resta solo su ciò che la build non copre: un artefatto di sintesi (`i2/`) il cui _significato_ è cambiato va ripensato, non solo ri-derivato — è il presidio della fedeltà cognitiva (un'assunzione che cambia significato senza essere ri-valutata esplode più tardi).
-- **i3 — il verdetto cambia?** Ciò che è cambiato altera il verdetto su un filo aperto rispetto agli obiettivi, o poggia su un'assunzione che merita di essere scritta? Se sì, è il momento di aggiornare il file-filo in `i3/` (punto 2). Il caso-tipo: un rename o un refactor che rompe un consumatore a valle — la domanda «va bene?» lo intercetta prima del commit. Se il verdetto cambia, verifica anche: _si propaga a `o1/plan.md`/`o2/` (priorità, dipendenze, nuovi task: l'esito li segnala come handoff per `/exec plan`, senza compierli qui), ai puntatori ai segnali di `goal.md` (copertura da mantenere, senza ricopiare lo stato) o al Goal stesso (filo di formazione-goal, non di verdetto su un goal noto)?_
+- **i2 — are the views still true?** It is not a question of judgment: the
+  gate runs the build check (`python3 o3/view/build.py --check`). Contracts
+  between the sources and the watertight compartment must pass; an error is
+  corrected in the sources before the commit. The output does not enter the
+  commit: `view/` is ignored by git and the host rebuilds the published view
+  from the commit (cf. `kb/view.md`, «Freshness»). Judgment stays only on what
+  the build does not cover: a synthesis artifact (`i2/`) whose _meaning_ has
+  changed must be rethought, not just re-derived — it is the safeguard of
+  cognitive fidelity (an assumption that changes meaning without being
+  re-evaluated explodes later).
+- **i3 — does the verdict change?** Does what changed alter the verdict on an
+  open thread with respect to the objectives, or rest on an assumption worth
+  writing down? If so, it is time to update the thread file in `i3/` (point
+  2). The typical case: a rename or a refactor that breaks a downstream
+  consumer — the question «is it fine?» catches it before the commit. If the
+  verdict changes, also check: _does it propagate to `o1/plan.md`/`o2/`
+  (priorities, dependencies, new tasks: the outcome signals them as a handoff
+  for `/exec plan`, without performing them here), to the pointers to the
+  signals of `goal.md` (coverage to keep, without copying the state) or to the
+  Goal itself (goal-formation thread, not a verdict on a known goal)?_
 
-Dopo aver risolto le pre-check (o averle saltate), procedi con il commit:
+Once the pre-checks are resolved (or skipped), proceed with the commit:
 
-1. Leggi lo stato: `git status`, `git diff`, `git diff --cached` e
-   `git log --oneline -5` per lo stile dei messaggi recenti.
+1. Read the state: `git status`, `git diff`, `git diff --cached` and
+   `git log --oneline -5` for the style of the recent messages.
 
-2. Confronta `git status` con la modifica **prima del gate**, che formatta
-   i file cambiati: ogni file modificato o non tracciato deve appartenerle.
-   Un file estraneo, di un'altra sessione o uno scarto, ferma il commit: non
-   lo includi, non lo formatti e lo riferisci.
+2. Compare `git status` with the change **before the gate**, which formats
+   the changed files: every modified or untracked file must belong to it. A
+   foreign file, from another session or a leftover, stops the commit: do not
+   include it, do not format it and report it.
 
-3. Lancia `python3 o3/commit_gate.py before --scope <file della
-modifica>`: rifà il confronto prima di scrivere (uscita 3 se trova file
-   fuori perimetro, senza formattare nulla), formatta i file e lancia i
-   controlli del profilo, ciascuno solo quando è dovuto. Un controllo fallito
-   ferma il commit finché non è corretto; un formatter assente è segnalato e
-   saltato. Senza `--scope` il gate prende tutto il working tree. Subito
-   prima dello staging lancia `python3 o3/commit_gate.py check`: con 3 un file è
-   cambiato o comparso dopo il gate, e il commit si ferma. Poi fai lo staging,
-   anche intero (`git add -A`).
+3. Run `python3 o3/commit_gate.py before --scope <files of the change>`: it
+   repeats the comparison before writing (exit 3 if it finds files outside the
+   scope, without formatting anything), formats the files and runs the checks
+   of the profile, each only when due. A failed check stops the commit until
+   it is corrected; a missing formatter is reported and skipped. Without
+   `--scope` the gate takes the whole working tree. Right before staging run
+   `python3 o3/commit_gate.py check`: with 3 a file changed or appeared after
+   the gate, and the commit stops. Then stage, also in full (`git add -A`).
 
-4. Scrivi un messaggio di commit conciso:
-   - Usa conventional commits: `type(scope): description`
-   - Tipi comuni: `feat`, `fix`, `refactor`, `docs`, `chore`
-   - Scope: area o nodo, es. `docs(kb)`, `docs(tasks)`, `refactor(root)`
-   - Una riga, sotto i 72 caratteri
-   - Focalizzato sul perché operativo della modifica
+4. Write a concise commit message:
+   - Use conventional commits: `type(scope): description`
+   - Common types: `feat`, `fix`, `refactor`, `docs`, `chore`
+   - Scope: area or node, e.g. `docs(kb)`, `docs(tasks)`, `refactor(root)`
+   - One line, under 72 characters, in English
+   - Focused on the operational why of the change
 
-   Eccezione: se il commit chiude un giro di `eval` o `exec`, aggiungi dopo
-   la riga il trailer `Outcomes:` con una parola per stadio invocato (`matter` o
-   `empty`). Un giro senza file cambiati si committa comunque, con
-   `--allow-empty` (cfr. `kb/skill.md`). Se il giro ha invocato `exec plan`,
-   aggiungi anche `Next:` col prossimo task, `(confirmed)` o
-   `(changed, was <task>; <cause>)`, oppure `none (<reason>)`, come lo
-   chiude `plan`.
+   Exception: if the commit closes a round of `eval` or `exec`, the subject is
+   `docs(cycle): …` and after the line comes the `Outcomes:` trailer with one
+   word per invoked stage (`matter` or `empty`). A round without changed files
+   is committed anyway, with `--allow-empty` (cf. `kb/skill.md`). If the round
+   invoked `exec plan`, also add `Next:` with the next task, `(confirmed)` or
+   `(changed, was <task>; <cause>)`, or `none (<reason>)`, as `plan` closes
+   it.
 
-   Ogni commit dichiara chi l'ha deciso (cfr. `kb/consent.md`, consenso
-   differito):
+   Every commit declares who decided it (cf. `kb/consent.md`, deferred
+   consent):
 
-   - `Autonomy: agreed` se il custode ha deciso o ratificato la modifica
-     concreta, anche lasciandone esplicitamente il modo all'agente;
-     `Autonomy: agent` se l'ha decisa l'agente entro una delega,
-     anche col custode presente in chat. L'avvio del ciclo non ratifica in
-     anticipo le sue decisioni. Nei commit misti separa le decisioni quando
-     possibile; altrimenti usa `agent` e dichiara i motivi pertinenti. Un commit senza
-     il trailer, come quelli storici, si legge `agreed`;
-   - solo con `Autonomy: agent`, `Impact: low|medium|high` e almeno un
-     `Impact-reason:` che dice cosa ha determinato il livello: il criterio
-     del register e il file o la sezione che l'ha fatto scattare, oppure
-     `giudizio:` seguito dalla ragione quando l'agente ha alzato il livello.
-     Il giudizio alza, non abbassa. Con più motivi si ripete il trailer e
-     vale il livello più alto. Un commit `alto` porta la proposta, non
-     l'atto: il messaggio nomina il file dove vive.
+   - `Autonomy: agreed` if the custodian decided or ratified the concrete
+     change, even leaving the way explicitly to the agent; `Autonomy: agent`
+     if the agent decided it within a delegation, even with the custodian
+     present in chat. Starting the cycle does not ratify its decisions in
+     advance. In mixed commits split the decisions when possible; otherwise
+     use `agent` and declare the relevant reasons. A commit without the
+     trailer, like the historical ones, reads as `agreed`;
+   - only with `Autonomy: agent`, `Impact: low|medium|high` and at least one
+     `Impact-reason:` saying what determined the level: the criterion of the
+     register and the file or section that triggered it, or `judgment:`
+     followed by the reason when the agent raised the level. Judgment raises,
+     it does not lower. With several reasons the trailer is repeated and the
+     highest level counts. A `high` commit carries the proposal, not the act:
+     the message names the file where it lives.
 
-   Tutti i trailer stanno nell'**ultimo paragrafo** del messaggio, insieme:
-   una riga vuota fra loro li nasconde a `%(trailers)`.
+   All the trailers stay in the **last paragraph** of the message, together:
+   an empty line between them hides them from `%(trailers)`.
 
-5. Crea il commit con il messaggio preparato:
+5. Create the commit with the prepared message:
 
    ```
-   git commit -m "descrizione del commit" -m "Autonomy: agreed"
-   git commit -m "descrizione del giro" -m "Outcomes: perceive=empty interpret=matter compare=matter
+   git commit -m "description of the commit" -m "Autonomy: agreed"
+   git commit -m "docs(cycle): description of the round" -m "Outcomes: perceive=empty interpret=matter compare=matter
    Autonomy: agent
    Impact: medium
-   Impact-reason: ciclo-delegato (autonomy.md, verdetto corretto su fonte verificata)"
+   Impact-reason: delegated-cycle (autonomy.md, verdict corrected on a verified source)"
    ```
 
-6. Lancia `python3 o3/commit_gate.py after`: verifica i trailer dell'ultimo
-   commit, compresi quelli di coautoria che non vanno aggiunti. Se segnala un errore, correggi con
-   `git commit --amend` finché il commit non è pubblicato; dopo il push non
-   si riscrive la storia, si dichiara l'errore.
+6. Run `python3 o3/commit_gate.py after`: it checks the trailers of the last
+   commit, including the co-authorship ones that must not be added. If it
+   reports an error, correct with `git commit --amend` as long as the commit
+   is not published; after the push the history is not rewritten, the error is
+   declared.
 
-7. Esegui `git push` del branch corrente su `origin` (autorizzato dal custode
-   il 2026-10-08, `CLAUDE.md` «Push remoto») e riporta SHA ed esito. Se il
-   push è rifiutato non forzarlo: fermati e riferisci.
+7. Run `git push` of the current branch to `origin` (authorized by the
+   custodian on 2026-10-08, `CLAUDE.md` «Remote push») and report SHA and
+   outcome. If the push is refused do not force it: stop and report.
 
-IMPORTANTE:
+IMPORTANT:
 
-- NON usare `--no-verify`
-- NON fare amend di commit già pubblicati salvo richiesta esplicita: l'amend
-  corregge solo il commit locale non ancora spinto (`git log @{u}..HEAD` lo
-  elenca)
-- NON fare `push --force` né push di altri branch salvo richiesta esplicita
-- NON committare file con segreti (`.env`)
-- NON aggiungere automaticamente trailer di attribuzione o coautoria riferiti a
-  modelli, vendor o harness. Aggiungerli solo su richiesta esplicita dell'utente.
+- do NOT use `--no-verify`
+- do NOT amend commits already published without an explicit request: amend
+  corrects only the local commit not yet pushed (`git log @{u}..HEAD` lists
+  it)
+- do NOT `push --force` nor push other branches without an explicit request
+- do NOT commit files with secrets (`.env`)
+- do NOT automatically add attribution or co-authorship trailers referring to
+  models, vendors or harnesses. Add them only at the user's explicit request.

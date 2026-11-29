@@ -1,31 +1,31 @@
 ---
-description: Il ciclo congiunto — cycle — un giro completo del ciclo d'azione, eval all → exec all → commit, in sessione
+description: The joint cycle — cycle — a full round of the action cycle, eval all → exec all → commit, in session
 user-invocable: true
 metadata:
-  compone: eval exec commit
+  composes: eval exec commit
 ---
 
-Compi un giro completo del ciclo d'azione: `eval all`, poi `exec all`, poi
-`/commit`, invocando le skill `eval`, `exec` e `commit` del repository. È il
-**ciclo congiunto** di [`autonomy.md`](../../../autonomy.md): la verità prima
-delle priorità, le priorità prima del commit. La skill non aggiunge stadi né
-giudizi: è la composta (`kb/skill-composition.md`), decide ordine e
-condizioni e passa a `/commit` gli esiti di `eval` ed `exec`, che restano
-distinti e contabili nel trailer `Outcomes:` (cfr. `kb/skill.md`,
-`kb/action-cycle.md`). Questa è la copia
-canonica: gli adottanti la forkano e la parametrizzano sul proprio dominio.
+Perform a full round of the action cycle: `eval all`, then `exec all`, then
+`/commit`, invoking the repository's `eval`, `exec` and `commit` skills. It is
+the **joint cycle** of [`autonomy.md`](../../../autonomy.md): truth before
+priorities, priorities before the commit. The skill adds no stages or
+judgments: it is the composite (`kb/skill-composition.md`), it decides order
+and conditions and passes to `/commit` the outcomes of `eval` and `exec`,
+which stay distinct and countable in the `Outcomes:` trailer (cf.
+`kb/skill.md`, `kb/action-cycle.md`). This is the canonical copy: the adopters
+fork it and parametrize it on their own domain.
 
-Il custode avvia il ciclo in sessione, entro `ciclo-delegato`; restano le
-regole della sessione e i punti riservati da `confine-delega`.
+The custodian starts the cycle in session, within `delegated-cycle`; the rules
+of the session and the points reserved by `delegation-boundary` still apply.
 
-- Invoca `eval all` ed `exec all` col tool Skill: leggere il loro `SKILL.md`
-  non vale come invocazione. Su un harness senza tool Skill, come Codex, vale
-  la lettura indicata dal wrapper.
-- Uno stadio che il giro non compie col suo minimo si dichiara: resta fuori
-  da `Outcomes:` e il motivo va nel resoconto.
-- Una procedura del dominio al centro del giro sta dentro gli stadi, non al
-  loro posto: la diagnosi in sola lettura è un canale di `perceive`, gli atti
-  stanno in `perform`, dopo `compare` e `plan`, così il verdetto può ancora
-  fermarli (giro di `nixos` del 2026-11-08).
-- Il resoconto finale riporta gli esiti degli stadi, il prossimo task e i
-  punti da segnalare al custode.
+- Invoke `eval all` and `exec all` with the Skill tool: reading their
+  `SKILL.md` does not count as an invocation. On a harness without a Skill
+  tool, like Codex, the reading indicated by the wrapper counts.
+- A stage the round does not perform with its minimum is declared: it stays
+  out of `Outcomes:` and the reason goes in the report.
+- A domain procedure at the center of the round lives inside the stages, not
+  in their place: read-only diagnosis is a channel of `perceive`, acts live in
+  `perform`, after `compare` and `plan`, so that the verdict can still stop
+  them (`nixos` round of 2026-11-08).
+- The final report gives the outcomes of the stages, the next task and the
+  points to signal to the custodian.

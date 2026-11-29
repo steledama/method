@@ -62,9 +62,9 @@ class EstrazioneTests(unittest.TestCase):
 
 class ClassificazioneTests(unittest.TestCase):
     def test_declared_composition_in_frontmatter(self):
-        righe = ["---", "name: cycle", "metadata:", "  compone: eval, exec commit", "---", "x"]
+        righe = ["---", "name: cycle", "metadata:", "  composes: eval, exec commit", "---", "x"]
         self.assertEqual(MODULE.composizione(righe), ["eval", "exec", "commit"])
-        self.assertIsNone(MODULE.composizione(["---", "compone: eval", "---"]))
+        self.assertIsNone(MODULE.composizione(["---", "composes: eval", "---"]))
         self.assertIsNone(MODULE.composizione(["# senza frontmatter"]))
 
     def test_announcement_model_and_command(self):
@@ -122,7 +122,7 @@ class AuditTests(unittest.TestCase):
             scrivi(
                 root,
                 ".claude/skills/cycle/SKILL.md",
-                "---\nmetadata:\n  compone: exec\n---\nEsegui `/exec all`.\n",
+                "---\nmetadata:\n  composes: exec\n---\nEsegui `/exec all`.\n",
             )
             scrivi(root, ".claude/skills/exec/SKILL.md", "Leggi `plan.md` se dovuto.\n")
             scrivi(

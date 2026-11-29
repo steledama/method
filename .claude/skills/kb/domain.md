@@ -1,9 +1,9 @@
-# Profilo KB — method
+# KB profile — method
 
-La KB canonica da leggere è `kb/`. Il corpus locale è `kb/**/*.md`,
-escluso `kb/kb.md`; non seguire symlink verso altri corpus.
+The canonical KB to read is `kb/`. The local corpus is `kb/**/*.md`, excluding
+`kb/kb.md`; do not follow symlinks toward other corpora.
 
-## Audit e perimetri
+## Audit and perimeters
 
 ```bash
 python3 o3/kb_profile.py --root .
@@ -12,50 +12,52 @@ python3 o3/kb_tools.py inventory
 python3 o3/kb_tools.py coverage
 python3 o3/kb_tools.py facets
 python3 o3/skill_tools.py audit
-python3 o3/skill_tools.py classifica
+python3 o3/skill_tools.py rank
 ```
 
-`kb_profile.py` misura i nodi locali, valida gli stati di maturità e produce
-il manifest per la lettura; non verifica la verità dei contenuti.
-`audit` controlla struttura, catalogo, rete e link nei documenti supportati.
-`inventory` censisce il codice; `coverage` cerca menzioni in README, KB e
-indici di collezione, senza dimostrare sufficienza della documentazione.
-`facets` verifica gli attributi dichiarati. `skill_tools.py` è il guardiano
-quantitativo delle skill, avviato da qui finché la rinomina per atto non gli
-dà la sua skill; `classifica` confronta le skill di `method` e degli adottanti. Interpreta i falsi positivi del
-parser, soprattutto nei template; non confondere presenza di frontmatter con
-validità dei suoi valori.
+`kb_profile.py` measures the local nodes, validates the maturity states and
+produces the manifest for the reading; it does not check the truth of the
+contents. `audit` checks structure, catalog, network and links in the
+supported documents. `inventory` lists the code; `coverage` looks for mentions
+in README, KB and collection indexes, without proving sufficiency of the
+documentation. `facets` checks the declared attributes. `skill_tools.py` is
+the quantitative guardian of the skills; `rank` compares the skills of
+`method` and of the adopters. Interpret the false positives of the parser,
+above all in templates; do not confuse presence of frontmatter with validity
+of its values.
 
-## Review di dominio
+## Domain review
 
-Il dominio è il metodo stesso: concetti, norme e fondamenti teorici.
-Verifica che ogni nodo sia metodologico e applicabile ad almeno due progetti.
-Le fotografie degli adottanti e i dettagli di un singolo dominio non diventano
-regole universali per il solo fatto di essere osservati qui.
+The domain is the method itself: concepts, norms and theoretical foundations.
+Check that every node is methodological and applicable to at least two
+projects. The snapshots of the adopters and the details of a single domain do
+not become universal rules just because they are observed here.
 
-Per attribuzioni teoriche risali alle edizioni e alle superfici dichiarate in
-`world.md`: distingui fonte letta, citazione mediata e provenienza senza testo
-consultabile. Non attribuire all'autore la traduzione operativa del metodo.
-Le norme locali sono scelte del custode, verificabili contro i contratti del
-metodo; il codice degli esecutori mostra la loro implementazione, non prova
-la validità della teoria.
+For theoretical attributions go back to the editions and surfaces declared in
+`world.md`: distinguish source read, mediated citation and provenance without
+consultable text. Do not attribute to the author the operational translation
+of the method. Local norms are choices of the custodian, checkable against the
+contracts of the method; the code of the executors shows their
+implementation, it does not prove the validity of the theory.
 
-Prove di navigazione possibili, da scegliere secondo il lavoro reale:
+Possible navigation tests, to choose according to the real work:
 
-- dove collocare una nuova informazione, distinguendo conoscenza, segnale,
-  interpretazione, verdetto e lavoro futuro;
-- come distinguere un adattamento locale da un principio da generalizzare;
-- da quale fonte deriva una distinzione fondativa e quale parte è elaborazione
-  del metodo.
+- where to place a new piece of information, distinguishing knowledge,
+  signal, interpretation, verdict and future work;
+- how to tell a local adaptation from a principle to generalize;
+- which source a foundational distinction derives from and which part is an
+  elaboration of the method.
 
-Controlla contraddizioni fra nodi e istruzioni delle skill che li attuano.
-Una procedura operativa della review vive nella skill; i criteri durevoli nei
-nodi; gli esecutori sono registrati in `o3/prescriptions.md`.
+Check contradictions between nodes and instructions of the skills that
+implement them. An operational procedure of the review lives in the skill; the
+durable criteria in the nodes; the executors are registered in
+`o3/prescriptions.md`.
 
-## Dopo un intervento
+## After an intervention
 
-Formatta i Markdown modificati con `prettier --write <file...>` e i Python
-con `ruff format <file...>`. Riesegui i comandi di audit sopra; per modifiche
-al profiler esegui `python3 -m unittest discover -s tests -p 'test_kb_profile.py'`.
-Se cambiano le sorgenti delle viste, esegui `python3 o3/view/build.py`;
-controlla il diff delle viste derivate.
+Format the changed Markdown files with `prettier --write <file...>` and the
+Python ones with `ruff format <file...>`. Rerun the audit commands above; for
+changes to the profiler run
+`python3 -m unittest discover -s tests -p 'test_kb_profile.py'`. If the
+sources of the views change, run `python3 o3/view/build.py`; check the diff of
+the derived views.

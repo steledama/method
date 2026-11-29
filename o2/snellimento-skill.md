@@ -36,7 +36,7 @@ Il 2026-11-13 il custode ha deciso:
 
 Segnale di `nixos-lavoro`, 2026-11-23: dopo casa anche il gruppo lavoro
 rinuncia al ciclo senza custode
-(il filo `i3/ciclo-autonomo.md`, in git fino a `2988d7d`), ed `eval`, `exec`, `commit`,
+(il filo `i3/autonomous-cycle.md`, in git fino a `2988d7d`), ed `eval`, `exec`, `commit`,
 `cycle` e `plan` portano molti rimandi al giro senza custode che ogni
 adottante deve potare a mano nel fork. Lo stesso giorno il custode decide
 l'uscita anche di `danea-auto`, l'ultimo che lo usava: dopo, nessun

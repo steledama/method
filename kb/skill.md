@@ -80,7 +80,7 @@ Official sources consulted on 2026-11-15:
 The stage scopes correspond to the atoms of the cycle. The full procedure lives
 in their `SKILL.md`; the node keeps only the model and the boundaries. After an
 event of the World the order is `eval` → `exec`: first what is true is updated,
-then what must be done. Within `ciclo-delegato` the ordinary outcomes are
+then what must be done. Within `delegated-cycle` the ordinary outcomes are
 applied without intermediate confirmations; the points reserved by the
 autonomy register stay proposals for the custodian.
 

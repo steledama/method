@@ -49,7 +49,7 @@ second-level composite nor ask for a third level `cycle → base → support`.
 
 A composite declares in its frontmatter the skills it composes, in the
 `metadata` field of the Agent Skills specification
-(`compone: eval exec commit`). Composition can then be read without inferring
+(`composes: eval exec commit`). Composition can then be read without inferring
 it from the text, where a name can also appear to exclude it; the guardian
 follows it in cascade and compares it with the calls written in SKILL.md and in
 the files next to it, flagging the composite that calls undeclared skills and

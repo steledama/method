@@ -1,77 +1,80 @@
 ---
-description: Il braccio di esecuzione del ciclo — exec [plan|specify|perform|all] — coda e priorità del plan, qualità interna dei task o2, supervisione della collezione o3 e atti coperti da autorizzazione
+description: The execution arm of the cycle — exec [plan|specify|perform|all] — queue and priorities of the plan, internal quality of the o2 tasks, supervision of the o3 collection and acts covered by authorization
 user-invocable: true
 ---
 
-Compi il braccio di esecuzione del ciclo, nell'ordine degli stadi:
-`plan` → `specify` → `perform`. L'argomento seleziona lo stadio, il default è
-`all` (la sequenza intera). Ogni stadio invocato restituisce un esito
-esplicito e può **chiudere in una riga** quando non ha materia («coda
-coerente, nessun intervento»): la chiusura vuota è esito legittimo, non un
-passo saltato.
+Perform the execution arm of the cycle, in the order of the stages: `plan` →
+`specify` → `perform`. The argument selects the stage, the default is `all`
+(the whole sequence). Every invoked stage returns an explicit outcome and can
+**close in one line** when it has no matter («consistent queue, no
+intervention»): the empty closing is a legitimate outcome, not a skipped step.
 
-L'esito di ogni stadio invocato si registra nel commit che chiude il giro, con
-un trailer contabile (`matter` se lo stadio ha prodotto o cambiato qualcosa,
-`empty` se ha chiuso in una riga; gli stadi non invocati non compaiono):
+The outcome of every invoked stage is recorded in the commit that closes the
+round, with a countable trailer (`matter` if the stage produced or changed
+something, `empty` if it closed in one line; stages not invoked do not
+appear):
 
 ```
 Outcomes: plan=matter specify=empty perform=empty
 ```
 
-Come in `eval`, `empty` è lo stadio che ha girato col suo **minimo**, in
-fondo alla sua sezione, senza trovare materia; lo stadio saltato resta fuori
-dal trailer.
+As in `eval`, `empty` is the stage that ran with its **minimum**, at the end
+of its section, without finding matter; the skipped stage stays out of the
+trailer.
 
-Un giro senza file cambiati, quando il commit è chiesto, lo chiude `/commit`
-con `--allow-empty` e lo stesso trailer. Il conteggio è
+A round without changed files, when the commit is requested, is closed by
+`/commit` with `--allow-empty` and the same trailer. The count is
 `git log --format='%(trailers:key=Outcomes,valueonly)'`.
 
-Un giro che invoca `plan` registra nello stesso commit anche il prossimo task
-(passo 4 di `plan`), con il titolo della riga del plan:
+A round that invokes `plan` also records in the same commit the next task
+(step 4 of `plan`), with the title of the plan row:
 
 ```
 Next: <task> (confirmed)
-Next: <task> (cambiato, era <task>; <causa in poche parole>)
+Next: <task> (changed, was <task>; <cause in a few words>)
 Next: none (<reason>)
 ```
 
-È la skill simmetrica di `eval`: questa tiene onesta l'esecuzione, quella la
-valutazione; il register `goal.md` è la cerniera che entrambe controllano da
-versanti opposti. Usala a inizio sessione quando bisogna scegliere cosa
-affrontare, e a fine sessione quando decisioni metodologiche,
-generalizzazioni emerse dagli adottanti o ristrutturazioni di nodi possono
-aver cambiato priorità, dipendenze o completezza dei task. Dopo eventi del
-mondo gira per **ultima** nel protocollo post-evento (`eval` → `exec`): le
-priorità si rivalutano su verdetti freschi, non stantii. Questa è la copia
-canonica della skill: gli adottanti la forkano e la parametrizzano sui propri
-segnali di dominio.
+It is the skill symmetrical to `eval`: this one keeps execution honest, that
+one evaluation; the `goal.md` register is the hinge both check from opposite
+sides. Use it at the start of a session when you must choose what to tackle,
+and at the end of a session when methodological decisions, generalizations
+emerged from the adopters or restructurings of nodes may have changed
+priorities, dependencies or completeness of the tasks. After events of the
+world it runs **last** in the post-event protocol (`eval` → `exec`):
+priorities are reassessed on fresh verdicts, not stale ones. This is the
+canonical copy of the skill: the adopters fork it and parametrize it on their
+own domain signals.
 
-**Gate comune, autorità prima dell'atto**: leggere `autonomy.md` insieme
-alle autorizzazioni operative di `CLAUDE.md` e alla richiesta corrente. Nel
-ciclo delegato dal custode si applicano gli esiti ordinari senza conferme
-intermedie, con fonti verificate e incertezza esplicita. Restano al custode
-cambi di scopi, territorio o criteri di autonomia, atti fuori delega e
-incertezze decisive non risolvibili dalle fonti. Sospendere il solo punto
-che richiede una decisione e continuare il lavoro indipendente. In assenza
-di delega applicabile si propone; il colore dell'impatto non concede autorità.
+**Common gate, authority before the act**: read `autonomy.md` together with
+the operational authorizations of `CLAUDE.md` and the current request. In the
+cycle delegated by the custodian the ordinary outcomes are applied without
+intermediate confirmations, with verified sources and explicit uncertainty.
+Changes of purposes, territory or autonomy criteria, acts outside the
+delegation and decisive uncertainties the sources cannot resolve stay with the
+custodian. Suspend only the point that requires a decision and continue the
+independent work. Without an applicable delegation, propose; the color of the
+impact grants no authority.
 
-Chiudere gli scope richiesti con i controlli, l'esito per stadio e la
-proposta di commit. Questa skill è una base e non chiama altre skill
-(`kb/skill-composition.md`): commit e push, nei limiti di `CLAUDE.md`, li
-compie `/commit` quando li chiede il custode o la composta `/cycle`, e ne
-scrive i trailer dagli esiti ricevuti. Nella sessione interattiva il momento del commit si
-concorda col custode (`kb/consent.md`): un ciclo chiesto fino al commit lo
-include, gli scambi successivi no. Nel ciclo congiunto l'ordine è `eval → exec → commit`,
-senza conferme obbligatorie fra gli archi; invocare un arco solo non estende
-lo scope. Il resoconto finale distingue decisioni applicate, motivi,
-incertezze e proposte pendenti. La presenza del custode non equivale alla
-ratifica di ogni modifica; i trailer seguono chi l'ha decisa.
+Close the requested scopes with the checks, the outcome per stage and the
+commit proposal. This skill is a base and does not call other skills
+(`kb/skill-composition.md`): commit and push, within the limits of
+`CLAUDE.md`, are performed by `/commit` when the custodian or the composite
+`/cycle` asks for them, and it writes the trailers from the outcomes received.
+In the interactive session the moment of the commit is agreed with the
+custodian (`kb/consent.md`): a cycle requested up to the commit includes it,
+the following exchanges do not. In the joint cycle the order is `eval → exec →
+commit`, without mandatory confirmations between the arcs; invoking a single
+arc does not extend the scope. The final report distinguishes applied
+decisions, reasons, uncertainties and pending proposals. The presence of the
+custodian is not a ratification of every change; the trailers follow whoever
+decided it.
 
-## `plan` — la coda
+## `plan` — the queue
 
-**1. Raccogli il contesto corrente**
+**1. Gather the current context**
 
-Esegui in parallelo:
+Run in parallel:
 
 ```bash
 git diff HEAD
@@ -79,253 +82,260 @@ git status --short
 git log --oneline -5
 ```
 
-Leggi `o1/plan.md`, il register `goal.md`, i fili recenti in `i3/` e i file
-`o2/` necessari per capire i task aperti. Se l'obiettivo è solo un health
-check, puoi limitarti ai titoli/frontmatter dei file `o2/`.
+Read `o1/plan.md`, the `goal.md` register, the recent threads in `i3/` and the
+`o2/` files needed to understand the open tasks. If the goal is only a health
+check, you can limit yourself to the titles/frontmatter of the `o2/` files.
 
-Cerca gli **handoff pendenti**: gli «impatti sul piano» di un `eval compare`
-appena girato e le catture i1 con impatti o1 non ancora consumate. Sono
-input, non comandi: consumali con giudizio e dichiara le divergenze (es. una
-dipendenza che resta `world` anche se l'attesa puntuale è sciolta).
+Look for the **pending handoffs**: the «impacts on the plan» of an
+`eval compare` just run and the i1 captures with o1 impacts not yet consumed.
+They are input, not commands: consume them with judgment and declare the
+divergences (e.g. a dependency that stays `world` even if the punctual wait is
+dissolved).
 
-**2. Verifica la consistenza o1↔o2 col generatore**
+**2. Check the o1↔o2 consistency with the generator**
 
-Il contratto plan×`o2/` lo verifica il generatore: esegui
-`python3 o3/view/build.py --check` e interpretane l'esito — a contratto violato esce
-con l'elenco degli errori (file `o2/` senza riga del plan, voce di
-`o2/tasks.md` senza file, file non indicizzato, colonna `Obj.` vuota,
-frontmatter senza `summary`). Una riga semplice del plan può non avere un
-dettaglio `o2/`: il file serve quando occorre contesto. Non reimplementare il
-matching a mano. Resta al giudizio ciò che il generatore non copre:
+The plan×`o2/` contract is checked by the generator: run
+`python3 o3/view/build.py --check` and interpret its outcome — on a violated
+contract it exits with the list of errors (`o2/` file without a plan row,
+`o2/tasks.md` entry without a file, unindexed file, empty `Obj.` column,
+frontmatter without `summary`). A simple plan row may have no `o2/` detail: the
+file is needed when context is. Do not reimplement the matching by hand. What
+the generator does not cover stays with judgment:
 
-- le prescrizioni `o3/` collegate a lavoro chiuso non restano in collezione —
-  il dettaglio è giurisdizione di `perform`, qui basta il rimando
-- task chiusi da un commit, una propagazione completata o un nodo creato non
-  restano aperti
-- prima di chiudere un task, enumera le sue materializzazioni note sulle
-  superfici dichiarate in `world.md`, usando il file `o2/` e l'eventuale
-  prescrizione `o3/` come mappa primaria; applica il test del significato senza
-  artefatto (`kb/world.md`): effetti ed evidenze durevoli restano, copie
-  operative consumate sono candidate alla pulizia. Non scandire genericamente
-  il Mondo e non inferire autorità: senza target esatto e autorizzazione proponi
-  la rimozione e fermati alla membrana
-- `o1/plan.md` resta povero: `method` non è una backlog board per gli
-  adottanti (cfr. `kb/plan.md`), i suoi task sono rari e riguardano solo
-  questo repo
-- `## Direction` si confronta con Goal, fili e coda a ogni giro: si riscrive
-  solo se cambiano traguardo, fase operativa o rotta; avanzamenti e prossimi
-  passi restano nei task. La fase dichiarata non si deduce dal numero di righe
-  della tabella: quantità di task e ricorrenze sono indizi, non una prova
-  di maturità (`kb/plan.md`)
-- **direzione task→obiettivo**: ogni task serve un obiettivo dichiarato nel
-  register `goal.md` (un task senza obiettivo è un candidato al taglio);
-  lo stato del lavoro resta nel plan e nei fili, senza ricopiarlo nel register. La
-  direzione opposta (obiettivo→segnale/filo) è di `eval compare`
-- lancia `python3 o3/deadlines.py` (`kb/plan.md`, «Controllo di scadenze e ricorrenze»): catena a 45
-  giorni, attese a finestra, `by:` passati e rilievi di forma. Non rifare a mano
-  il confronto delle date. L'uscita 1 dice che c'è una scaduta: si tratta qui e
-  non ferma il commit. Un rilievo di forma si corregge nel plan
-- `## Recurrences` (`kb/plan.md`, «Ricorrenze»): una riga `task` arrivata alla
-  data apre il task ordinario e avanza; una riga `sessione` dovuta si segnala
-  al custode nel resoconto; una riga senza procedura è un rilievo.
-  Non sono candidate al `Next:`
-- `## Deadlines` e finestre tattiche: righe scadute o
-  consumate. Una scadenza che chiede una mossa nostra prima della data ha il
-  task che la prepara: la riga «entro…» senza task è un rilievo, e il giro
-  crea il task perché la pianificazione è delegata. Dove il dominio rispecchia
-  le scadenze su un'altra superficie, come un calendario, il confronto va in
-  entrambe le direzioni e distingue l'impegno fissato dalla data obiettivo
-  (`kb/plan.md`, «Tempo e fonti»)
-- risveglio delle attese (`kb/plan.md`, «Risveglio»): ogni `w` dichiara
-  `probe:` o `arrival:`, ogni `w` e ogni `p` dichiara `by:`; una chiosa senza
-  è un rilievo da correggere
+- `o3/` prescriptions tied to closed work do not stay in the collection — the
+  detail is the jurisdiction of `perform`, here the pointer is enough
+- tasks closed by a commit, a completed propagation or a created node do not
+  stay open
+- before closing a task, enumerate its known materializations on the surfaces
+  declared in `world.md`, using the `o2/` file and any `o3/` prescription as
+  the primary map; apply the test of meaning without the artifact
+  (`kb/world.md`): durable effects and evidence stay, consumed operational
+  copies are candidates for cleanup. Do not scan the World generically and do
+  not infer authority: without an exact target and authorization propose the
+  removal and stop at the membrane
+- `o1/plan.md` stays lean: `method` is not a backlog board for the adopters
+  (cf. `kb/plan.md`), its tasks are rare and concern only this repository
+- `## Direction` is compared with Goal, threads and queue at every round: it
+  is rewritten only if goal, operational phase or route change; progress and
+  next steps stay in the tasks. The declared phase is not deduced from the
+  number of rows of the table: numbers of tasks and recurrences are clues, not
+  a proof of maturity (`kb/plan.md`)
+- **task→objective direction**: every task serves an objective declared in
+  the `goal.md` register (a task without an objective is a candidate for
+  removal); the state of the work stays in the plan and in the threads,
+  without copying it into the register. The opposite direction
+  (objective→signal/thread) belongs to `eval compare`
+- run `python3 o3/deadlines.py` (`kb/plan.md`, «Check of deadlines and
+  recurrences»): chain at 45 days, window waits, past `by:` and form findings.
+  Do not redo the comparison of the dates by hand. Exit 1 says something
+  expired: it is handled here and does not stop the commit. A form finding is
+  corrected in the plan
+- `## Recurrences` (`kb/plan.md`, «Recurrences»): a `task` row whose date has
+  arrived opens the ordinary task and advances; a due `session` row is
+  signaled to the custodian in the report; a row without a procedure is a
+  finding. They are not candidates for `Next:`
+- `## Deadlines` and tactical windows: rows expired or consumed. A deadline
+  that asks for a move of ours before the date has the task that prepares it:
+  the «by…» row without a task is a finding, and the round creates the task
+  because planning is delegated. Where the domain mirrors the deadlines on
+  another surface, such as a calendar, the comparison goes both ways and tells
+  the fixed commitment from the target date (`kb/plan.md`, «Time and
+  sources»)
+- wake-up of the waits (`kb/plan.md`, «Wake-up»): every `w` declares `probe:`
+  or `arrival:`, every `w` and every `p` declares `by:`; a gloss without them
+  is a finding to correct
 
-**3. Rivaluta stato, dipendenze e priorità**
+**3. Reassess state, dependencies and priorities**
 
-Individua eventi che possono spostare priorità o creare/rimuovere dipendenze,
-che nel repo `method` hanno natura propria:
+Find events that can move priorities or create/remove dependencies, which in
+the `method` repository have a nature of their own:
 
-- una generalizzazione si è stabilizzata in un repo adottante -> può diventare
-  nodo, skill base, strumento comune o criterio di revisione qui
-- rinomina o spostamento di un nodo -> verificare le connessioni intenzionali
-  effettivamente coinvolte; il `/method` di ciascun adottante governa il
-  recepimento locale, senza bonifiche centrali di inventari dei path
-- nuova fonte (`i1`) ingerita o cornice teorica importata -> può aprire nodi
-  bozza o ristrutturazioni
-- drift tra `i2/` e i nodi -> può aprire un task di riallineamento o2
-- scadenza di una fotografia dell'osservatorio cross-repo
-- il segnale che riapre una riga `w` è comparso fra le catture -> la riga
-  risale fra le pronte e il `Next:` cambia con quel segnale per causa;
-  una riga `p` che aspetta solo un'occorrenza del Mondo passa a `w` col suo
-  segnale (`kb/plan.md`)
-- il `by:` di una `w` o di una `p` è passato -> sollecitare (per la `p`,
-  riprendere), riclassificare o rinnovare il termine col motivo nella
-  chiosa; la riga si segnala al custode nel resoconto
+- a generalization has settled in an adopting repository -> it can become a
+  node, a base skill, a common tool or a review criterion here
+- rename or move of a node -> check the intentional connections actually
+  involved; each adopter's `/method` governs the local adoption, without
+  central cleanups of inventories of the paths
+- new source (`i1`) ingested or theoretical frame imported -> it can open draft
+  nodes or restructurings
+- drift between `i2/` and the nodes -> it can open an o2 realignment task
+- expiry of a snapshot of the cross-repo observatory
+- the signal that reopens a `w` row has appeared among the captures -> the row
+  goes back up among the ready ones and `Next:` changes with that signal as
+  cause; a `p` row that waits only for an occurrence of the World becomes `w`
+  with its signal (`kb/plan.md`)
+- the `by:` of a `w` or of a `p` has passed -> send a reminder (for the `p`,
+  resume), reclassify or renew the term with the reason in the gloss; the row
+  is signaled to the custodian in the report
 
-**3b. Lettura strategica delle mosse**
+**3b. Strategic reading of the moves**
 
-L'igiene (passi 2-3) dice se la coda è coerente; non se una mossa **vada
-fatta**. Per ogni mossa nostra che la review raccomanderebbe, interroga tre
-lenti — e se una si accende, la mossa può **nascere come `pause`** invece che
-come prossimo task:
+Hygiene (steps 2-3) says whether the queue is consistent; not whether a move
+**should be made**. For every move of ours the review would recommend, ask
+three lenses — and if one lights up, the move can **be born as a `pause`**
+instead of as the next task:
 
-- **mandato/canale** — la mossa scavalca un agente o un canale con mandato?
-  Nel repo `method`: scrivere diretto nei file di un adottante invece di lasciare
-  che il suo `method` tiri il canone scavalca la membrana («agisci
-  attraverso, ratifica»).
-- **sequenza/informazione** — un uso o una conversazione imminente darebbe un
-  _read_ prima di muoverci? Nel repo `method`: l'uso reale di un adottante darebbe
-  l'evidenza prima di incidere il canone («evidenza prima della struttura»).
-- **effetti di secondo ordine** — la mossa rompe un consumatore a valle o
-  cambia gli incentivi di una controparte? Nel repo `method`: un rename o un
-  refactor di un nodo che rompe un generatore o un link negli adottanti.
+- **mandate/channel** — does the move bypass an agent or a channel with a
+  mandate? In the `method` repository: writing directly in the files of an
+  adopter instead of letting its `method` pull the canon bypasses the
+  membrane («act through, ratify»).
+- **sequence/information** — would an imminent use or conversation give a
+  _read_ before we move? In the `method` repository: the real use of an
+  adopter would give the evidence before carving the canon («evidence before
+  structure»).
+- **second-order effects** — does the move break a downstream consumer or
+  change the incentives of a counterpart? In the `method` repository: a rename
+  or a refactor of a node that breaks a generator or a link in the adopters.
 
-È la versione **plan-time** del check i3 che `/commit` fa a commit-time:
-stesso invariante, momento diverso. La ricchezza multi-attore (incentivi,
-canali neutrali, tempismo di una negoziazione) vive nei fork degli adottanti
-come adattamento di dominio; qui resta l'invariante.
+It is the **plan-time** version of the i3 check that `/commit` does at commit
+time: same invariant, different moment. The multi-actor richness (incentives,
+neutral channels, timing of a negotiation) lives in the adopters' forks as a
+domain adaptation; the invariant stays here.
 
-**3c. Visione d'insieme**
+**3c. Overall view**
 
-Il giro parte a freddo e guarda soprattutto il delta: ciò che si ripete,
-ciò che è fermo e ciò che scade fra settimane gli sfugge (`kb/tasks.md`,
-«Task e giro»). Rileggi anche la finestra larga:
+The round starts cold and looks above all at the delta: what repeats, what is
+still and what expires in weeks escapes it (`kb/tasks.md`, «Task and
+round»). Reread the wide window too:
 
-- **giri della settimana**: i corpi dei commit dei giri degli ultimi 7
-  giorni (`git log --since="7 days ago" --grep="^docs(cycle)" --format="%h %ad%n%b" --date=short`).
-  Servono i corpi: con `%s` restano gli oggetti e le voci da contare non si
-  vedono (4 giri su 10 in quattro repo, novembre 2026). Una voce per il custode, un'anomalia, un'ipotesi o un'esclusione fatta a
-  mano che torna in tre giri senza esito si segnala al custode nel resoconto, oppure
-  diventa un passo di task o una regola: non si ripete identica un altro
-  giorno. La conferma del `Next:` con esiti sani non conta: è
-  l'equilibrio
-- **decisioni ferme**: un task con `decide:`, o con un passo che aspetta il
-  custode, fermo da più di 7 giorni si segnala al custode nel resoconto, coi
-  giorni di attesa
-- **catena delle scadenze** a 45 giorni, dall'uscita di `o3/deadlines.py` del passo 2, letta come sequenza: un anello senza
-  task o senza data è un rilievo del passo 2
-- **canali delle attese**: un `arrival:` da un canale che il giro non legge
-  per un permesso o uno strumento mancante non si rinnova in silenzio: è una
-  lacuna da proporre (`kb/plan.md`, «Risveglio»)
-- **tendenze**: dove un obiettivo dichiara un segnale ricorrente e una soglia,
-  leggi la serie delle ultime due settimane, non il giorno. Quali segnali e
-  quali soglie lo dice il fork dell'adottante
+- **rounds of the week**: the bodies of the round commits of the last 7 days
+  (`git log --since="7 days ago" --grep="^docs(cycle)" --format="%h %ad%n%b" --date=short`).
+  The bodies are needed: with `%s` only the subjects remain and the entries to
+  count cannot be seen (4 rounds out of 10 in four repositories, November
+  2026). An entry for the custodian, an anomaly, a hypothesis or an exclusion
+  made by hand that comes back in three rounds without outcome is signaled to
+  the custodian in the report, or becomes a step of a task or a rule: it is
+  not repeated identical another day. The confirmation of `Next:` with healthy
+  outcomes does not count: it is the equilibrium
+- **still decisions**: a task with `decide:`, or with a step waiting for the
+  custodian, still for more than 7 days is signaled to the custodian in the
+  report, with the days of waiting
+- **chain of the deadlines** at 45 days, from the output of `o3/deadlines.py`
+  of step 2, read as a sequence: a link without a task or without a date is a
+  finding of step 2
+- **channels of the waits**: an `arrival:` from a channel the round does not
+  read for a missing permission or tool is not renewed silently: it is a gap
+  to propose (`kb/plan.md`, «Wake-up»)
+- **trends**: where an objective declares a recurring signal and a threshold,
+  read the series of the last two weeks, not the day. Which signals and which
+  thresholds is said by the adopter's fork
 
-Ciò che la finestra larga trova entra nel passo 4 come ogni altro fatto,
-risalendo la catena (`kb/action-cycle.md`). Nel repo `method` la finestra conta
-soprattutto i giri e le proposte ferme; le tendenze di dominio vivono nei
-fork.
+What the wide window finds enters step 4 like any other fact, going up the
+chain (`kb/action-cycle.md`). In the `method` repository the window counts
+above all the rounds and the still proposals; the domain trends live in the
+forks.
 
-**4. Applica entro la delega e indica il prossimo task**
+**4. Apply within the delegation and name the next task**
 
-Rendi leggibili le modifiche applicate e le proposte pendenti — una voce per task,
-con azione (aggiungi/modifica/rimuovi), priorità e motivo:
+Make the applied changes and the pending proposals readable — one entry per
+task, with action (add/change/remove), priority and reason:
 
-- **<task>** — <azione>; priorità <…>; <motivo>
+- **<task>** — <action>; priority <…>; <reason>
 
-Se non ci sono modifiche da proporre, dillo esplicitamente. Chiudi indicando
-il task consigliato. Di norma è la prima riga pronta del plan (`Dep.` a `—`),
-perché l'ordine delle righe è l'ordine di esecuzione: il riesame parte dalla
-coda, non dal giro precedente. Una sessione può aver messo una riga in testa
-senza toccare il trailer. Se consigli un'altra riga, il corpo del commit
-nomina quella scavalcata e il motivo (urgenza, costo/opportunità, una lente
-del passo 3b). Poi confronta il consigliato con l'ultimo trailer `Next:`
-della storia (la riga `Next:` di `python3 o3/last_round.py`;
-senza trailer precedente è un cambio, con causa «primo trailer»):
+If there are no changes to propose, say so explicitly. Close by naming the
+recommended task. Normally it is the first ready row of the plan (`Dep.` at
+`—`), because the order of the rows is the order of execution: the review
+starts from the queue, not from the previous round. A session may have put a
+row at the top without touching the trailer. If you recommend another row, the
+body of the commit names the skipped one and the reason (urgency,
+cost/opportunity, a lens of step 3b). Then compare the recommended task with
+the last `Next:` trailer of the history (the `Next:` line of
+`python3 o3/last_round.py`; without a previous trailer it is a change, with
+cause «first trailer»):
 
-- **confermato**: dì in una riga, nel corpo del commit e nel resoconto,
-  cosa hai riesaminato contro la coda e perché regge; il trailer resta
-  `(confirmed)`. Una conferma ripetuta per molti giri non è un'anomalia:
-  senza notizie che muovano la coda e con esiti runtime sani è l'equilibrio
-  (`kb/plan.md`);
-- **cambiato**: nomina il task precedente e la causa, risalendo la catena
-  fino al punto che l'ha mossa (percezione nuova, ipotesi smentita o
-  confermata in `i2/`, verdetto di un filo, obiettivo corretto in
-  `goal.md`, dipendenza sciolta). Un cambio senza causa nominata è un
-  riordino arbitrario.
+- **confirmed**: say in one line, in the body of the commit and in the report,
+  what you reexamined against the queue and why it holds; the trailer stays
+  `(confirmed)`. A confirmation repeated for many rounds is not an anomaly:
+  without news that moves the queue and with healthy runtime outcomes it is the
+  equilibrium (`kb/plan.md`);
+- **changed**: name the previous task and the cause, going up the chain to the
+  point that moved it (new perception, hypothesis refuted or confirmed in
+  `i2/`, verdict of a thread, objective corrected in `goal.md`, dependency
+  dissolved). A change without a named cause is an arbitrary reordering.
 
-Lo stesso obbligo vale per ogni modifica a `o1/plan.md` e `o2/` mossa da un
-fatto nuovo, non solo per il `Next:`: una specifica corretta, un'attesa
-chiusa, un task creato o cancellato nominano lettura e verdetto che li hanno
-mossi (`kb/action-cycle.md`, «Risalire prima di scendere»). Se un fatto di
-`i1/` sembra chiedere la modifica ma nessuna lettura né verdetto lo copre,
-la modifica aspetta: prima si scrive l'anello mancante, rimandando a `eval`.
+The same obligation holds for every change to `o1/plan.md` and `o2/` moved by
+a new fact, not only for `Next:`: a corrected specification, a closed wait, a
+task created or deleted name the reading and the verdict that moved them
+(`kb/action-cycle.md`, «Go up before going down»). If an `i1/` fact seems to
+ask for the change but no reading or verdict covers it, the change waits:
+first the missing link is written, pointing to `eval`.
 
-Il trailer `Next:` va nel commit che chiude il giro. `commit_gate.py
-dopo` avvisa se scavalca la prima riga pronta: prima del push, un corpo che
-non nomina la riga scavalcata e il motivo si corregge. Applica a
-`o1/plan.md` e `o2/` entro la delega del gate comune; chiedi solo sui punti
-che ne superano il confine.
+The `Next:` trailer goes in the commit that closes the round.
+`commit_gate.py after` warns if it skips the first ready row: before the push,
+a body that does not name the skipped row and the reason is corrected. Apply
+to `o1/plan.md` and `o2/` within the delegation of the common gate; ask only on
+the points that go beyond its boundary.
 
-**5. Chiudi con l'handoff inverso «verdetti da rivalutare»**
+**5. Close with the inverse handoff «verdicts to reassess»**
 
-Task i cui fatti, visti dal versante esecuzione, smentiscono o incrinano un
-filo `i3/`. Se il protocollo post-evento è stato rispettato l'elenco è
-normalmente **vuoto** — il vuoto è il segnale che la verità è passata per
-prima, non un fallimento. Se non è vuoto, segnalalo al custode: il movimento
-di ritorno è l'eccezione che va giustificata, non un secondo giro automatico.
+Tasks whose facts, seen from the execution side, refute or crack an `i3/`
+thread. If the post-event protocol was respected the list is normally
+**empty** — the emptiness is the signal that truth went first, not a failure.
+If it is not empty, signal it to the custodian: the return movement is the
+exception to be justified, not an automatic second round.
 
-Minimo: `o1/plan.md`, `goal.md`, l'ultimo trailer `Next:`, i corpi dei
-giri della settimana del passo 3c e
-`python3 o3/view/build.py --check`, dove il repo ha il generatore.
+Minimum: `o1/plan.md`, `goal.md`, the last `Next:` trailer, the bodies of the
+rounds of the week of step 3c and `python3 o3/view/build.py --check`, where the
+repository has the generator.
 
-## `specify` — la qualità interna dei task
+## `specify` — the internal quality of the tasks
 
-Confine netto verso `plan`: `plan` guarda la corrispondenza e l'ordine delle
-righe (il piano come coda, generatore incluso), `specify` la qualità interna
-dei file `o2/` — la corrispondenza non si verifica due volte. Per ogni file
-`o2/` vivo (o per quelli toccati di recente, se il giro è leggero):
+Sharp boundary toward `plan`: `plan` looks at the correspondence and the order
+of the rows (the plan as a queue, generator included), `specify` at the
+internal quality of the `o2/` files — the correspondence is not checked twice.
+For every live `o2/` file (or for those touched recently, if the round is
+light):
 
-- ogni task sostanziale ha il suo file: un task che vive solo come riga del
-  plan e sta accumulando contesto è un file `o2/` mancante
-- il frontmatter è completo: `summary` (la verifica dura la fa il generatore)
-  e la facet `cycle`, letta dal Mondo su cui il task insiste
-- i diari di sessione si potano a chiusura: il file porta lo stato corrente
-  del lavoro, non il log delle sessioni
-- le **quattro proprietà cardine** come criteri di qualità (cfr.
-  `kb/specify.md`): la specifica rende visibile ciò che il perform dovrà
-  fare (visibilità), dichiara come si saprà che ha funzionato (feedback),
-  mappa i concetti del task sulle risorse reali (mapping), e scrive i vincoli
-  che impediscono l'atto sbagliato (constraint)
+- every substantial task has its file: a task that lives only as a plan row
+  and is accumulating context is a missing `o2/` file
+- the frontmatter is complete: `summary` (the hard check is done by the
+  generator) and the `cycle` facet, read from the World the task acts on
+- session journals are pruned at closing: the file carries the current state of
+  the work, not the log of the sessions
+- the **four key properties** as quality criteria (cf. `kb/specify.md`): the
+  specification makes visible what the perform will have to do (visibility),
+  declares how one will know it worked (feedback), maps the concepts of the
+  task onto the real resources (mapping), and writes the constraints that
+  prevent the wrong act (constraint)
 
-Esito: quali file sono a posto, quali hanno un difetto e quale, o la chiusura
-in una riga.
+Outcome: which files are fine, which have a defect and which one, or the
+closing in one line.
 
-Minimo: i file `o2/` che le notizie del giro toccano, o i frontmatter di
-`o2/` quando non ne toccano nessuno.
+Minimum: the `o2/` files the news of the round touches, or the frontmatter of
+`o2/` when it touches none.
 
-## `perform` — l'atto e la sua collezione
+## `perform` — the act and its collection
 
-Due piani, secondo autorizzazione:
+Two planes, according to authorization:
 
-- **La supervisione della collezione `o3/`**: tiene solo il vivo — le
-  prescrizioni consumate (atto compiuto, o recepite da tutti gli adottanti)
-  si potano insieme alla loro voce in `o3/prescriptions.md` (cfr.
-  `kb/perform.md`); gli strumenti registrati
-  sono ancora eseguibili (gli entrypoint girano); i runbook di propagazione
-  riflettono il canone corrente, non uno stadio superato.
-- **L'atto stesso**: quando è locale, reversibile e già autorizzato, si
-  compie davvero; quando tocca il Mondo o richiede nuova autorità, si produce
-  o si valida la prescrizione e ci si ferma al confine. In `method` il Mondo
-  runtime sono gli adottanti: l'atto tipico è la prescrizione, e a compierla
-  è il `method` dell'adottante — o3 prescrive, l'adottante ratifica.
+- **The supervision of the `o3/` collection**: it keeps only what is alive —
+  consumed prescriptions (act performed, or adopted by all the adopters) are
+  pruned together with their entry in `o3/prescriptions.md` (cf.
+  `kb/perform.md`); the registered tools are still executable (the entry
+  points run); the propagation runbooks reflect the current canon, not a
+  superseded stage.
+- **The act itself**: when it is local, reversible and already authorized, it
+  is actually performed; when it touches the World or requires new authority,
+  the prescription is produced or validated and one stops at the boundary. In
+  `method` the runtime World is the adopters: the typical act is the
+  prescription, and whoever performs it is the adopter's `method` — o3
+  prescribes, the adopter ratifies.
 
-Esito: stato della collezione (prescrizioni vive e loro freschezza, strumenti
-verificati), atti compiuti o predisposti, o la chiusura in una riga.
+Outcome: state of the collection (live prescriptions and their freshness,
+tools checked), acts performed or set up, or the closing in one line.
 
-Minimo: l'indice di `o3/` (in `method` `o3/prescriptions.md`) e gli atti che il register di autonomia
-assegna al giro; una procedura ricorrente del dominio, come `/manutenzione`
-di `nixos`, non è il giro: la sua diagnosi è un canale di `perceive`, i suoi
-atti stanno qui, dopo `compare` e `plan` (`cycle`, «Stadi»).
+Minimum: the index of `o3/` (in `method` `o3/prescriptions.md`) and the acts
+the autonomy register assigns to the round; a recurring domain procedure, like
+`nixos`'s `/manutenzione`, is not the round: its diagnosis is a channel of
+`perceive`, its acts live here, after `compare` and `plan` (`cycle`).
 
-## Note operative
+## Operational notes
 
-- Mantieni i titoli brevi e coerenti con la tabella esistente
-- La colonna `Dep.` deve riflettere dipendenze reali, non preferenze d'ordine
-- I task completati si rimuovono da `o1/plan.md` e `o2/`; lo storico resta in
-  git, nei fili `i3/` e nei nodi aggiornati
-- La chiusura di un task coordina l'eventuale prescrizione `o3/` con i documenti
-  operativi che ha prodotto nel Mondo: `perform` tiene onesta la collezione,
-  `plan` controlla che non restino copie consumate sulle superfici dichiarate
-- Dopo la revisione, restituisci l'esito con i trailer degli scope invocati,
-  anche quando il giro è vuoto, e la proposta di commit per `/commit`
+- Keep the titles short and consistent with the existing table
+- The `Dep.` column must reflect real dependencies, not order preferences
+- Completed tasks are removed from `o1/plan.md` and `o2/`; the history stays in
+  git, in the `i3/` threads and in the updated nodes
+- The closing of a task coordinates any `o3/` prescription with the operational
+  documents it produced in the World: `perform` keeps the collection honest,
+  `plan` checks that no consumed copies remain on the declared surfaces
+- After the review, return the outcome with the trailers of the invoked
+  scopes, even when the round is empty, and the commit proposal for `/commit`
