@@ -4,96 +4,98 @@ stato: bozza
 
 # KB content typology
 
-Il contenuto di una knowledge base non è omogeneo. Ogni nodo denota qualcosa, e
-ciò che denota lo colloca in una regione del ciclo d'azione: il Goal in alto, il
-Mondo in basso, la macchina in mezzo oppure la norma che ne governa la
-costruzione. Distinguere _a cosa serve_ la KB — il canale tra agenti che non si
-parlano, il suo ruolo nel system image — da _di cosa parla_ — il suo contenuto —
-scioglie una confusione ricorrente: i due assi sono ortogonali, e la KB è il
-nucleo formalizzato del system image (funzione) il cui contenuto è un modello
-dei poli del ciclo e dei vincoli della sua macchina (denotazione). Questa
-tipologia guarda il secondo asse.
+The content of a knowledge base is not homogeneous. Every node denotes
+something, and what it denotes places it in a region of the action cycle: the
+Goal at the top, the World at the bottom, the machine in the middle, or the
+norm that governs its construction. Telling _what the KB is for_ — the channel
+between agents who do not talk to each other, its role in the system image —
+from _what it is about_ — its content — clears up a recurring confusion: the
+two axes are orthogonal, and the KB is the formalized core of the system image
+(function) whose content is a model of the poles of the cycle and of the
+constraints of its machine (denotation). This typology looks at the second
+axis.
 
-Le quattro regioni del contenuto rispondono a quattro domande diverse. Il
-contenuto di tipo **ought** (Goal) dice dove l'artefatto vorrebbe andare:
-concetti, valori, obiettivi. Il contenuto di tipo **is** (Mondo runtime) dice
-com'è la realtà del dominio su cui l'artefatto agisce: persone, conti, host,
-fornitori, il corpo. Il contenuto di tipo **macchina** (Mondo di sviluppo) dice
-com'è fatto l'artefatto stesso: architetture, script, schemi. Il contenuto di
-tipo **norma della macchina** dice invece come l'artefatto deve essere costruito
-o mantenuto: invarianti, convenzioni e principi d'ingegneria. La macchina è la
-cucitura tra runtime cycle e development meta-cycle — è il Mondo del ciclo di
-sviluppo e insieme la macchina che esegue il runtime — ma descriverla e
-prescriverne la forma restano atti denotativi distinti.
+The four regions of content answer four different questions. **Ought**
+content (Goal) says where the artifact would like to go: concepts, values,
+objectives. **Is** content (runtime World) says what the reality of the domain
+the artifact acts on is like: people, accounts, hosts, suppliers, the body.
+**Machine** content (development World) says how the artifact itself is made:
+architectures, scripts, schemas. **Machine norm** content says instead how the
+artifact must be built or maintained: invariants, conventions and engineering
+principles. The machine is the seam between the runtime cycle and the
+development meta-cycle — it is the World of the development cycle and at the
+same time the machine that runs the runtime — but describing it and
+prescribing its form remain distinct denotative acts.
 
-La distribuzione del contenuto di una KB tra queste regioni è il suo
-**baricentro**: un indizio per orientare la diagnosi. Per valutare un esito
-servono un riferimento desiderato e uno stato osservato, ma entrambi possono
-vivere fuori dalla KB: nei register, nei dati, nelle sintesi i2 o nelle fonti
-interrogate dal ciclo. Una regione poco rappresentata nei nodi è una domanda di
-copertura, non la prova che un polo manchi all'artefatto.
+The distribution of a KB's content across these regions is its **center of
+gravity**: a clue to orient the diagnosis. Assessing an outcome needs a
+desired reference and an observed state, but both may live outside the KB: in
+the registers, in data, in i2 syntheses or in the sources the cycle queries. A
+region thinly represented in the nodes is a coverage question, not proof that
+the artifact lacks a pole.
 
-La verifica attraversa quindi l'intero ciclo: dove si legge il riferimento, dove
-si osserva lo stato, chi li confronta e quale decisione ne segue. La
-composizione della KB da sola non misura efficacia, autonomia o qualità delle
-azioni.
+Verification therefore crosses the whole cycle: where the reference is read,
+where the state is observed, who compares them and what decision follows. The
+composition of the KB alone does not measure effectiveness, autonomy or
+quality of actions.
 
-Le quattro regioni:
+The four regions:
 
-- **ought (Goal)** — concetti, valori, obiettivi; il riferimento valoriale. È
-  legittimamente assente quando il motivo è codificabile e non richiede
-  articolazione.
-- **is (Mondo runtime)** — la realtà del dominio filtrata dai goal; il modello
-  del mondo su cui l'artefatto agisce.
-- **macchina (Mondo di sviluppo)** — com'è fatto l'artefatto; è il caso più
-  letterale di system image alla Norman, l'artefatto che si documenta da sé per
-  il prossimo agente. È legittimamente assente o sottile quando la macchina
-  dell'artefatto è il tooling condiviso (il metodo via symlink, le regole
-  operative) e non codice di dominio proprio: gemella simmetrica
-  dell'esenzione-ought.
-- **norma della macchina** — come l'artefatto deve essere costruito e mantenuto:
-  principi d'ingegneria, invarianti di struttura, contratti dei componenti e
-  motivazioni delle alternative scartate. Non è Goal: prescrive la macchina, non
-  il motivo o il valore del dominio. Non è macchina: dice _come deve essere_,
-  non _com'è_.
+- **ought (Goal)** — concepts, values, objectives; the value reference. It is
+  legitimately absent when the motive can be encoded and needs no
+  articulation.
+- **is (runtime World)** — the reality of the domain filtered by the goals;
+  the model of the world the artifact acts on.
+- **machine (development World)** — how the artifact is made; it is the most
+  literal case of a system image in Norman's sense, the artifact documenting
+  itself for the next agent. It is legitimately absent or thin when the
+  artifact's machine is the shared tooling (the method through symlink, the
+  operating rules) and not domain code of its own: the symmetrical twin of the
+  ought exemption.
+- **machine norm** — how the artifact must be built and maintained:
+  engineering principles, structural invariants, component contracts and the
+  reasons for discarded alternatives. It is not Goal: it prescribes the
+  machine, not the motive or the value of the domain. It is not machine: it
+  says _how it must be_, not _how it is_.
 
-Due forme laterali vanno tenute esplicite invece di lisciate dentro le quattro
-regioni:
+Two lateral forms should be kept explicit rather than smoothed into the four
+regions:
 
-- **il repertorio d'atto** — prescrivere l'atto sul Mondo (procedure, pratiche,
-  runbook) non è descrivere la macchina né prescriverne la forma. È contenuto o3
-  sceso verso la membrana: il _come si agisce_, distinto dal _com'è fatta_ la
-  macchina e dal _come deve essere costruita_.
-- **le sorgenti fuori posto** — maestri e fonti promossi a nodo non sono un polo
-  del ciclo: sono fonti di verità che canonicamente vivono nel register e nel
-  Mondo, non come nodi. La loro presenza nel corpo della KB è un'anomalia
-  strutturale, spesso sintomo dello stesso sbilanciamento di una KB che accumula
-  chi-l'ha-detto invece di cosa-è-vero.
+- **the act repertoire** — prescribing the act on the World (procedures,
+  practices, runbooks) is neither describing the machine nor prescribing its
+  form. It is o3 content gone down toward the membrane: the _how one acts_,
+  distinct from _how the machine is made_ and _how it must be built_.
+- **misplaced sources** — masters and sources promoted to nodes are not a pole
+  of the cycle: they are sources of truth that canonically live in the
+  register and in the World, not as nodes. Their presence in the body of the
+  KB is a structural anomaly, often a symptom of the same imbalance as a KB
+  that accumulates who-said-it instead of what-is-true.
 
-Il baricentro non prescrive una distribuzione corretta unica: ciò che è sano
-dipende dal dominio e dal grado di delegabilità del goal. Prescrive una sola
-cosa — che entrambi i poli siano presenti dove il ciclo deve chiudersi. Un
-dominio a goal codificabile può vivere senza nodi-ought, e un dominio la cui
-macchina è il tooling condiviso senza nodi-macchina; ma nessun dominio che debba
-generare azione può vivere senza il polo is contro cui l'ought si misura.
+The center of gravity does not prescribe a single correct distribution: what
+is healthy depends on the domain and on how delegable the goal is. It
+prescribes only one thing — that both poles are present where the cycle has to
+close. A domain with an encodable goal can live without ought nodes, and a
+domain whose machine is the shared tooling without machine nodes; but no
+domain that must generate action can live without the is pole against which
+the ought is measured.
 
-Configurazioni possibili:
+Possible configurations:
 
-- una KB patrimoniale può avere baricentro **is**, mentre gli obiettivi sono
-  articolati nel register Goal;
-- una KB di sistemi può concentrarsi su **macchina e norma**, con procedure vive
-  in o3 e stato osservato nel runtime;
-- una KB di integrazione può attraversare **macchina e is**, senza che questa
-  ampiezza provi da sola una maggiore efficacia;
-- una KB personale può avere baricentro **ought**: occorre verificare che
-  pratica e condizioni reali siano leggibili nelle superfici del ciclo prima di
-  proporre nuovi nodi.
+- a KB about personal assets can have an **is** center of gravity, while the
+  objectives are articulated in the Goal register;
+- a systems KB can concentrate on **machine and norm**, with procedures living
+  in o3 and the observed state in the runtime;
+- an integration KB can span **machine and is**, without that breadth alone
+  proving greater effectiveness;
+- a personal KB can have an **ought** center of gravity: one should check that
+  practice and real conditions are readable in the surfaces of the cycle
+  before proposing new nodes.
 
-Un segnale catturato ma mai interpretato può lasciare il ciclo privo di
-informazione utilizzabile. Il rimedio può essere una sintesi i2, un confronto i3
-o conoscenza durevole nella KB: dipende dalla funzione e dalla durata, non
-esiste un obbligo di trasformare ogni segnale in nodo. Le fotografie datate e i
-confronti degli adottanti vivono in `i2/`, i loro giudizi correnti in `i3/`.
+A signal captured but never interpreted can leave the cycle without usable
+information. The remedy can be an i2 synthesis, an i3 comparison or durable
+knowledge in the KB: it depends on function and duration, and there is no
+obligation to turn every signal into a node. Dated snapshots and comparisons
+of the adopters live in `i2/`, their current judgments in `i3/`.
 
 Connessioni:
 

@@ -38,10 +38,10 @@ sviluppo è l'artefatto che custodisce il canone, con i nodi `kb/` al centro.
 
 Progettiamo l'artefatto persistente perché sostenga il sistema cognitivo che
 nasce nell'uso tra umano e LLM. Per questa distinzione e i fondamenti si
-parte dall'hub [cognitive-artifact-design](kb/cognitive-artifact-design.md). Il
+parte dall'hub [cognitive-artifact-design](kb/cognitive-artifact-design.it.md). Il
 modello illustrato vive nel deck
 [presentation/presentation.md](presentation/presentation.md), i
-criteri progettuali in [design-principles](kb/design-principles.md).
+criteri progettuali in [design-principles](kb/design-principles.it.md).
 
 Il lessico ha due registri. Nella **teoria** (cognizione distribuita, Norman)
 «agente» è chiunque agisca con l'artefatto, umano o macchina, e umano e LLM
@@ -67,7 +67,7 @@ symlink `method/`. Qui il
 territorio e le superfici sono dichiarati nel register [`world.md`](world.md) e
 la superficie Drive delle fonti vive come `gdrive/` gitignorato, non come
 `world/`. L'hub d'ingresso è
-[`cognitive-artifact-design.md`](kb/cognitive-artifact-design.md), il solo nome
+[`cognitive-artifact-design.md`](kb/cognitive-artifact-design.it.md), il solo nome
 di nodo assunto stabile come punto d'aggancio. Questa è la **sezione README
 canonica** ([readme](kb/readme.md)) comune ai repo adottanti: dichiara l'adozione
 e punta ai due poli, che vivono nei register di root — [`goal.md`](goal.md) (il
@@ -78,7 +78,7 @@ home ricava i poli Goal e World rendendone l'intro.
 ## Orientarsi
 
 La root rende visibile la struttura del progetto
-([project-structure](kb/project-structure.md)). Le sei collezioni portano nel
+([project-structure](kb/project-structure.it.md)). Le sei collezioni portano nel
 nome la sigla del loro stadio (`i1`–`i3`, `o1`–`o3`); ogni item dichiara nel frontmatter la facet
 `ciclo: dev|runtime`, letta dal Mondo su cui insiste — artefatto → `dev`,
 adottanti → `runtime` — dentro la relazione tra runtime cycle e development
@@ -137,12 +137,12 @@ L'ordine di bootstrap è `README → CLAUDE → nodo`.
 - **Metodo portabile** — il modello e la ricetta vivono nei nodi indicizzati da
   [`kb/kb.md`](kb/kb.md).
 - **Osservatorio cross-repo** — il protocollo vive in
-  [`method-observatory`](kb/method-observatory.md): `method` riceve i
+  [`method-observatory`](kb/method-observatory.it.md): `method` riceve i
   contributi per issue e PR ([canale-in-entrata](o2/canale-in-entrata.md)) e
   i riscontri dei coordinatori dei gruppi, invece di leggere ogni adottante.
 - **Strumenti comuni** — esecutori e runbook sono registrati in
   [`o3/prescriptions.md`](o3/prescriptions.md); capacità e limiti in
-  [`kb-tools`](kb/kb-tools.md) e [`skill`](kb/skill.md).
+  [`kb-tools`](kb/kb-tools.it.md) e [`skill`](kb/skill.md).
 - **Viste e presentazione** — le viste generate vivono in `view/`, fuori da git,
   con la disciplina della derivazione in [`view`](kb/view.md) e build,
   servizio e pubblicazione in [`view-publishing`](kb/view-publishing.md); il deck curato
@@ -153,8 +153,8 @@ L'ordine di bootstrap è `README → CLAUDE → nodo`.
 
 I progetti adottanti sono il Mondo runtime, indicizzati nel register
 [`world.md`](world.md). Il protocollo d'ingresso vive in
-[`method-observatory`](kb/method-observatory.md); la lettura di un repo esistente
-attraverso i sei stadi in [`adoption`](kb/adoption.md); la forma della sezione Metodo,
+[`method-observatory`](kb/method-observatory.it.md); la lettura di un repo esistente
+attraverso i sei stadi in [`adoption`](kb/adoption.it.md); la forma della sezione Metodo,
 dei due register e delle connessioni intenzionali vive in
 [`readme`](kb/readme.md), [`goal-register`](kb/goal-register.md),
 [`world-register`](kb/world-register.md) e
@@ -165,7 +165,7 @@ dei due register e delle connessioni intenzionali vive in
 La lingua canonica di `method` è l'inglese, l'italiano è secondario: README,
 nodi `kb/` e deck hanno una copia gemella `nome.it.md` derivata
 dall'inglese, il resto vive in sola lingua inglese. La forma è in
-[`translation`](kb/translation.md). La traduzione procede a lotti dal task
+[`translation`](kb/translation.it.md). La traduzione procede a lotti dal task
 [`o2/traduzione-inglese.md`](o2/traduzione-inglese.md): il primo lotto copre
 questo README e l'hub; gli altri nodi, il deck e le collezioni di lavoro sono
 ancora in italiano.

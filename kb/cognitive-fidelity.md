@@ -4,70 +4,74 @@ stato: maturo
 
 # Cognitive fidelity
 
-La fedeltà cognitiva è la capacità della KB di rappresentare il progetto reale
-in una forma che umano e agente possano ricostruire. Una rete può avere link e
-frontmatter perfetti ma restare infedele perché conserva storia superata, esempi
-morti o punti di ingresso fuorvianti.
+Cognitive fidelity is the KB's ability to represent the real project in a form
+that human and agent can rebuild. A network can have perfect links and
+frontmatter and still be unfaithful because it keeps outdated history, dead
+examples or misleading entry points.
 
-La verifica ha tre livelli:
+Verification has three levels:
 
-- **strutturale**: la rete è integra? Link, catalogo, orfani e formato sono
-  verificabili con `kb-tools`;
-- **fattuale**: i fatti ad alta deriva concordano con fonti primarie leggibili?
-  Codice, filesystem, dati strutturati e documenti autoritativi dipendono dal
-  dominio;
-- **semantico**: la KB è ancora una buona interfaccia cognitiva? Questo richiede
-  giudizio.
+- **structural**: is the network intact? Links, catalog, orphans and format
+  can be checked with `kb-tools`;
+- **factual**: do high-drift facts agree with readable primary sources? Code,
+  filesystem, structured data and authoritative documents depend on the
+  domain;
+- **semantic**: is the KB still a good cognitive interface? This requires
+  judgment.
 
-La revisione semantica pone poche domande:
+The semantic review asks a few questions:
 
-- README, CLAUDE, catalogo e nodi hanno funzioni distinte e punti di ingresso
-  coerenti con gli intenti reali?
-- ogni nodo ha una funzione dominante, descrive il presente e giustifica il
-  proprio peso?
-- cronaca redazionale superata e lavoro aperto sono distinti dalla storia del
-  dominio e dalle lezioni ancora necessarie?
-- decisioni importanti registrano l'assunzione che ne imporrebbe la revisione?
-- esempi, entità e confini descritti esistono ancora nel dominio?
-- nuove distinzioni operative richiedono di dividere un nodo, oppure la
-  separazione aggiungerebbe solo lessico?
+- do README, CLAUDE, catalog and nodes have distinct functions and entry
+  points consistent with the real intents?
+- does every node have a dominant function, describe the present and justify
+  its own weight?
+- are outdated editorial chronicle and open work kept apart from the history
+  of the domain and from the lessons still needed?
+- do important decisions record the assumption that would force their
+  revision?
+- do the examples, entities and boundaries described still exist in the
+  domain?
+- do new operational distinctions require splitting a node, or would the
+  separation only add vocabulary?
 
-I controlli fattuali partono da una fonte primaria e da un'affermazione il cui
-costo d'errore, incertezza o volatilità giustifica la verifica. Anche un fatto
-stabile può richiederla se regge una distinzione fondamentale. Una sintesi non
-si verifica contro una sua copia narrativa; un contratto, un atto o una
-decisione documentata possono invece essere fonti primarie. Va esplicitato chi
-ha autorità sul fatto e quale evidenza è indipendente dalla sintesi. Se manca
-una fonte, si dichiara il limite senza promuovere il consenso fra testi a prova.
+Factual checks start from a primary source and from a claim whose cost of
+error, uncertainty or volatility justifies the check. Even a stable fact may
+require it if it holds up a fundamental distinction. A synthesis is not
+checked against a narrative copy of itself; a contract, a deed or a documented
+decision can instead be primary sources. It must be made explicit who has
+authority over the fact and which evidence is independent of the synthesis.
+If a source is missing, the limit is declared without promoting agreement
+between texts to proof.
 
-Il limite è intenzionale. Gli script intercettano regressioni note e indirizzano
-l'attenzione; non simulano oggettività dove la fonte è interpretativa. L'esito
-utile della review non è un punteggio, ma un giudizio motivato su cosa
-conservare, arricchire, aggiornare, fondere, dividere o eliminare.
+The limit is intentional. Scripts catch known regressions and direct
+attention; they do not simulate objectivity where the source is interpretive.
+The useful outcome of the review is not a score, but a reasoned judgment on
+what to keep, enrich, update, merge, split or remove.
 
-La copertura ha tre significati distinti: quali nodi sono stati letti, quali
-affermazioni sono state riscontrate e quali domande reali trovano una risposta
-utilizzabile. Una lettura integrale non certifica tutti i fatti; la disposizione
-editoriale di un nodo non sostituisce il giudizio sulle sue affermazioni.
-Quando manca una fonte decisiva, quel giudizio resta sospeso. Per ogni metrica
-quantitativa contano corpus, denominatore ed esclusioni: la copertura del codice
-non misura la copertura delle fonti o dei bisogni conoscitivi.
+Coverage has three distinct meanings: which nodes were read, which claims were
+checked and which real questions find a usable answer. A full reading does not
+certify all the facts; the editorial disposition of a node does not replace
+the judgment on its claims. When a decisive source is missing, that judgment
+stays suspended. For every quantitative metric, corpus, denominator and
+exclusions matter: code coverage does not measure the coverage of sources or
+of knowledge needs.
 
-Il riferimento dell'utilità viene dal Goal e dall'uso. Una prova di accesso
-parte da una domanda del dominio e segue ingresso, nodo, fonte e limite fino
-alla decisione che la conoscenza può informare. Può rivelare un nodo mancante,
-ma anche un router debole, una fonte inaccessibile o conoscenza già presente
-altrove. La lacuna non impone una nuova voce nel catalogo.
+The reference for usefulness comes from the Goal and from use. An access test
+starts from a question of the domain and follows entry, node, source and limit
+up to the decision the knowledge can inform. It can reveal a missing node, but
+also a weak router, an inaccessible source or knowledge already present
+elsewhere. The gap does not require a new catalog entry.
 
-Fatti, ipotesi, interpretazioni, norme e attribuzioni non hanno la stessa
-autorità. Prima di dichiarare contraddittorie due affermazioni si confrontano
-oggetto, tempo, condizioni e significato; osservazioni discordanti possono
-essere entrambe da conservare. Git custodisce la storia dei documenti, ma non
-sostituisce una ricostruzione clinica, documentale o causale ancora necessaria.
+Facts, hypotheses, interpretations, norms and attributions do not have the
+same authority. Before declaring two claims contradictory, one compares
+object, time, conditions and meaning; discordant observations may both be
+worth keeping. Git keeps the history of the documents, but does not replace a
+clinical, documentary or causal reconstruction still needed.
 
-L'output macchina è rigenerabile; il razionale di un giudizio semantico non lo
-è nello stesso senso. Non serve archiviare ogni report: serve conservare la
-conoscenza, la sintesi o il verdetto che cambia nella superficie pertinente.
+Machine output is regenerable; the rationale of a semantic judgment is not in
+the same sense. There is no need to archive every report: what must be kept is
+the knowledge, the synthesis or the verdict that changes in the relevant
+surface.
 
 Connessioni:
 

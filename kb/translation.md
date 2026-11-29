@@ -4,45 +4,49 @@ stato: iniziale
 
 # Translation
 
-Un artefatto letto in due lingue ne tiene una sola come fonte di verità. La
-lingua canonica la dichiara il README; l'altra è una copia derivata, come una
-vista: fa fede il sorgente, e una differenza fra le due si risolve correggendo
-la copia. Due lingue mantenute alla pari raddoppiano ogni scrittura e lasciano
-senza risposta la domanda su quale delle due dica il vero.
+An artifact read in two languages keeps only one of them as the source of
+truth. The README declares the canonical language; the other is a derived
+copy, like a view: the source is what counts, and a difference between the two
+is resolved by correcting the copy. Two languages maintained on equal terms
+double every write and leave unanswered the question of which of the two tells
+the truth.
 
-La copia è un file gemello accanto al sorgente, con la sigla della lingua prima
-dell'estensione: `node.it.md` accanto a `node.md`. La vicinanza rende visibile
-quale sorgente ha la copia e quale no, e la copia non entra nell'inventario dei
-nodi: non ha `stato`, non ha voce nel catalogo e si nomina col sorgente. Il suo
-frontmatter porta solo `fonte:`, l'hash git del blob del sorgente da cui deriva:
-un'impronta del contenuto, non una data né un commit, che resta vera anche
-quando sorgente e copia cambiano nello stesso commit.
+The copy is a twin file next to the source, with the language code before the
+extension: `node.it.md` next to `node.md`. Proximity makes visible which
+source has a copy and which does not, and the copy does not enter the node
+inventory: it has no `stato`, no catalog entry, and is named after its source.
+Its frontmatter carries only `fonte:`, the git blob hash of the source it
+derives from: a fingerprint of the content, not a date or a commit, which
+stays true even when source and copy change in the same commit.
 
-Si traduce solo la superficie letta da fuori: README, nodi e deck. Le collezioni
-di lavoro, i register, le regole operative e le skill vivono nella sola lingua
-canonica, perché il ciclo le riscrive a ogni giro e una copia lì raddoppierebbe
-il lavoro senza un lettore che la chieda. La lingua dei file è distinta da
-quella della conversazione col custode, che resta la sua.
+Only the surface read from outside is translated: README, nodes and deck. The
+working collections, the registers, the operating rules and the skills live in
+the canonical language only, because the cycle rewrites them at every round
+and a copy there would double the work without a reader asking for it. The
+language of the files is distinct from that of the conversation with the
+custodian, which stays theirs.
 
-## Allineamento
+## Alignment
 
-- la copia la produce l'agente dal sorgente e vi scrive `fonte:` con l'hash
-  corrente (`o3/translations.py fonte <file>`);
-- un controllo deterministico confronta `fonte:` con l'hash del sorgente: una
-  copia indietro è un ritardo dichiarato, si segnala e non ferma il commit;
-- una copia senza sorgente o senza `fonte:` valida è un errore strutturale e
-  ferma il commit;
-- una copia mancante non si segnala: la traduzione procede a lotti, partendo
-  dalla porta d'ingresso (README e hub);
-- i link di una copia puntano ai gemelli quando esistono, altrimenti ai
-  sorgenti.
+- the agent produces the copy from the source and writes into it `fonte:` with
+  the current hash (`o3/translations.py fonte <file>`);
+- a deterministic check compares `fonte:` with the hash of the source: a copy
+  that lags behind is a declared delay, it is reported and does not stop the
+  commit;
+- a copy without a source or without a valid `fonte:` is a structural error
+  and stops the commit;
+- a missing copy is not reported: translation proceeds in batches, starting
+  from the front door (README and hub);
+- the links of a copy point to the twins when they exist, otherwise to the
+  sources.
 
-## Glossario
+## Glossary
 
-Il lessico del metodo ha una resa fissa in inglese, perché la stessa parola
-torni uguale in ogni nodo. La resa la fissa il custode; un termine nuovo
-entra qui col lotto che lo introduce. Le voci sotto le ha proposte l'agente
-col primo lotto, il 2026-11-29, e valgono finché il custode non le cambia.
+The vocabulary of the method has a fixed English rendering, so that the same
+word comes back the same in every node. The custodian fixes the rendering; a
+new term enters here with the batch that introduces it. The entries below were
+proposed by the agent with the first batch, on 2026-11-29, and hold until the
+custodian changes them.
 
 - custode → custodian
 - adottante → adopter; adottare → adopt; recepire una prescrizione → adopt
@@ -57,11 +61,11 @@ col primo lotto, il 2026-11-29, e valgono finché il custode non le cambia.
   meta-cycle
 - copia gemella → twin copy
 
-## Adattamento al dominio
+## Adaptation to the domain
 
-Un repository monolingue non ha gemelli e non paga nulla: il controllo trova
-zero copie. La scelta della lingua canonica e del perimetro tradotto è locale
-all'adottante e si dichiara nel suo README.
+A monolingual repository has no twins and pays nothing: the check finds zero
+copies. The choice of the canonical language and of the translated perimeter
+is local to the adopter and is declared in its README.
 
 Connessioni:
 

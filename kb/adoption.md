@@ -4,57 +4,58 @@ stato: bozza
 
 # Adoption
 
-Adottare il metodo in un repository che ha già dei contenuti è soprattutto una
-lettura: decidere, file per file, dove sta ciascuno nei sei stadi e nei due
-poli. Il resto è implementazione meccanica, con costi diversi. Il gesto è
-indossare gli occhiali del ciclo d'azione e rileggere il repo sotto quella
-luce, prima di spostare qualunque cosa.
+Adopting the method in a repository that already has content is above all a
+reading: deciding, file by file, where each one belongs among the six stages
+and the two poles. The rest is mechanical implementation, with different
+costs. The gesture is to put on the glasses of the action cycle and reread the
+repository in that light, before moving anything.
 
-## Due letture
+## Two readings
 
-La prima lettura è minima e di solito sbagliata: riconosce la parte che somiglia
-di più a una knowledge base, la mette in `kb/` e lascia il resto com'era. Gli
-attriti strutturali che ne seguono, come un catalogo nel README, un profilo
-pieno di eccezioni o cartelle che non corrispondono a nessuno stadio, sono il
-segno di una collocazione mancata, non di un limite del canone.
+The first reading is minimal and usually wrong: it recognizes the part that
+most resembles a knowledge base, puts it in `kb/` and leaves the rest as it
+was. The structural frictions that follow, such as a catalog in the README, a
+profile full of exceptions or folders that match no stage, are the sign of a
+missed placement, not of a limit of the canon.
 
-La seconda lettura colloca ogni contenuto **per funzione**: che cosa fa nel
-ciclo, non chi lo scrive né che cosa tocca. Il territorio e le sue fonti vanno
-nel World, ciò che arriva di nuovo nella percezione, i confronti con criteri
-dichiarati nell'interpretazione, i verdetti aperti nel confronto, il lavoro
-nel plan e nei task, le ragioni stabili nella kb, ciò che agisce sul mondo
-nella prescrizione. Quando la collocazione è giusta, gli attriti strutturali
-spariscono da soli. Nel primo caso osservato, un repository di decisioni
-sulla postazione di lavoro, i record con contesto, alternative ed evidenze
-sono risultati kb, una watchlist di candidati confrontati coi criteri di un
-record è risultata interpretazione, e i fogli che descrivono la
-configurazione reale sono risultati prescrizione.
+The second reading places each content **by function**: what it does in the
+cycle, not who writes it nor what it touches. The territory and its sources go
+in the World, what newly arrives in perception, comparisons against declared
+criteria in interpretation, open verdicts in comparison, the work in the plan
+and in the tasks, stable reasons in the kb, what acts on the world in
+prescription. When the placement is right, the structural frictions disappear
+by themselves. In the first case observed, a repository of decisions about the
+workstation, the records with context, alternatives and evidence turned out
+to be kb, a watchlist of candidates compared with the criteria of a record
+turned out to be interpretation, and the sheets that describe the real
+configuration turned out to be prescription.
 
-## L'errore tipico
+## The typical mistake
 
-L'errore più frequente è collocare per «chi agisce sul mondo» invece che per
-funzione: una decisione orienta l'azione, quindi sembrerebbe prescrizione. Ma
-le ragioni di una scelta sono conoscenza stabile e stanno nella kb; il come
-sta nella prescrizione, anche quando vive in un altro repository del gruppo.
+The most frequent mistake is placing by «who acts on the world» instead of by
+function: a decision guides action, so it would seem to be prescription. But
+the reasons for a choice are stable knowledge and belong in the kb; the how
+belongs in prescription, even when it lives in another repository of the
+group.
 
-## Convenzioni preesistenti
+## Pre-existing conventions
 
-Un repository maturo porta convenzioni proprie, che di solito si traducono
-invece di cadere. Lo stato di ciclo di vita di un decision record diventa il
-campo di maturità del nodo; il superseding diventa aggiornamento in place, con
-un record nuovo solo quando cambia la scelta stessa; una numerazione che
-distingue un tipo di nodo resta nel nome del file, senza una facet che la
-duplichi. Una convenzione che il canone non sa esprimere è un segnale per il
-metodo, non una deviazione da tacere.
+A mature repository carries conventions of its own, which usually translate
+rather than fall. The lifecycle status of a decision record becomes the
+maturity field of the node; superseding becomes update in place, with a new
+record only when the choice itself changes; a numbering that tells a kind of
+node apart stays in the file name, without a facet that duplicates it. A
+convention the canon cannot express is a signal for the method, not a
+deviation to keep quiet about.
 
-## La tavola di collocazione
+## The placement table
 
-Il cuore di un'adozione è una tavola che dice, per ogni contenuto esistente,
-dove sta oggi, in quale stadio o polo va e perché. La si decide col custode
-prima di qualunque spostamento, perché collocare è un giudizio sul significato
-del repository e non un'operazione meccanica. Uno strumento di creazione
-dell'istanza può generare lo scheletro, ma per un repository esistente deve
-partire da questa tavola.
+The core of an adoption is a table that says, for every existing content,
+where it is today, which stage or pole it goes to and why. It is decided with
+the custodian before any move, because placing is a judgment on the meaning of
+the repository and not a mechanical operation. A tool that creates the
+instance can generate the skeleton, but for an existing repository it must
+start from this table.
 
 Connessioni:
 

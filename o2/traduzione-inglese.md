@@ -63,7 +63,15 @@ Il custode decide il nuovo ordine lo stesso giorno, su proposta dell'agente:
   `Connessioni`): si passa a `status` e `Connections` quando i nodi sono
   tutti tradotti, con un profilo di `method` o un default nuovo, non a metà.
 
-Prossimo lotto: gli altri nodi `kb/`, a gruppi del catalogo.
+Secondo lotto, stesso giorno: il gruppo «Artefatto, conoscenza e
+manutenzione» del catalogo (`node`, `knowledge-base`, `kb-content-typology`,
+`project-structure`, `adoption`, `kb-tools`, `method-observatory`,
+`cognitive-fidelity`, `translation`, `design-principles`), coi gemelli. I
+link dei gemelli puntano agli altri gemelli quando esistono.
+
+Prossimi lotti, a gruppi del catalogo: «Fondamenti teorici», «Poli, archi e
+rappresentazioni», «Sviluppo e governo», «Componenti della ricetta»; poi il
+catalogo `kb/kb.md` e il deck.
 
 ## Da fare, su indicazione del custode
 

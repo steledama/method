@@ -4,72 +4,73 @@ stato: maturo
 
 # Node
 
-Un nodo è l'unità atomica di una knowledge base basata su testo: conoscenza con
-una responsabilità autonoma, resa più comprensibile e utilizzabile dalle
-connessioni. Il corpo deve potersi leggere da solo; la rete ne esplicita
-contesto, dipendenze e possibili percorsi.
+A node is the atomic unit of a text-based knowledge base: knowledge with an
+autonomous responsibility, made more understandable and usable by its
+connections. The body must be readable on its own; the network makes context,
+dependencies and possible paths explicit.
 
-Il termine "nodo" sottolinea questa relazionalità ed è applicabile a domini
-diversi. Umani e agenti possono usare gli stessi collegamenti per orientarsi: è
-un'interfaccia condivisa, senza assumere che i loro processi cognitivi siano
-identici.
+The term "node" stresses this relationality and applies across domains. Humans
+and agents can use the same links to find their way: it is a shared interface,
+without assuming that their cognitive processes are identical.
 
-Ogni nodo ha una struttura minimalista: frontmatter con lo stato di maturità,
-corpo in prosa, con link inline solo dove servono, sezioni opzionali (Caratteristiche,
-Esempi, altri label custom), sezione finale Connessioni con tutti i link
-deduplicati e ordinati per rilevanza. Il corpo è pensato per essere letto — la
-sezione Connessioni è pensata per essere navigata. L'atomicità non riguarda solo
-l'argomento, ma anche la funzione documentale: un nodo dovrebbe sapere se sta
-facendo da mappa, concetto, reference o conoscenza procedurale. Quest'ultima
-spiega criteri e meccanismi riusabili; il runbook predisposto per eseguire un
-atto vive in `o3/`, anche quando è riusabile e longevo.
+Every node has a minimal structure: frontmatter with the maturity state, a
+prose body with inline links only where they help, optional sections
+(Characteristics, Examples, other custom labels), and a final Connections
+section with all links deduplicated and ordered by relevance. The body is meant
+to be read — the Connections section is meant to be navigated. Atomicity
+concerns not only the topic but also the documentary function: a node should
+know whether it is acting as a map, a concept, a reference or procedural
+knowledge. The last explains reusable criteria and mechanisms; the runbook set
+up to carry out an act lives in `o3/`, even when it is reusable and
+long-lived.
 
 Template:
 
-- frontmatter iniziale con `stato`, salvo estensioni di dominio dichiarate
-- H1 con titolo del nodo
-- definizione in uno o tre paragrafi di prosa pura
-- sezioni opzionali con label testuale e bullet piatti
-- `## Riferimenti` prima delle Connessioni, quando il nodo distilla una fonte
-  primaria: nome canonico unico, per non moltiplicare le forme della stessa
-  funzione
-- sezione finale Connessioni
+- opening frontmatter with `stato`, unless domain extensions are declared
+- H1 with the node title
+- definition in one to three paragraphs of prose
+- optional sections with a text label and flat bullets
+- `## Riferimenti` before the Connections, when the node distills a primary
+  source: a single canonical name, so as not to multiply the forms of the same
+  function
+- final Connections section
 
-Caratteristiche:
+Characteristics:
 
-- atomicità: contiene una sola idea; troppi livelli annidati segnalano che va
-  diviso in più nodi
-- prosa leggibile nel corpo: un link inline si usa con consapevolezza, quando
-  il contesto del collegamento conta per chi legge (cfr. `connection`)
-- interfaccia esplicita: la sezione Connessioni elenca tutti i vicini del
-  nodo, compresi quelli già linkati nel corpo
-- frontmatter minimo obbligatorio: `stato` (`bozza`, `iniziale`, `maturo`), o
-  il campo di maturità dichiarato dal repo, con il meccanismo di estensione
-  descritto sotto; le date vivono in Git
-- nome file inglese, tutto minuscolo con trattini, singolare come forma canonica
-- prosa nella lingua canonica del progetto, dichiarata nel README; l'altra
-  lingua, se c'è, vive in una copia gemella derivata (cfr. `translation`)
-- H1 inglese obbligatorio, coerente con il filename e leggibile anche fuori da
-  esso
-- sezioni non gerarchiche: preferire label testuali e bullet di primo livello a
-  heading annidati
-- stato bozza: nodo utile ma incompleto, da espandere o collegare meglio
-- stato maturo: nodo stabile, collegato e sufficientemente autonomo
-- niente storico operativo: task, checklist temporanee e piani di lavoro vivono
-  in `o2/`
-- presente permanente: la KB descrive la conoscenza corrente; Git conserva la
-  storia, `i3/` i giudizi sulle tensioni ancora aperte
-- funzione documentale esplicita: separare quando mappa, concetto, reference e
-  conoscenza procedurale iniziano a convivere nello stesso file
-- esempi vivi: privilegiare pattern realmente incarnati nel dominio rispetto a
-  esempi didattici plausibili ma non canonici
-- esempi portabili: illustrare con la configurazione ricorrente, non con
-  l'inventario di chi la incarna oggi; un elenco per-adottante dentro un nodo è
-  una seconda rappresentazione del register che deriva in silenzio
-- righe a capo entro ~80 colonne nel corpo: il testo si legge e si diffa per
-  righe, e un paragrafo su riga unica rende illeggibile ogni modifica successiva
+- atomicity: it holds a single idea; too many nested levels signal that it
+  should be split into several nodes
+- readable prose in the body: an inline link is used deliberately, when the
+  context of the link matters to the reader (cf. `connection`)
+- explicit interface: the Connections section lists all the neighbors of the
+  node, including those already linked in the body
+- minimal mandatory frontmatter: `stato` (`bozza`, `iniziale`, `maturo`), or
+  the maturity field declared by the repository, with the extension mechanism
+  described below; dates live in Git
+- English file name, all lowercase with hyphens, singular as the canonical
+  form
+- prose in the canonical language of the project, declared in the README; the
+  other language, if any, lives in a derived twin copy (cf. `translation`)
+- mandatory English H1, consistent with the file name and readable outside it
+- non-hierarchical sections: prefer text labels and first-level bullets to
+  nested headings
+- `bozza` state: a useful but incomplete node, to be expanded or better
+  connected
+- `maturo` state: a stable node, connected and sufficiently autonomous
+- no operational history: tasks, temporary checklists and work plans live in
+  `o2/`
+- permanent present: the KB describes current knowledge; Git keeps the
+  history, `i3/` the judgments on tensions still open
+- explicit documentary function: split when map, concept, reference and
+  procedural knowledge start to share the same file
+- living examples: prefer patterns actually embodied in the domain over
+  plausible but non-canonical teaching examples
+- portable examples: illustrate with the recurring configuration, not with the
+  inventory of whoever embodies it today; a per-adopter list inside a node is a
+  second representation of the register that drifts silently
+- lines wrapped within ~80 columns in the body: text is read and diffed by
+  lines, and a paragraph on a single line makes every later change unreadable
 
-## Frontmatter dei nodi
+## Node frontmatter
 
 ```yaml
 ---
@@ -77,89 +78,91 @@ stato: bozza | iniziale | maturo
 ---
 ```
 
-Il frontmatter base dei nodi è obbligatorio e minimale: il campo `stato`. Serve
-agli strumenti per distinguere presenza e maturità del nodo senza trasformare la
-KB in un database manuale.
+The base frontmatter of the nodes is mandatory and minimal: the `stato` field.
+It lets the tools tell presence and maturity of a node apart without turning
+the KB into a manual database.
 
-`stato` è l'unico campo che guadagna l'obbligo perché è un **giudizio non
-ricostruibile** da nessun'altra fonte. Le **date** — creazione e modifica —
-appartengono a git e non stanno nel frontmatter: una data registrata a mano
-sarebbe una seconda storia fragile e non verificabile (lo strumento ne
-controllerebbe la presenza, mai il valore), e derivabile dalla storia è comunque
-ridondante.
+`stato` is the only field that earns the obligation because it is a
+**judgment that cannot be rebuilt** from any other source. **Dates** —
+creation and modification — belong to git and do not go in the frontmatter: a
+date recorded by hand would be a second, fragile and unverifiable history (the
+tool would check its presence, never its value), and being derivable from the
+history it is redundant anyway.
 
-`stato` indica la maturità del nodo:
+`stato` indicates the maturity of the node:
 
-- `bozza`: nodo utile ma incompleto, ancora da espandere o collegare;
-- `iniziale`: nodo appena impostato o ancora poco stabilizzato;
-- `maturo`: nodo stabile, autonomo e sufficientemente collegato.
+- `bozza` (draft): a useful but incomplete node, still to be expanded or
+  connected;
+- `iniziale` (initial): a node just set up or not yet stabilized;
+- `maturo` (mature): a stable node, autonomous and sufficiently connected.
 
-Non aggiungere campi come `updated`, `tags`, `owner`, `priority` o `depends_on`
-salvo decisione metodologica esplicita. Le relazioni vivono nei link, la storia
-in git, i task in `o2/`, priorità e dipendenze in `o1/plan.md`.
+Do not add fields such as `updated`, `tags`, `owner`, `priority` or
+`depends_on` without an explicit methodological decision. Relations live in
+the links, history in git, tasks in `o2/`, priorities and dependencies in
+`o1/plan.md`.
 
-Il divieto colpisce ciò che è relazione, storia, lavoro o priorità travestito da
-metadato — non un **attributo intrinseco del nodo**. Per quest'ultimo il metodo
-sanziona un meccanismo di estensione: un adottante può dichiarare una proprietà
-di dominio oltre `stato` solo se soddisfa **tutti e quattro** i requisiti di
-demarcazione. È **intrinseca**: descrive il nodo in sé, non una relazione verso
-altri nodi (quella è un link), non storia (git), non lavoro (`o2/`), non
-priorità (`o1/plan.md`). È a **valori chiusi e singola**: classificazione
-faceted, un insieme finito e dichiarato di valori con uno solo per nodo. È una
-scelta dello schema del metodo, non una proprietà universale degli attributi:
-un valore aperto o multiplo non implica di per sé una relazione. Le relazioni
-verso altri nodi si esprimono invece come link. È **non derivabile**: non
-ricostruibile da una fonte di verità esistente, per non aprire una seconda storia fragile. È **dichiarata e
-verificabile**: l'insieme dei valori ammessi è dichiarato e `kb_tools` ne
-verifica presenza e dominio, come già fa per `stato`.
+The ban hits what is relation, history, work or priority disguised as
+metadata — not an **intrinsic attribute of the node**. For the latter the
+method sanctions an extension mechanism: an adopter can declare a domain
+property beyond `stato` only if it meets **all four** demarcation
+requirements. It is **intrinsic**: it describes the node itself, not a
+relation to other nodes (that is a link), not history (git), not work (`o2/`),
+not priority (`o1/plan.md`). It is **closed-valued and single**: faceted
+classification, a finite and declared set of values with only one per node.
+This is a choice of the method's schema, not a universal property of
+attributes: an open or multiple value does not in itself imply a relation.
+Relations to other nodes are expressed as links instead. It is **not
+derivable**: it cannot be rebuilt from an existing source of truth, so as not
+to open a second fragile history. It is **declared and verifiable**: the set
+of allowed values is declared and `kb_tools` checks presence and domain, as it
+already does for `stato`.
 
-La proprietà estesa è **locale all'adottante** — vive nella sua `kb/` e non nel
-canone, salvo che emerga come generalizzazione portabile: ciò che il metodo
-sanziona è il meccanismo, non la singola proprietà. Un esempio è la facet
-`tipo: persona | immobile | successione`, usata per distinguere le entità di una
-KB patrimoniale. Valori e copertura effettivi si verificano nel fork che la
-dichiara, senza mantenerne qui una fotografia corrente.
+The extended property is **local to the adopter** — it lives in its `kb/` and
+not in the canon, unless it emerges as a portable generalization: what the
+method sanctions is the mechanism, not the single property. An example is the
+facet `tipo: persona | immobile | successione`, used to tell apart the
+entities of a KB about personal assets. Actual values and coverage are checked
+in the repository that declares it, without keeping a current snapshot of them
+here.
 
-Le chiavi strutturali seguono la lingua del repository. Un adottante che
-scrive in un'altra lingua dichiara nel profilo di `kb_tools` il nome del
-campo di maturità con i suoi valori e l'etichetta del footer delle
-connessioni, per esempio `status` e `Connections`; senza profilo valgono
-`stato` e `Connessioni`.
+Structural keys follow the language of the repository. An adopter writing in
+another language declares in the `kb_tools` profile the name of the maturity
+field with its values and the label of the connections footer, for example
+`status` and `Connections`; without a profile, `stato` and `Connessioni`
+apply.
 
-Un ciclo di vita di dominio può **prendere il posto** di `stato`, non solo
-affiancarlo, quando ne fa le veci: è anch'esso un giudizio non ricostruibile
-sulla tenuta del nodo, a valori chiusi e singolo. Un nodo non porta due
-giudizi di maturità paralleli. Il caso tipico sono i decision record
-(`status: proposed | accepted | superseded`): una decisione proposta è una
-bozza, una accettata è stabile, e una superata resta come record storico
-quando la scelta stessa cambia. La sostituzione si dichiara nel profilo come
-campo di maturità, e `kb_tools` ne verifica presenza e dominio come per
+A domain lifecycle can **take the place** of `stato`, not only sit beside it,
+when it does the same job: it is also a judgment that cannot be rebuilt about
+how well the node holds, closed-valued and single. A node does not carry two
+parallel maturity judgments. The typical case is decision records
+(`status: proposed | accepted | superseded`): a proposed decision is a draft,
+an accepted one is stable, and a superseded one stays as a historical record
+when the choice itself changes. The substitution is declared in the profile
+as the maturity field, and `kb_tools` checks its presence and domain as for
 `stato`.
 
-Il frontmatter appartiene ai nodi, ai task operativi e agli item delle
-collezioni-stadio, non a bussola, regole, register o indici ordinari.
+Frontmatter belongs to nodes, to operational tasks and to the items of the
+stage collections, not to compass, rules, registers or ordinary indexes.
 `README.md`, `CLAUDE.md`, `AGENTS.md`, `goal.md`, `world.md`, `kb/kb.md`,
-`i3/verdicts.md` e file locali come `stato.md` o `diario.md` non devono avere
-frontmatter. `o1/plan.md` è l'eccezione: è insieme indice dello stadio o1 e
-istanza corrente del Plan, quindi dichiara `ciclo:`.
+`i3/verdicts.md` and local files such as `stato.md` or `diario.md` must not
+have frontmatter. `o1/plan.md` is the exception: it is both the index of the
+o1 stage and the current instance of the Plan, so it declares `ciclo:`.
 
-Regole di creazione:
+Creation rules:
 
-- creare un nodo quando un concetto è stabile e riusabile
-- aggiornare un nodo esistente quando la nuova informazione rafforza un concetto
-  già presente
-- dividere un nodo quando contiene due idee che possono essere interrogate
-  separatamente
-- dividere un nodo quando lettori o responsabilità diverse richiedono percorsi
-  diversi
-- dividere un nodo quando due flussi operativi possono divergere nel tempo anche
-  se oggi condividono contesto
-- evitare nodi enciclopedici se il progetto è personale e operativo
-- creare un nodo nuovo solo quando migliora accessibilità o stabilità semantica,
-  non solo perché un concetto è nominabile
-- scegliere il nome più generale e singolare possibile
-- usare termini del dominio locale, non gergo tecnico del metodo, salvo nodi
-  metodologici
+- create a node when a concept is stable and reusable
+- update an existing node when new information strengthens a concept already
+  present
+- split a node when it holds two ideas that can be queried separately
+- split a node when different readers or responsibilities need different paths
+- split a node when two operational flows may diverge over time even if today
+  they share context
+- avoid encyclopedic nodes if the project is personal and operational
+- create a new node only when it improves accessibility or semantic stability,
+  not just because a concept can be named
+- choose the most general and singular name possible
+- use terms of the local domain, not technical jargon of the method, except in
+  methodological nodes
 
 Connessioni:
 

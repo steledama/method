@@ -4,99 +4,101 @@ stato: maturo
 
 # Design principles
 
-Principi che governano l'architettura e lo sviluppo dei progetti che adottano il
-cognitive artifact design. I principi universali si applicano a qualsiasi
-progetto indipendentemente dal dominio; i principi code-based si applicano ai
-progetti con codebase attiva. Ogni progetto può aggiungere principi specifici
-nel proprio README — deviazioni dai principi universali vanno motivate nei fili
-`i3/`.
+Principles that govern the architecture and development of the projects that
+adopt cognitive artifact design. Universal principles apply to any project
+regardless of the domain; code-based principles apply to projects with an
+active codebase. Each project can add specific principles in its own README —
+deviations from the universal principles must be justified in the `i3/`
+threads.
 
-## Principi universali
+## Universal principles
 
-Applicabili a ogni progetto adottante, presente o futuro, qualunque sia il
-dominio; il territorio corrente vive nel register `world.md`.
+Applicable to every adopting project, present or future, whatever the domain;
+the current territory lives in the `world.md` register.
 
-### Minimalismo
+### Minimalism
 
-Nessun nodo morto, nessun dato duplicato non governato, nessuna funzionalità
-inutilizzata. Se qualcosa non è attivo o rilevante, non esiste nel repository.
-Applicato anche alla documentazione: un nodo che descrive un elemento rimosso va
-eliminato o aggiornato.
+No dead nodes, no ungoverned duplicated data, no unused functionality. If
+something is not active or relevant, it does not exist in the repository. This
+applies to documentation too: a node that describes a removed element must be
+deleted or updated.
 
-### Fonte unica di verità
+### Single source of truth
 
-Ogni dato, regola o configurazione mantenuti dal progetto hanno una sede
-canonica riconoscibile. Copie aggiornate indipendentemente rischiano di divergere:
-le rappresentazioni secondarie dichiarano la fonte e il modo in cui restano
-allineate. Questo non impone di eliminare osservazioni primarie indipendenti,
-anche discordanti: ciascuna conserva provenienza, tempo e condizioni. La sintesi
-le confronta senza cancellarle per ottenere un'unicità apparente.
+Every piece of data, rule or configuration the project maintains has a
+recognizable canonical home. Copies updated independently risk diverging:
+secondary representations declare their source and how they stay aligned.
+This does not require eliminating independent primary observations, even
+discordant ones: each keeps provenance, time and conditions. The synthesis
+compares them without erasing them to obtain an apparent unity.
 
-### Tracciabilità
+### Traceability
 
-Le tensioni e le decisioni ancora aperte vivono nei fili `i3/` con motivazione
-esplicita. Quando una decisione è stabilizzata, il vincolo e le condizioni di
-revisione risalgono nella KB; il filo può chiudersi. Nessuna scelta importante
-resta ricostruibile soltanto attraversando i commit. La tracciabilità riguarda
-il perché, non il cosa: il cosa è già nel codice, nei dati e nei nodi.
+Tensions and decisions still open live in the `i3/` threads with an explicit
+rationale. When a decision has settled, the constraint and the conditions for
+revisiting it go up into the KB; the thread can close. No important choice
+remains rebuildable only by walking through the commits. Traceability is about
+the why, not the what: the what is already in the code, in the data and in the
+nodes.
 
-### Esplicito su implicito
+### Explicit over implicit
 
-Le dichiarazioni visibili sono preferite alle assunzioni nascoste. Ciò che
-potrebbe rimanere tacito — una dipendenza, una restrizione, una scelta di design
-— va reso leggibile. Il costo di esplicitare è basso; il costo di dover
-ricostruire un'assunzione implicita dopo mesi può essere alto.
+Visible declarations are preferred to hidden assumptions. What could remain
+tacit — a dependency, a restriction, a design choice — must be made readable.
+The cost of making it explicit is low; the cost of having to rebuild an
+implicit assumption months later can be high.
 
-## Principi per progetti code-based
+## Principles for code-based projects
 
-Applicabili agli adottanti con una codebase attiva.
+Applicable to adopters with an active codebase.
 
-### Riproducibilità
+### Reproducibility
 
-Il repository dichiara come ricostruire il sistema e fissa le dipendenze in modo
-verificabile (lock file, dichiarazioni esplicite). Segreti, dati e prerequisiti
-esterni hanno fonti e procedure di recupero dichiarate. I passaggi manuali
-inevitabili sono documentati: la riproducibilità non richiede di versionare
-materiale sensibile o sistemi che il progetto non controlla.
+The repository declares how to rebuild the system and pins its dependencies
+in a verifiable way (lock files, explicit declarations). Secrets, data and
+external prerequisites have declared sources and recovery procedures.
+Unavoidable manual steps are documented: reproducibility does not require
+versioning sensitive material or systems the project does not control.
 
-### Modularità
+### Modularity
 
-Ogni funzionalità in un'unità separata con responsabilità chiara. La logica
-comune viene estratta, non duplicata. Se due componenti condividono logica, va
-estratta prima che la duplicazione crei divergenza.
+Each functionality in a separate unit with a clear responsibility. Common
+logic is extracted, not duplicated. If two components share logic, it must be
+extracted before the duplication creates divergence.
 
-### Idempotenza
+### Idempotence
 
-Le operazioni possono essere rieseguite sugli stessi dati senza effetti
-collaterali inattesi. In caso di errore o interruzione, è possibile ripartire
-senza dover prima ripulire uno stato parziale.
+Operations can be run again on the same data without unexpected side effects.
+In case of error or interruption, it is possible to restart without first
+cleaning up a partial state.
 
-## Principi specifici di progetto
+## Project-specific principles
 
-Ogni progetto porta i propri principi specifici nel README o in un nodo locale
-puntato dal README. La distinzione tra principi universali e principi locali va
-resa esplicita: il lettore deve poter capire a colpo d'occhio cosa appartiene al
-metodo condiviso e cosa è scelta del singolo progetto.
+Each project brings its own specific principles in the README or in a local
+node pointed to by the README. The distinction between universal and local
+principles must be made explicit: the reader must be able to see at a glance
+what belongs to the shared method and what is the choice of the single
+project.
 
-Le configurazioni ricorrenti mostrano la forma senza duplicare gli adottanti: un
-progetto dichiarativo può vincolare software e hardware ammessi; una pipeline
-può scegliere consistenza eventuale, isolamento degli errori e log strutturati;
-un dominio riflessivo può subordinare la teoria alla pratica e trattare il
-diario come grezzo per il filing back. I nomi, lo stato e l'incarnazione
-corrente di questi principi restano nei repository di dominio.
+Recurring configurations show the form without duplicating the adopters: a
+declarative project can constrain the software and hardware allowed; a
+pipeline can choose eventual consistency, error isolation and structured
+logs; a reflective domain can subordinate theory to practice and treat the
+journal as raw material for filing back. The names, state and current
+embodiment of these principles stay in the domain repositories.
 
-## Principi per lo strato output
+## Principles for the output layer
 
-Applicabili a tutti i progetti con uno strato output esplicito. Derivano dai
-criteri di Norman — visibilità, feedback, mapping, constraint — definiti come
-criteri generali in `action-cycle` e `output`, articolati in `specify`. Vanno
-usati come criteri di revisione, non come target estetici.
+Applicable to all projects with an explicit output layer. They derive from
+Norman's criteria — visibility, feedback, mapping, constraint — defined as
+general criteria in `action-cycle` and `output`, articulated in `specify`.
+They are to be used as review criteria, not as aesthetic targets.
 
-Quando un'azione desiderata e possibile non avviene, si verifica se lo strato
-output renda leggibili alternative, vincoli ed esiti. L'inazione da sola non
-prova un difetto: attendere, osservare o rinunciare può essere la scelta
-corretta. Il criterio è sostenere una decisione informata e la sua eventuale
-esecuzione, da valutare sul comportamento reale.
+When a desired and possible action does not happen, one checks whether the
+output layer makes alternatives, constraints and outcomes readable. Inaction
+alone does not prove a defect: waiting, observing or giving up can be the
+right choice. The criterion is supporting an informed decision and its
+eventual execution, to be assessed on real behavior.
 
 Connessioni:
 

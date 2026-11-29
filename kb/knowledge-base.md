@@ -4,31 +4,32 @@ stato: maturo
 
 # Knowledge base
 
-La knowledge base è la memoria stabile e cumulativa del progetto. Non conserva
-materiale grezzo né si limita a recuperarlo: integra conoscenza già interpretata
-in nodi collegati, aggiornando ciò che una nuova fonte conferma, corregge o
-contraddice. Ciò che vi entra non dovrebbe essere ricostruito a ogni sessione.
+The knowledge base is the stable, cumulative memory of the project. It does
+not keep raw material nor merely retrieve it: it integrates already interpreted
+knowledge into connected nodes, updating what a new source confirms, corrects
+or contradicts. What goes into it should not have to be rebuilt in every
+session.
 
-Per un agente la KB è anche un'interfaccia cognitiva. Catalogo, punti di
-ingresso, fonti di verità riconoscibili e nodi con una funzione dominante
-rendono il dominio ricostruibile senza leggere tutto. La validità dei link non
-basta: la rete deve restare aderente al progetto reale (`cognitive-fidelity`).
+For an agent the KB is also a cognitive interface. Catalog, entry points,
+recognizable sources of truth and nodes with one dominant function make the
+domain rebuildable without reading everything. Valid links are not enough: the
+network must stay faithful to the real project (`cognitive-fidelity`).
 
-La KB orienta il ciclo ma non lo sostituisce. Non contiene task aperti, segnali
-grezzi o prescrizioni operative da eseguire: conserva concetti, norme, decisioni
-stabilizzate e conoscenza riusabile oltre il singolo giro. Le collezioni `i*` e
-`o*` trattano invece il lavoro in transito; README orienta, CLAUDE istruisce
-l'agente, Git conserva la storia.
+The KB orients the cycle but does not replace it. It holds no open tasks, raw
+signals or operational prescriptions to carry out: it keeps concepts, norms,
+settled decisions and knowledge reusable beyond a single round. The `i*` and
+`o*` collections handle work in transit instead; the README orients, CLAUDE
+instructs the agent, Git keeps the history.
 
-La manutenzione divide responsabilità diverse. Il custode resta autore e decide
-cosa è vero o rilevante; l'agente integra, collega e segnala incoerenze; gli script
-versionati eseguono i controlli ripetitivi (`kb-tools`). Questa separazione
-permette alla rete di crescere senza trasformare giudizi interpretativi in
-automatismi fittizi.
+Maintenance splits different responsibilities. The custodian remains the author
+and decides what is true or relevant; the agent integrates, connects and flags
+inconsistencies; versioned scripts run the repetitive checks (`kb-tools`).
+This separation lets the network grow without turning interpretive judgments
+into fictitious automatisms.
 
-Il formato è Markdown portabile. Un nucleo metodologico può essere adottato da
-più repository, ma ogni progetto mantiene autonomamente i propri nodi di
-dominio, le fonti e le estensioni locali.
+The format is portable Markdown. A methodological core can be adopted by
+several repositories, but each project autonomously maintains its own domain
+nodes, sources and local extensions.
 
 Connessioni:
 
