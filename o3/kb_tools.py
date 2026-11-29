@@ -1,28 +1,27 @@
 #!/usr/bin/env python3
-"""Strumenti deterministici portabili per repository basati sul metodo.
+"""Portable deterministic tools for method-based repositories.
 
-Il nucleo è canone e si lancia dal checkout di `method` sul repo da
-verificare, come `commit_gate.py`:
+The core is canonical and runs from the `method` checkout on the repository to
+check, like `commit_gate.py`:
 
     python3 method/../o3/kb_tools.py --root . audit
 
-Il repo dichiara ciò che è suo in due file opzionali, senza copiare il nucleo:
+The repository declares its own settings in two optional files, without copying
+the core:
 
-- `o3/kb_tools.toml`, il profilo: `doc_dirs`, `optional_doc_dirs`, `catalog`,
-  `code_extensions`, `code_exclude`, `stopwords` (aggiunte), le facet di
-  dominio, `[facets.<nome>]` con `values` e `required`, e le chiavi
-  strutturali dei nodi: `[maturity]` con `key` e `values` per il campo di
-  maturità (default `status`: `draft`, `initial`, `mature`) e `connections`
-  per l'etichetta del footer (default `Connessioni`);
-- `o3/kb_domain.py`, i controlli che sono codice. Può esporre `COMMANDS`,
-  un dizionario `nome -> funzione(root, core)` che rende un dato
-  serializzabile in JSON: i nomi nuovi diventano sottocomandi, `inventory` e
-  `coverage` sostituiscono quelli generici, gli altri comandi base non si
-  toccano. E `audit(root, core)`, che rende `etichetta -> violazioni` e
-  entra nel report di `audit`. `core` è questo modulo, già col profilo
-  applicato.
+- `o3/kb_tools.toml`, the profile: `doc_dirs`, `optional_doc_dirs`, `catalog`,
+  `code_extensions`, `code_exclude`, additional `stopwords`, domain facets
+  `[facets.<name>]` with `values` and `required`, and node structural keys:
+  `[maturity]` with `key` and `values` (default `status`: `draft`, `initial`,
+  `mature`) and `connections` for the footer label (default `Connections`);
+- `o3/kb_domain.py`, code-based checks. It may expose `COMMANDS`, a dictionary
+  `name -> function(root, core)` returning JSON-serializable data: new names
+  become subcommands, `inventory` and `coverage` override the generic ones,
+  and other base commands stay unchanged. `audit(root, core)` returns
+  `label -> violations` for the audit report. `core` is this module with the
+  profile already applied.
 
-Senza `--root` verifica il repo che lo contiene.
+Without `--root`, the tool checks the repository containing it.
 """
 
 from __future__ import annotations
@@ -166,7 +165,7 @@ class AuditResult:
     invalid_names: list[str]
     accented_names: list[str]
     frontmatter_count: int
-    connessioni_count: int
+    connections_count: int
     body_inline_links: list[str]
     inline_outside_footer: list[str]
     footer_duplicates: list[str]
@@ -493,7 +492,7 @@ def filename_findings(root: Path) -> tuple[list[str], list[str]]:
 
 def migration_state(root: Path) -> tuple[int, int, list[str]]:
     frontmatter = 0
-    connessioni = 0
+    connections = 0
     body_inline: list[str] = []
     for path in doc_files(root):
         text = path.read_text(encoding="utf-8")
@@ -501,11 +500,11 @@ def migration_state(root: Path) -> tuple[int, int, list[str]]:
         if text.startswith("---\n") and f"\n{MATURITY_KEY}:" in fm:
             frontmatter += 1
         if footer_marker() in text:
-            connessioni += 1
+            connections += 1
         body = text.split(footer_marker(), 1)[0]
         if re.search(r"\[[^\]]+\]\([^)]+\.md\)", body):
             body_inline.append(node_key(root, path))
-    return frontmatter, connessioni, body_inline
+    return frontmatter, connections, body_inline
 
 
 def footer_marker() -> str:
@@ -692,7 +691,7 @@ def term_candidates(root: Path, limit: int = 12) -> list[dict[str, int | str]]:
         text = path.read_text(encoding="utf-8").lower()
         if text.startswith("---"):
             text = text.split("---", 2)[2]
-        text = text.split("\nconnessioni:\n", 1)[0]
+        text = text.split(f"\n{CONNECTIONS.lower()}:\n", 1)[0]
         for word in WORD_RE.findall(text):
             word = word.strip("-").lower()
             singular = word.removesuffix("i")
@@ -709,13 +708,13 @@ def term_candidates(root: Path, limit: int = 12) -> list[dict[str, int | str]]:
             total_occurrences[word] += 1
 
     candidates = [
-        {"termine": word, "file": len(files), "occorrenze": total_occurrences[word]}
+        {"term": word, "files": len(files), "occurrences": total_occurrences[word]}
         for word, files in file_occurrences.items()
         if len(files) >= 3 and total_occurrences[word] >= 6
     ]
     return sorted(
         candidates,
-        key=lambda item: (int(item["file"]), int(item["occorrenze"])),
+        key=lambda item: (int(item["files"]), int(item["occurrences"])),
         reverse=True,
     )[:limit]
 
@@ -811,7 +810,7 @@ def run_audit(root: Path) -> AuditResult:
     backlinks = backlink_map(links, inventory)
     catalog_paths, catalog_broken, catalog_missing = catalog_index(root)
     accented, invalid = filename_findings(root)
-    frontmatter, connessioni, body_inline = migration_state(root)
+    frontmatter, connections, body_inline = migration_state(root)
     clusters, cluster_out = cluster_state(root, links)
     stage_cycle_count, stage_cycle_issues = stage_cycle_state(root)
     facet_issues = [*facet_violations(root), *stage_cycle_issues]
@@ -821,7 +820,7 @@ def run_audit(root: Path) -> AuditResult:
         node for node in inventory if len(links.get(node, [])) == 0 and len(backlinks[node]) <= 1
     )
     hubs = [
-        {"nodo": node, "backlink": count}
+        {"node": node, "backlinks": count}
         for count, node in sorted(
             ((len(sources), node) for node, sources in backlinks.items()), reverse=True
         )[:10]
@@ -840,7 +839,7 @@ def run_audit(root: Path) -> AuditResult:
         invalid_names=sorted(set(invalid)),
         accented_names=accented,
         frontmatter_count=frontmatter,
-        connessioni_count=connessioni,
+        connections_count=connections,
         body_inline_links=body_inline,
         inline_outside_footer=inline_outside_footer(root),
         footer_duplicates=footer_duplicates(root),
@@ -884,7 +883,7 @@ def markdown_report(result: AuditResult) -> str:
         f"- {result.catalog_links} links in {CATALOG_NAME} ({result.catalog_unique_links} unique)",
         f"- {result.total_nodes - len(result.catalog_missing_nodes)} nodes indexed in {CATALOG_NAME}",
         f"- {result.frontmatter_count}/{result.total_nodes} nodes with `{MATURITY_KEY}` frontmatter",
-        f"- {result.connessioni_count}/{result.total_nodes} nodes with `{CONNECTIONS}:` footer",
+        f"- {result.connections_count}/{result.total_nodes} nodes with `{CONNECTIONS}:` footer",
         f"- {result.stage_cycle_count} collection items with a valid `cycle` facet",
         f"- {len(result.body_inline_links)} nodes with inline body links, "
         f"{len(result.inline_outside_footer)} outside the footer",
@@ -932,14 +931,14 @@ def markdown_report(result: AuditResult) -> str:
     ]
     if result.term_candidates:
         lines += [
-            f"- {item['termine']} — {item['file']} files, {item['occorrenze']} occurrences"
+            f"- {item['term']} — {item['files']} files, {item['occurrences']} occurrences"
             for item in result.term_candidates
         ]
     else:
         lines.append("- No strong candidates")
 
     lines += ["", "### Main hubs", ""]
-    lines += [f"- {item['nodo']} — {item['backlink']} backlink" for item in result.hubs]
+    lines += [f"- {item['node']} — {item['backlinks']} backlink" for item in result.hubs]
     return "\n".join(lines) + "\n"
 
 
@@ -970,12 +969,12 @@ def command_backlinks(args: argparse.Namespace) -> None:
         node for node in inventory if node == requested or Path(node).name == Path(requested).name
     ]
     if not matches:
-        raise SystemExit(f"Nodo non trovato: {requested}")
+        raise SystemExit(f"Node not found: {requested}")
     node = min(matches)
     backlinks = backlink_map(links, inventory)
     print_json(
         {
-            "nodo": node,
+            "node": node,
             "out": links.get(node, []),
             "in": sorted(backlinks.get(node, set())),
             "broken_total": len(broken),
@@ -1006,12 +1005,12 @@ def command_readme(args: argparse.Namespace) -> None:
 
 def command_migration(args: argparse.Namespace) -> None:
     root = repo_root()
-    frontmatter, connessioni, body_inline = migration_state(root)
+    frontmatter, connections, body_inline = migration_state(root)
     print_json(
         {
             "total": len(doc_files(root)),
             "frontmatter": frontmatter,
-            "connessioni": connessioni,
+            "connections": connections,
             "body_inline_links": body_inline,
         }
     )
@@ -1049,56 +1048,54 @@ def command_facets(args: argparse.Namespace) -> None:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="Utility portabili per knowledge base")
+    parser = argparse.ArgumentParser(description="Portable knowledge base tools")
     parser.add_argument(
-        "--root", type=Path, help="repo da verificare, se non è quello di questo script"
+        "--root", type=Path, help="repository to check, if not this script’s repository"
     )
     sub = parser.add_subparsers(dest="command", required=True)
     extra = dict(domain_commands())
 
-    audit = sub.add_parser("audit", help="audit strutturale della KB")
+    audit = sub.add_parser("audit", help="structural KB audit")
     audit.add_argument("--format", choices=["markdown", "json"], default="markdown")
     audit.set_defaults(func=command_audit)
 
-    backlinks = sub.add_parser("backlinks", help="mostra link in/out di un nodo")
+    backlinks = sub.add_parser("backlinks", help="show incoming and outgoing links for a node")
     backlinks.add_argument("node")
     backlinks.set_defaults(func=command_backlinks)
 
-    orphans = sub.add_parser("orphans", help="lista nodi senza backlink")
+    orphans = sub.add_parser("orphans", help="list nodes without backlinks")
     orphans.set_defaults(func=command_orphans)
 
-    readme = sub.add_parser("readme", help=f"verifica copertura del catalogo {CATALOG_NAME}")
+    readme = sub.add_parser("readme", help=f"check catalog coverage {CATALOG_NAME}")
     readme.set_defaults(func=command_readme)
 
-    migration = sub.add_parser("migration", help="verifica frontmatter e footer Connessioni")
+    migration = sub.add_parser("migration", help="check frontmatter and Connections footer")
     migration.set_defaults(func=command_migration)
 
-    terms = sub.add_parser("terms", help="candidati a nuovi nodi da termini ricorrenti")
+    terms = sub.add_parser("terms", help="candidate nodes from recurring terms")
     terms.add_argument("--limit", type=int, default=12)
     terms.set_defaults(func=command_terms)
 
     # `inventory` e `coverage` generici valgono finché il dominio non porta i suoi.
     if "inventory" not in extra:
-        inventory = sub.add_parser("inventory", help="inventario generico dei file codice")
+        inventory = sub.add_parser("inventory", help="generic code file inventory")
         inventory.add_argument("--format", choices=["json"], default="json")
         inventory.set_defaults(func=command_inventory)
 
     if "coverage" not in extra:
-        coverage = sub.add_parser("coverage", help="copertura generica codice -> nodi KB")
+        coverage = sub.add_parser("coverage", help="generic code-to-KB-node coverage")
         coverage.add_argument("--format", choices=["json"], default="json")
         coverage.set_defaults(func=command_coverage)
 
-    tasks = sub.add_parser("tasks", help="verifica frontmatter dei task aperti")
+    tasks = sub.add_parser("tasks", help="check frontmatter of open tasks")
     tasks.add_argument("--format", choices=["json"], default="json")
     tasks.set_defaults(func=command_tasks)
 
-    facets = sub.add_parser(
-        "facets", help="verifica gli attributi di dominio dichiarati (EXTENDED_FACETS)"
-    )
+    facets = sub.add_parser("facets", help="check declared domain attributes (EXTENDED_FACETS)")
     facets.set_defaults(func=command_facets)
 
     for name, function in extra.items():
-        command = sub.add_parser(name, help=f"controllo di dominio ({DOMAIN})")
+        command = sub.add_parser(name, help=f"domain check ({DOMAIN})")
         command.add_argument("--format", choices=["json"], default="json")
         command.set_defaults(func=domain_command(function))
     return parser

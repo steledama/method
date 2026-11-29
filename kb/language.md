@@ -67,6 +67,9 @@ The keys the tools parse, with the Italian spelling they replace:
   `chat/serve.py --instance`; the marker `i3/method-alignment.md`, whose
   entries say `adopted`; a checkout on another host declared as
   ``checkout `~/name` on `host` ``; the round commit `docs(cycle)`.
+- `kb_tools.py` JSON: audit `connections_count`, migration `connections`, term
+  candidates `term`, `files`, `occurrences`, hub entries `node`, `backlinks`,
+  and `backlinks` command field `node` replace the former Italian field names.
 
 The list is the reference for the adoption; the contract of each key lives in
 the node that owns it.

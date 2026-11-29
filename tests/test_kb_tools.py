@@ -124,6 +124,30 @@ class KbToolsRootTest(unittest.TestCase):
             self.assertRegex(report.stdout, re.compile(pattern, re.MULTILINE))
             self.assertIsNone(re.search(pattern, "- 0 structural problems", re.MULTILINE))
 
+    def test_terms_ignore_configured_footer_and_use_english_keys(self):
+        self.profile('catalog = "kb/indice.md"\nconnections = "Links"\n')
+        for name in ("alfa", "beta", "gamma"):
+            (self.root / "kb" / f"{name}.md").write_text(
+                f"# {name}\n\norchard orchard\n\nLinks:\n\nfooterword footerword\n"
+            )
+        result = run(self.root, "terms")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        terms = json.loads(result.stdout)
+        self.assertIn({"term": "orchard", "files": 3, "occurrences": 6}, terms)
+        self.assertNotIn("footerword", [item["term"] for item in terms])
+
+    def test_json_interfaces_use_english_connection_and_node_fields(self):
+        self.profile('catalog = "kb/indice.md"\n')
+        audit = self.audit()
+        self.assertIn("connections_count", audit)
+        self.assertNotIn("connessioni_count", audit)
+        migration = json.loads(run(self.root, "migration").stdout)
+        self.assertIn("connections", migration)
+        self.assertNotIn("connessioni", migration)
+        backlinks = json.loads(run(self.root, "backlinks", "alfa.md").stdout)
+        self.assertEqual(backlinks["node"], "kb/alfa.md")
+        self.assertNotIn("nodo", backlinks)
+
     def test_catalogo_e_cluster_ignorano_blocchi_di_esempio(self):
         self.profile('catalog = "kb/indice.md"\n')
         (self.root / "kb" / "indice.md").write_text(
@@ -160,7 +184,7 @@ class KbToolsRootTest(unittest.TestCase):
             )
         data = self.audit()
         self.assertEqual(data["frontmatter_count"], 2)
-        self.assertEqual(data["connessioni_count"], 2)
+        self.assertEqual(data["connections_count"], 2)
         self.assertEqual(data["total_links"], 2)
         self.assertEqual(
             data["facet_violations"],

@@ -47,6 +47,8 @@ All current o2 task bodies and filenames are in English.
   `publish.py`, `skill_tools.py` and chat. Update `fails_if` in
   `o3/commit_gate.toml` along with audit messages, and preserve the behavior
   and language-specific view labels for adopters.
+- `kb_tools.py` audit, migration, term and backlink JSON fields now use English;
+  local consumers must follow the mapping in the adoption prescription.
 - Translate or replace the Italian text embedded in the deck's illustrations.
 - Check the repository's links, generators, tests and commit gate after each
   coherent batch; keep the adoption prescription accurate as interfaces change.

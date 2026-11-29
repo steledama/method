@@ -31,6 +31,11 @@ has not adopted this prescription fails the canon's checks until it does.
    if not done yet, and record the adoption in it according to `/method`.
 6. Check with the canon's tools: `kb_tools.py --root . audit`,
    `view/build.py --root . --check`, `deadlines.py`, `commit_gate.py after`.
+7. If local scripts consume `kb_tools.py` JSON, update the renamed fields:
+   audit `connessioni_count` → `connections_count`, migration `connessioni` →
+   `connections`, term candidates `termine`/`file`/`occorrenze` →
+   `term`/`files`/`occurrences`, and node/backlink entries `nodo`/`backlink` →
+   `node`/`backlinks` (the `backlinks` command changes `nodo` to `node`).
 
 ## Adoption criterion
 
