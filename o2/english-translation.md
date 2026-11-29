@@ -61,9 +61,10 @@ language. `skill_tools.py` was then translated whole (names, docstrings,
 report, CLI help) with the same findings on method and the four home
 adopters; this also fixed `rank`, broken since the `adopters.py` rename. `kb_tools.py` and its tests followed, with
 identical output on the same repositories; only the profile errors and the
-facet violations (`missing`, `outside the domain`) read differently. Its
-default `DOC_DIRS` still includes `metodo`, from the July layout: whether any
-adopter still relies on it is for the custodian to confirm before removing it.
+facet violations (`missing`, `outside the domain`) read differently. The
+work coordinator confirmed that no adopter has a `metodo/` folder or declares
+it, so `DOC_DIRS` defaults to `kb` alone and `publish.py` no longer reads the
+old `i3/allineamento-metodo.md` marker.
 
 The `view/` modules, their CSS comments and their tests followed, with
 `tests/test_uscita_deck.py` renamed `tests/test_deck_exit.py`.

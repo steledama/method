@@ -87,7 +87,7 @@ class PublishTest(unittest.TestCase):
 
     def test_status_carries_date_and_marker(self) -> None:
         (self.repo / "i3").mkdir()
-        (self.repo / "i3" / "allineamento-metodo.md").write_text(
+        (self.repo / "i3" / "method-alignment.md").write_text(
             "---\ncycle: dev\nmethod_version: v0.4.0\nmethod_commit: "
             + "a" * 40
             + "\n---\n\n# M\n",
@@ -102,19 +102,15 @@ class PublishTest(unittest.TestCase):
             status["served_marker"], {"method_version": "v0.4.0", "method_commit": "a" * 40}
         )
 
-    def test_marker_inglese_prevale(self) -> None:
+    def test_old_italian_marker_is_not_read(self) -> None:
         (self.repo / "i3").mkdir()
-        for name, version in (
-            ("allineamento-metodo.md", "v0.3.0"),
-            ("method-alignment.md", "v0.4.0"),
-        ):
-            (self.repo / "i3" / name).write_text(
-                f"---\nmethod_version: {version}\n---\n\n# M\n", encoding="utf-8"
-            )
+        (self.repo / "i3" / "allineamento-metodo.md").write_text(
+            "---\nmethod_version: v0.3.0\n---\n\n# M\n", encoding="utf-8"
+        )
         commit(self.repo, "uno")
         self.assertEqual(self.run_publish(), 0)
         status = json.loads((self.dest / "status.json").read_text(encoding="utf-8"))
-        self.assertEqual(status["served_marker"], {"method_version": "v0.4.0"})
+        self.assertNotIn("served_marker", status)
 
     def test_keeps_current_and_previous(self) -> None:
         for text in ("uno", "due", "tre"):

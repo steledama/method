@@ -44,7 +44,7 @@ LINK_RE = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
 WORD_RE = re.compile(r"\b[a-zàèéìòù][a-zàèéìòù-]{5,}\b", re.IGNORECASE)
 CATALOG_LINK_RE = re.compile(r"\[[^\]]+\]\((?P<path>[^)]+\.md)\)")
 
-DOC_DIRS = ("kb", "metodo")
+DOC_DIRS = ("kb",)
 CATALOG_NAME = "kb/kb.md"
 OPTIONAL_DOC_DIRS = ("tech", "docs")
 STAGE_INDEXES = {

@@ -174,21 +174,16 @@ def served_identity(dest: Path) -> tuple[str | None, str | None]:
     return data.get("commit"), data.get("canon")
 
 
-# The adopter's marker: the last canon commit (or tag) adopted. The English name
-# wins; the Italian one is still read until the adopters have migrated.
-MARKERS = (Path("i3") / "method-alignment.md", Path("i3") / "allineamento-metodo.md")
+# The adopter's marker: the last canon commit (or tag) adopted.
+MARKER = Path("i3") / "method-alignment.md"
 _MARKER_FIELD = re.compile(r"^(method_version|method_commit):[ \t]*(\S+)[ \t]*$", re.MULTILINE)
 
 
 def marker(source: Path) -> dict[str, str]:
     """`method_version` and `method_commit` from the marker's frontmatter, if present."""
-    for name in MARKERS:
-        try:
-            text = (source / name).read_text(encoding="utf-8")
-            break
-        except (FileNotFoundError, NotADirectoryError):
-            continue
-    else:
+    try:
+        text = (source / MARKER).read_text(encoding="utf-8")
+    except (FileNotFoundError, NotADirectoryError):
         return {}
     if not text.startswith("---"):
         return {}
