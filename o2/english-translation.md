@@ -34,8 +34,9 @@ and the first two task bodies have been translated. All current i3 threads and
 their filenames are in English, with references updated. The remaining i1
 captures and filenames are in English; consumed captures were removed with
 their history preserved in Git.
-The adopter delegation, adopter entry, window wait and thread-pruning syntheses
-and filenames are in English; other i2 syntheses remain.
+The adopter delegation, adopter entry, window wait, thread-pruning, adopter
+bootstrap, Goal churn and KB pruning syntheses and filenames are in English;
+other i2 syntheses remain.
 
 ## Remaining work
 
