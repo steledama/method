@@ -128,9 +128,9 @@ class PageTests(unittest.TestCase):
         try:
             project.DESCRIZIONI = {"i1": "Catture del dominio."}
             self.assertIn("<small>Catture del dominio.</small>", build_system_image.card_html("i1"))
-            self.assertIn(build_system_image.SLOTS["o1"][1], build_system_image.card_html("o1"))
+            self.assertIn(build_system_image.label("o1-desc"), build_system_image.card_html("o1"))
             del project.DESCRIZIONI
-            self.assertIn(build_system_image.SLOTS["i1"][1], build_system_image.card_html("i1"))
+            self.assertIn(build_system_image.label("i1-desc"), build_system_image.card_html("i1"))
             project.DESCRIZIONI = {"o4": "x"}
             with self.assertRaises(SystemExit):
                 build_system_image.card_html("o1")
@@ -264,3 +264,21 @@ class EnglishSourcesTest(unittest.TestCase):
             )
             self.assertEqual(set(sources.goal_anchors(root)), {"1", "S"})
             self.assertEqual(sources.goal_heading_key("Development goal"), "S")
+
+
+class HomeLanguageTest(unittest.TestCase):
+    """Nomi degli stadi e intestazioni della home seguono `LINGUA`."""
+
+    def test_home_in_inglese(self):
+        project = build_system_image.project
+        saved = project.LINGUA
+        try:
+            project.LINGUA = "en"
+            cycle = build_system_image.cycle_html()
+            self.assertIn("Execution", cycle)
+            self.assertIn("Comparisons", cycle)
+            self.assertNotIn("Esecuzione", cycle)
+            project.LINGUA = "it"
+            self.assertIn("Confronti", build_system_image.cycle_html())
+        finally:
+            project.LINGUA = saved

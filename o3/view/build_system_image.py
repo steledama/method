@@ -28,18 +28,11 @@ from sources import (
 # Le due colonne del ciclo e le posizioni di slot, nell'ordine fedele a Norman:
 # l'esecuzione scende dal Goal al Mondo (o1->o2->o3), la valutazione risale dal
 # Mondo al Goal (i3->i2->i1).
+# Nomi, direzioni e descrizioni seguono la lingua del repo (`LABELS` in
+# `sources.py`, scelte da `LINGUA` di `project.py`).
 COLUMNS = {
-    "Esecuzione": ("scende ↓", ["o1", "o2", "o3"]),
-    "Valutazione": ("↑ risale", ["i3", "i2", "i1"]),
-}
-
-TITLES = {
-    "o1": "Piano",
-    "o2": "Compiti",
-    "o3": "Prescrizioni",
-    "i1": "Percezioni",
-    "i2": "Interpretazioni",
-    "i3": "Confronti",
+    "execution": ("goes-down", ["o1", "o2", "o3"]),
+    "evaluation": ("comes-up", ["i3", "i2", "i1"]),
 }
 
 # Per ciascuno slot: (href, descrizione). L'href è l'indice della collezione,
@@ -47,12 +40,12 @@ TITLES = {
 # repo la sostituisce in `project.py` (`DESCRIZIONI`), non qui, così questo
 # file resta uguale in ogni repo.
 SLOTS = {
-    "o1": ("o1/plan.html", "Task aperti, prioritizzati, con dipendenze."),
-    "o2": ("o2/tasks.html", "La specifica concreta dei task del piano."),
-    "o3": ("o3/prescriptions.html", "Prescrizioni ed esecutori deterministici."),
-    "i3": ("i3/verdicts.html", "I verdetti correnti per filo aperto."),
-    "i2": ("i2/interpretations.html", "Le sintesi che interpretano i segnali."),
-    "i1": ("i1/perceptions.html", "I segnali catturati dallo stadio Perceive."),
+    "o1": "o1/plan.html",
+    "o2": "o2/tasks.html",
+    "o3": "o3/prescriptions.html",
+    "i3": "i3/verdicts.html",
+    "i2": "i2/interpretations.html",
+    "i1": "i1/perceptions.html",
 }
 
 
@@ -65,7 +58,7 @@ def slot_description(key: str) -> str:
     unknown = sorted(set(local) - set(SLOTS))
     if unknown:
         raise SystemExit(f"project.py: DESCRIZIONI nomina slot inesistenti: {', '.join(unknown)}")
-    return local.get(key, SLOTS[key][1])
+    return local.get(key, label(f"{key}-desc"))
 
 
 # --- Helpers ------------------------------------------------------------------
@@ -186,18 +179,18 @@ def goal_links(root: Path) -> list[tuple[str, str]]:
 def goal_pole_html(root: Path) -> str:
     goal = register_intro(root, "goal")
     return f"""      <section class="pole pole-goal">
-        <p class="kicker">Obiettivi · Goal</p>
+        <p class="kicker">{html.escape(label("goal"))}</p>
 {render_markdown(goal)}
-{pole_links(goal_links(root), "Obiettivi")}
+{pole_links(goal_links(root), label("goal"))}
       </section>"""
 
 
 def world_pole_html(root: Path) -> str:
     world = register_intro(root, "world")
     return f"""      <section class="pole pole-world">
-        <p class="kicker">Mondo · World</p>
+        <p class="kicker">{html.escape(label("world"))}</p>
 {render_markdown(world)}
-{pole_links([(label("register"), "world.html")], "World")}
+{pole_links([(label("register"), "world.html")], label("world"))}
       </section>"""
 
 
@@ -225,12 +218,12 @@ def proposals_html(root: Path) -> str:
 
 
 def card_html(key: str) -> str:
-    href = SLOTS[key][0]
+    href = SLOTS[key]
     desc = slot_description(key)
     return f"""          <div class="cycle-card" data-slot="{key}">
             <span class="cycle-key">{html.escape(key)}</span>
             <h3>
-              <a class="card-title" href="{html.escape(href, quote=True)}">{html.escape(TITLES[key])}</a>
+              <a class="card-title" href="{html.escape(href, quote=True)}">{html.escape(label(key))}</a>
             </h3>
             <small>{desc}</small>
           </div>"""
@@ -242,12 +235,12 @@ def cycle_html() -> str:
         cards = "\n".join(card_html(key) for key in keys)
         columns.append(
             f'          <div class="cycle-column">\n'
-            f"            <h2>{html.escape(name)} "
-            f'<span class="arc-dir">{html.escape(direction)}</span></h2>\n'
+            f"            <h2>{html.escape(label(name))} "
+            f'<span class="arc-dir">{html.escape(label(direction))}</span></h2>\n'
             f"{cards}\n          </div>"
         )
     grid = "\n".join(columns)
-    return f"""      <section class="cycle" aria-label="I sei atti del ciclo">
+    return f"""      <section class="cycle" aria-label="{html.escape(label("cycle"), quote=True)}">
         <div class="cycle-grid">
 {grid}
         </div>
@@ -292,7 +285,7 @@ def render(root: Path, deck: bool, provenance: dict[str, str] | None = None) -> 
         else ""
     )
     return f"""<!doctype html>
-<html lang="it">
+<html lang="{project.LINGUA}">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />{meta}
@@ -302,7 +295,7 @@ def render(root: Path, deck: bool, provenance: dict[str, str] | None = None) -> 
   </head>
   <body>
     <header class="hero">
-      <p class="kicker">Artefatto · Artifact</p>
+      <p class="kicker">{html.escape(label("artifact"))}</p>
       <h1>{html.escape(title)}</h1>{lead}{deck_link}
     </header>
 
