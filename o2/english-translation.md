@@ -79,7 +79,7 @@ command line (`distanza --da`), missed by `english-only`, which now lists
 Done on 2026-11-29 on `main`, decided by the custodian: the `sources.py` fields
 `ciclo`, `obiettivo`, `sintesi`, `decidere` and the plan checks
 `_check_direzione`, `_check_obiettivi`, `_check_legenda`, `_check_ricorrenze`
-are English, with the prescription [english-view-api](../o3/english-view-api.md),
+are English, with the prescription `english-view-api`,
 which also carries the `canon.py` command line. Known consumers: `salute`'s
 `build_presentazioni.py` (`row.obiettivo`) and the plan contract tests of
 `salute` and `nixos`, which read `main` and were told at once. The work group
@@ -95,7 +95,9 @@ and `published-canon-in-readme`, and both were closed on 2026-11-29.
 
 `v0.9.0` was tagged on `7bf8cbc` the same evening, with the custodian's
 authorization, once the four home adopters had adopted `english-view-api`;
-the work group adopts it from its tag.
+the work group adopted it from the tag the same night, `danea-auto` included,
+and `english-view-api` was closed: no prescription of the translation remains
+open.
 
 ## Internal code, as patches
 

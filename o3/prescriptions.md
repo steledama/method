@@ -33,9 +33,7 @@ customizes the **last mile** against its real state.
 
 Prescriptions adopted by all adopters leave the index; their history is in Git.
 
-- [English view API](english-view-api.md) — the last Italian names that
-  adopters import from `o3/view/sources.py` and the `canon.py` command line
-  are English.
+None open since 2026-11-29.
 
 ## Procedures
 
