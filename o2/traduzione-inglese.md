@@ -20,13 +20,15 @@ translation checker were removed. Structural keys and tool entry points were
 renamed to English without Italian fallbacks. The prescription was sent to the
 `nixos`, `salute`, `economia` and `sdr` sessions; their adoption remains their
 own responsibility and must be verified against the prescription's criterion.
-The operating rules (`CLAUDE.md`, `AGENTS.md`, `autonomy.md`) and `goal.md`
-are also in English. The audit's two gate-matched messages and the gate pattern
-were translated together; the rest of the audit still needs translation.
+The operating rules (`CLAUDE.md`, `AGENTS.md`, `autonomy.md`), `goal.md` and
+`world.md` are also in English. The audit report and its gate pattern are in
+English; other internal identifiers and code messages still need translation.
+The published-canon and adopter-entry runbooks are translated; their filenames
+remain to be migrated, with the published-canon adoption marker kept consistent.
 
 ## Remaining work
 
-- Translate the `i1/`–`o3/` collections and `world.md`; rename collection item files in English and
+- Translate the `i1/`–`o3/` collections; rename collection item files in English and
   update their links and consumers together.
 - Translate remaining internal code identifiers, messages and comments,
   particularly `kb_tools.py`, `sources.py`, the `build*.py` tools,

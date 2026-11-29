@@ -18,20 +18,18 @@ loro storia è in git.
 - [English only](english-only.md) — the canon is English only: every
   structural key, tool name, command line and trailer in English, no Italian
   fallback; the labels of the views follow the repository's language.
-- [Canone pubblicato nel README](canone-pubblicato-nel-readme.md) — la
-  sezione Metodo punta al canone a una versione pubblicata, col link al
-  repo; il symlink è l'eccezione del dogfooding; il catalogo sta nel
-  register del suo stadio.
+- [Published canon in the README](canone-pubblicato-nel-readme.md) — the
+  Method section links to a published canon version; the symlink is the
+  dogfooding exception; the catalog lives in its stage register.
 
 ## Procedure
 
 Runbook permanenti che `method` esegue su se stesso come osservatorio, non
 ricette da far recepire agli adottanti: restano finché servono.
 
-- [Ingresso di un adottante](ingresso-adottante.md) — il coordinatore del
-  gruppo verifica l'adozione locale e aggiunge il nuovo repo ai membri;
-  `method` registra la voce di territorio. Nessuno dei due governa la coda
-  del nuovo repository.
+- [Adopter entry](ingresso-adottante.md) — the group coordinator checks local
+  adoption and adds the new repo to its members; `method` records the territory
+  entry. Neither governs the new repository's queue.
 
 ## Strumenti
 
@@ -59,13 +57,13 @@ code-based sono gli `scripts/` di dominio. Vivono qui in `o3/` perché il Perfor
   senza grafie da quotare. Test in
   `tests/test_last_round.py`.
 - `adopters.py` — lettura in sola lettura degli adottanti dichiarati in
-  `world.md`: `stato`, `log` e `show` dell'interfaccia col canone. Con
+  `world.md`: `status`, `log` e `show` dell'interfaccia col canone. Con
   `--root DIR` legge i membri dell'istanza di un gruppo, per il suo
   coordinatore; chi è dichiarato su un altro host non si legge, e per lui fa
   fede la versione. Test:
   `python3 -m unittest discover -s tests -p 'test_adopters.py'`.
-- `prescriptions.py` — `verifica <nome>` dice quali adottanti hanno recepito
-  una prescrizione, `chiudi <nome>` la toglie quando l'hanno recepita quelli
+- `prescriptions.py` — `check <nome>` dice quali adottanti hanno recepito
+  una prescrizione, `close <nome>` la toglie quando l'hanno recepita quelli
   leggibili da qui, mentre per chi è fuori host fa fede la versione: l'unico
   atto in `o3/` delegato al ciclo. Con `--root DIR` un coordinatore verifica
   i propri membri, senza chiudere. Test:
@@ -73,9 +71,9 @@ code-based sono gli `scripts/` di dominio. Vivono qui in `o3/` perché il Perfor
 - `canon.py` — la storia del canone letta da un adottante al posto di
   `git -C`, in sola lettura. Test:
   `python3 -m unittest discover -s tests -p 'test_canon.py'`.
-- `commit_gate.py` — il gate deterministico di `/commit`: `prima` formatta e
-  lancia i controlli del profilo `commit_gate.toml`, `verifica` confronta il
-  working tree prima dello staging, `dopo` controlla i trailer. Test:
+- `commit_gate.py` — il gate deterministico di `/commit`: `before` formatta e
+  lancia i controlli del profilo `commit_gate.toml`, `check` confronta il
+  working tree prima dello staging, `after` controlla i trailer. Test:
   `python3 -m unittest discover -s tests -p 'test_commit_gate.py'`.
 - `skill_tools.py` — misure e controlli deterministici sulle skill e sui
   permessi, senza giudizio ([skill](../kb/skill.md)). Test:

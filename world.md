@@ -1,280 +1,273 @@
 # World
 
-Il Mondo runtime di `method` ha due facce: i **nove progetti adottanti**, da cui
-emerge l'esigenza dal basso e a cui torna la propagazione, e le **fonti teoriche
-su `gdrive/`**, da cui il canone trae il proprio pavimento. Il Mondo di sviluppo
-è l'artefatto che custodisce il canone, con i nodi `kb/` e la loro coerenza al
-centro. Questi ruoli dipendono dal ciclo osservato, non dal versionamento: gli
-adottanti e l'artefatto del metodo hanno una storia Git.
+The runtime World of `method` has two faces: the **nine adopting projects**,
+from which needs emerge from below and to which propagation returns, and the
+**theoretical sources on `gdrive/`**, from which the canon draws its foundation.
+The development World is the artifact that keeps the canon, centered on the
+`kb/` nodes and their coherence. These roles depend on the cycle observed, not
+on versioning: the adopters and the method artifact have a Git history.
 
-Adottanti (con la superficie da cui si leggono i marker
-`i3/allineamento-metodo.md`, il colore d'accento delle viste e l'indirizzo
-`host:porta` della vista pubblicata). L'accento è
-unico per progetto ([view](kb/view.md)) e vive in `o3/view/project.py` di ogni
-repo: qui ne resta una copia, perché l'unicità è
-una proprietà dell'insieme. Quello di `method` è `#4338ca`, con la vista su `deck:8001`. Gli indirizzi
-sono copie del registro `o3/presentations.nix` di `nixos` e, per
-`danea2`, del `world.md` di `danea-auto`: lo stato servito lo verifica il
-coordinatore di ciascun gruppo.
+Adopters are listed with the surface from which their
+`i3/method-alignment.md` markers are read, view accent color and published view
+`host:port`. Each project's accent is unique ([view](kb/view.md)) and lives in
+its `o3/view/project.py`; a copy remains here because uniqueness is a property
+of the set. The `method` accent is `#4338ca`, with its view at `deck:8001`.
+Addresses are copies of the `o3/presentations.nix` register in `nixos` and, for
+`danea2`, of `danea-auto`'s `world.md`: each group coordinator verifies what is
+actually served.
 
-Su `deck` vivono solo i checkout dei repo di casa (`method`, `nixos`,
-`economia`, `salute`, `sdr`): sono gli unici che `method` legge dal vivo. Gli
-adottanti di lavoro sono territorio, non checkout da leggere: sono mantenuti
-da altri, li legge il loro coordinatore `nixos-lavoro` e per loro fa fede la
-versione del canone che dichiarano (`kb/method-development.md`,
-«Versioni»).
+Only home-repo checkouts (`method`, `nixos`, `economia`, `salute`, `sdr`) live
+on `deck`: they are the only ones `method` reads live. Work adopters are
+territory, not checkouts to read: others maintain them, their coordinator
+`nixos-lavoro` reads them, and their declared canon version is authoritative for
+them (`kb/method-development.md`, «Versions»).
 
-- **[nixos](https://github.com/steledama/nixos)** — Configurazione dichiarativa
-  NixOS degli host di casa (`deck`, `game`, `neve`) e, dal 2026-11-23,
-  coordinatore del gruppo casa (`salute`, `economia`), al posto
-  dell'istanza `casa`, cancellata lo stesso giorno; privato dal 2026-11-23,
-  perché il coordinatore scrive sui membri — checkout `~/nixos` on `deck`;
-  accento `#c2410c`; vista `deck:8002/nixos/`; il sito del gruppo casa su
-  `deck:8002` e la chat girano da `~/nixos` (`nixos` `afd5e8d`)
-- **[nixos-lavoro](https://github.com/tt-sviluppo/nixos)** — Configurazione
-  dichiarativa NixOS del server `svezia` e della postazione di sviluppo
-  `norvegia`, separata dal repo di casa il 2026-11-04 — checkout `~/nixos`
-  su `svezia`; accento `#a16207`; coordinatore del gruppo lavoro: il sito del
-  gruppo su `svezia:8002`, istanza `nixos` (`nixos-lavoro` `86d23a5`)
-- **[bi](https://github.com/tt-sviluppo/bi)** — Business intelligence e
-  sincronizzazione dati — checkout `~/bi` on `svezia`; accento `#0f766e`; vista `svezia:8002/bi/`, nel sito del gruppo lavoro
-- **[economia](https://github.com/steledama/economia)** — Gestione finanziaria,
-  patrimoniale e legale personale — checkout `~/economia` on `deck` (doppio
-  salto: `ssh norvegia`, poi `ssh deck`); accento `#15803d`; vista `deck:8002/economia/`, nel sito del gruppo casa
-- **[salute](https://github.com/steledama/salute)** — Benessere, pratica,
-  filosofia e salute personale — checkout `~/salute` on `deck` (doppio salto:
-  `ssh norvegia`, poi `ssh deck`); accento `#be123c`; vista `deck:8002/salute/`, nel sito del gruppo casa
-- **[sdr](https://github.com/steledama/sdr)** — Setup Decision Records, i
-  perché della postazione di cui `nixos` è il come; pubblico, in inglese,
-  adottato il 2026-11-29 (`sdr` `cb3c091`) — checkout `~/sdr` on `deck`;
-  accento `#a21caf`; vista `deck:8002/sdr/`, nel sito del gruppo casa, da
-  pubblicare (`nixos` `4c6f70c`)
-- **[danea-auto](https://github.com/tt-sviluppo/danea-auto)** — Automazioni
-  AHK/PowerShell di Danea Easyfatt su una postazione Windows produttiva —
-  checkout `~/danea-auto` on `danea2`, dove gira anche il runtime; accento `#7e22ce`; vista `danea2:8001`, in elenco nel sito del gruppo lavoro
-  come non pubblicata
-- **[baserow](https://github.com/tt-sviluppo/baserow)** — Custodia
-  dell'istanza Baserow aziendale: backup, aggiornamenti, migrazione fra server
-  e contratto con `bi` — checkout `~/baserow` on `svezia`;
-  accento `#0369a1`; vista `svezia:8002/baserow/`, nel sito del gruppo lavoro
-- **[abbinatore](https://github.com/tt-sviluppo/abbinatore)** — App Django
-  delle compatibilità fra consumabili e modelli di stampante, con le
-  equivalenze rebrand, che alimenta il sito e `bi`; ereditata da Alessio,
-  in trasloco da AWS a `svezia` — checkout `~/abbinatore` on `svezia`;
-  accento `#475569`; vista `svezia:8002/abbinatore/`, nel sito del gruppo lavoro
+- **[nixos](https://github.com/steledama/nixos)** — Declarative NixOS
+  configuration of home hosts (`deck`, `game`, `neve`) and, since 2026-11-23,
+  coordinator of the home group (`salute`, `economia`), replacing the `casa`
+  instance deleted that day; private since 2026-11-23 because the coordinator
+  writes to members — checkout `~/nixos` on `deck`; accent `#c2410c`; view
+  `deck:8002/nixos/`; the home group site at `deck:8002` and chat run from
+  `~/nixos` (`nixos` `afd5e8d`).
+- **[nixos-lavoro](https://github.com/tt-sviluppo/nixos)** — Declarative NixOS
+  configuration of the `svezia` server and `norvegia` development workstation,
+  separated from the home repo on 2026-11-04 — checkout `~/nixos` on `svezia`;
+  accent `#a16207`; work group coordinator: group site at `svezia:8002`,
+  `nixos` instance (`nixos-lavoro` `86d23a5`).
+- **[bi](https://github.com/tt-sviluppo/bi)** — Business intelligence and data
+  synchronization — checkout `~/bi` on `svezia`; accent `#0f766e`; view
+  `svezia:8002/bi/`, in the work group site.
+- **[economia](https://github.com/steledama/economia)** — Personal financial,
+  asset and legal management — checkout `~/economia` on `deck` (two hops:
+  `ssh norvegia`, then `ssh deck`); accent `#15803d`; view
+  `deck:8002/economia/`, in the home group site.
+- **[salute](https://github.com/steledama/salute)** — Wellbeing, practice,
+  philosophy and personal health — checkout `~/salute` on `deck` (two hops:
+  `ssh norvegia`, then `ssh deck`); accent `#be123c`; view `deck:8002/salute/`,
+  in the home group site.
+- **[sdr](https://github.com/steledama/sdr)** — Setup Decision Records, the
+  reasons for the workstation of which `nixos` is the implementation; public,
+  in English, adopted on 2026-11-29 (`sdr` `cb3c091`) — checkout `~/sdr` on
+  `deck`; accent `#a21caf`; view `deck:8002/sdr/`, in the home group site, to
+  be published (`nixos` `4c6f70c`).
+- **[danea-auto](https://github.com/tt-sviluppo/danea-auto)** — AHK/PowerShell
+  automation of Danea Easyfatt on a production Windows workstation — checkout
+  `~/danea-auto` on `danea2`, where the runtime also runs; accent `#7e22ce`;
+  view `danea2:8001`, listed in the work group site as unpublished.
+- **[baserow](https://github.com/tt-sviluppo/baserow)** — Stewardship of the
+  company Baserow instance: backups, updates, server migration and contract
+  with `bi` — checkout `~/baserow` on `svezia`; accent `#0369a1`; view
+  `svezia:8002/baserow/`, in the work group site.
+- **[abbinatore](https://github.com/tt-sviluppo/abbinatore)** — Django app for
+  compatibility between consumables and printer models, including rebrand
+  equivalences, feeding the site and `bi`; inherited from Alessio, moving from
+  AWS to `svezia` — checkout `~/abbinatore` on `svezia`; accent `#475569`;
+  view `svezia:8002/abbinatore/`, in the work group site.
 
-`crm` è stato dismesso il 2026-10-22 (decisione del custode): era in fase di
-test, senza dati da conservare, e viene rimosso da tutti gli host, servizi e
-viste compresi. Il repository GitHub resta; l'abbinatore è passato al nuovo
-adottante `abbinatore`, entrato il 2026-11-16.
+`crm` was retired on 2026-10-22 by custodian decision: it was being tested,
+with no data to retain, and is being removed from all hosts, services and views.
+The GitHub repository remains; the matcher passed to the new adopter
+`abbinatore`, which joined on 2026-11-16.
 
-## Superfici della membrana
+## Membrane surfaces
 
-Register del polo World, gemello di [`goal.md`](goal.md): il goal è il nord, il
-world è il territorio. Forma e contratto (l'intro è il polo che la home rende)
-in [world](kb/world.md).
+World pole register, paired with [`goal.md`](goal.md): Goal is the north, World
+is the territory. Form and contract (the intro is the pole rendered by the
+home) in [world](kb/world.md).
 
-- `gdrive/` — symlink host-local gitignorato verso le fonti-mondo autorevoli su
-  Drive (libri e paper sotto copyright, con superfici di lavoro `.txt`
-  rigenerabili). Il nome fisico resta descrittivo della superficie, per non
-  confonderla col register `world.md`.
-- Repository adottanti — checkout locali o remoti dichiarati nel territorio
-  sotto, non raccolti in un symlink root chiamato `world/`: il canale runtime è
-  concettuale e operativo, non dipende da quel nome di path.
-- Il Mondo di **sviluppo** è il checkout del metodo: nodi, strumenti e superfici
-  che li rendono utilizzabili. Edit e commit lo modificano; lint, audit e build
-  ne verificano proprietà osservabili ([world](kb/world.md)).
+- `gdrive/` — host-local gitignored symlink to authoritative World sources on
+  Drive (copyrighted books and papers, with regenerable `.txt` working
+  surfaces). The physical name describes the surface, to distinguish it from
+  the `world.md` register.
+- Adopting repositories — local or remote checkouts declared in the territory
+  above, not gathered in a root symlink called `world/`: the runtime channel is
+  conceptual and operational and does not depend on that path name.
+- The **development** World is the method checkout: nodes, tools and the
+  surfaces that make them usable. Edits and commits change it; lint, audit and
+  build check observable properties ([world](kb/world.md)).
 
-Il territorio degli adottanti è indicizzato qui e letto dall'osservatorio
-([method-observatory](kb/method-observatory.md)); il canale i1/o3 con gli
-adottanti è descritto in [project-structure](kb/project-structure.md). Le
-fotografie periodiche vivono in `i2/` e il loro verdetto corrente in `i3/`.
+Adopter territory is indexed here and read by the observatory
+([method-observatory](kb/method-observatory.md)); the i1/o3 channel with
+adopters is described in [project-structure](kb/project-structure.md).
+Periodic snapshots live in `i2/` and their current verdict in `i3/`.
 
-## Fonti
+## Sources
 
-La provenienza delle fonti-mondo autorevoli: quale edizione esatta ha alimentato
-quale concetto ([source-of-truth](kb/source-of-truth.md)). I binari vivono in
-`gdrive/` (su Drive, gitignorati): grezzo esterno persistente, fuori
-dall'artefatto — non per questo diventano i1. Si versiona una cattura del
-Perceive (in `i1/`) solo quando il grezzo è effimero o quando precisione,
-revisione e durata richiedono un riflesso stabile; i libri, già persistenti e
-sotto copyright, no — di loro resta versionata solo la provenienza, qui sotto,
-che è la base dei `## Riferimenti` nei nodi (fedeltà alle fonti: quale libro per
-quale idea).
+Provenance of authoritative World sources: which exact edition informed which
+concept ([source-of-truth](kb/source-of-truth.md)). The binaries live in
+`gdrive/` (on Drive, gitignored): persistent external raw material outside the
+artifact, which does not make them i1. A Perceive capture is versioned in `i1/`
+only when the raw material is ephemeral or precision, review and durability
+require a stable reflection; books, already persistent and copyrighted, are not
+captured. Only their provenance remains versioned below, as the basis of node
+`## References` (source fidelity: which book for which idea).
 
-Accanto a ogni binario può vivere una sua estrazione testuale `.txt` (resa
-leggibile con `pandoc`/`pdftotext`): è la superficie di lavoro per l'ingest, ciò
-su cui si grep-pa e si verificano le citazioni. Non è i2, perché non contiene
-interpretazione; non è neppure i1, perché resta ignorata insieme al grezzo
-persistente. I `.txt` si rigenerano dai binari:
+A `.txt` extraction may live beside each binary (made readable using
+`pandoc`/`pdftotext`): this is the working surface for ingest, searches and
+quotation checks. It is not i2, because it contains no interpretation; nor is
+it i1, because it remains ignored with the persistent raw material. The `.txt`
+files are regenerated from the binaries:
 
+```bash
+pandoc -f epub -t plain "<file>.epub" -o "<file>.txt"   # EPUB
+pdftotext "<file>.pdf" "<file>.txt"                      # PDF
 ```
-pandoc -f epub -t plain "<file>.epub" -o "<file>.txt"   # per gli EPUB
-pdftotext "<file>.pdf" "<file>.txt"                      # per i PDF
-```
 
-### Fonti registrate
+### Registered sources
 
 - **The Design of Everyday Things** — Revised and Expanded, 2013, ISBN
-  978-0465050659. Fonte canonica per `action-cycle` (Cap. 2, il ciclo a sette
-  stadi), `system-image` e `affordance-signifier` (entrambi Cap. 1), `goal`
-  (Cap. 2) e `constraint` (Cap. 4). La revisione 2013 aggiunge al libro la
-  trattazione dei signifier; affordance era già presente nel 1988. Il concetto
-  di signifier è documentato anche dal testo d'autore del 2008 registrato sotto.
-  L'EPUB usato per la distillazione non è osservabile nella superficie `gdrive/`
-  corrente al 2026-09-06: la provenienza resta valida, la verifica verbatim è
-  sospesa finché la copia non viene ripristinata o sostituita con una fonte
-  primaria leggibile.
-- **Emotional Design — Why We Love (or Hate) Everyday Things** — 2004, PDF, ISBN
-  978-0465051366. Fonte di `processing-layers` (i tre livelli
-  visceral/behavioral/ reflective, modello sviluppato con Ortony e Revelle). La
-  copia usata per la distillazione non è osservabile nella superficie `gdrive/`
-  corrente al 2026-09-06; fino al ripristino, il nodo conserva una provenienza
-  dichiarata ma non una verifica locale ripetibile.
+  978-0465050659. Canonical source for `action-cycle` (ch. 2, the seven-stage
+  cycle), `system-image` and `affordance-signifier` (both ch. 1), `goal` (ch. 2)
+  and `constraint` (ch. 4). The 2013 revision adds signifiers; affordances were
+  already present in 1988. The signifier concept is also documented by the
+  author's 2008 text registered below. The EPUB used for distillation was not
+  observable on the current `gdrive/` surface as of 2026-09-06: provenance
+  remains valid, but verbatim verification is suspended until the copy is
+  restored or replaced with a readable primary source.
+- **Emotional Design — Why We Love (or Hate) Everyday Things** — 2004, PDF,
+  ISBN 978-0465051366. Source of `processing-layers` (the visceral, behavioral
+  and reflective levels, a model developed with Ortony and Revelle). The copy
+  used for distillation was not observable on the current `gdrive/` surface as
+  of 2026-09-06; until restored, the node retains declared provenance but not
+  repeatable local verification.
 - **Things That Make Us Smart: Defending Human Attributes in the Age of the
-  Machine** — Don Norman, originale **1993** (Addison-Wesley, ISBN
-  978-0201626957). Volume integrale disponibile nella riedizione **Diversion
-  Books, dicembre 2014** (ISBN 978-1-62681-537-7), EPUB **testo nativo pulito**
-  (parse `pandoc`, niente OCR), superficie di lavoro `TTMUS.txt`. Fonte di
-  `cognitive-artifact` (Cap. 3 «The Power of Representation»), il confronto con
-  `processing-layers` (i due modi del Cap. 2, senza assumere equivalenza con il
-  modello del 2004) e `cognitive-system` (Cap. 6 «Distributed Cognition»,
-  accanto a Hutchins/Clark). Citare per **capitolo**, non per pagina (la
-  paginazione della riedizione 2014 differisce dall'originale 1993). Solo
-  provenienza qui, niente cattura in `i1/`.
+  Machine** — Don Norman, original **1993** (Addison-Wesley, ISBN
+  978-0201626957). Complete volume available in the **December 2014 Diversion
+  Books** reissue (ISBN 978-1-62681-537-7), clean native-text EPUB (`pandoc`
+  parse, no OCR), working surface `TTMUS.txt`. Source of `cognitive-artifact`
+  (ch. 3 «The Power of Representation»), the comparison with `processing-layers`
+  (the two modes of ch. 2, without assuming equivalence with the 2004 model),
+  and `cognitive-system` (ch. 6 «Distributed Cognition», alongside
+  Hutchins/Clark). Cite by **chapter**, not page: pagination of the 2014 reissue
+  differs from the 1993 original. Provenance only here, no `i1/` capture.
 - **How Buildings Learn: What Happens After They're Built** — Stewart Brand,
-  originale **1994** (Viking Penguin), Penguin Books **1995**, EPUB con testo
-  nativo, ISBN 978-1-101-56264-2, superficie di lavoro `HowBuildingsLearn.txt`
-  generata con `pandoc`. Fonte di `pace-layering` per la traduzione operativa di
-  Duffy: Brand riprende i quattro strati di Frank Duffy e li espande nei sei "S"
-  general-purpose (Site, Structure, Skin, Services, Space plan, Stuff), poi
-  collega la gerarchia degli strati al rapporto slow/fast: gli strati lenti
-  vincolano quelli veloci, mentre i cambiamenti veloci possono risalire e farsi
-  assorbire dagli strati lenti quando diventano ricorrenti. Il Cap. 2 «Shearing
-  Layers» sostiene `kb/pace-layering.md`; Brand basta come fonte operativa per
-  l'uso metodologico, mentre Duffy primario resta un approfondimento filologico
-  non bloccante. Citare per **capitolo/sezione**, non per pagina, perché la
-  superficie di lavoro deriva dall'EPUB.
+  original **1994** (Viking Penguin), Penguin Books **1995**, native-text EPUB,
+  ISBN 978-1-101-56264-2, working surface `HowBuildingsLearn.txt` generated
+  with `pandoc`. Source of `pace-layering` for Duffy's operational translation:
+  Brand takes Frank Duffy's four layers and expands them into six general-purpose
+  «S» layers (Site, Structure, Skin, Services, Space plan, Stuff), then connects
+  their hierarchy to slow/fast relationships: slow layers constrain fast ones,
+  while fast changes can rise and be absorbed by slow layers when recurring.
+  Chapter 2 «Shearing Layers» supports `kb/pace-layering.md`; Brand suffices as
+  an operational source for methodological use, while primary Duffy remains a
+  non-blocking philological investigation. Cite by **chapter/section**, not
+  page, because the working surface comes from the EPUB.
 - **The Clock of the Long Now: Time and Responsibility** — Stewart Brand,
   **1999**, Basic Books, A Member of the Perseus Books Group, eISBN
-  978-0-786-72292-1, EPUB con testo nativo, superficie di lavoro
-  `ClockLongNow.txt` generata con `pandoc`. Fonte di `pace-layering` per la
-  generalizzazione civilizzazionale: nel capitolo **«The Order of
-  Civilization»** Brand formula la scala Fashion/art, Commerce, Infrastructure,
-  Governance, Culture, Nature e la dinamica "fast learns, slow remembers / fast
-  proposes, slow disposes". Sostiene `kb/pace-layering.md`; citare per
-  **capitolo/sezione**, non per pagina.
-- **The Extended Mind** — Andy Clark & David J. Chalmers, _Analysis_ 58(1):7-19,
-  1998, DOI 10.1111/1467-8284.00096. Fonte primaria per
-  `kb/cognitive-system.md`. Testo d'autore completo: pagina HTML di Chalmers
-  (`consc.net/papers/extended.html`) e PDF nel repository istituzionale di
-  Edinburgh (ERA, `1842/1312`, 22 pp.), superficie primaria scelta. Copia legale
-  ma sotto copyright Oxford/Wiley e persistente: solo provenienza qui, niente
-  cattura in `i1/` (come i libri di Norman). Sostiene in
-  `kb/cognitive-system.md` active externalism e parity. Nota di fedeltà: la
-  pagina d'autore riporta una paginazione diversa (58:10-23, da reprint); la
-  citazione canonica del journal è 7-19.
+  978-0-786-72292-1, native-text EPUB, working surface `ClockLongNow.txt`
+  generated with `pandoc`. Source of `pace-layering` for the civilizational
+  generalization: in **«The Order of Civilization»** Brand formulates Fashion/art,
+  Commerce, Infrastructure, Governance, Culture, Nature and the dynamics
+  «fast learns, slow remembers / fast proposes, slow disposes». Supports
+  `kb/pace-layering.md`; cite by **chapter/section**, not page.
+- **The Extended Mind** — Andy Clark & David J. Chalmers, _Analysis_ 58(1):7–19,
+  1998, DOI 10.1111/1467-8284.00096. Primary source for
+  `kb/cognitive-system.md`. Complete author text: Chalmers's HTML page
+  (`consc.net/papers/extended.html`) and PDF in Edinburgh's institutional
+  repository (ERA, `1842/1312`, 22 pp.), the selected primary surface. Legal
+  but copyrighted Oxford/Wiley copy, persistent: provenance only here, no `i1/`
+  capture (as for Norman's books). Supports active externalism and parity in
+  `kb/cognitive-system.md`. Fidelity note: the author's page has different
+  pagination (58:10–23, from a reprint); the canonical journal citation is 7–19.
 - **Being There: Putting Brain, Body, and World Together Again** — Andy Clark, A
   Bradford Book / The MIT Press, **1997** (second printing 1997), ISBN
-  0-262-03240-6, LCCN 96-11817. Companion di _The Extended Mind_: il paper copre
-  belief/memoria (Otto), questo libro copre embodiment e **scaffolding** — è la
-  fonte del claim «artefatto come corpo/ambiente ingegnerizzato» che da sola
-  _The Extended Mind_ non regge. Procurato in PDF con **strato di testo nativo**
-  (pulito), superficie di lavoro `BeingThere.txt`; niente OCR né cattura in
-  `i1/`, solo provenienza qui. Nota di fedeltà: il nome del file riporta «1998»
-  (probabile paperback), ma l'edizione è la 1997 — citare 1997. Sostiene
-  scaffolding e «007 principle» in `kb/cognitive-system.md`.
+  0-262-03240-6, LCCN 96-11817. Companion to _The Extended Mind_: the paper
+  covers belief/memory (Otto), this book covers embodiment and **scaffolding**;
+  it is the source for the «artifact as engineered body/environment» claim
+  that _The Extended Mind_ alone does not support. Obtained as a PDF with a
+  clean **native text layer**, working surface `BeingThere.txt`; no OCR or
+  `i1/` capture, provenance only here. Fidelity note: the filename says «1998»
+  (probably paperback), but the edition is 1997; cite 1997. Supports
+  scaffolding and the «007 principle» in `kb/cognitive-system.md`.
 - **Augmenting Human Intellect: A Conceptual Framework** — Douglas C. Engelbart,
   Summary Report **AFOSR-3223**, SRI Project No. 3578, Contract AF 49(638)-1024,
-  preparato per il Director of Information Sciences, Air Force Office of
-  Scientific Research; Stanford Research Institute, Menlo Park, **ottobre
-  1962**. Ripubblicato in forma ridotta come «A Conceptual Framework for the
-  Augmentation of Man's Intellect» in _Vistas in Information Handling_ (Howerton
-  & Weeks eds., Spartan Books, 1963, pp. 1-29). Fonte primaria di
-  `kb/augmentation-system.md`. Report governativo/SRI, pubblicato liberamente
-  dal Doug Engelbart Institute; disponibile da Internet Archive
-  (`1962-engelbart-AHI-framework`) in EPUB a scansione (166 MB, immagini di
-  pagina con strato OCR) e PDF (9 MB). Confronto fatto: il PDF via `pdftotext`
-  (sia `-layout` sia raw) è mangiato (spaziatura spezzata, passi mancanti);
-  l'OCR dell'EPUB estratto dai `<p>` è prosa pulita ed è la **superficie di
-  lavoro** scelta (`1962-engelbart-AHI-framework.txt`); l'EPUB e il testo
-  estratto sono le copie disponibili. Citare per **sezione**, non per pagina,
-  vista la qualità OCR. Solo provenienza versionata qui, niente cattura in
-  `i1/`. Le Sez. I-IV sostengono H-LAM/T, synergism, ipotesi Neo-Whorfiana e
-  bootstrap. La §III-A-3 distingue le schede edge-notched già usate dalle
-  possibilità di collegamento associativo; la dimostrazione immaginata illustra
-  integrazione delle fonti e collaborazione. Le corrispondenze con gli stadi del
-  metodo sono interpretative.
+  prepared for the Director of Information Sciences, Air Force Office of
+  Scientific Research; Stanford Research Institute, Menlo Park, **October
+  1962**. Republished in abridged form as «A Conceptual Framework for the
+  Augmentation of Man's Intellect» in _Vistas in Information Handling_
+  (Howerton & Weeks eds., Spartan Books, 1963, pp. 1–29). Primary source of
+  `kb/augmentation-system.md`. Government/SRI report freely published by the
+  Doug Engelbart Institute; available from Internet Archive
+  (`1962-engelbart-AHI-framework`) as a scanned EPUB (166 MB, page images with
+  OCR layer) and PDF (9 MB). Comparison: the PDF via `pdftotext` (both
+  `-layout` and raw) is damaged (broken spacing, missing passages); EPUB OCR
+  extracted from `<p>` is clean prose and is the selected **working surface**
+  (`1962-engelbart-AHI-framework.txt`); the EPUB and extracted text are the
+  available copies. Cite by **section**, not page, given OCR quality. Only
+  provenance versioned here, no `i1/` capture. Sections I–IV support H-LAM/T,
+  synergism, the Neo-Whorfian hypothesis and bootstrap. §III-A-3 distinguishes
+  edge-notched cards already used from associative-link possibilities; the
+  imagined demonstration illustrates integration of sources and collaboration.
+  Correspondences with method stages are interpretations.
 - **Cognition in the Wild** — Edwin Hutchins, A Bradford Book / The MIT Press,
-  **1995**. Fonte del pavimento ontologico della cognizione distribuita in
-  `kb/cognitive-system.md`. PDF con strato OCR (scansione), superficie
-  `Hutchins.txt`; qualità **media** (artefatti tipo «suong»→strong,
-  «Corn~ute»→compute, parole fuse) — usabile per sourcing per concetto/capitolo,
-  GLM-OCR non necessario, ma ogni citazione verbatim va verificata sulla
-  scansione. Pagina-titolo OCR-garbled: ISBN/printing non verificati dall'OCR
-  (citare 1995, MIT Press). Sostiene l'unità di analisi oltre l'individuo, la
-  propagazione dello stato rappresentazionale e la sintesi del cap. 9. Solo
-  provenienza qui, niente cattura in `i1/`.
-- **Activity, Consciousness, and Personality** — A. N. Leont'ev, traduzione
-  inglese **1978** (orig. russo _Деятельность. Сознание. Личность_, 1975). Fonte
-  di `goal` per la **gerarchia attività / azione / operazione** (azione ↔ goal,
-  attività ↔ motivo, operazione ↔ condizioni). Procurato da **marxists.org**
-  (libero e legale), EPUB **testo nativo pulito** (parse `pandoc`, niente OCR),
-  superficie di lavoro `Leontiev-ACP.txt`, ToC integrale. La sezione-chiave è
-  **§3.5 «The General Structure of Activity»**. Citare per **sezione** (la
-  traduzione marxists.org può differire dall'edizione a stampa
-  Prentice-Hall/Progress 1978). Solo provenienza qui, niente cattura in `i1/`.
-  La §3.5 sostiene in `kb/goal.md` la distinzione attività/motivo, azione/goal o
-  scopo cosciente e operazione/condizioni.
+  **1995**. Source of the distributed-cognition ontological foundation in
+  `kb/cognitive-system.md`. Scanned PDF with OCR layer, surface `Hutchins.txt`;
+  **medium** quality (artifacts such as «suong»→strong, «Corn~ute»→compute,
+  joined words): usable for sourcing by concept/chapter, GLM-OCR unnecessary,
+  but every verbatim quote must be checked against the scan. OCR-garbled title
+  page: ISBN/printing not verified from OCR (cite 1995, MIT Press). Supports the
+  unit of analysis beyond the individual, propagation of representational state
+  and the synthesis in ch. 9. Only provenance here, no `i1/` capture.
+- **Activity, Consciousness, and Personality** — A. N. Leont'ev, English
+  translation **1978** (Russian original _Деятельность. Сознание. Личность_,
+  1975). Source of `goal` for the **activity / action / operation hierarchy**
+  (action ↔ goal, activity ↔ motive, operation ↔ conditions). Obtained from
+  **marxists.org** (free and legal), clean native-text EPUB (`pandoc` parse, no
+  OCR), working surface `Leontiev-ACP.txt`, full table of contents. Key section:
+  **§3.5 «The General Structure of Activity»**. Cite by **section** (the
+  marxists.org translation may differ from the Prentice-Hall/Progress 1978
+  print edition). Provenance only here, no `i1/` capture. §3.5 supports in
+  `kb/goal.md` the distinction between activity/motive, action/goal or conscious
+  purpose, and operation/conditions.
 
-### Fonti primarie consultabili sul web
+### Primary sources accessible on the web
 
 - **Signifiers, not affordances** — Donald Norman, _Interactions_ 15(6),
-  novembre 2008, DOI 10.1145/1409040.1409044. Il
-  [testo d'autore su JND.org](https://jnd.org/signifiers-not-affordances/)
-  documenta il concetto prima del libro del 2013 e ricorda l'ingresso di
-  affordance nel design nel 1988. Verificato il 2026-09-08 per la cronologia di
-  `affordance-signifier`; non sostituisce l'intero capitolo del libro.
+  November 2008, DOI 10.1145/1409040.1409044.
+  [Author text on JND.org](https://jnd.org/signifiers-not-affordances/)
+  documents the concept before the 2013 book and recalls the entry of
+  affordances into design in 1988. Verified on 2026-09-08 for the chronology of
+  `affordance-signifier`; it does not replace the full book chapter.
 - **Affordance, Conventions and Design (Part 2)** — Donald Norman, JND.org,
-  pagina datata 17 novembre 2008.
-  [Testo d'autore](https://jnd.org/affordance-conventions-and-design-part-2/)
-  verificato il 2026-09-08 per `constraint`: distingue vincoli fisici, logici e
-  culturali e chiarisce che gli ultimi possono essere violati o ignorati.
-  L'[indice del libro 2013 pubblicato dall'autore](https://jnd.org/books/the-design-of-everyday-things-revised-and-expanded-edition/)
-  conferma il Cap. 4 e la sua classificazione in quattro tipi; questo controllo
-  non equivale alla lettura integrale del capitolo.
-- **The Computer for the 21st Century** — Mark Weiser, 1991. La
-  [copia ospitata da UC Irvine](https://www.ics.uci.edu/~corps/phaseii/Weiser-Computer21stCentury-SciAm.pdf)
-  riproduce una bozza d'autore dopo l'editing di _Scientific American_, con
-  indicazione di un'ultima revisione ancora da fare. Apertura verificata il
-  2026-09-08 per `development-goal`: tecnologie integrate nella pratica fino a
-  sottrarsi all'attenzione. Citare per apertura della bozza, senza attribuirle
-  la paginazione dell'edizione pubblicata. L'uso come telos del metodo e la
-  metrica delle code sono interpretazioni locali, non tesi di Weiser.
+  page dated 17 November 2008.
+  [Author text](https://jnd.org/affordance-conventions-and-design-part-2/)
+  verified on 2026-09-08 for `constraint`: distinguishes physical, logical and
+  cultural constraints, clarifying that the latter can be violated or ignored.
+  The [2013 book index published by the author](https://jnd.org/books/the-design-of-everyday-things-revised-and-expanded-edition/)
+  confirms ch. 4 and its four-type classification; this check is not equivalent
+  to reading the whole chapter.
+- **The Computer for the 21st Century** — Mark Weiser, 1991. The
+  [UC Irvine copy](https://www.ics.uci.edu/~corps/phaseii/Weiser-Computer21stCentury-SciAm.pdf)
+  reproduces an author draft after _Scientific American_ editing, indicating a
+  final revision was still due. Opening verified on 2026-09-08 for
+  `development-goal`: technologies integrated into practice until they recede
+  from attention. Cite the draft's opening without attributing the published
+  edition's pagination to it. Its use as the method's telos and queue metrics
+  are local interpretations, not Weiser's claims.
 
-### Fonti citate senza superficie primaria locale
+### Sources cited without a local primary surface
 
 - Donald Norman, «Cognitive Artifacts», in J. Carroll (ed.), _Designing
-  Interaction_ (Cambridge University Press, 1991), citato da
-  `kb/cognitive-system.md`: provenienza bibliografica registrata, testo primario
-  non presente in `gdrive/`.
-- Niklas Luhmann, «Kommunikation mit Zettelkästen» (1981), e Robert M. Pirsig,
-  _Lila_ (1991), citati da `kb/zettelkasten.md`: provenienza bibliografica
-  registrata, testi primari non presenti in `gdrive/`.
-- Herbert A. Simon (1981), formulazione sulla rappresentazione del problema
-  riportata da Norman in _Things That Make Us Smart_, Cap. 3: citazione mediata
-  per `kb/cognitive-artifact.md`, non verificata su un originale di Simon.
-- La fonte pubblica da cui deriva il nome `karpathy-pattern` non ha ancora una
-  superficie primaria identificata nel register. Il nodo va quindi letto come
-  formalizzazione metodologica locale, non come citazione verificata di una
-  fonte disponibile.
+  Interaction_ (Cambridge University Press, 1991), cited by
+  `kb/cognitive-system.md`: bibliographic provenance recorded, primary text not
+  present in `gdrive/`.
+- Niklas Luhmann, «Kommunikation mit Zettelkästen» (1981), and Robert M. Pirsig,
+  _Lila_ (1991), cited by `kb/zettelkasten.md`: bibliographic provenance
+  recorded, primary texts not present in `gdrive/`.
+- Herbert A. Simon (1981), formulation on problem representation reported by
+  Norman in _Things That Make Us Smart_, ch. 3: mediated citation for
+  `kb/cognitive-artifact.md`, not verified against a Simon original.
+- The public source behind the name `karpathy-pattern` has no primary surface
+  identified in the register yet. The node must therefore be read as a local
+  methodological formalization, not as a verified citation of an available
+  source.
 
-### Copertura fondativa
+### Foundational coverage
 
-La cornice di augmentation (Engelbart), la parte Hutchins/Clark del pavimento
-ontologico e la gerarchia del Goal (Leontiev) hanno una fonte primaria
-registrata, disponibile localmente e distillata nei nodi indicati. Restano
-invece i limiti dichiarati sopra: due opere di Norman non sono osservabili sulla
-superficie corrente e alcune citazioni hanno provenienza bibliografica ma non
-testo primario locale. Il register fotografa questi limiti senza trasformarli in
-una certificazione negativa sulla disponibilità esterna delle opere.
+The augmentation framework (Engelbart), the Hutchins/Clark part of the
+ontological foundation and the Goal hierarchy (Leontiev) have a registered
+primary source available locally and distilled in the named nodes. The limits
+stated above remain: two Norman works are not observable on the current surface
+and some citations have bibliographic provenance but no local primary text. The
+register records these limits without turning them into a negative certification
+of external availability of the works.

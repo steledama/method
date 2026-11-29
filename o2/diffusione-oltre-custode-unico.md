@@ -162,7 +162,7 @@ i nodi della kb;
 
 Scheletro copiato a mano, cioè ciò che `method init` dovrebbe generare:
 symlink, frase della sezione Metodo, «Disciplina» e il pattern «Signals /
-Measurement gap» di `goal.md`, l'apertura delle «Superfici della membrana»
+Measurement gap» di `goal.md`, l'apertura delle «Membrane surfaces»
 di `world.md`, in `CLAUDE.md` bootstrap, strumenti in `method/../o3/` e
 regola Herdr. Tutto tradotto a mano: per un adottante inglese `init` deve
 avere i testi nella sua lingua. `CLAUDE.md` preesisteva con regole proprie:

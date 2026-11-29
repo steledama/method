@@ -878,23 +878,23 @@ def markdown_report(result: AuditResult) -> str:
         "",
         "### OK",
         "",
-        f"- {result.total_nodes} nodi verificati",
-        f"- {result.total_links} link interni tra nodi, {len(result.broken_links)} link rotti",
+        f"- {result.total_nodes} nodes checked",
+        f"- {result.total_links} links between nodes, {len(result.broken_links)} broken links",
         f"- {len(result.non_node_broken_links)} broken links outside nodes (registers, compass, indexes)",
-        f"- {result.catalog_links} link {CATALOG_NAME} ({result.catalog_unique_links} unici)",
-        f"- {result.total_nodes - len(result.catalog_missing_nodes)} nodi indicizzati in {CATALOG_NAME}",
-        f"- {result.frontmatter_count}/{result.total_nodes} nodi con frontmatter `{MATURITY_KEY}`",
-        f"- {result.connessioni_count}/{result.total_nodes} nodi con footer `{CONNECTIONS}:`",
-        f"- {result.stage_cycle_count} item di collezione con facet `ciclo` valida",
-        f"- {len(result.body_inline_links)} nodi con link inline nel corpo, "
-        f"{len(result.inline_outside_footer)} fuori dal footer",
-        f"- {len(result.footer_duplicates)} link ripetuti in `{CONNECTIONS}:`",
-        f"- {len(result.isolated)} nodi isolati",
+        f"- {result.catalog_links} links in {CATALOG_NAME} ({result.catalog_unique_links} unique)",
+        f"- {result.total_nodes - len(result.catalog_missing_nodes)} nodes indexed in {CATALOG_NAME}",
+        f"- {result.frontmatter_count}/{result.total_nodes} nodes with `{MATURITY_KEY}` frontmatter",
+        f"- {result.connessioni_count}/{result.total_nodes} nodes with `{CONNECTIONS}:` footer",
+        f"- {result.stage_cycle_count} collection items with a valid `cycle` facet",
+        f"- {len(result.body_inline_links)} nodes with inline body links, "
+        f"{len(result.inline_outside_footer)} outside the footer",
+        f"- {len(result.footer_duplicates)} duplicate links in `{CONNECTIONS}:`",
+        f"- {len(result.isolated)} isolated nodes",
         *(
             [
                 (
-                    f"- attributi di dominio: {', '.join(EXTENDED_FACETS)} "
-                    f"({len(result.facet_violations)} violazioni)"
+                    f"- domain attributes: {', '.join(EXTENDED_FACETS)} "
+                    f"({len(result.facet_violations)} violations)"
                 )
             ]
             if EXTENDED_FACETS
@@ -902,43 +902,43 @@ def markdown_report(result: AuditResult) -> str:
         ),
         f"- {problem_count} structural problems",
         "",
-        "### Problemi",
+        "### Problems",
         "",
     ]
 
     problems: list[str] = []
-    problems += [f"- [ORFANO] {node} — nessun backlink" for node in result.orphans]
-    problems += [f"- [LINK-ROTTO] {item}" for item in result.broken_links]
-    problems += [f"- [LINK-ROTTO-FUORI-NODI] {item}" for item in result.non_node_broken_links]
+    problems += [f"- [ORPHAN] {node} — no backlink" for node in result.orphans]
+    problems += [f"- [BROKEN-LINK] {item}" for item in result.broken_links]
+    problems += [f"- [BROKEN-LINK-OUTSIDE-NODES] {item}" for item in result.non_node_broken_links]
     problems += [
-        f"- [CATALOGO-LINK-ROTTO] {CATALOG_NAME} -> {item}" for item in result.catalog_broken
+        f"- [CATALOG-BROKEN-LINK] {CATALOG_NAME} -> {item}" for item in result.catalog_broken
     ]
-    problems += [f"- [CATALOGO-MISSING] {item}" for item in result.catalog_missing_nodes]
-    problems += [f"- [NOME-INVALIDO] {item}" for item in result.invalid_names]
-    problems += [f"- [CLUSTER-ISOLATO] {item}" for item in result.cluster_isolated]
-    problems += [f"- [INLINE-FUORI-FOOTER] {item}" for item in result.inline_outside_footer]
-    problems += [f"- [CONNESSIONE-DUPLICATA] {item}" for item in result.footer_duplicates]
+    problems += [f"- [CATALOG-MISSING] {item}" for item in result.catalog_missing_nodes]
+    problems += [f"- [INVALID-NAME] {item}" for item in result.invalid_names]
+    problems += [f"- [ISOLATED-CLUSTER] {item}" for item in result.cluster_isolated]
+    problems += [f"- [INLINE-OUTSIDE-FOOTER] {item}" for item in result.inline_outside_footer]
+    problems += [f"- [DUPLICATE-CONNECTION] {item}" for item in result.footer_duplicates]
     problems += [f"- [FACET] {item}" for item in result.facet_violations]
     for label, items in result.domain.items():
         problems += [f"- [{label.upper()}] {item}" for item in items]
-    lines += problems[:30] if problems else ["- Nessun problema strutturale rilevato"]
+    lines += problems[:30] if problems else ["- No structural problems found"]
     if len(problems) > 30:
-        lines.append(f"- ... altri {len(problems) - 30} problemi non mostrati")
+        lines.append(f"- ... {len(problems) - 30} more problems not shown")
 
     lines += [
         "",
-        "### Concetti ricorrenti senza nodo",
+        "### Recurring concepts without a node",
         "",
     ]
     if result.term_candidates:
         lines += [
-            f"- {item['termine']} — {item['file']} file, {item['occorrenze']} occorrenze"
+            f"- {item['termine']} — {item['file']} files, {item['occorrenze']} occurrences"
             for item in result.term_candidates
         ]
     else:
-        lines.append("- Nessun candidato forte")
+        lines.append("- No strong candidates")
 
-    lines += ["", "### Hub principali", ""]
+    lines += ["", "### Main hubs", ""]
     lines += [f"- {item['nodo']} — {item['backlink']} backlink" for item in result.hubs]
     return "\n".join(lines) + "\n"
 

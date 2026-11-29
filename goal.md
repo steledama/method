@@ -14,7 +14,7 @@ verifiable against World sources.
 
 - **Healthy, verified node network** — signals: `o3/kb_tools.py` audit (`/kb`)
   and the [foundational node maturation](i3/maturazione-nodi-fondativi.md)
-  thread. Source provenance and limits are checked in [World](world.md#fonti).
+  thread. Source provenance and limits are checked in [World](world.md#sources).
   A structural audit does not replace semantic and source verification.
 
 ### 2. Propagate the canon and close the loop with adopters

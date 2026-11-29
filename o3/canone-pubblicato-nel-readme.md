@@ -2,38 +2,38 @@
 cycle: runtime
 ---
 
-# Canone pubblicato nel README
+# Published canon in the README
 
-La sezione Metodo del README di un adottante si riferisce al canone a una
-versione pubblicata, con il link al repository di `method`, così si legge
-anche da chi non ha il checkout accanto, per esempio su un repo pubblico.
-Il symlink `method/` su `main` resta, ma è l'eccezione dei repository del
-custode che fanno dogfooding sull'host di sviluppo, e si aggiunge al
-riferimento versionato senza sostituirlo (`kb/readme.md`, «Sezione Metodo
-negli adottanti»). È emerso adottando `sdr`, il primo adottante pubblico
-(`o2/diffusione-oltre-custode-unico.md`, «Adozione di `sdr`»).
+The Method section of an adopter's README refers to a published version of the
+canon and links to the `method` repository, so it can also be read without a
+neighboring checkout, for example on a public repo. The `method/` symlink to
+`main` remains an exception for the custodian's repositories practicing the
+method on the development host; it supplements the versioned reference rather
+than replacing it (`kb/readme.md`, «Method section in adopters»). This emerged
+from the adoption of `sdr`, the first public adopter
+(`o2/diffusione-oltre-custode-unico.md`, «Adoption of `sdr`»).
 
-La stessa revisione fissa il catalogo dei nodi nel register del suo stadio,
-senza eccezioni: il README vi rimanda e non lo ospita.
+The same review places the node catalog in its stage register without exception:
+the README points to it and does not host it.
 
-## Recepimento nell'adottante
+## Adoption in the adopter
 
-1. Nella sezione `## Metodo` del README aggiungere il link al repository
-   pubblicato di `method` e la versione letta: il tag, oppure `main` via
-   symlink per i repo di sviluppo del custode, dichiarandolo come tale.
-2. Il link all'hub `cognitive-artifact-design.md` deve funzionare anche senza
-   symlink: puntarlo al repository pubblicato, o affiancarlo a quello locale.
-3. Se il README ospita il catalogo dei nodi, spostarlo nel register del suo
-   stadio e lasciare nel README il rimando.
-4. Registrare il recepimento nel marker secondo `/method`.
+1. In the README's Method section, add a link to the published `method`
+   repository and the version read: the tag, or `main` through a symlink for
+   the custodian's development repos, explicitly declared as such.
+2. The link to the `cognitive-artifact-design.md` hub must also work without a
+   symlink: point it to the published repository, or add that link alongside
+   the local one.
+3. If the README hosts the node catalog, move it to its stage register and leave
+   a pointer in the README.
+4. Record adoption in the marker according to `/method`.
 
-## Criterio di recepimento
+## Adoption criterion
 
-La prescrizione è recepita quando il marker dell'adottante ha una voce che
-nomina `canone-pubblicato-nel-readme` come recepita, con lo SHA del commit di
-recepimento, e la sezione Metodo del README porta il link al canone
-pubblicato. La verifica la fa
-`python3 o3/prescriptions.py verifica canone-pubblicato-nel-readme`.
+The prescription is adopted when the adopter's marker contains an entry naming
+`canone-pubblicato-nel-readme` as adopted, with the adoption commit SHA, and the
+README's Method section links to the published canon. Check with
+`python3 o3/prescriptions.py check canone-pubblicato-nel-readme`.
 
-Questa prescrizione non autorizza atti su repository altrui: la recepisce il
-`/method` di ciascun adottante.
+This prescription authorizes no act on other people's repositories: each
+adopter's `/method` adopts it.

@@ -2,51 +2,50 @@
 cycle: runtime
 ---
 
-# Ingresso di un adottante
+# Adopter entry
 
-Procedura permanente per un progetto che adotta il metodo. Il lavoro sul
-nuovo repo lo fa il coordinatore del suo gruppo, nel proprio repository e col
-proprio custode; `method` registra soltanto la voce di territorio. L'ingresso
-non autorizza nessuno a governare la coda del nuovo repository
-(`kb/method-observatory.md`, «Ingresso di un adottante»).
+Permanent procedure for a project adopting the method. The group coordinator
+works on the new repo in its own repository and with its own custodian;
+`method` records only the territory entry. Entry does not authorize anyone to
+govern the new repository's queue (`kb/method-observatory.md`, «Adopter
+entry»).
 
-## Nel coordinatore del gruppo
+## In the group coordinator
 
-- verifica l'adozione locale: commit esatto, canone letto (symlink `method/`
-  per i repo del custode, checkout a un tag per chi è mantenuto da altri),
-  register `goal.md` e `world.md`, sezione README canonica e marker
-  `i3/method-alignment.md` con la versione o il commit recepito, obbligatorio
-  anche nell'adozione minima perché è l'interfaccia che il coordinatore
-  legge (gli adottanti già presenti hanno ancora `i3/allineamento-metodo.md`,
-  letto finché migrano);
-- leggi dal marker adattamenti intenzionali e limiti di verifica: `aligned`
-  certifica l'allineamento documentale dichiarato, non il runtime esterno;
-- rileggi insieme il quartetto README, CLAUDE, Goal e World contro i nodi
-  `readme`, `claude`, `goal` e `world`;
-- aggiungi il repo alla sezione `## Members` del tuo `world.md`, col checkout e
-  l'host (`kb/view-publishing.md`, «Sito di gruppo»), e verifica che si legga:
-  `python3 <canone>/o3/adopters.py --root . stato <nome>`;
-- scegli con l'adottante un accento per le viste che non sia già in uso né
-  confondibile a colpo d'occhio con quelli del `world.md` di `method` (stessa
-  tinta in tonalità vicina non basta a distinguere);
-- pubblica la vista del nuovo membro e verifica `/<repo>/_status` nel sito del
-  gruppo;
-- se il gruppo confronta i propri membri, fissa una baseline con provenienza
-  nel tuo `i2/`: conta solo ciò che la superficie permette di misurare e
-  dichiara come; l'assenza di accesso a host, scheduler o servizi resta
-  esplicita e non diventa una certificazione negativa;
-- non correggere la coda locale: task, gradualità e priorità restano
-  giurisdizione dell'adottante.
+- Check local adoption: exact commit, canon read (the `method/` symlink for the
+  custodian's repos, a checkout at a tag for those maintained by others),
+  `goal.md` and `world.md` registers, canonical README section and
+  `i3/method-alignment.md` marker with the adopted version or commit. The
+  marker is required even in minimal adoption because it is the interface read
+  by the coordinator. Migrate the legacy `i3/allineamento-metodo.md` marker if
+  present.
+- Read intentional adaptations and verification limits from the marker:
+  `aligned` certifies declared documentary alignment, not external runtime.
+- Reread the README, CLAUDE, Goal and World quartet against the `readme`,
+  `claude`, `goal` and `world` nodes.
+- Add the repo to `## Members` in your `world.md`, with checkout and host
+  (`kb/view-publishing.md`, «Group site»), and check it can be read:
+  `python3 <canon>/o3/adopters.py --root . status <name>`.
+- Choose a view accent with the adopter that is neither used already nor easily
+  confused at a glance with those in method's `world.md` (a nearby shade of the
+  same hue is not enough to distinguish it).
+- Publish the new member's view and check `/<repo>/_status` on the group site.
+- If the group compares its members, establish a baseline with provenance in
+  your `i2/`: count only what the surface allows measuring and say how; lack of
+  access to hosts, schedulers or services stays explicit and does not become a
+  negative certification.
+- Do not correct the local queue: tasks, pacing and priorities remain the
+  adopter's jurisdiction.
 
 ## In `method`
 
-- registra nome, profilo, checkout con l'host, accento e vista nel register
-  `world.md`, come voce di territorio: `method` non legge i membri dei gruppi
-  che non coordina;
-- cerca nel repository enumerazioni e conteggi correnti degli adottanti, come
-  «otto adottanti» in README e `world.md`: `rg` propone candidati, non decide;
-- classifica ogni occorrenza come inventario corrente da aggiornare o
-  fotografia storica da preservare, e non riscrivere una fotografia vera
-  perché il territorio è cresciuto;
-- rigenera le viste con `python3 o3/view/build.py` e chiudi con
-  `o3/kb_tools.py audit` e `git diff --check`.
+- Record name, profile, checkout and host, accent and view in `world.md` as a
+  territory entry: `method` does not read members of groups it does not
+  coordinate.
+- Search the repository for current adopter enumerations and counts, such as
+  «eight adopters» in README and `world.md`: `rg` suggests candidates, it does
+  not decide.
+- Classify each occurrence as a current inventory to update or a historical
+  snapshot to preserve; do not rewrite a true snapshot because territory grew.
+- Regenerate views with `python3 o3/view/build.py` and finish with
+  `o3/kb_tools.py audit` and `git diff --check`.
