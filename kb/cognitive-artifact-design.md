@@ -4,94 +4,100 @@ stato: maturo
 
 # Cognitive artifact design
 
-Il _cognitive artifact design_ è la pratica con cui si progettano e si
-mantengono artefatti cognitivi per la cognizione condivisa tra umano e LLM. Non
-progetta soltanto una knowledge base: progetta l'intero ciclo che collega Goal,
-rappresentazioni persistenti, decisione, azione nel `world`, percezione del
-ritorno e revisione. La KB è lo strato riflessivo dell'artefatto, necessario ma
-non sufficiente — riflessiva come _livello_ di elaborazione, e nucleo
-formalizzato del _system image_, che è invece l'intero artefatto, trasversale ai
-tre livelli e canale tra agenti (cfr. `system-image`, `processing-layers`).
+_Cognitive artifact design_ is the practice of designing and maintaining
+cognitive artifacts for shared cognition between human and LLM. It does not
+design only a knowledge base: it designs the whole cycle that links Goal,
+persistent representations, decision, action in the `world`, perception of
+the return and revision. The KB is the reflective layer of the artifact,
+necessary but not sufficient — reflective as a _level_ of processing, and the
+formalized core of the _system image_, which is instead the whole artifact,
+cutting across the three levels and acting as a channel between agents (cf.
+`system-image`, `processing-layers`).
 
-L'oggetto progettato è l'**artefatto cognitivo**: il repository portabile con la
-sua anatomia, le rappresentazioni e i vincoli. Il risultato nell'uso è il
-**sistema cognitivo**: l'accoppiamento dinamico tra artefatto, umano, LLM,
-harness e ambiente. Il metodo coltiva il primo perché il secondo possa
-funzionare, senza confondere ciò che persiste con agenti e infrastrutture che
-cambiano.
+The designed object is the **cognitive artifact**: the portable repository
+with its anatomy, representations and constraints. The result in use is the
+**cognitive system**: the dynamic coupling of artifact, human, LLM, harness
+and environment. The method cultivates the first so that the second can work,
+without confusing what persists with the agents and infrastructures that
+change.
 
-Il ciclo completo comprende tre altitudini. In alto, la KB accumula concetti,
-assunzioni e conoscenza maturata dai verdetti; le tensioni aperte restano in
-`i3/`. In mezzo, o2/i2 rende la sintesi leggibile per specificare e
-interpretare. In basso, o3 e i1 sono i riflessi versionati on-demand della
-membrana `world`: prescrizione dell'atto e cattura del segnale. L'effetto e la
-fonte appartengono al Mondo del ciclo considerato, che può avere un proprio
-versionamento. Progettare l'artefatto significa rendere attraversabili entrambi
-i gulf, non soltanto organizzare bene i nodi.
+The full cycle has three altitudes. At the top, the KB accumulates concepts,
+assumptions and knowledge matured from verdicts; open tensions stay in `i3/`.
+In the middle, o2/i2 makes the synthesis readable for specifying and
+interpreting. At the bottom, o3 and i1 are the versioned, on-demand reflexes of
+the `world` membrane: prescription of the act and capture of the signal. The
+effect and the source belong to the World of the cycle at hand, which may have
+its own versioning. Designing the artifact means making both gulfs crossable,
+not just organizing the nodes well.
 
-Il grado di automazione non è uniforme. Le operazioni note e verificabili
-possono essere delegate; formazione del Goal, triage dei segnali esogeni e
-decisioni ad alta posta richiedono supervisione umana. Il gradiente di autonomia
-si progetta per stadio, dominio e rischio, mantenendo espliciti feedback,
-vincoli e punti di controllo.
+The degree of automation is not uniform. Known and verifiable operations can
+be delegated; Goal formation, triage of exogenous signals and high-stakes
+decisions require human supervision. The autonomy gradient is designed by
+stage, domain and risk, keeping feedback, constraints and checkpoints
+explicit.
 
-Il metodo legge insieme la cornice di augmentation di Engelbart, le unità
-collegate dello Zettelkasten, il ciclo di Norman e le prospettive di Hutchins e
-Clark sulla cognizione distribuita ed estesa. La manutenzione assistita
-conosciuta qui come `karpathy-pattern` ne è una pratica locale contemporanea. Le
-distinzioni fra fonte, analogia e scelta metodologica vivono in
-`augmentation-system` e `cognitive-system`.
+The method reads together Engelbart's augmentation frame, the linked units of
+the Zettelkasten, Norman's cycle and the perspectives of Hutchins and Clark on
+distributed and extended cognition. The assisted maintenance known here as
+`karpathy-pattern` is a contemporary local practice of it. The distinctions
+between source, analogy and methodological choice live in
+`augmentation-system` and `cognitive-system`.
 
-Il principio centrale è che l'artefatto non è una cartella di appunti né un
-archivio da interrogare occasionalmente. È cumulativo: ogni ingest, query, lint
-o filing back deve lasciarlo più chiaro, più collegato o più verificabile di
-prima. La struttura della KB emerge dalle connessioni tra i nodi; la struttura
-esplicita appartiene al progetto intero: root, cruscotto nelle collezioni `o1/`
-e `i3/`, cataloghi interni, collezioni-stadio, strati input/output e membrana
-`world`.
+The central principle is that the artifact is neither a folder of notes nor an
+archive to query now and then. It is cumulative: every ingest, query, lint or
+filing back must leave it clearer, better connected or more verifiable than
+before. The structure of the KB emerges from the connections between nodes;
+explicit structure belongs to the whole project: root, the dashboard in the
+`o1/` and `i3/` collections, internal catalogs, stage collections,
+input/output layers and the `world` membrane.
 
-Il metodo è portabile tra progetti diversi. La sua parte stabile riguarda forma
-dei nodi, strumenti di manutenzione, memoria interpretativa, indice, task aperti
-e collaborazione con LLM; la parte locale riguarda dominio, cluster, lessico,
-fonti, vincoli tecnici e priorità. Il principio generale è neutro:
-relazionalità, significato emergente dalle connessioni, conoscenza come rete
-invece che come archivio di elementi isolati.
+The method is portable across different projects. Its stable part concerns the
+form of the nodes, maintenance tools, interpretive memory, index, open tasks
+and collaboration with LLMs; the local part concerns domain, clusters,
+vocabulary, sources, technical constraints and priorities. The general
+principle is neutral: relationality, meaning emerging from connections,
+knowledge as a network rather than as an archive of isolated items.
 
-Lo sviluppo del metodo procede per due movimenti complementari in alternanza —
-l'esigenza che sale da un dominio reale e la cornice teorica che scende a darle
-forma — ai quali si affianca, sul lato runtime e con pari dignità, l'**output di
-canone** che `method` pianifica e che l'adottante recepisce eseguendolo. La
-linea di faglia che li tiene onesti separa il pianificare il proprio canone dal
-gestire la coda altrui. La trattazione, con i fallimenti propri di ciascun
-movimento e il distinguo tra i due top-down, vive in `method-development`.
+The development of the method proceeds through two complementary movements in
+alternation — the need that rises from a real domain and the theoretical frame
+that descends to give it form — joined, on the runtime side and with equal
+standing, by the **canon output** that `method` plans and the adopter takes up
+by carrying it out. The fault line that keeps them honest separates planning
+one's own canon from managing someone else's queue. The treatment, with the
+failures specific to each movement and the distinction between the two
+top-down ones, lives in `method-development`.
 
-Il repo che ospita il metodo ha anche una funzione di osservatorio. Raccoglie le
-differenze tra progetti adottanti, confronta componenti, strumenti, skill e
-salute delle KB, e decide se un segnale debba diventare generalizzazione
-metodologica, estensione strumentale o restare lavoro locale. La diagnosi può
-sfociare in prescrizione di canone; non autorizza a gestire la coda interna
-degli adottanti.
+The repository that hosts the method also works as an observatory. It gathers
+the differences between adopting projects, compares components, tools, skills
+and KB health, and decides whether a signal should become a methodological
+generalization, a tool extension or remain local work. The diagnosis can lead
+to a canon prescription; it does not authorize managing the adopters' internal
+queue.
 
-## Superfici del metodo
+## Surfaces of the method
 
-Questo nodo è l'hub concettuale stabile, non la ricetta completa né un manuale.
-Le responsabilità operative hanno case autonome:
+This node is the stable conceptual hub, not the full recipe nor a manual.
+Operational responsibilities have their own homes:
 
-- anatomia e collocazione dei componenti in `project-structure`;
-- orientamento e bootstrap in `readme` e `claude`;
-- forma e manutenzione della conoscenza in `knowledge-base`, `node`,
-  `connection` e `kb-tools`;
-- poli e archi del ciclo in `goal`, `world`, `input`, `output` e `action-cycle`;
-- contratti dei register in `goal-register` e `world-register`;
-- lavoro corrente in `plan`, `tasks` e `verdict`;
-- sviluppo e propagazione in `method-development` e `method-observatory`;
-- verifica semantica e fonti in `cognitive-fidelity` e `source-of-truth`.
+- anatomy and placement of the components in `project-structure`, and the
+  reading of an existing repository through the stages in `adoption`;
+- orientation and bootstrap in `readme` and `claude`;
+- form and maintenance of knowledge in `knowledge-base`, `node`, `connection`
+  and `kb-tools`;
+- poles and arcs of the cycle in `goal`, `world`, `input`, `output` and
+  `action-cycle`;
+- contracts of the registers in `goal-register` and `world-register`;
+- current work in `plan`, `tasks` and `verdict`;
+- development and propagation in `method-development` and
+  `method-observatory`;
+- semantic verification and sources in `cognitive-fidelity` and
+  `source-of-truth`.
 
-Un nuovo progetto adotta queste superfici solo quando hanno una funzione reale
-nel dominio. Il nucleo canonico può vivere nel symlink `method/`, mentre la KB
-locale conserva i concetti specifici. Nuovi nodi, strumenti e skill entrano
-quando migliorano accessibilità o rendono ripetibile un workflow già osservato,
-non per completare preventivamente un inventario.
+A new project adopts these surfaces only when they have a real function in the
+domain. It reads the canonical core at a published version, while its local KB
+keeps the specific concepts. New nodes, tools and skills come in when they
+improve accessibility or make an already observed workflow repeatable, not to
+complete an inventory in advance.
 
 Connessioni:
 
@@ -125,3 +131,4 @@ Connessioni:
 - [output](output.md)
 - [action-cycle](action-cycle.md)
 - [goal-register](goal-register.md)
+- [adoption](adoption.md)

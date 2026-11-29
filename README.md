@@ -1,176 +1,189 @@
-# Cognizione condivisa
+# Shared cognition
 
-Framework metodologico e osservatorio cross-repo per il _cognitive artifact
-design_: la progettazione di artefatti cognitivi che sostengono la cognizione
-condivisa tra umano e modelli di intelligenza artificiale lungo l'intero ciclo
-d'azione.
+A methodological framework and cross-repo observatory for _cognitive artifact
+design_: designing cognitive artifacts that support shared cognition between
+humans and artificial intelligence models across the whole action cycle.
 
-Questo repository ha due funzioni complementari. La prima è custodire il metodo
-portabile: KB riflessiva, strati input/output, membrana `world`, struttura di
-progetto, strumenti, principi guida e ciclo di lavoro. La seconda è osservare
-come il metodo viene applicato nei progetti adottanti, confrontando artefatti,
-componenti, strumenti, skill, nodi, task e segnali di salute.
+[Leggi in italiano](README.it.md).
 
-Il metodo è portabile tra progetti di natura diversa. Il nucleo è universale —
-principi, anatomia dell'artefatto e ciclo operativo — mentre le
-personalizzazioni sono esplicite: ogni progetto estende il metodo con Goal,
-Mondo, fonti di verità, rappresentazioni e strumenti propri del dominio. Le
-differenze tra progetti non sono rumore: sono materiale di analisi per capire
-cosa generalizzare, cosa lasciare locale e cosa trasformare in task operativo.
+This repository has two complementary functions. The first is to keep the
+portable method: reflective KB, input/output layers, the `world` membrane,
+project structure, tools, design principles and the work cycle. The second is
+to observe how the method is applied in adopting projects, comparing artifacts,
+components, tools, skills, nodes, tasks and health signals.
 
-Lo sviluppo alterna esigenze emerse dagli adottanti e cornici teoriche che
-aiutano a interpretarle. Il canone torna ai progetti come conoscenza e
-prescrizioni, mentre ciascun adottante governa la propria coda. Il criterio e i
-confini di questi movimenti vivono in
+The method is portable across projects of different kinds. The core is
+universal — principles, artifact anatomy and operating cycle — while
+customizations are explicit: each project extends the method with its own
+Goal, World, sources of truth, representations and domain tools. Differences
+between projects are not noise: they are material for deciding what to
+generalize, what to keep local and what to turn into an operational task.
+
+Development alternates needs that surface from adopters and theoretical frames
+that help interpret them. The canon returns to the projects as knowledge and
+prescriptions, while each adopter governs its own queue. The criterion and the
+limits of these movements live in
 [method-development](kb/method-development.md).
 
-## Il dominio in breve
+## The domain in brief
 
-Il dominio è il metodo stesso. Il suo Mondo runtime comprende i progetti
-adottanti e le fonti teoriche dichiarati in [world.md](world.md); il Mondo di
-sviluppo è l'artefatto che custodisce il canone, con i nodi `kb/` al centro.
+The domain is the method itself. Its runtime World comprises the adopting
+projects and the theoretical sources declared in [world.md](world.md); the
+development World is the artifact that keeps the canon, with the `kb/` nodes
+at its center.
 
-Progettiamo l'artefatto persistente perché sostenga il sistema cognitivo che
-nasce nell'uso tra umano e LLM. Per questa distinzione e i fondamenti si
-parte dall'hub [cognitive-artifact-design](kb/cognitive-artifact-design.md). Il
-modello illustrato vive nel deck
-[presentation/presentation.md](presentation/presentation.md), i
-criteri progettuali in [design-principles](kb/design-principles.md).
+We design the persistent artifact so that it supports the cognitive system
+that arises in use between human and LLM. For this distinction and the
+foundations, start from the hub
+[cognitive-artifact-design](kb/cognitive-artifact-design.md). The illustrated
+model lives in the deck
+[presentation/presentation.md](presentation/presentation.md), the design
+criteria in [design-principles](kb/design-principles.md).
 
-Il lessico ha due registri. Nella **teoria** (cognizione distribuita, Norman)
-«agente» è chiunque agisca con l'artefatto, umano o macchina, e umano e LLM
-sono le due categorie del sistema cognitivo ([agent](kb/agent.md)). Nel
-lessico **operativo**, chi fa cosa nel repository:
+The vocabulary has two registers. In **theory** (distributed cognition, Norman)
+an «agent» is anyone who acts with the artifact, human or machine, and human
+and LLM are the two categories of the cognitive system ([agent](kb/agent.md)).
+In the **operational** vocabulary, who does what in the repository:
 
-- **agente** è l'IA che opera nel repository; dove servono tutti e due si dice
-  «i due agenti»;
-- **custode** è il ruolo che decide: Goal, Mondo, criteri e autorizzazioni. Lo
-  ricopre una persona, dichiarata nel register `goal.md`;
-- **umano** resta la categoria, per esempio il lettore umano di una vista, chi
-  che sia: non tutti i lettori sono il custode;
-- **utente** è l'interlocutore della sessione con l'agente, di solito il
-  custode ma non per forza; LLM e modello indicano la tecnologia sostituibile
-  sotto l'agente.
+- the **agent** is the AI working in the repository; where both are meant, we
+  say «the two agents»;
+- the **custodian** is the role that decides: Goal, World, criteria and
+  authorizations. A person holds it, declared in the `goal.md` register;
+- **human** stays the category, for example the human reader of a view,
+  whoever they are: not every reader is the custodian;
+- the **user** is whoever talks with the agent in a session, usually the
+  custodian but not necessarily; LLM and model name the replaceable technology
+  under the agent.
 
-## Metodo
+## Method
 
-Questo è il repository **canonico** del metodo: non lo adotta, lo custodisce. I
-repo adottanti leggono i nodi canonici via il loro symlink `method/`; qui il
-territorio e le superfici sono dichiarati nel register [`world.md`](world.md) e
-la superficie Drive delle fonti vive come `gdrive/` gitignorato, non come
-`world/`. L'hub d'ingresso è
-[`cognitive-artifact-design.md`](kb/cognitive-artifact-design.md), il solo nome
-di nodo assunto stabile come punto d'aggancio. Questa è la **sezione README
-canonica** ([readme](kb/readme.md)) — comune agli otto repo: dichiara l'adozione
-e punta ai due poli, che vivono nei register di root — [`goal.md`](goal.md) (il
-nord: obiettivi e puntatori ai segnali) e [`world.md`](world.md) (il
-territorio: gli otto adottanti, le superfici della membrana, le fonti) — da cui la
-home ricava i poli Goal e World rendendone l'intro.
+This is the **canonical** repository of the method: it does not adopt it, it
+keeps it. Adopting repositories read the canon at a published version; the
+custodian's development repositories on the development host also read it from
+`main` through their `method/` symlink. Here the territory and the surfaces are
+declared in the [`world.md`](world.md) register, and the Drive surface of the
+sources lives as a gitignored `gdrive/`, not as `world/`. The entry hub is
+[`cognitive-artifact-design.md`](kb/cognitive-artifact-design.md), the only
+node name assumed stable as an anchor point. This is the **canonical README
+section** ([readme](kb/readme.md)) shared by the adopting repositories: it
+declares the adoption and points to the two poles, which live in root
+registers — [`goal.md`](goal.md) (the north: objectives and pointers to their
+signals) and [`world.md`](world.md) (the territory: the adopters, the membrane
+surfaces, the sources) — from which the home derives the Goal and World poles
+by rendering their intro.
 
-## Orientarsi
+## Finding your way
 
-La root rende visibile la struttura del progetto
-([project-structure](kb/project-structure.md)). Le sei collezioni portano nel
-nome la sigla del loro stadio (`i1`–`i3`, `o1`–`o3`); ogni item dichiara nel frontmatter la facet
-`ciclo: dev|runtime`, letta dal Mondo su cui insiste — artefatto → `dev`,
-adottanti → `runtime` — dentro la relazione tra runtime cycle e development
-meta-cycle ([development-meta-cycle](kb/development-meta-cycle.md)).
+The root makes the project structure visible
+([project-structure](kb/project-structure.md)). The six collections carry the
+code of their stage in their name (`i1`–`i3`, `o1`–`o3`); each item declares
+the facet `ciclo: dev|runtime` in its frontmatter, read from the World it acts
+on — artifact → `dev`, adopters → `runtime` — within the relation between the
+runtime cycle and the development meta-cycle
+([development-meta-cycle](kb/development-meta-cycle.md)).
 
-**Collezioni del ciclo**, ciascuna col proprio indice:
+**Cycle collections**, each with its own index:
 
-- **[i1/](i1/perceptions.md)** — Perceive: i segnali catturati valenza-neutri
-  (indice `perceptions.md`)
-- **[i2/](i2/interpretations.md)** — Interpret: le sintesi sorgente (indice
+- **[i1/](i1/perceptions.md)** — Perceive: the captured, valence-neutral
+  signals (index `perceptions.md`)
+- **[i2/](i2/interpretations.md)** — Interpret: the source syntheses (index
   `interpretations.md`)
-- **[i3/](i3/verdicts.md)** — Compare: un file per filo aperto, aggiornato in
-  place (indice `verdicts.md`)
-- **[o1/](o1/plan.md)** — Plan: i task aperti, prioritizzati, con dipendenze e
-  ciclo (`plan.md`)
-- **[o2/](o2/tasks.md)** — Specify: i dettagli e il contesto dei task aperti
-  (indice `tasks.md`)
-- **[o3/](o3/prescriptions.md)** — Perform: i runbook di propagazione e gli
-  **esecutori deterministici**, gli strumenti registrati nell'indice
+- **[i3/](i3/verdicts.md)** — Compare: one file per open thread, updated in
+  place (index `verdicts.md`)
+- **[o1/](o1/plan.md)** — Plan: the open tasks, prioritized, with dependencies
+  and cycle (`plan.md`)
+- **[o2/](o2/tasks.md)** — Specify: the details and context of the open tasks
+  (index `tasks.md`)
+- **[o3/](o3/prescriptions.md)** — Perform: the propagation runbooks and the
+  **deterministic executors**, the tools registered in the index
   (`prescriptions.md`)
 
-**Componenti trasversali**:
+**Cross-cutting components**:
 
-- **[kb/](kb/kb.md)** — il nucleo di conoscenza formalizzata della system image;
-  il catalogo è l'indice interno omonimo [`kb/kb.md`](kb/kb.md)
-- **[presentation/](presentation/)** — il deck, racconto curato
-  dell'artefatto, con le sue tavole
-- **`view/`** — le viste generate, non versionate: `index.html` (la home della
-  system image), le pagine 1:1 di register e collezioni, il deck reso e gli
-  asset. `python3 o3/view/build.py` le genera dal checkout come anteprima;
-  `deck` le pubblica da commit pulito sulla porta 8001, alle sole reti
-  private (servizio utente dichiarato nel repo `nixos`);
-  `python3 o3/view/serve.py` serve l'anteprima a mano sulla 8000 da qualsiasi host
+- **[kb/](kb/kb.md)** — the core of formalized knowledge of the system image;
+  the catalog is the homonymous internal index [`kb/kb.md`](kb/kb.md)
+- **[presentation/](presentation/)** — the deck, a curated account of the
+  artifact, with its plates
+- **`view/`** — the generated views, not versioned: `index.html` (the home of
+  the system image), the 1:1 pages of registers and collections, the rendered
+  deck and the assets. `python3 o3/view/build.py` generates them from the
+  checkout as a preview; `deck` publishes them from a clean commit on port
+  8001, to private networks only (a user service declared in the `nixos`
+  repository); `python3 o3/view/serve.py` serves the preview by hand on port
+  8000 from any host
 
-**Criteri di autonomia** — [`autonomy.md`](autonomy.md) dichiara gli atti
-delegati, i confini riservati al custode e il resoconto del ciclo. Si legge
-con le regole operative prima di agire; il governo operativo può essere
-delegato mantenendo la custodia umana di scopi, territorio e deleghe.
+**Autonomy criteria** — [`autonomy.md`](autonomy.md) declares the delegated
+acts, the limits reserved to the custodian and the report of the cycle. It is
+read together with the operating rules before acting; operational governance
+can be delegated while keeping human custody of purposes, territory and
+delegations.
 
-**Register dei poli** — puntano _fuori_ dall'artefatto, ai due confini del
-ciclo:
+**Pole registers** — they point _outside_ the artifact, to the two boundaries
+of the cycle:
 
-- **[goal.md](goal.md)** — il polo superiore: il nord declinato in obiettivi,
-  ognuno coi puntatori ai segnali che lo misurano; custode
-  umano ([goal](kb/goal.md))
-- **[world.md](world.md)** — il polo inferiore: il territorio (gli otto adottanti),
-  le superfici della membrana e la provenienza delle fonti-mondo autorevoli,
-  base dei `## Riferimenti` (i3) ([world](kb/world.md))
+- **[goal.md](goal.md)** — the upper pole: the north broken down into
+  objectives, each with pointers to the signals that measure it; human
+  custodian ([goal](kb/goal.md))
+- **[world.md](world.md)** — the lower pole: the territory (the adopters), the
+  membrane surfaces and the provenance of the authoritative world sources,
+  basis of the `## Riferimenti` (i3) ([world](kb/world.md))
 
-Il cruscotto di lavoro è la coppia [`o1/plan.md`](o1/plan.md) (lato esecuzione:
-i task aperti) e [`i3/`](i3/verdicts.md) (lato valutazione: i verdetti aperti).
-L'ordine di bootstrap è `README → CLAUDE → nodo`.
+The work dashboard is the pair [`o1/plan.md`](o1/plan.md) (execution side:
+the open tasks) and [`i3/`](i3/verdicts.md) (evaluation side: the open
+verdicts). The bootstrap order is `README → CLAUDE → node`.
 
-## Funzioni del repo
+## Functions of the repository
 
-- **Metodo portabile** — il modello e la ricetta vivono nei nodi indicizzati da
+- **Portable method** — the model and the recipe live in the nodes indexed by
   [`kb/kb.md`](kb/kb.md).
-- **Osservatorio cross-repo** — il protocollo vive in
-  [`method-observatory`](kb/method-observatory.md): `method` riceve i
-  contributi per issue e PR ([canale-in-entrata](o2/canale-in-entrata.md)) e
-  i riscontri dei coordinatori dei gruppi, invece di leggere ogni adottante.
-- **Strumenti comuni** — esecutori e runbook sono registrati in
-  [`o3/prescriptions.md`](o3/prescriptions.md); capacità e limiti in
-  [`kb-tools`](kb/kb-tools.md) e [`skill`](kb/skill.md).
-- **Viste e presentazione** — le viste generate vivono in `view/`, fuori da git,
-  con la disciplina della derivazione in [`view`](kb/view.md) e build,
-  servizio e pubblicazione in [`view-publishing`](kb/view-publishing.md); il deck curato
-  in [`presentation/`](presentation/), con la sua disciplina in
+- **Cross-repo observatory** — the protocol lives in
+  [`method-observatory`](kb/method-observatory.md): `method` receives
+  contributions through issues and pull requests
+  ([canale-in-entrata](o2/canale-in-entrata.md)) and the reports of the group
+  coordinators, instead of reading every adopter.
+- **Common tools** — executors and runbooks are registered in
+  [`o3/prescriptions.md`](o3/prescriptions.md); capabilities and limits in
+  [`kb-tools`](kb/kb-tools.md) and [`skill`](kb/skill.md).
+- **Views and presentation** — the generated views live in `view/`, outside
+  git, with the discipline of derivation in [`view`](kb/view.md) and build,
+  serving and publishing in [`view-publishing`](kb/view-publishing.md); the
+  curated deck in [`presentation/`](presentation/), with its discipline in
   [`presentation`](kb/presentation.md).
 
-## Come collegare un nuovo progetto
+## Connecting a new project
 
-I progetti adottanti sono il Mondo runtime, indicizzati nel register
-[`world.md`](world.md). Il protocollo d'ingresso vive in
-[`method-observatory`](kb/method-observatory.md); la forma della sezione Metodo,
-dei due register e delle connessioni intenzionali vive in
-[`readme`](kb/readme.md), [`goal-register`](kb/goal-register.md),
-[`world-register`](kb/world-register.md) e
+The adopting projects are the runtime World, indexed in the
+[`world.md`](world.md) register. The entry protocol lives in
+[`method-observatory`](kb/method-observatory.md); reading an existing
+repository through the six stages lives in [`adoption`](kb/adoption.md); the
+form of the Method section, of the two registers and of the intentional
+connections lives in [`readme`](kb/readme.md),
+[`goal-register`](kb/goal-register.md),
+[`world-register`](kb/world-register.md) and
 [`method-development`](kb/method-development.md).
 
-## Lingua
+## Language
 
-La lingua canonica di `method` è l'inglese, l'italiano è secondario: README,
-nodi `kb/` e deck avranno una copia gemella `nome.it.md` derivata
-dall'inglese, il resto vivrà in sola lingua inglese. La forma è in
-[`translation`](kb/translation.md); la traduzione, ancora da fare, procede
-a lotti dal task [`o2/traduzione-inglese.md`](o2/traduzione-inglese.md).
+The canonical language of `method` is English, Italian is secondary: README,
+`kb/` nodes and deck have a twin copy `name.it.md` derived from English, the
+rest lives in English only. The form is in [`translation`](kb/translation.md).
+The translation proceeds in batches from the task
+[`o2/traduzione-inglese.md`](o2/traduzione-inglese.md): the first batch covers
+this README and the hub; the other nodes, the deck and the working
+collections are still in Italian.
 
-## Licenza
+## License
 
-Copyright © 2026 Stefano Pompa. Il repository usa due licenze copyleft: chi
-ridistribuisce il metodo modificato lo restituisce con la stessa licenza.
+Copyright © 2026 Stefano Pompa. The repository uses two copyleft licenses:
+whoever redistributes a modified method returns it under the same license.
 
-- **Codice** — `o3/`, `tests/`, le skill in `.claude/skills/` e
-  `.codex/skills/` (compresi i `SKILL.md`), la configurazione degli strumenti
+- **Code** — `o3/`, `tests/`, the skills in `.claude/skills/` and
+  `.codex/skills/` (including the `SKILL.md` files), the tool configuration
   (`pyproject.toml`, `.pi/`): [GPL-3.0-or-later](LICENSE).
-- **Testi** — tutto il resto: i nodi in `kb/`, le collezioni `i1/`–`i3/` e
-  `o1/`–`o2/`, i register, `README.md`, `CLAUDE.md`, `AGENTS.md`,
-  `autonomy.md` e il deck in `presentation/` con le immagini:
+- **Texts** — everything else: the nodes in `kb/`, the collections
+  `i1/`–`i3/` and `o1/`–`o2/`, the registers, `README.md`, `CLAUDE.md`,
+  `AGENTS.md`, `autonomy.md` and the deck in `presentation/` with its images:
   [CC BY-SA 4.0](LICENSE-docs).
 
-Le licenze valgono anche per le traduzioni. Le opere di terzi citate o
-riassunte restano dei rispettivi autori.
+The licenses also cover the translations. Third-party works cited or
+summarized remain their authors'.

@@ -37,6 +37,26 @@ quella della conversazione col custode, che resta la sua.
 - i link di una copia puntano ai gemelli quando esistono, altrimenti ai
   sorgenti.
 
+## Glossario
+
+Il lessico del metodo ha una resa fissa in inglese, perché la stessa parola
+torni uguale in ogni nodo. La resa la fissa il custode; un termine nuovo
+entra qui col lotto che lo introduce. Le voci sotto le ha proposte l'agente
+col primo lotto, il 2026-11-29, e valgono finché il custode non le cambia.
+
+- custode → custodian
+- adottante → adopter; adottare → adopt; recepire una prescrizione → adopt
+  a prescription
+- canone → canon; prescrizione → prescription
+- Mondo → World; Goal → Goal; register → register; membrana → membrane
+- stadio → stage; collezione → collection; filo → thread; verdetto → verdict
+- cruscotto → dashboard; bussola → compass; vista → view
+- delega → delegation; giro → round
+- osservatorio → observatory; coordinatore → coordinator; gruppo → group
+- ciclo d'azione → action cycle; meta-ciclo di sviluppo → development
+  meta-cycle
+- copia gemella → twin copy
+
 ## Adattamento al dominio
 
 Un repository monolingue non ha gemelli e non paga nulla: il controllo trova
