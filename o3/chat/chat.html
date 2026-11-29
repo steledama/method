@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Chat del gruppo</title>
+    <title>Group chat</title>
     <style>
       :root {
         color-scheme: light dark;
@@ -38,16 +38,16 @@
       button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
       button:disabled { opacity: .5; cursor: default; }
       .spacer { flex: 1; }
-      .stato { color: var(--muted); font-size: .85rem; }
+      .status { color: var(--muted); font-size: .85rem; }
       main { max-width: 52rem; margin: 0 auto; padding: 1rem 1rem 9rem; display: grid; gap: .6rem; }
       .ev { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: .6rem .8rem; white-space: pre-wrap; overflow-wrap: anywhere; }
       .user { border-left: 4px solid var(--accent); }
-      .pensiero { color: var(--muted); font-style: italic; }
+      .thought { color: var(--muted); font-style: italic; }
       .tool summary { cursor: pointer; }
       .tool .st { font-size: .8rem; color: var(--muted); margin-left: .4rem; }
       .tool pre, .permission pre { white-space: pre-wrap; font-size: .82rem; margin: .4rem 0 0; max-height: 24rem; overflow: auto; }
       .permission { background: var(--warn); }
-      .permission .opzioni { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .5rem; }
+      .permission .choices { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .5rem; }
       .diff { font: .82rem/1.4 ui-monospace, monospace; margin-top: .4rem; border: 1px solid var(--line); border-radius: 6px; overflow: auto; max-height: 28rem; }
       .diff div { white-space: pre; padding: 0 .4rem; }
       .diff .a { background: var(--add); }
@@ -64,66 +64,66 @@
   </head>
   <body>
     <header>
-      <h1 id="titolo">Chat</h1>
+      <h1 id="heading">Chat</h1>
       <select id="repo" aria-label="Repo"></select>
       <select id="harness" aria-label="Harness"></select>
-      <button id="apri" class="primary">Open session</button>
+      <button id="open" class="primary">Open session</button>
       <select id="sessions" aria-label="Open sessions"></select>
       <span class="spacer"></span>
       <select id="mode" aria-label="Permission mode" disabled></select>
       <button id="cancel" disabled>Interrupt</button>
       <button id="close" disabled>Close</button>
-      <span id="stato" class="stato">no session</span>
+      <span id="status" class="status">no session</span>
     </header>
-    <main id="flusso"></main>
+    <main id="stream"></main>
     <footer>
       <form id="form">
         <textarea id="text" placeholder="Write to the agent… (Ctrl+Enter to send)" disabled></textarea>
-        <button id="invia" class="primary" disabled>Send</button>
+        <button id="send" class="primary" disabled>Send</button>
       </form>
     </footer>
     <script>
       "use strict";
       const $ = (id) => document.getElementById(id);
-      const flusso = $("flusso");
-      let corrente = null; // {id, sorgente, ultimo, inTurno}
-      let ultimoTesto = null; // il blocco a cui si accodano i frammenti dei messaggi
-      const strumenti = new Map();
+      const stream = $("stream");
+      let current = null; // {id, source, last, inTurn}
+      let lastText = null; // the block that message fragments are appended to
+      const tools = new Map();
 
-      function el(tag, classe, text) {
+      function el(tag, cls, text) {
         const e = document.createElement(tag);
-        if (classe) e.className = classe;
+        if (cls) e.className = cls;
         if (text !== undefined) e.textContent = text;
         return e;
       }
-      function aggiungi(e) {
-        const giu = window.innerHeight + window.scrollY >= document.body.scrollHeight - 80;
-        flusso.append(e);
-        if (giu) window.scrollTo(0, document.body.scrollHeight);
+      function add(e) {
+        const atBottom = window.innerHeight + window.scrollY >= document.body.scrollHeight - 80;
+        stream.append(e);
+        if (atBottom) window.scrollTo(0, document.body.scrollHeight);
         return e;
       }
-      async function chiama(path, dati) {
+      async function call(path, data) {
         const r = await fetch(path, {
-          method: dati === undefined ? "GET" : "POST",
-          headers: dati === undefined ? {} : { "Content-Type": "application/json" },
-          body: dati === undefined ? undefined : JSON.stringify(dati),
+          method: data === undefined ? "GET" : "POST",
+          headers: data === undefined ? {} : { "Content-Type": "application/json" },
+          body: data === undefined ? undefined : JSON.stringify(data),
         });
-        const corpo = await r.json().catch(() => ({}));
-        if (!r.ok) throw new Error(corpo.error || r.statusText);
-        return corpo;
+        const body = await r.json().catch(() => ({}));
+        if (!r.ok) throw new Error(body.error || r.statusText);
+        return body;
       }
-      function stato(text) { $("stato").textContent = text; }
-      function comandi() {
-        const viva = corrente && !corrente.closed;
-        $("text").disabled = $("invia").disabled = !viva || corrente.inTurno;
-        $("cancel").disabled = !viva || !corrente.inTurno;
-        $("close").disabled = !viva;
-        $("mode").disabled = !viva || $("mode").options.length === 0;
+      function setStatus(text) { $("status").textContent = text; }
+      function controls() {
+        const live = current && !current.closed;
+        $("text").disabled = $("send").disabled = !live || current.inTurn;
+        $("cancel").disabled = !live || !current.inTurn;
+        $("close").disabled = !live;
+        $("mode").disabled = !live || $("mode").options.length === 0;
       }
 
-      // --- diff a righe, per le modifiche proposte -----------------------------
-      function diffRighe(vecchio, nuovo) {
-        const a = (vecchio || "").split("\n"), b = (nuovo || "").split("\n");
+      // --- line diff, for proposed changes -------------------------------------
+      function lineDiff(before, after) {
+        const a = (before || "").split("\n"), b = (after || "").split("\n");
         if (a.length * b.length > 4e6) return [...a.map((r) => ["d", r]), ...b.map((r) => ["a", r])];
         const m = a.length, n = b.length, t = Array.from({ length: m + 1 }, () => new Uint32Array(n + 1));
         for (let i = m - 1; i >= 0; i--) for (let j = n - 1; j >= 0; j--)
@@ -139,196 +139,196 @@
         while (j < n) out.push(["a", b[j++]]);
         return out;
       }
-      function blocchiDiff(righe, contesto = 3) {
-        const tieni = righe.map(() => false);
-        righe.forEach(([k], x) => { if (k !== " ") for (let y = Math.max(0, x - contesto); y <= Math.min(righe.length - 1, x + contesto); y++) tieni[y] = true; });
+      function diffHunks(lines, context = 3) {
+        const keep = lines.map(() => false);
+        lines.forEach(([k], x) => { if (k !== " ") for (let y = Math.max(0, x - context); y <= Math.min(lines.length - 1, x + context); y++) keep[y] = true; });
         const out = [];
-        let salto = false;
-        righe.forEach((r, x) => { if (tieni[x]) { out.push(r); salto = false; } else if (!salto) { out.push(["p", "…"]); salto = true; } });
+        let skipped = false;
+        lines.forEach((r, x) => { if (keep[x]) { out.push(r); skipped = false; } else if (!skipped) { out.push(["p", "…"]); skipped = true; } });
         return out;
       }
-      function rendiContenuto(contenitore, contenuto) {
-        for (const c of contenuto || []) {
+      function renderContent(container, content) {
+        for (const c of content || []) {
           if (c.type === "diff") {
             const box = el("div", "diff");
             box.append(el("div", "p", c.path || ""));
-            for (const [k, r] of blocchiDiff(diffRighe(c.oldText, c.newText)))
+            for (const [k, r] of diffHunks(lineDiff(c.oldText, c.newText)))
               box.append(el("div", k === "a" ? "a" : k === "d" ? "d" : k === "p" ? "p" : "", (k === "a" ? "+ " : k === "d" ? "- " : k === "p" ? "" : "  ") + r));
-            contenitore.append(box);
+            container.append(box);
           } else if (c.type === "content" && c.content && c.content.type === "text") {
-            contenitore.append(el("pre", "", c.content.text));
+            container.append(el("pre", "", c.content.text));
           } else if (c.type === "terminal") {
-            contenitore.append(el("pre", "", "terminal " + c.terminalId));
+            container.append(el("pre", "", "terminal " + c.terminalId));
           }
         }
       }
 
-      // --- events della sessione -------------------------------------------------
-      function testoDi(contenuto) {
-        return contenuto && contenuto.type === "text" ? contenuto.text : "";
+      // --- session events ------------------------------------------------------
+      function textOf(content) {
+        return content && content.type === "text" ? content.text : "";
       }
-      function accoda(kind, text) {
-        if (!ultimoTesto || ultimoTesto.dataset.kind !== kind) {
-          ultimoTesto = aggiungi(el("div", "ev " + (kind === "pensiero" ? "pensiero" : "agente")));
-          ultimoTesto.dataset.kind = kind;
+      function appendText(kind, text) {
+        if (!lastText || lastText.dataset.kind !== kind) {
+          lastText = add(el("div", "ev " + (kind === "thought" ? "thought" : "agent")));
+          lastText.dataset.kind = kind;
         }
-        ultimoTesto.textContent += text;
+        lastText.textContent += text;
       }
       function tool(u) {
-        let s = strumenti.get(u.toolCallId);
+        let s = tools.get(u.toolCallId);
         if (!s) {
           const box = el("details", "ev tool");
-          const sommario = el("summary");
-          box.append(sommario);
-          s = { box, sommario, corpo: el("div"), dati: {} };
-          box.append(s.corpo);
-          strumenti.set(u.toolCallId, s);
-          aggiungi(box);
-          ultimoTesto = null;
+          const summary = el("summary");
+          box.append(summary);
+          s = { box, summary, body: el("div"), data: {} };
+          box.append(s.body);
+          tools.set(u.toolCallId, s);
+          add(box);
+          lastText = null;
         }
-        Object.assign(s.dati, Object.fromEntries(Object.entries(u).filter(([, v]) => v !== undefined && v !== null)));
-        s.sommario.textContent = s.dati.title || s.dati.kind || "tool";
-        s.sommario.append(el("span", "st", s.dati.status || ""));
-        s.corpo.textContent = "";
-        if (s.dati.rawInput) s.corpo.append(el("pre", "", JSON.stringify(s.dati.rawInput, null, 2)));
-        rendiContenuto(s.corpo, s.dati.content);
+        Object.assign(s.data, Object.fromEntries(Object.entries(u).filter(([, v]) => v !== undefined && v !== null)));
+        s.summary.textContent = s.data.title || s.data.kind || "tool";
+        s.summary.append(el("span", "st", s.data.status || ""));
+        s.body.textContent = "";
+        if (s.data.rawInput) s.body.append(el("pre", "", JSON.stringify(s.data.rawInput, null, 2)));
+        renderContent(s.body, s.data.content);
       }
-      let ultimoPlan = null;
-      function piano(u) {
-        // Il piano si aggiorna sul posto finché non arriva altro dopo di lui.
-        let box = ultimoPlan;
-        if (!box || box !== flusso.lastElementChild) { box = ultimoPlan = aggiungi(el("div", "ev piano")); ultimoTesto = null; }
+      let lastPlan = null;
+      function renderPlan(u) {
+        // The plan updates in place until something else arrives after it.
+        let box = lastPlan;
+        if (!box || box !== stream.lastElementChild) { box = lastPlan = add(el("div", "ev piano")); lastText = null; }
         box.textContent = "";
         box.append(el("strong", "", "Plan"));
         const ol = el("ol");
-        for (const voce of u.entries || []) ol.append(el("li", voce.status, voce.content));
+        for (const item of u.entries || []) ol.append(el("li", item.status, item.content));
         box.append(ol);
       }
       function permission(e) {
-        ultimoTesto = null;
-        const box = aggiungi(el("div", "ev permission"));
+        lastText = null;
+        const box = add(el("div", "ev permission"));
         box.id = "permission-" + e.id;
         const tc = e.toolCall || {};
         box.append(el("strong", "", "Permission requested: " + (tc.title || tc.kind || "tool")));
         if (tc.rawInput) box.append(el("pre", "", JSON.stringify(tc.rawInput, null, 2)));
-        rendiContenuto(box, tc.content);
-        const opzioni = el("div", "opzioni");
+        renderContent(box, tc.content);
+        const choices = el("div", "choices");
         for (const o of e.options || []) {
           const b = el("button", o.kind && o.kind.startsWith("allow") ? "primary" : "", o.name || o.optionId);
-          b.onclick = () => chiama(`/sessions/${corrente.id}/permission`, { id: e.id, optionId: o.optionId }).catch((x) => stato(x.message));
-          opzioni.append(b);
+          b.onclick = () => call(`/sessions/${current.id}/permission`, { id: e.id, optionId: o.optionId }).catch((x) => setStatus(x.message));
+          choices.append(b);
         }
-        box.append(opzioni);
+        box.append(choices);
       }
-      function modes(lista, scelto) {
+      function modes(list, selected) {
         const s = $("mode");
         s.textContent = "";
-        for (const m of lista) { const o = el("option", "", m.name || m.id); o.value = m.id; o.title = m.description || ""; s.append(o); }
-        if (scelto) s.value = scelto;
+        for (const m of list) { const o = el("option", "", m.name || m.id); o.value = m.id; o.title = m.description || ""; s.append(o); }
+        if (selected) s.value = selected;
       }
-      function evento(e) {
-        if (e.n <= corrente.ultimo) return;
-        corrente.ultimo = e.n;
+      function onEvent(e) {
+        if (e.n <= current.last) return;
+        current.last = e.n;
         switch (e.kind) {
           case "opened":
             modes(e.modes || [], e.mode);
-            aggiungi(el("div", "ev meta", `Session ${e.harness} opened in ${e.repo}.`));
-            stato("ready");
+            add(el("div", "ev meta", `Session ${e.harness} opened in ${e.repo}.`));
+            setStatus("ready");
             break;
           case "user":
-            ultimoTesto = null;
-            aggiungi(el("div", "ev user", e.text));
-            corrente.inTurno = true;
-            stato("agent working…");
+            lastText = null;
+            add(el("div", "ev user", e.text));
+            current.inTurn = true;
+            setStatus("agent working…");
             break;
           case "update": {
             const u = e.update || {};
             switch (u.sessionUpdate) {
-              case "agent_message_chunk": accoda("agente", testoDi(u.content)); break;
-              case "agent_thought_chunk": accoda("pensiero", testoDi(u.content)); break;
+              case "agent_message_chunk": appendText("agent", textOf(u.content)); break;
+              case "agent_thought_chunk": appendText("thought", textOf(u.content)); break;
               case "tool_call": case "tool_call_update": tool(u); break;
-              case "plan": piano(u); break;
+              case "plan": renderPlan(u); break;
               case "current_mode_update": $("mode").value = u.currentModeId; break;
             }
             break;
           }
-          case "permission": permission(e); stato("waiting for permission"); break;
+          case "permission": permission(e); setStatus("waiting for permission"); break;
           case "permission-closed": {
             const box = $("permission-" + e.id);
-            if (box) { box.querySelector(".opzioni")?.remove(); box.append(el("div", "meta", e.optionId ? "Response: " + e.optionId : "Cancelled")); }
-            stato("agent working…");
+            if (box) { box.querySelector(".choices")?.remove(); box.append(el("div", "meta", e.optionId ? "Response: " + e.optionId : "Cancelled")); }
+            setStatus("agent working…");
             break;
           }
           case "turn-finished":
-            ultimoTesto = null;
-            corrente.inTurno = false;
-            if (e.error) aggiungi(el("div", "ev meta", "Error: " + e.error));
-            stato(e.error ? "turn failed" : "ready (" + (e.stopReason || "done") + ")");
+            lastText = null;
+            current.inTurn = false;
+            if (e.error) add(el("div", "ev meta", "Error: " + e.error));
+            setStatus(e.error ? "turn failed" : "ready (" + (e.stopReason || "done") + ")");
             break;
           case "closed":
-            corrente.closed = true;
-            aggiungi(el("div", "ev meta", "Session closed: " + e.reason));
-            stato("closed");
-            corrente.sorgente.close();
+            current.closed = true;
+            add(el("div", "ev meta", "Session closed: " + e.reason));
+            setStatus("closed");
+            current.source.close();
             break;
         }
-        comandi();
+        controls();
       }
-      function segui(id) {
-        if (corrente) corrente.sorgente.close();
-        flusso.textContent = "";
-        strumenti.clear();
-        ultimoTesto = null;
+      function follow(id) {
+        if (current) current.source.close();
+        stream.textContent = "";
+        tools.clear();
+        lastText = null;
         $("mode").textContent = "";
-        const sorgente = new EventSource(`/sessions/${id}/events?from=0`);
-        corrente = { id, sorgente, ultimo: -1, inTurno: false, closed: false };
-        sorgente.onmessage = (m) => evento(JSON.parse(m.data));
-        sorgente.onerror = () => { if (!corrente.closed) stato("connection lost, retrying…"); };
+        const source = new EventSource(`/sessions/${id}/events?from=0`);
+        current = { id, source, last: -1, inTurn: false, closed: false };
+        source.onmessage = (m) => onEvent(JSON.parse(m.data));
+        source.onerror = () => { if (!current.closed) setStatus("connection lost, retrying…"); };
         $("sessions").value = id;
-        comandi();
+        controls();
       }
 
-      // --- comandi della pagina --------------------------------------------------
-      async function elencoSessioni() {
-        const lista = await chiama("/sessions");
+      // --- page controls -------------------------------------------------------
+      async function listSessions() {
+        const list = await call("/sessions");
         const s = $("sessions");
         s.textContent = "";
-        s.append(el("option", "", lista.length ? "open sessions…" : "no open sessions"));
+        s.append(el("option", "", list.length ? "open sessions…" : "no open sessions"));
         s.firstChild.value = "";
-        for (const x of lista) { const o = el("option", "", `${x.repo} · ${x.harness}${x.closed ? " (closed)" : ""}`); o.value = x.id; s.append(o); }
-        if (corrente) s.value = corrente.id;
+        for (const x of list) { const o = el("option", "", `${x.repo} · ${x.harness}${x.closed ? " (closed)" : ""}`); o.value = x.id; s.append(o); }
+        if (current) s.value = current.id;
       }
-      $("apri").onclick = async () => {
-        $("apri").disabled = true;
-        stato("opening session…");
+      $("open").onclick = async () => {
+        $("open").disabled = true;
+        setStatus("opening session…");
         try {
-          const { id } = await chiama("/sessions", { repo: $("repo").value, harness: $("harness").value });
-          await elencoSessioni();
-          segui(id);
-        } catch (x) { stato(x.message); }
-        $("apri").disabled = false;
+          const { id } = await call("/sessions", { repo: $("repo").value, harness: $("harness").value });
+          await listSessions();
+          follow(id);
+        } catch (x) { setStatus(x.message); }
+        $("open").disabled = false;
       };
-      $("sessions").onchange = () => { if ($("sessions").value) segui($("sessions").value); };
-      $("mode").onchange = () => chiama(`/sessions/${corrente.id}/mode`, { mode: $("mode").value }).catch((x) => stato(x.message));
-      $("cancel").onclick = () => chiama(`/sessions/${corrente.id}/cancel`, {}).catch((x) => stato(x.message));
-      $("close").onclick = () => chiama(`/sessions/${corrente.id}/close`, {}).then(elencoSessioni).catch((x) => stato(x.message));
+      $("sessions").onchange = () => { if ($("sessions").value) follow($("sessions").value); };
+      $("mode").onchange = () => call(`/sessions/${current.id}/mode`, { mode: $("mode").value }).catch((x) => setStatus(x.message));
+      $("cancel").onclick = () => call(`/sessions/${current.id}/cancel`, {}).catch((x) => setStatus(x.message));
+      $("close").onclick = () => call(`/sessions/${current.id}/close`, {}).then(listSessions).catch((x) => setStatus(x.message));
       $("form").onsubmit = async (ev) => {
         ev.preventDefault();
         const text = $("text").value.trim();
-        if (!text || !corrente) return;
-        try { await chiama(`/sessions/${corrente.id}/prompt`, { text }); $("text").value = ""; }
-        catch (x) { stato(x.message); }
+        if (!text || !current) return;
+        try { await call(`/sessions/${current.id}/prompt`, { text }); $("text").value = ""; }
+        catch (x) { setStatus(x.message); }
       };
       $("text").onkeydown = (ev) => { if (ev.key === "Enter" && (ev.ctrlKey || ev.metaKey)) $("form").requestSubmit(); };
 
       (async () => {
-        const info = await chiama("/repo");
-        $("titolo").textContent = "Group chat: " + info.instance;
-        document.title = $("titolo").textContent;
+        const info = await call("/repo");
+        $("heading").textContent = "Group chat: " + info.instance;
+        document.title = $("heading").textContent;
         for (const r of info.repo) { const o = el("option", "", r); o.value = r; $("repo").append(o); }
         for (const h of info.harness) { const o = el("option", "", h); o.value = h; $("harness").append(o); }
-        await elencoSessioni();
-      })().catch((x) => stato(x.message));
+        await listSessions();
+      })().catch((x) => setStatus(x.message));
     </script>
   </body>
 </html>

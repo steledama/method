@@ -67,7 +67,9 @@ it, so `DOC_DIRS` defaults to `kb` alone and `publish.py` no longer reads the
 old `i3/allineamento-metodo.md` marker.
 
 The `view/` modules, their CSS comments and their tests followed, with
-`tests/test_uscita_deck.py` renamed `tests/test_deck_exit.py`.
+`tests/test_uscita_deck.py` renamed `tests/test_deck_exit.py`. The chat followed: `acp.py`,
+`serve.py`, `chat.html` (identifiers, element ids, classes, title) and its
+tests, with the same routes, events and JSON.
 
 ## Interface batch for the next minor version
 
@@ -84,14 +86,12 @@ group must be asked before the tag.
 No adopter action. Measured on 2026-11-29 by counting Italian identifiers and
 lines per file, largest first:
 
-- `o3/chat/acp.py`, `o3/chat/serve.py`, `o3/chat/chat.html` (identifiers,
-  comments and the page title)
 - `o3/canon.py`, `o3/kb_domain.py`, `o3/kb_profile.py`
 - `pyproject.toml`
   description and comments (and whether `RUF001` still needs its reason);
   `.gitignore` and `.gitattributes` comments
-- `tests/`: module docstrings, test names and fixtures of the chat, canon,
-  KB profile and domain tests. Fixtures that check Italian labels or
+- `tests/`: module docstrings, test names and fixtures of the canon, KB
+  profile and domain tests. Fixtures that check Italian labels or
   Italian adopter content stay Italian on purpose.
 - The Italian text embedded in the deck's illustrations
   (`presentation/assets/*.png`).

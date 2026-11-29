@@ -1,8 +1,8 @@
-"""La chat del coordinatore: sessions ACP, permessi e presidi del server.
+"""The coordinator chat: ACP sessions, permissions and the server's guards.
 
-L'adattatore è finto (`ADAPTER_FINTO` qui sotto): parla ACP su stdin e
-stdout come `claude-agent-acp`, così si prova la meccanica della chat senza
-un harness né un abbonamento. Eseguire con python3 -m unittest discover -s tests.
+The adapter is fake (`FAKE_ADAPTER` below): it speaks ACP on stdin and stdout
+like `claude-agent-acp`, so the chat mechanics are tested without a harness or
+a subscription. Run with python3 -m unittest discover -s tests.
 """
 
 import http.client
@@ -25,44 +25,44 @@ sys.path.insert(0, str(CHAT))
 
 import acp
 
-# `serve` è anche il servitore delle viste (`o3/view/serve.py`), che altri test
-# importano con quel nome: la chat si carica sotto un nome suo.
+# `serve` is also the views' server (`o3/view/serve.py`), which other tests
+# import under that name: the chat is loaded under a name of its own.
 _spec = importlib.util.spec_from_file_location("chat_serve", CHAT / "serve.py")
 serve = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(serve)
 
-ADAPTER_FINTO = textwrap.dedent(
+FAKE_ADAPTER = textwrap.dedent(
     """
     import json, sys
-    def scrivi(m):
+    def write(m):
         sys.stdout.write(json.dumps(m) + "\\n"); sys.stdout.flush()
     def update(u):
-        scrivi({"jsonrpc": "2.0", "method": "session/update", "params": {"sessionId": "s1", "update": u}})
-    attesa = None
-    for riga in sys.stdin:
-        m = json.loads(riga)
-        metodo = m.get("method")
-        if metodo == "initialize":
-            scrivi({"jsonrpc": "2.0", "id": m["id"], "result": {"protocolVersion": 1}})
-        elif metodo == "session/new":
+        write({"jsonrpc": "2.0", "method": "session/update", "params": {"sessionId": "s1", "update": u}})
+    waiting = None
+    for line in sys.stdin:
+        m = json.loads(line)
+        method = m.get("method")
+        if method == "initialize":
+            write({"jsonrpc": "2.0", "id": m["id"], "result": {"protocolVersion": 1}})
+        elif method == "session/new":
             modes = {"currentModeId": "default", "availableModes": [{"id": "default", "name": "Default"}, {"id": "plan", "name": "Plan"}]}
-            scrivi({"jsonrpc": "2.0", "id": m["id"], "result": {"sessionId": "s1", "modes": modes}})
-        elif metodo == "session/set_mode":
-            scrivi({"jsonrpc": "2.0", "id": m["id"], "result": {}})
-        elif metodo == "session/prompt":
-            attesa = m["id"]
-            update({"sessionUpdate": "agent_message_chunk", "content": {"type": "text", "text": "eco: " + m["params"]["prompt"][0]["text"]}})
-            update({"sessionUpdate": "tool_call", "toolCallId": "t1", "title": "Scrive a.txt", "kind": "edit", "status": "pending"})
-            diff = {"type": "diff", "path": "a.txt", "oldText": "uno", "newText": "due"}
-            opzioni = [{"optionId": "si", "name": "Consenti", "kind": "allow_once"}, {"optionId": "no", "name": "Rifiuta", "kind": "reject_once"}]
-            scrivi({"jsonrpc": "2.0", "id": 900, "method": "session/request_permission",
-                    "params": {"sessionId": "s1", "toolCall": {"toolCallId": "t1", "content": [diff]}, "options": opzioni}})
-            scrivi({"jsonrpc": "2.0", "id": 901, "method": "fs/read_text_file", "params": {}})
+            write({"jsonrpc": "2.0", "id": m["id"], "result": {"sessionId": "s1", "modes": modes}})
+        elif method == "session/set_mode":
+            write({"jsonrpc": "2.0", "id": m["id"], "result": {}})
+        elif method == "session/prompt":
+            waiting = m["id"]
+            update({"sessionUpdate": "agent_message_chunk", "content": {"type": "text", "text": "echo: " + m["params"]["prompt"][0]["text"]}})
+            update({"sessionUpdate": "tool_call", "toolCallId": "t1", "title": "Writes a.txt", "kind": "edit", "status": "pending"})
+            diff = {"type": "diff", "path": "a.txt", "oldText": "one", "newText": "two"}
+            options = [{"optionId": "si", "name": "Allow", "kind": "allow_once"}, {"optionId": "no", "name": "Reject", "kind": "reject_once"}]
+            write({"jsonrpc": "2.0", "id": 900, "method": "session/request_permission",
+                    "params": {"sessionId": "s1", "toolCall": {"toolCallId": "t1", "content": [diff]}, "options": options}})
+            write({"jsonrpc": "2.0", "id": 901, "method": "fs/read_text_file", "params": {}})
         elif m.get("id") == 900:
-            esito = m["result"]["outcome"]
-            update({"sessionUpdate": "tool_call_update", "toolCallId": "t1", "status": "completed" if esito.get("optionId") == "si" else "failed"})
-            scrivi({"jsonrpc": "2.0", "id": attesa, "result": {"stopReason": "end_turn" if esito.get("optionId") else "cancelled"}})
-        elif metodo == "session/cancel":
+            outcome = m["result"]["outcome"]
+            update({"sessionUpdate": "tool_call_update", "toolCallId": "t1", "status": "completed" if outcome.get("optionId") == "si" else "failed"})
+            write({"jsonrpc": "2.0", "id": waiting, "result": {"stopReason": "end_turn" if outcome.get("optionId") else "cancelled"}})
+        elif method == "session/cancel":
             pass
     """
 )
@@ -73,7 +73,7 @@ class TrialClientTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             adapter = root / "adapter.py"
-            adapter.write_text(ADAPTER_FINTO)
+            adapter.write_text(FAKE_ADAPTER)
             prompts = root / "prompts.json"
             prompts.write_text(json.dumps([{"text": "hello", "reject": ["a.txt"], "mode": "plan"}]))
             log = root / "trial.jsonl"
@@ -123,7 +123,7 @@ async function fetch(path, options) {
 class EventSource { close() {} }
 vm.runInNewContext(code, {document, window, fetch, EventSource, console});
 setTimeout(async () => {
-  await elements.get("apri").onclick();
+  await elements.get("open").onclick();
   if (!calls.some(([path, method]) => path === "/sessions" && method === "POST")) process.exit(1);
 }, 0);
 """
@@ -136,159 +136,159 @@ setTimeout(async () => {
         self.assertEqual(result.returncode, 0, result.stderr)
 
 
-class Gruppo(unittest.TestCase):
-    """L'instance e i membri con un checkout accanto."""
+class GroupTests(unittest.TestCase):
+    """The instance and the members with a checkout beside it."""
 
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         base = Path(self.tmp.name)
-        self.instance = base / "casa"
-        for nome in ("casa", "nixos"):
-            (base / nome / ".git").mkdir(parents=True)
+        self.instance = base / "home"
+        for name in ("home", "nixos"):
+            (base / name / ".git").mkdir(parents=True)
         (self.instance / "world.md").write_text(
-            "# W\n\nIntro.\n\n## Members\n\n- **nixos** — host\n- **salute** — senza checkout\n"
+            "# W\n\nIntro.\n\n## Members\n\n- **nixos** — host\n- **salute** — no checkout\n"
         )
-        self.finto = base / "adattatore.py"
-        self.finto.write_text(ADAPTER_FINTO)
+        self.fake = base / "adapter.py"
+        self.fake.write_text(FAKE_ADAPTER)
 
     def tearDown(self):
         self.tmp.cleanup()
 
-    def test_repo_con_checkout(self):
-        self.assertEqual(list(serve.repo_del_gruppo(self.instance)), ["casa", "nixos"])
+    def test_repos_with_a_checkout(self):
+        self.assertEqual(list(serve.group_repos(self.instance)), ["home", "nixos"])
 
 
-class Sito(Gruppo):
+class SiteTests(GroupTests):
     def setUp(self):
         super().setUp()
-        gestore = type(
+        handler = type(
             "G",
             (serve.Chat,),
             {
                 "instance": self.instance,
                 "sessions": {},
-                "blocco": threading.Lock(),
-                "comandi": {h: [sys.executable, "-I", str(self.finto)] for h in acp.ADATTATORI},
+                "lock": threading.Lock(),
+                "commands": {h: [sys.executable, "-I", str(self.fake)] for h in acp.ADAPTERS},
             },
         )
-        self.gestore = gestore
-        self.server = ThreadingHTTPServer(("127.0.0.1", 0), gestore)
+        self.handler = handler
+        self.server = ThreadingHTTPServer(("127.0.0.1", 0), handler)
         self.server.daemon_threads = True
         threading.Thread(target=self.server.serve_forever, daemon=True).start()
-        self.porta = self.server.server_address[1]
+        self.port = self.server.server_address[1]
 
     def tearDown(self):
-        for sessione in self.gestore.sessions.values():
-            sessione.close()
+        for session in self.handler.sessions.values():
+            session.close()
         self.server.shutdown()
         self.server.server_close()
         super().tearDown()
 
-    def chiama(self, metodo, path, dati=None, intestazioni=None):
-        conn = http.client.HTTPConnection("127.0.0.1", self.porta, timeout=10)
-        corpo = None if dati is None else json.dumps(dati)
-        h = {"Content-Type": "application/json"} | (intestazioni or {})
-        conn.request(metodo, path, corpo, h)
+    def call(self, method, path, data=None, headers=None):
+        conn = http.client.HTTPConnection("127.0.0.1", self.port, timeout=10)
+        body = None if data is None else json.dumps(data)
+        h = {"Content-Type": "application/json"} | (headers or {})
+        conn.request(method, path, body, h)
         r = conn.getresponse()
-        dati = r.read()
+        data = r.read()
         conn.close()
-        return r.status, json.loads(dati) if dati and r.getheader("Content-Type", "").startswith(
+        return r.status, json.loads(data) if data and r.getheader("Content-Type", "").startswith(
             "application/json"
-        ) else dati
+        ) else data
 
-    def aspetta(self, sessione, kind, timeout=10):
-        fine = time.time() + timeout
-        while time.time() < fine:
-            trovati = [e for e in sessione.events if e["kind"] == kind]
-            if trovati:
-                return trovati[-1]
+    def wait_for(self, session, kind, timeout=10):
+        end = time.time() + timeout
+        while time.time() < end:
+            found = [e for e in session.events if e["kind"] == kind]
+            if found:
+                return found[-1]
             time.sleep(0.02)
-        self.fail(f"nessun evento {kind}: {[e['kind'] for e in sessione.events]}")
+        self.fail(f"no {kind} event: {[e['kind'] for e in session.events]}")
 
-    def test_pagina_e_repo(self):
-        status, corpo = self.chiama("GET", "/")
+    def test_page_and_repos(self):
+        status, body = self.call("GET", "/")
         self.assertEqual(status, 200)
-        self.assertIn(b"Group chat", corpo)
-        status, info = self.chiama("GET", "/repo")
-        self.assertEqual(info["repo"], ["casa", "nixos"])
+        self.assertIn(b"Group chat", body)
+        status, info = self.call("GET", "/repo")
+        self.assertEqual(info["repo"], ["home", "nixos"])
 
-    def test_turno_con_permesso_consentito(self):
-        status, opened = self.chiama("POST", "/sessions", {"repo": "nixos", "harness": "claude"})
+    def test_turn_with_allowed_permission(self):
+        status, opened = self.call("POST", "/sessions", {"repo": "nixos", "harness": "claude"})
         self.assertEqual(status, 200, opened)
-        sessione = self.gestore.sessions[opened["id"]]
-        self.assertEqual(self.aspetta(sessione, "opened")["modes"][1]["id"], "plan")
+        session = self.handler.sessions[opened["id"]]
+        self.assertEqual(self.wait_for(session, "opened")["modes"][1]["id"], "plan")
         self.assertEqual(
-            self.chiama("POST", f"/sessions/{sessione.id}/prompt", {"text": "ciao"})[0], 200
+            self.call("POST", f"/sessions/{session.id}/prompt", {"text": "hello"})[0], 200
         )
-        permission = self.aspetta(sessione, "permission")
-        self.assertEqual(permission["toolCall"]["content"][0]["newText"], "due")
-        # Un secondo prompt durante il turno è rifiutato.
+        permission = self.wait_for(session, "permission")
+        self.assertEqual(permission["toolCall"]["content"][0]["newText"], "two")
+        # A second prompt during the turn is refused.
         self.assertEqual(
-            self.chiama("POST", f"/sessions/{sessione.id}/prompt", {"text": "altro"})[0], 409
+            self.call("POST", f"/sessions/{session.id}/prompt", {"text": "other"})[0], 409
         )
-        # Un'opzione non offerta non passa.
-        stato, _ = self.chiama(
+        # An option that was not offered does not pass.
+        code, _ = self.call(
             "POST",
-            f"/sessions/{sessione.id}/permission",
-            {"id": permission["id"], "optionId": "forse"},
+            f"/sessions/{session.id}/permission",
+            {"id": permission["id"], "optionId": "maybe"},
         )
-        self.assertEqual(stato, 400)
-        stato, _ = self.chiama(
+        self.assertEqual(code, 400)
+        code, _ = self.call(
             "POST",
-            f"/sessions/{sessione.id}/permission",
+            f"/sessions/{session.id}/permission",
             {"id": permission["id"], "optionId": "si"},
         )
-        self.assertEqual(stato, 200)
-        fine = self.aspetta(sessione, "turn-finished")
-        self.assertEqual(fine["stopReason"], "end_turn")
-        aggiornamenti = [e["update"] for e in sessione.events if e["kind"] == "update"]
-        self.assertIn("completed", [u.get("status") for u in aggiornamenti])
-        self.assertEqual(aggiornamenti[0]["content"]["text"], "eco: ciao")
+        self.assertEqual(code, 200)
+        end = self.wait_for(session, "turn-finished")
+        self.assertEqual(end["stopReason"], "end_turn")
+        updates = [e["update"] for e in session.events if e["kind"] == "update"]
+        self.assertIn("completed", [u.get("status") for u in updates])
+        self.assertEqual(updates[0]["content"]["text"], "echo: hello")
 
-    def test_annulla_chiude_il_permesso(self):
-        _, opened = self.chiama("POST", "/sessions", {"repo": "casa", "harness": "codex"})
-        sessione = self.gestore.sessions[opened["id"]]
-        self.chiama("POST", f"/sessions/{sessione.id}/prompt", {"text": "x"})
-        self.aspetta(sessione, "permission")
-        self.assertEqual(self.chiama("POST", f"/sessions/{sessione.id}/cancel", {})[0], 200)
-        self.assertEqual(self.aspetta(sessione, "turn-finished")["stopReason"], "cancelled")
-        self.assertIsNone(self.aspetta(sessione, "permission-closed")["optionId"])
+    def test_cancel_closes_the_permission(self):
+        _, opened = self.call("POST", "/sessions", {"repo": "home", "harness": "codex"})
+        session = self.handler.sessions[opened["id"]]
+        self.call("POST", f"/sessions/{session.id}/prompt", {"text": "x"})
+        self.wait_for(session, "permission")
+        self.assertEqual(self.call("POST", f"/sessions/{session.id}/cancel", {})[0], 200)
+        self.assertEqual(self.wait_for(session, "turn-finished")["stopReason"], "cancelled")
+        self.assertIsNone(self.wait_for(session, "permission-closed")["optionId"])
 
-    def test_modo_e_chiusura(self):
-        _, opened = self.chiama("POST", "/sessions", {"repo": "casa", "harness": "claude"})
+    def test_mode_and_close(self):
+        _, opened = self.call("POST", "/sessions", {"repo": "home", "harness": "claude"})
         sid = opened["id"]
-        self.assertEqual(self.chiama("POST", f"/sessions/{sid}/mode", {"mode": "plan"})[0], 200)
-        self.assertEqual(self.chiama("POST", f"/sessions/{sid}/close", {})[0], 200)
-        self.assertEqual(self.chiama("POST", f"/sessions/{sid}/prompt", {"text": "x"})[0], 409)
-        # Il flusso di una sessione closed rende tutti gli events e si chiude.
-        status, corpo = self.chiama("GET", f"/sessions/{sid}/events?from=0")
+        self.assertEqual(self.call("POST", f"/sessions/{sid}/mode", {"mode": "plan"})[0], 200)
+        self.assertEqual(self.call("POST", f"/sessions/{sid}/close", {})[0], 200)
+        self.assertEqual(self.call("POST", f"/sessions/{sid}/prompt", {"text": "x"})[0], 409)
+        # The stream of a closed session returns every event and ends.
+        status, body = self.call("GET", f"/sessions/{sid}/events?from=0")
         self.assertEqual(status, 200)
-        self.assertIn(b'"kind": "closed"', corpo)
+        self.assertIn(b'"kind": "closed"', body)
 
-    def test_repo_e_harness_fuori_dal_gruppo(self):
+    def test_repo_and_harness_outside_the_group(self):
         self.assertEqual(
-            self.chiama("POST", "/sessions", {"repo": "salute", "harness": "claude"})[0], 400
+            self.call("POST", "/sessions", {"repo": "salute", "harness": "claude"})[0], 400
         )
         self.assertEqual(
-            self.chiama("POST", "/sessions", {"repo": "casa", "harness": "altro"})[0], 400
+            self.call("POST", "/sessions", {"repo": "home", "harness": "other"})[0], 400
         )
 
-    def test_presidi_host_e_origin(self):
-        self.assertEqual(self.chiama("GET", "/repo", intestazioni={"Host": "evil.example"})[0], 403)
-        estranea = {"Origin": "http://evil.example"}
+    def test_host_and_origin_guards(self):
+        self.assertEqual(self.call("GET", "/repo", headers={"Host": "evil.example"})[0], 403)
+        foreign = {"Origin": "http://evil.example"}
         self.assertEqual(
-            self.chiama("POST", "/sessions", {"repo": "casa", "harness": "claude"}, estranea)[0],
+            self.call("POST", "/sessions", {"repo": "home", "harness": "claude"}, foreign)[0],
             403,
         )
-        propria = {"Origin": f"http://127.0.0.1:{self.porta}"}
+        own = {"Origin": f"http://127.0.0.1:{self.port}"}
         self.assertEqual(
-            self.chiama("POST", "/sessions", {"repo": "salute", "harness": "claude"}, propria)[0],
+            self.call("POST", "/sessions", {"repo": "salute", "harness": "claude"}, own)[0],
             400,
         )
 
 
-class Avvio(unittest.TestCase):
-    def test_rifiuta_bind_fuori_da_loopback(self):
+class StartupTests(unittest.TestCase):
+    def test_refuses_bind_outside_loopback(self):
         self.assertTrue(serve.loopback("127.0.0.1"))
         self.assertTrue(serve.loopback("::1"))
         self.assertTrue(serve.loopback("localhost"))

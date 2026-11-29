@@ -23,125 +23,125 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
-QUI = Path(__file__).resolve().parent
-sys.path.insert(0, str(QUI))
-sys.path.insert(0, str(QUI.parent / "view"))
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE.parent / "view"))
 
 import acp
 import group
 
-PORTA = 8100
-PAGINA = QUI / "chat.html"
-MASSIMO_CORPO = 1 << 20
+PORT = 8100
+PAGE = HERE / "chat.html"
+MAX_BODY = 1 << 20
 
 
-def repo_del_gruppo(instance: Path) -> dict[str, Path]:
-    """Nome → checkout: l'instance e i membri che hanno un checkout accanto."""
-    trovati = {instance.name: instance}
-    for membro in group.members(instance) or []:
-        cartella = instance.parent / membro.name
-        if (cartella / ".git").exists():
-            trovati[membro.name] = cartella
-    return trovati
+def group_repos(instance: Path) -> dict[str, Path]:
+    """Name → checkout: the instance and the members with a checkout beside it."""
+    found = {instance.name: instance}
+    for member in group.members(instance) or []:
+        folder = instance.parent / member.name
+        if (folder / ".git").exists():
+            found[member.name] = folder
+    return found
 
 
-def loopback(indirizzo: str) -> bool:
-    if indirizzo == "localhost":
+def loopback(address: str) -> bool:
+    if address == "localhost":
         return True
     try:
-        return ipaddress.ip_address(indirizzo).is_loopback
+        return ipaddress.ip_address(address).is_loopback
     except ValueError:
         return False
 
 
 class Chat(BaseHTTPRequestHandler):
     instance: Path
-    sessions: dict[str, acp.Sessione]
-    blocco: threading.Lock
-    comandi: dict[str, list[str]] | None = None  # i test sostituiscono gli adattatori
+    sessions: dict[str, acp.Session]
+    lock: threading.Lock
+    commands: dict[str, list[str]] | None = None  # tests replace the adapters
 
     protocol_version = "HTTP/1.1"
 
-    def log_message(self, formato, *args):  # le richieste SSE sarebbero rumore
+    def log_message(self, format_, *args):  # SSE requests would be noise
         pass
 
-    # --- presidi -----------------------------------------------------------------
+    # --- guards ------------------------------------------------------------------
 
-    def ammessa(self, scrittura: bool) -> bool:
+    def allowed(self, write: bool) -> bool:
         host = (self.headers.get("Host") or "").rsplit(":", 1)[0].strip("[]")
         if not loopback(host):
-            self.rispondi(HTTPStatus.FORBIDDEN, {"error": "Host is not loopback"})
+            self.reply(HTTPStatus.FORBIDDEN, {"error": "Host is not loopback"})
             return False
-        origine = self.headers.get("Origin")
-        if scrittura and origine is not None:
-            atteso = f"http://{self.headers.get('Host')}"
-            if origine != atteso:
-                self.rispondi(HTTPStatus.FORBIDDEN, {"error": "Origin does not match"})
+        origin = self.headers.get("Origin")
+        if write and origin is not None:
+            expected = f"http://{self.headers.get('Host')}"
+            if origin != expected:
+                self.reply(HTTPStatus.FORBIDDEN, {"error": "Origin does not match"})
                 return False
         return True
 
-    def corpo(self) -> dict:
-        lunghezza = int(self.headers.get("Content-Length") or 0)
-        if lunghezza > MASSIMO_CORPO:
+    def body(self) -> dict:
+        length = int(self.headers.get("Content-Length") or 0)
+        if length > MAX_BODY:
             raise ValueError("request body too large")
-        grezzo = self.rfile.read(lunghezza)
+        raw = self.rfile.read(length)
         try:
-            dati = json.loads(grezzo or b"{}")
+            data = json.loads(raw or b"{}")
         except json.JSONDecodeError as error:
             raise ValueError(f"invalid JSON: {error}") from error
-        if not isinstance(dati, dict):
+        if not isinstance(data, dict):
             raise ValueError("expected a JSON object")
-        return dati
+        return data
 
-    def rispondi(self, stato: HTTPStatus, dati, kind: str = "application/json; charset=utf-8"):
-        corpo = (
-            dati
-            if isinstance(dati, bytes)
-            else json.dumps(dati, ensure_ascii=False).encode("utf-8")
+    def reply(self, status: HTTPStatus, data, kind: str = "application/json; charset=utf-8"):
+        payload = (
+            data
+            if isinstance(data, bytes)
+            else json.dumps(data, ensure_ascii=False).encode("utf-8")
         )
-        self.send_response(stato)
+        self.send_response(status)
         self.send_header("Content-Type", kind)
-        self.send_header("Content-Length", str(len(corpo)))
+        self.send_header("Content-Length", str(len(payload)))
         self.send_header("Cache-Control", "no-store")
         self.end_headers()
-        self.wfile.write(corpo)
+        self.wfile.write(payload)
 
     # --- GET --------------------------------------------------------------------
 
     def do_GET(self):
-        if not self.ammessa(scrittura=False):
+        if not self.allowed(write=False):
             return
-        parti = urlsplit(self.path)
-        path = parti.path
+        parts = urlsplit(self.path)
+        path = parts.path
         if path == "/":
-            return self.rispondi(HTTPStatus.OK, PAGINA.read_bytes(), "text/html; charset=utf-8")
+            return self.reply(HTTPStatus.OK, PAGE.read_bytes(), "text/html; charset=utf-8")
         if path == "/repo":
-            return self.rispondi(
+            return self.reply(
                 HTTPStatus.OK,
                 {
                     "instance": self.instance.name,
-                    "repo": list(repo_del_gruppo(self.instance)),
-                    "harness": list(acp.ADATTATORI),
+                    "repo": list(group_repos(self.instance)),
+                    "harness": list(acp.ADAPTERS),
                 },
             )
         if path == "/sessions":
-            return self.rispondi(
+            return self.reply(
                 HTTPStatus.OK,
                 [
                     {"id": s.id, "repo": s.repo, "harness": s.harness, "closed": s.closed}
                     for s in self.sessions.values()
                 ],
             )
-        pezzi = path.strip("/").split("/")
-        if len(pezzi) == 3 and pezzi[0] == "sessions" and pezzi[2] == "events":
-            sessione = self.sessions.get(pezzi[1])
-            if sessione is None:
-                return self.rispondi(HTTPStatus.NOT_FOUND, {"error": "unknown session"})
-            da = int((parse_qs(parti.query).get("from") or ["0"])[0])
-            return self.flusso(sessione, da)
-        self.rispondi(HTTPStatus.NOT_FOUND, {"error": "unknown route"})
+        pieces = path.strip("/").split("/")
+        if len(pieces) == 3 and pieces[0] == "sessions" and pieces[2] == "events":
+            session = self.sessions.get(pieces[1])
+            if session is None:
+                return self.reply(HTTPStatus.NOT_FOUND, {"error": "unknown session"})
+            from_ = int((parse_qs(parts.query).get("from") or ["0"])[0])
+            return self.stream(session, from_)
+        self.reply(HTTPStatus.NOT_FOUND, {"error": "unknown route"})
 
-    def flusso(self, sessione: acp.Sessione, da: int):
+    def stream(self, session: acp.Session, from_: int):
         self.send_response(HTTPStatus.OK)
         self.send_header("Content-Type", "text/event-stream; charset=utf-8")
         self.send_header("Cache-Control", "no-store")
@@ -150,17 +150,17 @@ class Chat(BaseHTTPRequestHandler):
         self.close_connection = True
         try:
             while True:
-                nuovi = sessione.attendi(da, timeout=15)
-                if not nuovi:
-                    if sessione.closed:
+                new = session.wait_events(from_, timeout=15)
+                if not new:
+                    if session.closed:
                         return
-                    self.wfile.write(b": viva\n\n")
-                for evento in nuovi:
-                    dati = json.dumps(evento, ensure_ascii=False)
-                    self.wfile.write(f"id: {evento['n']}\ndata: {dati}\n\n".encode())
-                    da = evento["n"] + 1
+                    self.wfile.write(b": alive\n\n")
+                for event in new:
+                    data = json.dumps(event, ensure_ascii=False)
+                    self.wfile.write(f"id: {event['n']}\ndata: {data}\n\n".encode())
+                    from_ = event["n"] + 1
                 self.wfile.flush()
-                if sessione.closed and da >= len(sessione.events):
+                if session.closed and from_ >= len(session.events):
                     return
         except (BrokenPipeError, ConnectionResetError):
             return
@@ -168,79 +168,77 @@ class Chat(BaseHTTPRequestHandler):
     # --- POST -------------------------------------------------------------------
 
     def do_POST(self):
-        # Il corpo si legge prima di ogni rifiuto: lasciato nel socket, sarebbe
-        # letto come la richiesta seguente della stessa connessione.
+        # The body is read before any refusal: left in the socket, it would be
+        # read as the next request on the same connection.
         try:
-            dati = self.corpo()
+            data = self.body()
         except ValueError as error:
             self.close_connection = True
-            return self.rispondi(HTTPStatus.BAD_REQUEST, {"error": str(error)})
-        if not self.ammessa(scrittura=True):
+            return self.reply(HTTPStatus.BAD_REQUEST, {"error": str(error)})
+        if not self.allowed(write=True):
             return
-        pezzi = urlsplit(self.path).path.strip("/").split("/")
-        if pezzi == ["sessions"]:
-            return self.nuova(dati)
-        if len(pezzi) != 3 or pezzi[0] != "sessions":
-            return self.rispondi(HTTPStatus.NOT_FOUND, {"error": "unknown route"})
-        sessione = self.sessions.get(pezzi[1])
-        if sessione is None:
-            return self.rispondi(HTTPStatus.NOT_FOUND, {"error": "unknown session"})
-        if sessione.closed and pezzi[2] != "close":
-            return self.rispondi(HTTPStatus.CONFLICT, {"error": "session closed"})
+        pieces = urlsplit(self.path).path.strip("/").split("/")
+        if pieces == ["sessions"]:
+            return self.new_session(data)
+        if len(pieces) != 3 or pieces[0] != "sessions":
+            return self.reply(HTTPStatus.NOT_FOUND, {"error": "unknown route"})
+        session = self.sessions.get(pieces[1])
+        if session is None:
+            return self.reply(HTTPStatus.NOT_FOUND, {"error": "unknown session"})
+        if session.closed and pieces[2] != "close":
+            return self.reply(HTTPStatus.CONFLICT, {"error": "session closed"})
         try:
-            match pezzi[2]:
+            match pieces[2]:
                 case "prompt":
-                    text = str(dati.get("text", "")).strip()
+                    text = str(data.get("text", "")).strip()
                     if not text:
-                        return self.rispondi(HTTPStatus.BAD_REQUEST, {"error": "empty prompt"})
-                    sessione.prompt(text)
+                        return self.reply(HTTPStatus.BAD_REQUEST, {"error": "empty prompt"})
+                    session.prompt(text)
                 case "permission":
-                    opzione = dati.get("optionId")
-                    sessione.rispondi(
-                        str(dati.get("id")), None if opzione is None else str(opzione)
-                    )
+                    option = data.get("optionId")
+                    session.answer(str(data.get("id")), None if option is None else str(option))
                 case "mode":
-                    sessione.mode(str(dati.get("mode")))
+                    session.mode(str(data.get("mode")))
                 case "cancel":
-                    sessione.cancel()
+                    session.cancel()
                 case "close":
-                    sessione.close()
+                    session.close()
                 case _:
-                    return self.rispondi(HTTPStatus.NOT_FOUND, {"error": "unknown action"})
-        except acp.Occupata:
-            return self.rispondi(HTTPStatus.CONFLICT, {"error": "a turn is already in progress"})
+                    return self.reply(HTTPStatus.NOT_FOUND, {"error": "unknown action"})
+        except acp.Busy:
+            return self.reply(HTTPStatus.CONFLICT, {"error": "a turn is already in progress"})
         except KeyError:
-            return self.rispondi(
+            return self.reply(
                 HTTPStatus.NOT_FOUND, {"error": "permission unknown or already closed"}
             )
         except ValueError:
-            return self.rispondi(HTTPStatus.BAD_REQUEST, {"error": "option not offered"})
+            return self.reply(HTTPStatus.BAD_REQUEST, {"error": "option not offered"})
         except (RuntimeError, TimeoutError, OSError) as error:
-            return self.rispondi(HTTPStatus.BAD_GATEWAY, {"error": str(error)})
-        self.rispondi(HTTPStatus.OK, {"ok": True})
+            return self.reply(HTTPStatus.BAD_GATEWAY, {"error": str(error)})
+        self.reply(HTTPStatus.OK, {"ok": True})
 
-    def nuova(self, dati: dict):
-        repo, harness = str(dati.get("repo", "")), str(dati.get("harness", ""))
-        cartelle = repo_del_gruppo(self.instance)
-        if repo not in cartelle:
-            return self.rispondi(HTTPStatus.BAD_REQUEST, {"error": f"«{repo}» is not a group repo"})
-        if harness not in acp.ADATTATORI:
-            return self.rispondi(HTTPStatus.BAD_REQUEST, {"error": f"harness «{harness}» unknown"})
-        comando = (self.comandi or {}).get(harness)
+    def new_session(self, data: dict):
+        repo, harness = str(data.get("repo", "")), str(data.get("harness", ""))
+        folders = group_repos(self.instance)
+        if repo not in folders:
+            return self.reply(HTTPStatus.BAD_REQUEST, {"error": f"«{repo}» is not a group repo"})
+        if harness not in acp.ADAPTERS:
+            return self.reply(HTTPStatus.BAD_REQUEST, {"error": f"harness «{harness}» unknown"})
+        command = (self.commands or {}).get(harness)
         try:
-            sessione = acp.Sessione(repo, cartelle[repo], harness, comando)
+            session = acp.Session(repo, folders[repo], harness, command)
         except OSError as error:
-            return self.rispondi(
+            return self.reply(
                 HTTPStatus.BAD_GATEWAY, {"error": f"adapter failed to start: {error}"}
             )
-        with self.blocco:
-            self.sessions[sessione.id] = sessione
+        with self.lock:
+            self.sessions[session.id] = session
         try:
-            sessione.apri()
+            session.open()
         except (RuntimeError, TimeoutError, OSError) as error:
-            sessione.close()
-            return self.rispondi(HTTPStatus.BAD_GATEWAY, {"error": str(error), "id": sessione.id})
-        self.rispondi(HTTPStatus.OK, {"id": sessione.id})
+            session.close()
+            return self.reply(HTTPStatus.BAD_GATEWAY, {"error": str(error), "id": session.id})
+        self.reply(HTTPStatus.OK, {"id": session.id})
 
 
 def main() -> None:
@@ -248,7 +246,7 @@ def main() -> None:
     parser.add_argument(
         "--instance", type=Path, required=True, help="checkout of the group's instance"
     )
-    parser.add_argument("--port", type=int, default=PORTA, help=f"TCP port (default {PORTA})")
+    parser.add_argument("--port", type=int, default=PORT, help=f"TCP port (default {PORT})")
     parser.add_argument("--bind", default="127.0.0.1", help="loopback address (default 127.0.0.1)")
     args = parser.parse_args()
     if not loopback(args.bind):
@@ -256,10 +254,10 @@ def main() -> None:
     instance = args.instance.expanduser().resolve()
     if group.members(instance) is None:
         parser.error(f"{instance}: world.md without «## Members», not a group instance")
-    gestore = type(
-        "Gestore", (Chat,), {"instance": instance, "sessions": {}, "blocco": threading.Lock()}
+    handler = type(
+        "Handler", (Chat,), {"instance": instance, "sessions": {}, "lock": threading.Lock()}
     )
-    with ThreadingHTTPServer((args.bind, args.port), gestore) as server:
+    with ThreadingHTTPServer((args.bind, args.port), handler) as server:
         server.daemon_threads = True
         print(
             f"Group chat: {instance.name}: http://{args.bind}:{args.port}/ — Ctrl-C to close",
@@ -268,8 +266,8 @@ def main() -> None:
         try:
             server.serve_forever()
         except KeyboardInterrupt:
-            for sessione in list(gestore.sessions.values()):
-                sessione.close()
+            for session in list(handler.sessions.values()):
+                session.close()
             print("\nClosed.")
 
 

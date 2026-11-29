@@ -23,38 +23,38 @@ import time
 import uuid
 from pathlib import Path
 
-# Versioni provate il 2026-11-14 (task `chat-del-coordinatore`, «Punto di partenza»).
-ADATTATORI = {
+# Versions tried on 2026-11-14 (task `coordinator-chat`, «Starting point»).
+ADAPTERS = {
     "claude": "npx -y @agentclientprotocol/claude-agent-acp@0.107.0",
     "codex": "npx -y @agentclientprotocol/codex-acp@2.6.0",
 }
-CLIENTE = {"name": "chat-metodo", "version": "0.1"}
+CLIENT = {"name": "method-chat", "version": "0.1"}
 
 
-class Occupata(Exception):
-    """Un turno è già in corso: ACP ne regge uno per sessione."""
+class Busy(Exception):
+    """A turn is already in progress: ACP holds one per session."""
 
 
-class Sessione:
-    """Un adattatore ACP lanciato in una cartella, con gli events per la pagina."""
+class Session:
+    """An ACP adapter launched in a folder, with the events for the page."""
 
-    def __init__(self, repo: str, cartella: Path, harness: str, comando: list[str] | None = None):
+    def __init__(self, repo: str, folder: Path, harness: str, command: list[str] | None = None):
         self.id = uuid.uuid4().hex[:12]
-        self.repo, self.cartella, self.harness = repo, cartella, harness
+        self.repo, self.folder, self.harness = repo, folder, harness
         self.events: list[dict] = []
-        self.cambio = threading.Condition()
-        self.attese: dict[int, list] = {}
-        self.permessi: dict[str, dict] = {}
-        self.prossimo_id = 0
+        self.changed = threading.Condition()
+        self.pending: dict[int, list] = {}
+        self.permissions: dict[str, dict] = {}
+        self.next_id = 0
         self.sid: str | None = None
-        self.in_turno = False
+        self.in_turn = False
         self.closed = False
-        argv = comando or shlex.split(
-            os.environ.get(f"ADAPTER_{harness.upper()}", ADATTATORI[harness])
+        argv = command or shlex.split(
+            os.environ.get(f"ADAPTER_{harness.upper()}", ADAPTERS[harness])
         )
         self.proc = subprocess.Popen(
             argv,
-            cwd=cartella,
+            cwd=folder,
             stdin=subprocess.PIPE,
             stdout=subprocess.PIPE,
             stderr=subprocess.DEVNULL,
@@ -62,106 +62,104 @@ class Sessione:
             encoding="utf-8",
             bufsize=1,
         )
-        self.scrittura = threading.Lock()
-        threading.Thread(target=self._lettore, daemon=True).start()
+        self.write_lock = threading.Lock()
+        threading.Thread(target=self._reader, daemon=True).start()
 
     # --- events -----------------------------------------------------------------
 
-    def evento(self, kind: str, **dati) -> None:
-        with self.cambio:
+    def event(self, kind: str, **data) -> None:
+        with self.changed:
             self.events.append(
-                {"n": len(self.events), "t": round(time.time(), 2), "kind": kind, **dati}
+                {"n": len(self.events), "t": round(time.time(), 2), "kind": kind, **data}
             )
-            self.cambio.notify_all()
+            self.changed.notify_all()
 
-    def attendi(self, da: int, timeout: float) -> list[dict]:
-        """Gli events dal numero `da`, aspettandone uno nuovo fino a `timeout`."""
-        with self.cambio:
-            if len(self.events) <= da and not self.closed:
-                self.cambio.wait(timeout)
-            return self.events[da:]
+    def wait_events(self, from_: int, timeout: float) -> list[dict]:
+        """The events from number `from_`, waiting up to `timeout` for a new one."""
+        with self.changed:
+            if len(self.events) <= from_ and not self.closed:
+                self.changed.wait(timeout)
+            return self.events[from_:]
 
     # --- JSON-RPC -----------------------------------------------------------------
 
-    def _invia(self, msg: dict) -> None:
-        with self.scrittura:
+    def _send(self, msg: dict) -> None:
+        with self.write_lock:
             if self.proc.stdin is None or self.proc.stdin.closed:
                 raise BrokenPipeError("adapter closed")
             self.proc.stdin.write(json.dumps(msg) + "\n")
             self.proc.stdin.flush()
 
-    def richiesta(self, metodo: str, params: dict, timeout: float = 900) -> dict:
-        evento = threading.Event()
-        with self.scrittura:
-            self.prossimo_id += 1
-            mio = self.prossimo_id
-        self.attese[mio] = [evento, None]
-        self._invia({"jsonrpc": "2.0", "id": mio, "method": metodo, "params": params})
-        if not evento.wait(timeout):
-            self.attese.pop(mio, None)
-            raise TimeoutError(metodo)
-        return self.attese.pop(mio)[1]
+    def request(self, method: str, params: dict, timeout: float = 900) -> dict:
+        done = threading.Event()
+        with self.write_lock:
+            self.next_id += 1
+            mine = self.next_id
+        self.pending[mine] = [done, None]
+        self._send({"jsonrpc": "2.0", "id": mine, "method": method, "params": params})
+        if not done.wait(timeout):
+            self.pending.pop(mine, None)
+            raise TimeoutError(method)
+        return self.pending.pop(mine)[1]
 
-    def _lettore(self) -> None:
+    def _reader(self) -> None:
         assert self.proc.stdout is not None
         try:
-            for riga in self.proc.stdout:
-                self._messaggio(riga)
+            for line in self.proc.stdout:
+                self._message(line)
         except (ValueError, OSError):
-            pass  # stdout chiuso da `close` mentre si leggeva
-        self._chiusura("adapter exited")
+            pass  # stdout closed by `close` while reading
+        self._closing("adapter exited")
 
-    def _messaggio(self, riga: str) -> None:
+    def _message(self, line: str) -> None:
         try:
-            msg = json.loads(riga)
+            msg = json.loads(line)
         except ValueError:
             return
         if not isinstance(msg, dict):
             return
         if "method" in msg and "id" in msg:
             with contextlib.suppress(BrokenPipeError, OSError):
-                self._richiesta_agente(msg)
+                self._agent_request(msg)
         elif "id" in msg:
-            attesa = self.attese.get(msg["id"])
-            if attesa:
-                attesa[1] = msg
-                attesa[0].set()
+            waiting = self.pending.get(msg["id"])
+            if waiting:
+                waiting[1] = msg
+                waiting[0].set()
         elif msg.get("method") == "session/update":
-            self.evento("update", update=msg.get("params", {}).get("update", {}))
+            self.event("update", update=msg.get("params", {}).get("update", {}))
 
-    def _richiesta_agente(self, msg: dict) -> None:
+    def _agent_request(self, msg: dict) -> None:
         if msg["method"] == "session/request_permission":
-            chiave = str(msg["id"])
+            key = str(msg["id"])
             params = msg.get("params", {})
-            self.permessi[chiave] = msg
-            self.evento(
+            self.permissions[key] = msg
+            self.event(
                 "permission",
-                id=chiave,
+                id=key,
                 toolCall=params.get("toolCall", {}),
                 options=params.get("options", []),
             )
             return
-        # Nessuna capacità dichiarata su file e terminale: il resto non è supportato.
+        # No file or terminal capability declared: the rest is not supported.
         error = {"code": -32601, "message": f"{msg['method']} not supported by client"}
-        self._invia({"jsonrpc": "2.0", "id": msg["id"], "error": error})
+        self._send({"jsonrpc": "2.0", "id": msg["id"], "error": error})
 
-    # --- atti della pagina ----------------------------------------------------------
+    # --- page acts -----------------------------------------------------------------
 
-    def apri(self, timeout: float = 300) -> None:
-        self.richiesta(
+    def open(self, timeout: float = 300) -> None:
+        self.request(
             "initialize",
-            {"protocolVersion": 1, "clientCapabilities": {}, "clientInfo": CLIENTE},
+            {"protocolVersion": 1, "clientCapabilities": {}, "clientInfo": CLIENT},
             timeout,
         )
-        opened = self.richiesta(
-            "session/new", {"cwd": str(self.cartella), "mcpServers": []}, timeout
-        )
+        opened = self.request("session/new", {"cwd": str(self.folder), "mcpServers": []}, timeout)
         if "error" in opened:
             raise RuntimeError(opened["error"].get("message", "session/new failed"))
-        risultato = opened["result"]
-        self.sid = risultato["sessionId"]
-        modes = risultato.get("modes") or {}
-        self.evento(
+        result = opened["result"]
+        self.sid = result["sessionId"]
+        modes = result.get("modes") or {}
+        self.event(
             "opened",
             repo=self.repo,
             harness=self.harness,
@@ -170,59 +168,57 @@ class Sessione:
         )
 
     def prompt(self, text: str) -> None:
-        with self.cambio:
-            if self.in_turno:
-                raise Occupata()
-            self.in_turno = True
-        self.evento("user", text=text)
-        threading.Thread(target=self._turno, args=(text,), daemon=True).start()
+        with self.changed:
+            if self.in_turn:
+                raise Busy()
+            self.in_turn = True
+        self.event("user", text=text)
+        threading.Thread(target=self._turn, args=(text,), daemon=True).start()
 
-    def _turno(self, text: str) -> None:
+    def _turn(self, text: str) -> None:
         try:
-            risposta = self.richiesta(
+            response = self.request(
                 "session/prompt",
                 {"sessionId": self.sid, "prompt": [{"type": "text", "text": text}]},
                 timeout=6 * 3600,
             )
-            if "error" in risposta:
-                self.evento("turn-finished", error=risposta["error"].get("message", "error"))
+            if "error" in response:
+                self.event("turn-finished", error=response["error"].get("message", "error"))
             else:
-                self.evento("turn-finished", stopReason=risposta["result"].get("stopReason"))
+                self.event("turn-finished", stopReason=response["result"].get("stopReason"))
         except (TimeoutError, BrokenPipeError, OSError) as error:
-            self.evento("turn-finished", error=str(error) or error.__class__.__name__)
+            self.event("turn-finished", error=str(error) or error.__class__.__name__)
         finally:
-            with self.cambio:
-                self.in_turno = False
+            with self.changed:
+                self.in_turn = False
 
-    def rispondi(self, chiave: str, opzione: str | None) -> None:
-        """Risponde a una richiesta di permission; `None` la cancel."""
-        msg = self.permessi.pop(chiave, None)
+    def answer(self, key: str, option: str | None) -> None:
+        """Answer a permission request; `None` cancels it."""
+        msg = self.permissions.pop(key, None)
         if msg is None:
-            raise KeyError(chiave)
-        if opzione is None:
-            esito = {"outcome": "cancelled"}
+            raise KeyError(key)
+        if option is None:
+            selection = {"outcome": "cancelled"}
         else:
-            valide = {o.get("optionId") for o in msg.get("params", {}).get("options", [])}
-            if opzione not in valide:
-                self.permessi[chiave] = msg
-                raise ValueError(opzione)
-            esito = {"outcome": "selected", "optionId": opzione}
-        self._invia({"jsonrpc": "2.0", "id": msg["id"], "result": {"outcome": esito}})
-        self.evento("permission-closed", id=chiave, optionId=opzione)
+            valid = {o.get("optionId") for o in msg.get("params", {}).get("options", [])}
+            if option not in valid:
+                self.permissions[key] = msg
+                raise ValueError(option)
+            selection = {"outcome": "selected", "optionId": option}
+        self._send({"jsonrpc": "2.0", "id": msg["id"], "result": {"outcome": selection}})
+        self.event("permission-closed", id=key, optionId=option)
 
     def mode(self, mode: str) -> None:
-        risposta = self.richiesta("session/set_mode", {"sessionId": self.sid, "modeId": mode}, 60)
-        if "error" in risposta:
-            raise RuntimeError(risposta["error"].get("message", "set_mode failed"))
-        self.evento(
-            "update", update={"sessionUpdate": "current_mode_update", "currentModeId": mode}
-        )
+        response = self.request("session/set_mode", {"sessionId": self.sid, "modeId": mode}, 60)
+        if "error" in response:
+            raise RuntimeError(response["error"].get("message", "set_mode failed"))
+        self.event("update", update={"sessionUpdate": "current_mode_update", "currentModeId": mode})
 
     def cancel(self) -> None:
-        """Interrompe il turno: cancel i permessi in attesa e manda `session/cancel`."""
-        for chiave in list(self.permessi):
-            self.rispondi(chiave, None)
-        self._invia(
+        """Interrupt the turn: cancel pending permissions and send `session/cancel`."""
+        for key in list(self.permissions):
+            self.answer(key, None)
+        self._send(
             {"jsonrpc": "2.0", "method": "session/cancel", "params": {"sessionId": self.sid}}
         )
 
@@ -234,16 +230,16 @@ class Sessione:
             except (OSError, subprocess.TimeoutExpired):
                 self.proc.kill()
                 self.proc.wait()
-        self._chiusura("closed by custodian")
+        self._closing("closed by custodian")
         if self.proc.stdout is not None:
             self.proc.stdout.close()
 
-    def _chiusura(self, reason: str) -> None:
-        with self.cambio:
+    def _closing(self, reason: str) -> None:
+        with self.changed:
             if self.closed:
                 return
             self.closed = True
-        for attesa in list(self.attese.values()):
-            attesa[1] = {"error": {"message": reason}}
-            attesa[0].set()
-        self.evento("closed", reason=reason)
+        for waiting in list(self.pending.values()):
+            waiting[1] = {"error": {"message": reason}}
+            waiting[0].set()
+        self.event("closed", reason=reason)
