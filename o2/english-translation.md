@@ -91,9 +91,6 @@ group must be asked before the tag.
 No adopter action. Measured on 2026-11-29 by counting Italian identifiers and
 lines per file, largest first:
 
-- `pyproject.toml`
-  description and comments (and whether `RUF001` still needs its reason);
-  `.gitignore` and `.gitattributes` comments
 - The Italian text embedded in the deck's illustrations
   (`presentation/assets/*.png`).
 

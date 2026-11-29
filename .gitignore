@@ -1,27 +1,27 @@
 .obsidian/
 
-# cache degli strumenti locali (rigenerata)
+# local tool caches (regenerated)
 cache/
 
-# viste derivate: si generano con python3 o3/view/build.py e l'host
-# privilegiato le pubblica da commit pulito (kb/view-publishing.md)
+# derived views: generated with python3 o3/view/build.py, and the privileged
+# host publishes them from a clean commit (kb/view-publishing.md)
 /view/
 
-# cache legacy dello strumento di lint/format Python
+# legacy cache of the Python lint/format tool
 .ruff_cache/
 __pycache__/
 
-# artefatti derivati dello strato output: il sorgente .md è la fonte unica,
-# il PDF si rigenera con md2pdf quando serve stamparlo o distribuirlo
+# derived artifacts of the output layer: the .md source is the single source,
+# the PDF is regenerated with md2pdf when it needs printing or distributing
 *.pdf
 
-# superfici host-local verso il Mondo runtime; nessun symlink viene versionato.
-# Le fonti grezze (libri, documenti) vivono su Drive: fuori dall'artefatto.
-# Versionata resta solo la loro provenienza, nel register world.md.
+# host-local surfaces toward the runtime World; no symlink is versioned.
+# Raw sources (books, documents) live on Drive: outside the artifact.
+# Only their provenance stays versioned, in the world.md register.
 world
 gdrive
 
-# stato host-local dell'harness (settings locali e loro temporanei)
+# host-local harness state (local settings and their temporaries)
 .claude/settings.local.json
 .claude/settings.local.json.tmp.*
 

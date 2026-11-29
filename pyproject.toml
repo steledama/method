@@ -1,7 +1,7 @@
 [project]
 name = "method"
 version = "1.0.0"
-description = "Repository canonico del metodo per artefatti cognitivi condivisi"
+description = "Canonical repository of the method for shared cognitive artifacts"
 license = "GPL-3.0-or-later"
 license-files = ["LICENSE"]
 requires-python = ">=3.12"
@@ -11,29 +11,30 @@ line-length = 100
 target-version = "py312"
 cache-dir = "cache/.ruff_cache"
 
-# Regole fissate qui: senza `select` l'elenco dipende dalla versione di ruff
-# installata sull'host, e lo stesso file passa o no secondo dove lo si controlla.
+# Rules fixed here: without `select` the list depends on the ruff version
+# installed on the host, and the same file passes or fails depending on where it
+# is checked.
 [tool.ruff.lint]
 select = [
     "F",    # pyflakes
-    "E722", # except nudo
-    "E902", # errore di lettura
-    "W605", # sequenza di escape non valida
-    "I",    # ordine degli import
-    "UP",   # sintassi del Python dichiarato
+    "E722", # bare except
+    "E902", # read error
+    "W605", # invalid escape sequence
+    "I",    # import order
+    "UP",   # syntax of the declared Python
     "B",    # bugbear
-    "SIM",  # semplificazioni
+    "SIM",  # simplifications
     "C4",   # comprehension
-    "RUF",  # regole proprie di ruff
-    "BLE",  # except troppo largo
-    "EXE",  # shebang ed eseguibilità
+    "RUF",  # ruff-specific rules
+    "BLE",  # overly broad except
+    "EXE",  # shebang and executability
 ]
 ignore = [
-    "RUF001", # caratteri tipografici nelle stringhe: il testo è italiano
-    "RUF002", # idem nei docstring
-    "RUF003", # idem nei commenti
-    "RUF005", # concatenazione di liste: forma lasciata a chi scrive
-    "B905",   # zip senza strict: le coppie del repo hanno lunghezza nota
+    "RUF001", # typographic characters in strings: ×, −, – and ’ are deliberate
+    "RUF002", # the same in docstrings
+    "RUF003", # the same in comments
+    "RUF005", # list concatenation: the form is left to the writer
+    "B905",   # zip without strict: the repo's pairs have a known length
 ]
 
 [tool.pytest.ini_options]
