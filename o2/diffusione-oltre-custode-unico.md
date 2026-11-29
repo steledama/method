@@ -207,6 +207,12 @@ Decisioni del custode, stesso giorno:
   inglese `i3/method-alignment.md`. Gli strumenti leggono già entrambi i nomi;
   i marker esistenti si rinominano con la traduzione
   (`o3/ingresso-adottante.md`).
+- **chiavi e ciclo di vita** (attriti 1 e 2): `kb_tools` legge dal profilo
+  campo di maturità, valori ed etichetta delle connessioni; un ciclo di vita
+  come `status` degli ADR può prendere il posto di `stato` quando ne fa le
+  veci (`kb/node.md`). La prescrizione per i repo di casa è
+  `o3/canone-pubblicato-nel-readme.md`. Resta aperto il link inline dei
+  record di `sdr`, deviazione dichiarata che l'audit segnala ancora.
 
 ## Dipendenze
 

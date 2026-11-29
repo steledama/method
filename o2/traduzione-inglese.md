@@ -69,8 +69,11 @@ La pausa legata all'osservazione del ciclo senza custode è finita il
   l'audit perché `o3/kb_tools.py` riconosce solo `stato:`, i suoi valori e
   `Connessioni:`, e il profilo non li rinomina
   ([diffusione-oltre-custode-unico](diffusione-oltre-custode-unico.md),
-  «Adozione di `sdr`», attrito 1). Le chiavi strutturali vanno fissate col
-  primo lotto. Il glossario deve fissare anche «custode» (`sdr` usa
+  «Adozione di `sdr`», attrito 1). Dal 2026-11-29 il profilo le dichiara
+  (`[maturity]` e `connections` in `o3/kb_tools.toml`, `kb/node.md`): col
+  primo lotto resta da scegliere il default inglese del canone. Restano in
+  italiano `o3/kb_profile.py`, che legge solo `kb/` e `stato`, e le
+  etichette delle viste. Il glossario deve fissare anche «custode» (`sdr` usa
   «custodian»).
 - **Nomi dei file.** Oggi convivono indici in inglese (`prescriptions.md`,
   `verdicts.md`) e strumenti in italiano (`prescrizioni.py`, `scadenze.py`,

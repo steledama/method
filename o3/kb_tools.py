@@ -9,8 +9,11 @@ verificare, come `commit_gate.py`:
 Il repo dichiara ciò che è suo in due file opzionali, senza copiare il nucleo:
 
 - `o3/kb_tools.toml`, il profilo: `doc_dirs`, `optional_doc_dirs`, `catalog`,
-  `code_extensions`, `code_exclude`, `stopwords` (aggiunte) e le facet di
-  dominio, `[facets.<nome>]` con `values` e `required`;
+  `code_extensions`, `code_exclude`, `stopwords` (aggiunte), le facet di
+  dominio, `[facets.<nome>]` con `values` e `required`, e le chiavi
+  strutturali dei nodi: `[maturity]` con `key` e `values` per il campo di
+  maturità (default `stato`: `bozza`, `iniziale`, `maturo`) e `connections`
+  per l'etichetta del footer (default `Connessioni`);
 - `o3/kb_domain.py`, i controlli che sono codice. Può esporre `COMMANDS`,
   un dizionario `nome -> funzione(root, core)` che rende un dato
   serializzabile in JSON: i nomi nuovi diventano sottocomandi, `inventory` e
@@ -140,6 +143,13 @@ class Facet:
 #   economia: [facets.tipo]  values = ["persona", "immobile", "successione"]
 #   nixos:    [facets.mondo] values = ["lavoro", "casa", "trasversale"], required = true
 EXTENDED_FACETS: dict[str, Facet] = {}
+# Le chiavi strutturali dei nodi, nella lingua del repo. Un adottante può
+# dichiarare un ciclo di vita di dominio al posto della maturità, se ne fa le
+# veci (`kb/node.md`), per esempio gli ADR: `status` con proposed, accepted,
+# superseded.
+MATURITY_KEY = "stato"
+MATURITY = Facet(frozenset({"bozza", "iniziale", "maturo"}), required=True)
+CONNECTIONS = "Connessioni"
 CYCLE_FACET = Facet(frozenset({"dev", "runtime"}), required=True)
 
 
@@ -218,6 +228,7 @@ def load_profile(root: Path) -> None:
     """Applica il profilo del repo alle costanti del nucleo, se c'è."""
     global DOC_DIRS, OPTIONAL_DOC_DIRS, CATALOG_NAME, CODE_EXTENSIONS
     global CODE_EXCLUDE_PARTS, STOPWORDS, EXTENDED_FACETS
+    global MATURITY_KEY, MATURITY, CONNECTIONS
     path = root / PROFILE
     if not path.is_file():
         return
@@ -233,6 +244,8 @@ def load_profile(root: Path) -> None:
         "code_exclude",
         "stopwords",
         "facets",
+        "maturity",
+        "connections",
     }
     unknown = sorted(set(data) - known)
     if unknown:
@@ -251,6 +264,18 @@ def load_profile(root: Path) -> None:
         CODE_EXCLUDE_PARTS = set(_strings("code_exclude", data["code_exclude"]))
     if "stopwords" in data:
         STOPWORDS = STOPWORDS | set(_strings("stopwords", data["stopwords"]))
+    if "maturity" in data:
+        spec = data["maturity"]
+        if not isinstance(spec, dict) or set(spec) != {"key", "values"}:
+            raise SystemExit(f"{PROFILE}: [maturity] vuole «key» e «values»")
+        if not isinstance(spec["key"], str) or not spec["key"]:
+            raise SystemExit(f"{PROFILE}: «maturity.key» deve essere un nome")
+        MATURITY_KEY = spec["key"]
+        MATURITY = Facet(frozenset(_strings("maturity.values", spec["values"])), required=True)
+    if "connections" in data:
+        if not isinstance(data["connections"], str) or not data["connections"]:
+            raise SystemExit(f"{PROFILE}: «connections» deve essere un'etichetta")
+        CONNECTIONS = data["connections"]
     facets = data.get("facets", {})
     if not isinstance(facets, dict):
         raise SystemExit(f"{PROFILE}: «facets» deve essere una tabella")
@@ -479,14 +504,18 @@ def migration_state(root: Path) -> tuple[int, int, list[str]]:
     for path in doc_files(root):
         text = path.read_text(encoding="utf-8")
         fm = text.split("---", 2)[1] if text.startswith("---\n") and text.count("---") >= 2 else ""
-        if text.startswith("---\n") and "\nstato:" in fm:
+        if text.startswith("---\n") and f"\n{MATURITY_KEY}:" in fm:
             frontmatter += 1
-        if "\nConnessioni:\n" in text:
+        if footer_marker() in text:
             connessioni += 1
-        body = text.split("\nConnessioni:\n", 1)[0]
+        body = text.split(footer_marker(), 1)[0]
         if re.search(r"\[[^\]]+\]\([^)]+\.md\)", body):
             body_inline.append(node_key(root, path))
     return frontmatter, connessioni, body_inline
+
+
+def footer_marker() -> str:
+    return f"\n{CONNECTIONS}:\n"
 
 
 def markdown_sources(root: Path) -> list[Path]:
@@ -531,9 +560,9 @@ def footer_duplicates(root: Path) -> list[str]:
     findings: list[str] = []
     for path in doc_files(root):
         text = path.read_text(encoding="utf-8")
-        if "\nConnessioni:\n" not in text:
+        if footer_marker() not in text:
             continue
-        footer = text.split("\nConnessioni:\n", 1)[1]
+        footer = text.split(footer_marker(), 1)[1]
         counts = Counter(markdown_links(footer))
         for target, count in sorted(counts.items()):
             if count > 1:
@@ -566,14 +595,16 @@ def facet_violations(root: Path) -> list[str]:
 
     Per ogni facet controlla che il valore nel frontmatter sia dentro il dominio
     chiuso; se la facet è `required`, ne esige anche la presenza su ogni nodo. In
-    `method` la costante è vuota e la funzione non rileva nulla.
+    `method` la costante è vuota. Verifica anche il dominio del campo di
+    maturità, quando c'è: la presenza la conta `migration_state`.
     """
-    if not EXTENDED_FACETS:
-        return []
     violations: list[str] = []
     for path in doc_files(root):
         fm = frontmatter_block(path)
         key = node_key(root, path)
+        if facet_value(fm, MATURITY_KEY) is not None:
+            # La presenza la conta già migration_state; qui il dominio.
+            validate_facet(key, fm, MATURITY_KEY, MATURITY, violations)
         for name, facet in EXTENDED_FACETS.items():
             validate_facet(key, fm, name, facet, violations)
     return violations
@@ -838,11 +869,11 @@ def markdown_report(result: AuditResult) -> str:
         f"- {len(result.non_node_broken_links)} link rotti fuori dai nodi (register, bussola, indici)",
         f"- {result.catalog_links} link {CATALOG_NAME} ({result.catalog_unique_links} unici)",
         f"- {result.total_nodes - len(result.catalog_missing_nodes)} nodi indicizzati in {CATALOG_NAME}",
-        f"- {result.frontmatter_count}/{result.total_nodes} nodi con frontmatter `stato`",
-        f"- {result.connessioni_count}/{result.total_nodes} nodi con footer `Connessioni:`",
+        f"- {result.frontmatter_count}/{result.total_nodes} nodi con frontmatter `{MATURITY_KEY}`",
+        f"- {result.connessioni_count}/{result.total_nodes} nodi con footer `{CONNECTIONS}:`",
         f"- {result.stage_cycle_count} item di collezione con facet `ciclo` valida",
         f"- {len(result.body_inline_links)} nodi con link markdown nel corpo",
-        f"- {len(result.footer_duplicates)} link ripetuti in `Connessioni:`",
+        f"- {len(result.footer_duplicates)} link ripetuti in `{CONNECTIONS}:`",
         f"- {len(result.isolated)} nodi isolati",
         *(
             [

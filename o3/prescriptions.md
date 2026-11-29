@@ -15,6 +15,11 @@ Indice della collezione `o3/`: lo **stadio o3** del ciclo, l'atto versionato e p
 Le prescrizioni recepite da tutti gli adottanti escono dall'indice: la
 loro storia è in git.
 
+- [Canone pubblicato nel README](canone-pubblicato-nel-readme.md) — la
+  sezione Metodo punta al canone a una versione pubblicata, col link al
+  repo; il symlink è l'eccezione del dogfooding; il catalogo sta nel
+  register del suo stadio.
+
 ## Procedure
 
 Runbook permanenti che `method` esegue su se stesso come osservatorio, non

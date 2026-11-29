@@ -134,6 +134,31 @@ class KbToolsRootTest(unittest.TestCase):
         self.assertEqual(data["catalog_missing_nodes"], [])
         self.assertTrue(any("beta" in item for item in data["facet_violations"]))
 
+    def test_chiavi_strutturali_nella_lingua_del_repo(self) -> None:
+        self.profile(
+            'catalog = "kb/indice.md"\nconnections = "Connections"\n\n'
+            '[maturity]\nkey = "status"\nvalues = ["accepted", "superseded"]\n'
+        )
+        for name, other, status in (("alfa", "beta", "accepted"), ("beta", "alfa", "rejected")):
+            (self.root / "kb" / f"{name}.md").write_text(
+                f"---\nstatus: {status}\n---\n\n# {name}\n\nConnections:\n\n- [{other}]({other}.md)\n",
+                encoding="utf-8",
+            )
+        data = self.audit()
+        self.assertEqual(data["frontmatter_count"], 2)
+        self.assertEqual(data["connessioni_count"], 2)
+        self.assertEqual(data["total_links"], 2)
+        self.assertEqual(
+            data["facet_violations"],
+            ["kb/beta.md: `status: rejected` fuori dominio ['accepted', 'superseded']"],
+        )
+
+    def test_maturita_fuori_dominio_col_default(self) -> None:
+        self.profile('catalog = "kb/indice.md"\n')
+        node = self.root / "kb" / "alfa.md"
+        node.write_text(node.read_text().replace("stato: maturo", "stato: finito"))
+        self.assertTrue(any("stato: finito" in item for item in self.audit()["facet_violations"]))
+
     def test_chiave_sconosciuta_nel_profilo_ferma(self) -> None:
         self.profile('catalogo = "kb/indice.md"\n')
         result = run(self.root, "audit")

@@ -43,8 +43,9 @@ Caratteristiche:
   interruzioni sintattiche
 - interfaccia esplicita: la sezione Connessioni è l'unico punto di uscita verso
   la rete
-- frontmatter minimo obbligatorio: `stato` (`bozza`, `iniziale`, `maturo`), con
-  il meccanismo di estensione descritto sotto; le date vivono in Git
+- frontmatter minimo obbligatorio: `stato` (`bozza`, `iniziale`, `maturo`), o
+  il campo di maturità dichiarato dal repo, con il meccanismo di estensione
+  descritto sotto; le date vivono in Git
 - nome file inglese, tutto minuscolo con trattini, singolare come forma canonica
 - prosa nella lingua canonica del progetto, dichiarata nel README; l'altra
   lingua, se c'è, vive in una copia gemella derivata (cfr. `translation`)
@@ -118,6 +119,22 @@ sanziona è il meccanismo, non la singola proprietà. Un esempio è la facet
 `tipo: persona | immobile | successione`, usata per distinguere le entità di una
 KB patrimoniale. Valori e copertura effettivi si verificano nel fork che la
 dichiara, senza mantenerne qui una fotografia corrente.
+
+Le chiavi strutturali seguono la lingua del repository. Un adottante che
+scrive in un'altra lingua dichiara nel profilo di `kb_tools` il nome del
+campo di maturità con i suoi valori e l'etichetta del footer delle
+connessioni, per esempio `status` e `Connections`; senza profilo valgono
+`stato` e `Connessioni`.
+
+Un ciclo di vita di dominio può **prendere il posto** di `stato`, non solo
+affiancarlo, quando ne fa le veci: è anch'esso un giudizio non ricostruibile
+sulla tenuta del nodo, a valori chiusi e singolo. Un nodo non porta due
+giudizi di maturità paralleli. Il caso tipico sono i decision record
+(`status: proposed | accepted | superseded`): una decisione proposta è una
+bozza, una accettata è stabile, e una superata resta come record storico
+quando la scelta stessa cambia. La sostituzione si dichiara nel profilo come
+campo di maturità, e `kb_tools` ne verifica presenza e dominio come per
+`stato`.
 
 Il frontmatter appartiene ai nodi, ai task operativi e agli item delle
 collezioni-stadio, non a bussola, regole, register o indici ordinari.
