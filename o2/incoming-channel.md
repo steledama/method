@@ -8,7 +8,7 @@ cycle: runtime
 ## Origin
 
 Custodian decision of 2026-11-23
-([beyond a single custodian](diffusione-oltre-custode-unico.md), «Decision of
+([beyond a single custodian](beyond-single-custodian.md), «Decision of
 2026-11-23»): people unknown to the custodian adopt `method` in repos the
 custodian does not control. The `/adottanti` audit assumed it could read every
 repo via checkout or `ssh` and is retired; the adopter channel reverses from
@@ -63,5 +63,5 @@ the canon accepts or rejects it without `method` reading the work repo.
 
 Connections:
 
-- [diffusione-oltre-custode-unico](diffusione-oltre-custode-unico.md)
+- [diffusione-oltre-custode-unico](beyond-single-custodian.md)
 - [method-observatory](../kb/method-observatory.md)

@@ -17,7 +17,7 @@ via ACP. The comparison study and seven-layer map closed that day
 (`integrazione-runtime` task, in Git). Two needs from the study remain: reach
 `danea2`, an ACP harness on Windows, via SSH; and installation for people
 other than the custodian, moved to
-[beyond a single custodian](diffusione-oltre-custode-unico.md).
+[beyond a single custodian](beyond-single-custodian.md).
 
 ## Starting point
 

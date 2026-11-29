@@ -51,7 +51,7 @@ migration follows the stages.
 ## Recurrences
 
 None since 2026-11-23: the monthly `/adottanti` audit is retired
-([beyond a single custodian](../o2/diffusione-oltre-custode-unico.md),
+([beyond a single custodian](../o2/beyond-single-custodian.md),
 «Decision of 2026-11-23»).
 
 Task details and context live in `o2/`, indexed by [`o2/tasks.md`](../o2/tasks.md).

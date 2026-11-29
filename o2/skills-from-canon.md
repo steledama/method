@@ -64,7 +64,7 @@ verified.
 - [Streamline skills](streamline-skills.md) comes first. This task changes where
   skills live, not their length, and parameterizes the already streamlined
   skills: adopters move from fork to canon in one adoption, absorbing the cuts.
-- [Beyond a single custodian](diffusione-oltre-custode-unico.md): an adopter
+- [Beyond a single custodian](beyond-single-custodian.md): an adopter
   other than the custodian cannot manually realign forks.
 - In `casa`, `o2/parametrizzare-le-skill.md` is the adopter side.
 

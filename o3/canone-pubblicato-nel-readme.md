@@ -11,7 +11,7 @@ neighboring checkout, for example on a public repo. The `method/` symlink to
 method on the development host; it supplements the versioned reference rather
 than replacing it (`kb/readme.md`, «Method section in adopters»). This emerged
 from the adoption of `sdr`, the first public adopter
-(`o2/diffusione-oltre-custode-unico.md`, «Adoption of `sdr`»).
+(`o2/beyond-single-custodian.md`, «Adoption of `sdr`»).
 
 The same review places the node catalog in its stage register without exception:
 the README points to it and does not host it.

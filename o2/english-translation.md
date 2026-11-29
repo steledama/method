@@ -36,6 +36,7 @@ captures and filenames are in English; consumed captures were removed with
 their history preserved in Git.
 All current i2 syntheses and filenames are in English, including the adopter
 KB classification and hypothesis-safeguard test; references are updated.
+All current o2 task bodies and filenames are in English.
 
 ## Remaining work
 
