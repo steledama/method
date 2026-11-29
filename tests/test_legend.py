@@ -27,7 +27,7 @@ class LegendTests(unittest.TestCase):
             root = Path(tmp)
             (root / "o1").mkdir()
             (root / "o1" / "plan.md").write_text(TABLE + legend, encoding="utf-8")
-            return sources._check_legenda(root, sources.parse_plan(root))
+            return sources._check_legend(root, sources.parse_plan(root))
 
     def test_spellings_in_use_are_read(self):
         self.assertEqual(self.errors("- `w1` — cause\n- p2 → pause\n"), [])

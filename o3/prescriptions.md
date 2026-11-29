@@ -36,6 +36,9 @@ Prescriptions adopted by all adopters leave the index; their history is in Git.
 - [English only](english-only.md) — the canon is English only: every
   structural key, tool name, command line and trailer in English, no Italian
   fallback; view labels follow the repository's language.
+- [English view API](english-view-api.md) — the last Italian names that
+  adopters import from `o3/view/sources.py` and the `canon.py` command line
+  are English.
 - [Published canon in the README](published-canon-in-readme.md) — the
   Method section links to a published canon version; the symlink is the
   dogfooding exception; the catalog lives in its stage register.

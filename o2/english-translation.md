@@ -76,15 +76,15 @@ command line (`distanza --da`), missed by `english-only`, which now lists
 
 ## Interface batch for the next minor version
 
-The `canon.py` command line makes the next version a minor one, not a patch.
-
-`sources.py` names that adopters import keep their Italian spelling until a
-minor version renames them with a prescription step: the fields `ciclo`,
-`obiettivo` (`PlanRow`, `Thread`), `sintesi`, `decidere` (`TaskDetail`) and the
-plan checks `_check_direzione`, `_check_obiettivi`, `_check_legenda`,
-`_check_ricorrenze`. Known consumers: `salute`'s `build_presentazioni.py`
-(`row.obiettivo`) and the plan contract tests of `salute` and `nixos`; the work
-group must be asked before the tag.
+Done on 2026-11-29 on `main`, decided by the custodian: the `sources.py` fields
+`ciclo`, `obiettivo`, `sintesi`, `decidere` and the plan checks
+`_check_direzione`, `_check_obiettivi`, `_check_legenda`, `_check_ricorrenze`
+are English, with the prescription [english-view-api](../o3/english-view-api.md),
+which also carries the `canon.py` command line. Known consumers: `salute`'s
+`build_presentazioni.py` (`row.obiettivo`) and the plan contract tests of
+`salute` and `nixos`, which read `main` and were told at once. The work group
+receives it with `v0.9.0`, a minor version; its coordinator is asked first
+which of its repositories import these names.
 
 ## Internal code, as patches
 

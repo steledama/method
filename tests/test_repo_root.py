@@ -48,7 +48,7 @@ def build(*args: str) -> subprocess.CompletedProcess:
     )
 
 
-@unittest.skipUnless(shutil.which("pandoc") and shutil.which("prettier"), "serve il toolchain")
+@unittest.skipUnless(shutil.which("pandoc") and shutil.which("prettier"), "needs the toolchain")
 class RootTest(unittest.TestCase):
     def setUp(self) -> None:
         self.tmp = tempfile.TemporaryDirectory()

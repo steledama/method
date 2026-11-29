@@ -160,7 +160,7 @@ def sequence(root: Path, collection: str, pages: dict[str, Page]) -> list[Page]:
     return ordered + [page for page in rest if page not in ordered]
 
 
-# --- Link e immagini -----------------------------------------------------------
+# --- Links and images ----------------------------------------------------------
 
 
 def _stringify(inlines: list) -> str:
@@ -251,11 +251,11 @@ class Rewriter:
         return {key: self.walk(child) for key, child in value.items()}
 
 
-# --- Arricchimenti dei contratti --------------------------------------------------
+# --- Contract enrichments --------------------------------------------------------
 
 
 def _anchor_goals(blocks: list) -> None:
-    """In `goal.md` ogni obiettivo riceve l'ancora stabile `ob-<chiave>`."""
+    """In `goal.md` every objective gets the stable anchor `ob-<key>`."""
     for block in blocks:
         if block.get("t") != "Header":
             continue
@@ -297,8 +297,8 @@ def _link_plan(blocks: list, rows: list[PlanRow]) -> None:
     body_rows = [row for body in table["c"][4] for row in body[3]]
     for row, plan_row in zip(body_rows, rows):
         cells = row[1]
-        if "Obj." in column and plan_row.obiettivo:
-            cells[column["Obj."]][4] = _goal_cell(plan_row.obiettivo, "o1")
+        if "Obj." in column and plan_row.objective:
+            cells[column["Obj."]][4] = _goal_cell(plan_row.objective, "o1")
         if "Task" in column and plan_row.source:
             cell = cells[column["Task"]]
             content = cell[4][0]["c"] if cell[4] else []
@@ -319,7 +319,7 @@ def _wrap_tables(blocks: list) -> list:
     return out
 
 
-# --- Pagina -----------------------------------------------------------------------
+# --- Page -------------------------------------------------------------------------
 
 
 def _meta_html(meta: dict[str, str], base: str, keys: set[str]) -> str:

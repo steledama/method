@@ -15,7 +15,7 @@ class DirectionTests(unittest.TestCase):
             root = Path(directory)
             (root / "o1").mkdir()
             (root / "o1" / "plan.md").write_text(body, encoding="utf-8")
-            return sources._check_direzione(root)
+            return sources._check_direction(root)
 
     def test_missing_direction_is_reported(self):
         self.assertTrue(self.check("# Plan\n\n## Tasks\n"))

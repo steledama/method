@@ -199,7 +199,7 @@ def proposals_html(root: Path) -> str:
     even after leaving the latest rounds, and the delegation register is one click away."""
     items = [
         f'          <li><a href="{html.escape(relative.removesuffix(".md") + ".html", quote=True)}">'
-        f"{html.escape(task.title)}</a> — {inline_markdown(task.decidere)}</li>"
+        f"{html.escape(task.title)}</a> — {inline_markdown(task.decide)}</li>"
         for relative, task in pending_proposals(root)
     ] or [f"          <li>{html.escape(label('no-pending'))}</li>"]
     links = (

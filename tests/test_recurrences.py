@@ -41,7 +41,7 @@ class RecurrenceTests(unittest.TestCase):
 
     def errors(self, *rows):
         self.write(*rows)
-        return sources._check_ricorrenze(self.root)
+        return sources._check_recurrences(self.root)
 
     def test_task_table_ignores_the_recurrence_table(self):
         self.write("2027-11 | yearly | session | 1 | [Seed](../o3/p.md)")

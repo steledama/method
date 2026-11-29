@@ -69,7 +69,7 @@ class PublishTest(unittest.TestCase):
     def test_publishes_the_commit_not_the_working_tree(self) -> None:
         commit(self.repo, "uno")
         (self.repo / "goal.md").write_text("modifica locale", encoding="utf-8")
-        (self.repo / "non-tracciato.md").write_text("x", encoding="utf-8")
+        (self.repo / "untracked.md").write_text("x", encoding="utf-8")
         self.assertEqual(self.run_publish(), 0)
         self.assertEqual(served(self.dest), "uno")
 

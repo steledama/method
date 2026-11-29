@@ -94,19 +94,19 @@ class PlanRow:
     task: str
     dependency: str
     source: str | None
-    ciclo: str | None = None
-    obiettivo: str | None = None
+    cycle: str | None = None
+    objective: str | None = None
 
 
 @dataclass(frozen=True)
 class TaskDetail:
     path: Path
     title: str
-    ciclo: str
-    sintesi: str
+    cycle: str
+    summary: str
     # The question of a proposal awaiting the custodian; empty if there is none
     # (`autonomy.md`, «Reserved decisions and partial stop»).
-    decidere: str = ""
+    decide: str = ""
 
 
 def split_frontmatter(text: str) -> tuple[dict[str, str], str]:
@@ -222,14 +222,14 @@ def parse_plan(root: Path) -> list[PlanRow]:
                 task=task,
                 dependency=dependency,
                 source=source,
-                ciclo=cycle,
-                obiettivo=objective,
+                cycle=cycle,
+                objective=objective,
             )
         )
     return rows
 
 
-def _check_direzione(root: Path) -> list[str]:
+def _check_direction(root: Path) -> list[str]:
     """Checks the form of the direction section of the plan."""
     lines = (root / "o1" / "plan.md").read_text(encoding="utf-8").splitlines()
     headings = [(index, line) for index, line in enumerate(lines) if line.startswith("## ")]
@@ -307,14 +307,14 @@ def goal_keys(root: Path) -> set[str]:
     return set(goal_anchors(root))
 
 
-def _check_obiettivi(root: Path, rows: list[PlanRow]) -> list[str]:
+def _check_objectives(root: Path, rows: list[PlanRow]) -> list[str]:
     """The `Obj.` column derives from the register: it is checked, not assumed.
 
     The task→objective direction lives only here (`kb/plan.md`): an empty key
     is a task serving no objective, a key the register lacks is numbering that
     drifted. Both break the build instead of producing a silent view.
     """
-    declared = {row.obiettivo for row in rows if row.obiettivo is not None}
+    declared = {row.objective for row in rows if row.objective is not None}
     if not declared:
         return []
     keys = goal_keys(root)
@@ -322,12 +322,12 @@ def _check_obiettivi(root: Path, rows: list[PlanRow]) -> list[str]:
         return ["goal.md: no numbered objective, but o1/plan.md declares the Obj. column"]
     errors: list[str] = []
     for row in rows:
-        if row.obiettivo is None:
+        if row.objective is None:
             continue
-        if not row.obiettivo:
+        if not row.objective:
             errors.append(f"o1/plan.md: «{row.task}» without objective (empty Obj. column)")
             continue
-        unknown = [key for key in row.obiettivo.split(",") if key.strip() not in keys]
+        unknown = [key for key in row.objective.split(",") if key.strip() not in keys]
         if unknown:
             errors.append(
                 f"o1/plan.md: «{row.task}» points to objectives missing from the register "
@@ -342,7 +342,7 @@ _LEGEND_ENTRY = re.compile(r"^\s*[-*]\s+[*`]*([wp]\d+)!?[*`]*\s*[—–:→·-]"
 _DEPENDENCY_INDEX = re.compile(r"\b([wp]\d+)!?(?![\w])")
 
 
-def _check_legenda(root: Path, rows: list[PlanRow]) -> list[str]:
+def _check_legend(root: Path, rows: list[PlanRow]) -> list[str]:
     """`w`/`p` indexes of the `Dep.` column against the plan's legend
     (`kb/plan.md`): a gloss without a row is the leftover of a closed task, an
     index without a gloss is a wait without a cause."""
@@ -401,7 +401,7 @@ def _check_recurrence_row(root: Path, row: list[str], keys: set[str]) -> list[st
     return errors
 
 
-def _check_ricorrenze(root: Path) -> list[str]:
+def _check_recurrences(root: Path) -> list[str]:
     """The form of the `## Recurrences` section (`kb/plan.md`); not the state of
     the dates: a due recurrence is a fact of the round, not a form error."""
     rows = _recurrence_rows((root / "o1" / "plan.md").read_text(encoding="utf-8"))
@@ -457,18 +457,18 @@ def check_plan_contract(root: Path, rows: list[PlanRow]) -> None:
             )
 
     for row in rows:
-        if not row.source or not row.ciclo:
+        if not row.source or not row.cycle:
             continue
-        detail_ciclo = parse_task(root, row.source).ciclo
-        if detail_ciclo != row.ciclo:
+        detail_cycle = parse_task(root, row.source).cycle
+        if detail_cycle != row.cycle:
             errors.append(
-                f"{row.source}: cycle mismatch — plan «{row.ciclo}», frontmatter «{detail_ciclo}»"
+                f"{row.source}: cycle mismatch — plan «{row.cycle}», frontmatter «{detail_cycle}»"
             )
 
-    errors += _check_direzione(root)
-    errors += _check_obiettivi(root, rows)
-    errors += _check_legenda(root, rows)
-    errors += _check_ricorrenze(root)
+    errors += _check_direction(root)
+    errors += _check_objectives(root, rows)
+    errors += _check_legend(root, rows)
+    errors += _check_recurrences(root)
 
     if errors:
         raise SystemExit("plan × o2 contract violated:\n- " + "\n- ".join(errors))
@@ -478,8 +478,8 @@ def check_plan_contract(root: Path, rows: list[PlanRow]) -> None:
 class Thread:
     name: str
     title: str
-    ciclo: str
-    obiettivo: str
+    cycle: str
+    objective: str
     body: str
 
 
@@ -503,8 +503,8 @@ def parse_thread(root: Path, name: str) -> Thread:
     return Thread(
         name=name,
         title=title,
-        ciclo=meta.get("cycle", ""),
-        obiettivo=meta.get("objective", ""),
+        cycle=meta.get("cycle", ""),
+        objective=meta.get("objective", ""),
         body=body,
     )
 
@@ -530,12 +530,12 @@ def check_verdict_contract(root: Path) -> list[Thread]:
     threads: list[Thread] = []
     for name in (name for name in indexed if name in on_disk):
         thread = parse_thread(root, name)
-        if thread.ciclo not in {"dev", "runtime"}:
-            errors.append(f"i3/{name}: frontmatter cycle «{thread.ciclo}» is not dev|runtime")
-        if not thread.obiettivo:
+        if thread.cycle not in {"dev", "runtime"}:
+            errors.append(f"i3/{name}: frontmatter cycle «{thread.cycle}» is not dev|runtime")
+        if not thread.objective:
             errors.append(f"i3/{name}: no objective in the frontmatter (objective:)")
         else:
-            unknown = [k.strip() for k in thread.obiettivo.split(",") if k.strip() not in keys]
+            unknown = [k.strip() for k in thread.objective.split(",") if k.strip() not in keys]
             if unknown:
                 errors.append(
                     f"i3/{name}: objectives missing from the register ({', '.join(unknown)})"
@@ -554,9 +554,9 @@ def parse_task(root: Path, relative: str) -> TaskDetail:
     return TaskDetail(
         path=path,
         title=first_h1(body, path.stem),
-        ciclo=meta.get("cycle", "—"),
-        sintesi=meta["summary"],
-        decidere=meta.get("decide", ""),
+        cycle=meta.get("cycle", "—"),
+        summary=meta["summary"],
+        decide=meta.get("decide", ""),
     )
 
 
@@ -567,7 +567,7 @@ def pending_proposals(root: Path) -> list[tuple[str, TaskDetail]]:
     custodian decides, so a consumed proposal leaves the home on its own.
     """
     tasks = [(relative, parse_task(root, relative)) for relative in o2_index(root)]
-    return [(relative, task) for relative, task in tasks if task.decidere]
+    return [(relative, task) for relative, task in tasks if task.decide]
 
 
 # The only schemes that lead outside the checkout without carrying the
