@@ -1,5 +1,5 @@
 ---
-ciclo: runtime
+cycle: runtime
 ---
 
 # Segnale: una pagina di dominio di primo livello non ha posto sulla home canonica

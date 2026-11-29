@@ -41,7 +41,7 @@ in `i3/` only if it has three things:
 
 - an **open tension**, not a decision already carved;
 - an **objective** of `goal.md` against which the tension is measured,
-  declared in the frontmatter with its key (`obiettivo: 1`, `S`, several keys
+  declared in the frontmatter with its key (`objective: 1`, `S`, several keys
   separated by commas) at the level of the objective, not of its indicator;
 - a **closing condition** that the cycle can see coming: a date, a recurrence,
   a datum that someone collects.
@@ -64,8 +64,8 @@ objective: a thread born from a perception does not for this measure the
 channel of perceptions. The key is checked against the register like the `Ob.`
 column of the plan, and an empty or missing key breaks the build of the view.
 
-Every thread treats a single tension and has `ciclo: dev|runtime` and
-`obiettivo:` frontmatter. A change of verdict can modify priorities or tasks,
+Every thread treats a single tension and has `cycle: dev|runtime` and
+`objective:` frontmatter. A change of verdict can modify priorities or tasks,
 or propose a revision of the Goal; the propagation is explicit, not embedded in
 the thread.
 

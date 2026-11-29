@@ -6,7 +6,7 @@ subtitle: "Methodological framework and cross-repo observatory for designing
   the action cycle"
 author: "Stefano Pompa · stefano.pompa@gmail.com · github.com/steledama/method"
 date: "2026.07.05"
-ciclo: dev
+cycle: dev
 ---
 
 ## LLM, harness, artifact {.img data-background-image="assets/llm-harness-method.png" data-background-size="contain" data-background-color="#fef9e6"}

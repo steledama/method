@@ -1,5 +1,5 @@
 ---
-ciclo: runtime
+cycle: runtime
 ---
 
 # Il bootstrap nei sette adottanti

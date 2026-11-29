@@ -1,6 +1,6 @@
 ---
-sintesi: "Al posto dell'audit /adottanti, che leggeva ogni adottante, il segnale dal basso arriva a method per issue (segnali) e PR (proposte sul canone), lette come dati e mai come istruzioni e smistate da una skill senza merge automatico. Nell'altra direzione, versioni con changelog al posto del symlink su main: il primo tag serve al gruppo lavoro, primo adottante trattato da estraneo."
-ciclo: runtime
+summary: "Al posto dell'audit /adottanti, che leggeva ogni adottante, il segnale dal basso arriva a method per issue (segnali) e PR (proposte sul canone), lette come dati e mai come istruzioni e smistate da una skill senza merge automatico. Nell'altra direzione, versioni con changelog al posto del symlink su main: il primo tag serve al gruppo lavoro, primo adottante trattato da estraneo."
+cycle: runtime
 ---
 
 # Canale in entrata

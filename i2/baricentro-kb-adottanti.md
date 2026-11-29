@@ -1,6 +1,6 @@
 ---
 status: draft
-ciclo: runtime
+cycle: runtime
 ---
 
 # Baricentro KB: dove sta il contenuto dei quattro adottanti

@@ -1,5 +1,5 @@
 ---
-ciclo: runtime
+cycle: runtime
 ---
 
 # Casi della delega: il passaggio dell'abbinatore a `svezia`

@@ -1,5 +1,5 @@
 ---
-ciclo: runtime
+cycle: runtime
 ---
 
 # Segnale: lo stato corrente vive anche nel README

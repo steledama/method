@@ -1,5 +1,5 @@
 ---
-ciclo: runtime
+cycle: runtime
 ---
 
 # Segnale: le verifiche differite di `bi`, ipotesi in attesa nate in sessione

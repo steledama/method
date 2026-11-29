@@ -1,6 +1,6 @@
 ---
-ciclo: dev
-obiettivo: S
+cycle: dev
+objective: S
 ---
 
 # I builder della presentazione assumono un toolchain che non dichiarano

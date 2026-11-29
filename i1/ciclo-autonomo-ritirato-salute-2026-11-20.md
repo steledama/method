@@ -1,5 +1,5 @@
 ---
-ciclo: runtime
+cycle: runtime
 ---
 
 # Ciclo autonomo ritirato in `salute` per il costo del confine

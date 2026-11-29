@@ -1,5 +1,5 @@
 ---
-ciclo: runtime
+cycle: runtime
 ---
 
 # Caso della delega: chiusura preventiva di LibreOffice in `danea-auto`

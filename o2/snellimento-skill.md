@@ -1,6 +1,6 @@
 ---
-sintesi: "Dalla revisione del repo del 2026-11-13: snellire le skill eval ed exec con misure e non alla cieca. Il giro senza custode è uscito dal canone il 2026-11-23: ora la misura con o3/skill_tools.py e i tagli voce per voce."
-ciclo: dev
+summary: "Dalla revisione del repo del 2026-11-13: snellire le skill eval ed exec con misure e non alla cieca. Il giro senza custode è uscito dal canone il 2026-11-23: ora la misura con o3/skill_tools.py e i tagli voce per voce."
+cycle: dev
 ---
 
 # Snellimento delle skill `eval` ed `exec`

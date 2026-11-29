@@ -1,6 +1,6 @@
 ---
-sintesi: "Le skill del metodo passano da copie forkate negli adottanti a canone parametrizzato, come è già successo ai builder delle viste: ogni repo tiene solo la propria identità in un file locale, e la skill la legge. È anche la condizione perché adottare il metodo costi poco a chi non è il custode."
-ciclo: dev
+summary: "Le skill del metodo passano da copie forkate negli adottanti a canone parametrizzato, come è già successo ai builder delle viste: ogni repo tiene solo la propria identità in un file locale, e la skill la legge. È anche la condizione perché adottare il metodo costi poco a chi non è il custode."
+cycle: dev
 ---
 
 # Skill dal canone

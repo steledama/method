@@ -1,5 +1,5 @@
 ---
-ciclo: runtime
+cycle: runtime
 ---
 
 # Giri autonomi: ipotesi implicite e prossimo task non registrato

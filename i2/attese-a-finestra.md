@@ -1,5 +1,5 @@
 ---
-ciclo: runtime
+cycle: runtime
 ---
 
 # Il marcatore delle attese a finestra non è mai stato esercitato

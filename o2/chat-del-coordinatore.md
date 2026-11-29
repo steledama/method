@@ -1,6 +1,6 @@
 ---
-sintesi: "Una chat nel sito di gruppo che apre sessioni ACP con Claude Code o con Codex nella cartella di un repo del gruppo: messaggi, chiamate di strumenti e approvazioni col diff, con il governo del repo invariato. Primo lavoro eseguibile del coordinatore di gruppi."
-ciclo: dev
+summary: "Una chat nel sito di gruppo che apre sessioni ACP con Claude Code o con Codex nella cartella di un repo del gruppo: messaggi, chiamate di strumenti e approvazioni col diff, con il governo del repo invariato. Primo lavoro eseguibile del coordinatore di gruppi."
+cycle: dev
 ---
 
 # Chat del coordinatore

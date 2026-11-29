@@ -75,7 +75,7 @@ by rendering their intro.
 The root makes the project structure visible
 ([project-structure](kb/project-structure.md)). The six collections carry the
 code of their stage in their name (`i1`–`i3`, `o1`–`o3`); each item declares
-the facet `ciclo: dev|runtime` in its frontmatter, read from the World it acts
+the facet `cycle: dev|runtime` in its frontmatter, read from the World it acts
 on — artifact → `dev`, adopters → `runtime` — within the relation between the
 runtime cycle and the development meta-cycle
 ([development-meta-cycle](kb/development-meta-cycle.md)).

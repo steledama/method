@@ -75,7 +75,7 @@ class PageTests(unittest.TestCase):
             "world.md": "# World\n\nIntro.\n",
             "kb/node.md": "# Nodo\n",
             "i2/schema.png": "png",
-            "o2/primo.md": '---\nsintesi: "s"\nciclo: dev\n---\n\n# Primo task\n',
+            "o2/primo.md": '---\nsummary: "s"\ncycle: dev\n---\n\n# Primo task\n',
             **INDEXES,
         }
         for relative, content in files.items():
@@ -113,7 +113,7 @@ class PageTests(unittest.TestCase):
     def test_home_lists_pending_proposals_and_delegation(self):
         self.assertIn(build_pages.label("no-pending"), build_system_image.proposals_html(self.root))
         (self.root / "o2/primo.md").write_text(
-            '---\nsintesi: "s"\nciclo: dev\ndecidere: "dove stanno gli `arresti`"\n---\n\n# Primo task\n',
+            '---\nsummary: "s"\ncycle: dev\ndecide: "dove stanno gli `arresti`"\n---\n\n# Primo task\n',
             encoding="utf-8",
         )
         (self.root / "autonomy.md").write_text("# Autonomia\n", encoding="utf-8")
@@ -214,7 +214,7 @@ Conclusione.
         self.assertIn("ob-s", ids)
 
     def test_frontmatter_goal_links_to_its_anchor(self):
-        source = "---\nciclo: dev\nobiettivo: 1\n---\n\n# Filo\n"
+        source = "---\ncycle: dev\nobjective: 1\n---\n\n# Filo\n"
         markup, _ = self.render("i3/filo.md", source)
         self.assertIn(("a", "href", "../goal.html#ob-1"), Elements(markup).targets)
 

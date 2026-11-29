@@ -1,5 +1,5 @@
 ---
-ciclo: dev
+cycle: dev
 ---
 
 # Il giro Codex non espone Read per le letture fuori checkout

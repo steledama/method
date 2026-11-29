@@ -1,5 +1,5 @@
 ---
-ciclo: dev
+cycle: dev
 ---
 
 # Il churn di goal.md viene dallo stato del lavoro più che dai numeri

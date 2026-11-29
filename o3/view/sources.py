@@ -543,8 +543,8 @@ def parse_thread(root: Path, name: str) -> Thread:
     return Thread(
         name=name,
         title=title,
-        ciclo=meta.get("ciclo", ""),
-        obiettivo=meta.get("obiettivo", ""),
+        ciclo=meta.get("cycle", ""),
+        obiettivo=meta.get("objective", ""),
         body=body,
     )
 
@@ -573,7 +573,7 @@ def check_verdict_contract(root: Path) -> list[Thread]:
         if thread.ciclo not in {"dev", "runtime"}:
             errors.append(f"i3/{name}: frontmatter ciclo «{thread.ciclo}» non è dev|runtime")
         if not thread.obiettivo:
-            errors.append(f"i3/{name}: nessun obiettivo nel frontmatter (obiettivo:)")
+            errors.append(f"i3/{name}: no objective in the frontmatter (objective:)")
         else:
             unknown = [k.strip() for k in thread.obiettivo.split(",") if k.strip() not in keys]
             if unknown:
@@ -587,21 +587,21 @@ def check_verdict_contract(root: Path) -> list[Thread]:
 def parse_task(root: Path, relative: str) -> TaskDetail:
     path = root / relative
     meta, body = split_frontmatter(path.read_text(encoding="utf-8"))
-    if not meta.get("sintesi"):
-        raise SystemExit(f"{relative}: frontmatter incompleto (sintesi)")
+    if not meta.get("summary"):
+        raise SystemExit(f"{relative}: incomplete frontmatter (summary)")
     return TaskDetail(
         path=path,
         title=first_h1(body, path.stem),
-        ciclo=meta.get("ciclo", "—"),
-        sintesi=meta["sintesi"],
-        decidere=meta.get("decidere", ""),
+        ciclo=meta.get("cycle", "—"),
+        sintesi=meta["summary"],
+        decidere=meta.get("decide", ""),
     )
 
 
 def pending_proposals(root: Path) -> list[tuple[str, TaskDetail]]:
     """I task `o2/` con una proposta da decidere, nell'ordine dell'indice.
 
-    La fonte è il campo `decidere:` del frontmatter: si toglie quando il
+    La fonte è il campo `decide:` del frontmatter: si toglie quando il
     custode decide, così una proposta consumata esce dalla home da sola.
     """
     tasks = [(relative, parse_task(root, relative)) for relative in o2_index(root)]

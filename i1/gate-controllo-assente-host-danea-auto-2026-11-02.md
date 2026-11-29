@@ -1,5 +1,5 @@
 ---
-ciclo: runtime
+cycle: runtime
 ---
 
 # Segnale: un controllo del gate senza il suo strumento sull'host ferma ogni commit

@@ -1,6 +1,6 @@
 ---
-sintesi: "Un ricordo degli episodi del gruppo (conversazioni, cicli, dinieghi) in un SQLite fuori da git, governato dal metodo e ad accesso dichiarato nella delega, distinto dalla memoria versionata nel repo. Oggi la regola di CLAUDE.md lo esclude; cambiarla è una modifica del canone che decide il custode, quando la forma è matura."
-ciclo: dev
+summary: "Un ricordo degli episodi del gruppo (conversazioni, cicli, dinieghi) in un SQLite fuori da git, governato dal metodo e ad accesso dichiarato nella delega, distinto dalla memoria versionata nel repo. Oggi la regola di CLAUDE.md lo esclude; cambiarla è una modifica del canone che decide il custode, quando la forma è matura."
+cycle: dev
 ---
 
 # Ricordo del gruppo

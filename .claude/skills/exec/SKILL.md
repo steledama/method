@@ -94,7 +94,7 @@ Il contratto plan×`o2/` lo verifica il generatore: esegui
 `python3 o3/view/build.py --check` e interpretane l'esito — a contratto violato esce
 con l'elenco degli errori (file `o2/` senza riga del plan, voce di
 `o2/tasks.md` senza file, file non indicizzato, colonna `Ob.` vuota,
-frontmatter senza `sintesi`). Una riga semplice del plan può non avere un
+frontmatter senza `summary`). Una riga semplice del plan può non avere un
 dettaglio `o2/`: il file serve quando occorre contesto. Non reimplementare il
 matching a mano. Resta al giudizio ciò che il generatore non copre:
 
@@ -199,7 +199,7 @@ ciò che è fermo e ciò che scade fra settimane gli sfugge (`kb/tasks.md`,
   diventa un passo di task o una regola: non si ripete identica un altro
   giorno. La conferma del `Prossimo:` con esiti sani non conta: è
   l'equilibrio
-- **decisioni ferme**: un task con `decidere:`, o con un passo che aspetta il
+- **decisioni ferme**: un task con `decide:`, o con un passo che aspetta il
   custode, fermo da più di 7 giorni si segnala al custode nel resoconto, coi
   giorni di attesa
 - **catena delle scadenze** a 45 giorni, dall'uscita di `o3/deadlines.py` del passo 2, letta come sequenza: un anello senza
@@ -278,8 +278,8 @@ dei file `o2/` — la corrispondenza non si verifica due volte. Per ogni file
 
 - ogni task sostanziale ha il suo file: un task che vive solo come riga del
   plan e sta accumulando contesto è un file `o2/` mancante
-- il frontmatter è completo: `sintesi` (la verifica dura la fa il generatore)
-  e la facet `ciclo`, letta dal Mondo su cui il task insiste
+- il frontmatter è completo: `summary` (la verifica dura la fa il generatore)
+  e la facet `cycle`, letta dal Mondo su cui il task insiste
 - i diari di sessione si potano a chiusura: il file porta lo stato corrente
   del lavoro, non il log delle sessioni
 - le **quattro proprietà cardine** come criteri di qualità (cfr.

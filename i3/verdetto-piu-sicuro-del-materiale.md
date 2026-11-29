@@ -1,6 +1,6 @@
 ---
-ciclo: runtime
-obiettivo: S
+cycle: runtime
+objective: S
 ---
 
 # Il verdetto deriva verso la storia migliore: dove passa il confine della ricostruzione delegabile?

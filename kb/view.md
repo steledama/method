@@ -141,7 +141,7 @@ The pages **mirror the paths of the repository**: `o1/plan.md` becomes
 in the perimeter becomes the link to its page, a link to something not
 rendered becomes its label — and the images cited are copied next to the page
 at the same relative path. The bonds the contracts verify are made walkable:
-the `Ob.` key of the plan and the `obiettivo:` of a thread lead to the stable
+the `Ob.` key of the plan and the `objective:` of a thread lead to the stable
 anchor of the objective in `goal.html` (`ob-1`, `ob-s`), derived from the key
 and not from the title; a task of the plan leads to its specification in
 `o2/`.

@@ -143,7 +143,7 @@ stage collections, not to compass, rules, registers or ordinary indexes.
 `README.md`, `CLAUDE.md`, `AGENTS.md`, `goal.md`, `world.md`, `kb/kb.md`,
 `i3/verdicts.md` and local files such as `stato.md` or `diario.md` must not
 have frontmatter. `o1/plan.md` is the exception: it is both the index of the
-o1 stage and the current instance of the Plan, so it declares `ciclo:`.
+o1 stage and the current instance of the Plan, so it declares `cycle:`.
 
 Creation rules:
 

@@ -14,13 +14,13 @@ index. The generator checks this correspondence. The minimal frontmatter is:
 
 ```yaml
 ---
-sintesi: "Risultato atteso in una frase."
-ciclo: dev
+summary: "Expected result in one sentence."
+cycle: dev
 ---
 ```
 
-`ciclo` is `dev` or `runtime`. A task with a proposal waiting for the
-custodian adds `decidere: "La questione in una frase."`; the field is removed
+`cycle` is `dev` or `runtime`. A task with a proposal waiting for the
+custodian adds `decide: "The question in one sentence."`; the field is removed
 when the custodian decides, and the home of the view lists the tasks that have
 it (`kb/view-publishing.md`). There is no `status`: the existence of the file
 indicates that the task is open; priority and dependency live in the plan. The
@@ -72,7 +72,7 @@ What moves the planning is a verdict that a piece of news has moved
 (`action-cycle`, «Go up before going down»). A still plan without new news is
 the equilibrium, not a gap. An observation that the domain data already keeps
 is not news to note in the task (`source-of-truth`, `pace-layering`). A choice
-that belongs to the custodian is born in the task with the `decidere:` field.
+that belongs to the custodian is born in the task with the `decide:` field.
 
 The equilibrium, however, is established on the wide window, not on the delta.
 The round starts cold and looks above all at what came in since the last

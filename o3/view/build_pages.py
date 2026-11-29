@@ -329,7 +329,7 @@ def _meta_html(meta: dict[str, str], base: str, keys: set[str]) -> str:
     items = []
     for key, value in meta.items():
         shown = html.escape(value)
-        if key == "obiettivo" and value:
+        if key == "objective" and value:
             links = []
             for part in (p.strip() for p in value.split(",")):
                 if part in keys:

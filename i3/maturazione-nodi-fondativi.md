@@ -1,6 +1,6 @@
 ---
-ciclo: dev
-obiettivo: 1
+cycle: dev
+objective: 1
 ---
 
 # Le ipotesi del canone attendono una verifica empirica distinta dalla coerenza interna

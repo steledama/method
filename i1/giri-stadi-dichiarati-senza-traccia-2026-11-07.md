@@ -1,5 +1,5 @@
 ---
-ciclo: runtime
+cycle: runtime
 ---
 
 # Segnale: i giri autonomi dichiarano stadi che non eseguono

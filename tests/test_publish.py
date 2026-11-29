@@ -88,7 +88,7 @@ class PublishTest(unittest.TestCase):
     def test_stato_porta_data_e_marker(self) -> None:
         (self.repo / "i3").mkdir()
         (self.repo / "i3" / "allineamento-metodo.md").write_text(
-            "---\nciclo: dev\nmethod_version: v0.4.0\nmethod_commit: "
+            "---\ncycle: dev\nmethod_version: v0.4.0\nmethod_commit: "
             + "a" * 40
             + "\n---\n\n# M\n",
             encoding="utf-8",

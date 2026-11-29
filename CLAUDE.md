@@ -9,7 +9,7 @@ proprio indice, più `kb/`, `presentation/` (il deck), `view/` (le viste generat
 register `goal.md` e
 `world.md`. Il cruscotto è `o1/plan.md` con i fili pertinenti in `i3/`;
 catalogo, register e altre collezioni si aprono quando servono. Gli item delle
-collezioni dichiarano `ciclo: dev|runtime`. Ordine di lettura:
+collezioni dichiarano `cycle: dev|runtime`. Ordine di lettura:
 `README → CLAUDE → nodo pertinente`.
 
 1. `README.md` — la bussola: scopo, dominio in breve, orientamento operativo; punta a `o1/plan.md` (lavoro), `kb/kb.md` (catalogo), `i2/` e nodi (modello)

@@ -1,5 +1,5 @@
 ---
-ciclo: runtime
+cycle: runtime
 ---
 
 # Segnale: presentazioni annidate, oltre il «solo deck» di `kb/presentation.md`

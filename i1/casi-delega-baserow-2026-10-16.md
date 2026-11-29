@@ -1,5 +1,5 @@
 ---
-ciclo: runtime
+cycle: runtime
 ---
 
 # Casi della delega: primo giro autonomo di `baserow` su `svezia`

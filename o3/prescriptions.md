@@ -36,7 +36,7 @@ ricette da far recepire agli adottanti: restano finché servono.
 
 ## Strumenti
 
-Gli **esecutori deterministici** del ciclo di sviluppo (`ciclo: dev`): agiscono
+Gli **esecutori deterministici** del ciclo di sviluppo (`cycle: dev`): agiscono
 sull'artefatto, non sul Mondo runtime — l'omologo runtime negli adottanti
 code-based sono gli `scripts/` di dominio. Vivono qui in `o3/` perché il Perform
 è il loro stadio: prescrizioni eseguibili invece che narrative.

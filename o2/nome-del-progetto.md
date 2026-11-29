@@ -1,6 +1,6 @@
 ---
-sintesi: "Scegliere un nome proprio per il progetto al posto di `method`: breve, in pali, preso dalla kb di salute. Verificati il 2026-11-13 domini, GitHub, registri di pacchetti e omonimi per sei candidati più una variante: `phassa` è il più libero, `sati` è saturo. La scelta è del custode, anche in vista del logo; resta da fare la ricerca sui marchi."
-ciclo: dev
+summary: "Scegliere un nome proprio per il progetto al posto di `method`: breve, in pali, preso dalla kb di salute. Verificati il 2026-11-13 domini, GitHub, registri di pacchetti e omonimi per sei candidati più una variante: `phassa` è il più libero, `sati` è saturo. La scelta è del custode, anche in vista del logo; resta da fare la ricerca sui marchi."
+cycle: dev
 ---
 
 # Nome del progetto

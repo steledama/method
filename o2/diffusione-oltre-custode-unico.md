@@ -1,6 +1,6 @@
 ---
-sintesi: "Il metodo esce dal custode unico: deciso il 2026-11-23 che la diffusione è uno scopo del progetto. method si distribuisce con versioni e si adotta da persone sconosciute su repo che il custode non controlla; il segnale dal basso arriva per issue e PR, non più per audit. tt-sviluppo è il primo adottante trattato da estraneo. Restano da dividere pubblicazione e pacchetto versionato."
-ciclo: dev
+summary: "Il metodo esce dal custode unico: deciso il 2026-11-23 che la diffusione è uno scopo del progetto. method si distribuisce con versioni e si adotta da persone sconosciute su repo che il custode non controlla; il segnale dal basso arriva per issue e PR, non più per audit. tt-sviluppo è il primo adottante trattato da estraneo. Restano da dividere pubblicazione e pacchetto versionato."
+cycle: dev
 ---
 
 # Diffusione oltre il custode unico

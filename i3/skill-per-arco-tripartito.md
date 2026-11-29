@@ -1,6 +1,6 @@
 ---
-ciclo: dev
-obiettivo: 1
+cycle: dev
+objective: 1
 ---
 
 # Le skill si tagliano per arco: la tripartizione `eval`/`exec` regge?

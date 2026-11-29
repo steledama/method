@@ -1,5 +1,5 @@
 ---
-ciclo: runtime
+cycle: runtime
 ---
 
 # Segnale: un registro perpetuo è una specie di i1, e i register di stadio non tassonomizzano le nature dei file che contengono

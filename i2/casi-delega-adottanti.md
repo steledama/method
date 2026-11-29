@@ -1,5 +1,5 @@
 ---
-ciclo: runtime
+cycle: runtime
 ---
 
 # I casi della delega: dove la delega del ciclo incontra il dominio

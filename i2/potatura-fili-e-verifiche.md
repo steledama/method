@@ -1,5 +1,5 @@
 ---
-ciclo: dev
+cycle: dev
 ---
 
 # La potatura conserva le regole ma può perdere le verifiche

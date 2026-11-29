@@ -91,8 +91,8 @@ must be removed or relocated.
 - structural names and registers in lowercase;
 - `kb/` nodes in English, lowercase, singular and hyphenated;
 - `kb/*.md` nodes: `status` frontmatter and `Connections:` footer;
-- collection items: `ciclo: dev|runtime` frontmatter;
-- `o2/` tasks: `sintesi` and `ciclo` frontmatter;
+- collection items: `cycle: dev|runtime` frontmatter;
+- `o2/` tasks: `summary` and `cycle` frontmatter;
 - README, CLAUDE, AGENTS, registers and indexes: no frontmatter;
 - `o1/plan.md` is the exception because it is both index and current item of
   the Plan.

@@ -1,5 +1,5 @@
 ---
-ciclo: runtime
+cycle: runtime
 ---
 
 # Segnale: il minimo degli stadi misura la lettura, non il giudizio

@@ -1,5 +1,5 @@
 ---
-ciclo: dev
+cycle: dev
 ---
 
 # Potatura minimalista della KB

@@ -112,7 +112,7 @@ to a request of ours, whoever recognizes the arrival compares its content with
 what the request asked, read from the message sent or from the gloss, which
 keeps it reachable for this reason. Every uncovered part comes out explicitly:
 it stays in the `arrival:` of the `w`, becomes a move of ours (a `p` or a
-`decidere:`) or falls with the reason written, and the partial arrival is
+`decide:`) or falls with the reason written, and the partial arrival is
 signaled to the custodian in the report. An answer that dissolves the wait
 without this comparison takes off the radar precisely the questions left open,
 often the substantial ones (`economia` round, 2026-11-06: to a three-point

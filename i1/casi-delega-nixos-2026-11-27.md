@@ -1,5 +1,5 @@
 ---
-ciclo: runtime
+cycle: runtime
 ---
 
 # Casi della delega: un messaggio lungo fra host e una pubblicazione contro il register

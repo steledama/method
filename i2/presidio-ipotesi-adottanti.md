@@ -1,5 +1,5 @@
 ---
-ciclo: runtime
+cycle: runtime
 ---
 
 # Il presidio serve dove le ipotesi restano fuori dal riesame

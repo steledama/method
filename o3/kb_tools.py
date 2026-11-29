@@ -12,7 +12,7 @@ Il repo dichiara ciò che è suo in due file opzionali, senza copiare il nucleo:
   `code_extensions`, `code_exclude`, `stopwords` (aggiunte), le facet di
   dominio, `[facets.<nome>]` con `values` e `required`, e le chiavi
   strutturali dei nodi: `[maturity]` con `key` e `values` per il campo di
-  maturità (default `stato`: `bozza`, `iniziale`, `maturo`) e `connections`
+  maturità (default `status`: `draft`, `initial`, `mature`) e `connections`
   per l'etichetta del footer (default `Connessioni`);
 - `o3/kb_domain.py`, i controlli che sono codice. Può esporre `COMMANDS`,
   un dizionario `nome -> funzione(root, core)` che rende un dato
@@ -637,7 +637,7 @@ def stage_cycle_state(root: Path) -> tuple[int, list[str]]:
             validate_facet(
                 node_key(root, path),
                 frontmatter_block(path),
-                "ciclo",
+                "cycle",
                 CYCLE_FACET,
                 violations,
             )
@@ -793,9 +793,9 @@ def run_task_frontmatter(root: Path) -> TaskFrontmatter:
     for path in task_files:
         text = path.read_text(encoding="utf-8")
         fm = text.split("---", 2)[1] if text.startswith("---\n") and text.count("---") >= 2 else ""
-        absent = [key for key in ("sintesi",) if f"\n{key}:" not in f"\n{fm}"]
-        if "\nstato:" in f"\n{fm}":
-            absent.append("stato presente (soppresso: un task in o2/ è aperto per esistenza)")
+        absent = [key for key in ("summary",) if f"\n{key}:" not in f"\n{fm}"]
+        if "\nstatus:" in f"\n{fm}":
+            absent.append("status present (a task in o2/ is open by existing)")
         if absent:
             missing.append(f"{node_key(root, path)}: {', '.join(absent)}")
     return TaskFrontmatter(
@@ -1038,7 +1038,7 @@ def command_facets(args: argparse.Namespace) -> None:
         {
             "declared": {
                 name: {"values": sorted(facet.values), "required": facet.required}
-                for name, facet in {"ciclo": CYCLE_FACET, **EXTENDED_FACETS}.items()
+                for name, facet in {"cycle": CYCLE_FACET, **EXTENDED_FACETS}.items()
             },
             "violations": [
                 *facet_violations(repo_root()),

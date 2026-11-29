@@ -1,6 +1,6 @@
 ---
-sintesi: "Inglese lingua canonica, italiano secondario (custode, 2026-11-07). Forma fissata in kb/translation.md con il controllo o3/translations.py nel gate. Dal 2026-11-29 anticipata per sdr: lotti di README e nodi subito, accanto allo snellimento; le skill nascono in inglese col canone; il nome non la blocca."
-ciclo: dev
+summary: "Inglese lingua canonica, italiano secondario (custode, 2026-11-07). Forma fissata in kb/translation.md con il controllo o3/translations.py nel gate. Dal 2026-11-29 anticipata per sdr: lotti di README e nodi subito, accanto allo snellimento; le skill nascono in inglese col canone; il nome non la blocca."
+cycle: dev
 ---
 
 # Traduzione in inglese

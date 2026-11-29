@@ -217,7 +217,7 @@ ancora valutate.
   se c'è tensione aperta — un filo che la tiene. Un obiettivo senza segnale è un
   buco di misura da dichiarare nel register, non da nascondere. Il register
   punta al segnale; esito e stato del lavoro restano nei fili e nel plan.
-- Ogni filo dichiara **quale obiettivo misura** (`obiettivo:` nel
+- Ogni filo dichiara **quale obiettivo misura** (`objective:` nel
   frontmatter, verificato dalla build). Un filo che non misura nessun obiettivo
   è materiale da triage: o rivela un obiettivo mancante nel register
   (proponilo), o non è un verdetto — motivazione stabile da portare nel nodo,
@@ -266,7 +266,7 @@ decidere cosa conta è del custode (`kb/goal.md`).
 
 Per ogni filo/obiettivo rendi leggibili azione (aggiorna/chiudi/split/crea,
 migra dal plan) e motivo. Il resoconto del giro ne porta la traccia, una riga
-per ogni filo con `obiettivo:` e una per ogni obiettivo del register:
+per ogni filo con `objective:` e una per ogni obiettivo del register:
 `<nome del file del filo>: <regge, aggiornato, chiuso> (<segnale usato>)` e
 `obiettivo N: <segnale vivo o buco di misura>`. Il segnale è un path, uno SHA
 o una data col suo canale; la memoria del giro precedente non è un segnale.
@@ -296,7 +296,7 @@ Nominarli non prova che il giudizio regga: quello resta ai riesami a campione
 ## Note operative
 
 - I fili chiusi si rimuovono, non si archiviano: la storia resta in git.
-- Il frontmatter dei fili tiene `ciclo` e `obiettivo`; l'indice
+- Il frontmatter dei fili tiene `cycle` e `obiettivo`; l'indice
   `i3/verdicts.md` non li ripete.
 - La valutazione non cambia mai un segnale (audit, marker): se il segnale è
   sbagliato, il fix è un task, non un ritocco al verdetto.

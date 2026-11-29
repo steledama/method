@@ -48,7 +48,7 @@ descriptions on the home, deck and exclusions are declared in a single file,
 `view/assets/theme.css`. The home stays minimal, pure navigation affordance:
 the registers in summary, the proposals waiting for the custodian, the six
 stages toward their indexes, the deck as an entry of its own. The proposals
-are the `o2/` tasks with the `decidere:` field, read from the release because
+are the `o2/` tasks with the `decide:` field, read from the release because
 they are versioned and reachable as long as they stay open. Next to `goal.md`
 and `world.md` the home renders `autonomy.md`, the register of the delegation,
 as a page without a pole: it is not a stage of the cycle. It is visibility and
