@@ -8,6 +8,8 @@ un harness né un abbonamento. Eseguire con python3 -m unittest discover -s test
 import http.client
 import importlib.util
 import json
+import os
+import subprocess
 import sys
 import tempfile
 import textwrap
@@ -63,6 +65,36 @@ ADATTATORE_FINTO = textwrap.dedent(
             pass
     """
 )
+
+
+class TrialClientTest(unittest.TestCase):
+    def test_trial_runs_prompt_and_rejects_matching_permission(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            adapter = root / "adapter.py"
+            adapter.write_text(ADATTATORE_FINTO)
+            prompts = root / "prompts.json"
+            prompts.write_text(json.dumps([{"text": "hello", "reject": ["a.txt"], "mode": "plan"}]))
+            log = root / "trial.jsonl"
+            env = os.environ | {"ADAPTER": f"{sys.executable} {adapter}"}
+            result = subprocess.run(
+                [sys.executable, str(CHAT / "trial_acp.py"), str(root), str(prompts), str(log)],
+                env=env,
+                capture_output=True,
+                text=True,
+                timeout=10,
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+            entries = [json.loads(line) for line in log.read_text().splitlines()]
+            permission = next(entry for entry in entries if entry["kind"] == "permission")
+            self.assertEqual(permission["data"]["choice"], "no")
+            self.assertTrue(
+                any(
+                    entry["data"].get("method") == "session/set_mode"
+                    for entry in entries
+                    if isinstance(entry["data"], dict)
+                )
+            )
 
 
 class Gruppo(unittest.TestCase):

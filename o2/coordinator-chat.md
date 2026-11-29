@@ -21,7 +21,7 @@ other than the custodian, moved to
 
 ## Starting point
 
-The trial client, [`o3/chat/prova_acp.py`](../o3/chat/prova_acp.py): Python
+The trial client, [`o3/chat/trial_acp.py`](../o3/chat/trial_acp.py): Python
 using only the standard library, launches an ACP adapter, opens a session in a
 directory, sends prompts and responds to permission requests.
 

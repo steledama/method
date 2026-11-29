@@ -3,7 +3,7 @@
 Lancia un adattatore ACP (`claude-agent-acp` o `codex-acp`) nella cartella di
 un repo, apre la sessione e traduce il protocollo in una sequenza di eventi
 che la pagina legge in ordine (`Sessione.eventi`). Il client non dichiara
-capacità su file e terminale, come nella prova (`prova_acp.py`): l'agente usa
+capacità su file e terminale, come nella prova (`trial_acp.py`): l'agente usa
 i propri strumenti, con i permessi del repo e dell'harness. Le richieste di
 permesso restano in attesa finché il custode non sceglie un'opzione dalla
 pagina; nessuna risposta automatica.

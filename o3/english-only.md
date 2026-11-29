@@ -36,6 +36,10 @@ has not adopted this prescription fails the canon's checks until it does.
    `connections`, term candidates `termine`/`file`/`occorrenze` →
    `term`/`files`/`occurrences`, and node/backlink entries `nodo`/`backlink` →
    `node`/`backlinks` (the `backlinks` command changes `nodo` to `node`).
+8. If using the ACP trial client, replace `o3/chat/prova_acp.py` with
+   `o3/chat/trial_acp.py`, environment variable `ADATTATORE` with `ADAPTER`,
+   and prompt fields `testo`/`rifiuta`/`modo` with `text`/`reject`/`mode`.
+   JSON Lines log fields and event names are English as well.
 
 ## Adoption criterion
 

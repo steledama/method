@@ -94,7 +94,7 @@ their stage: executable rather than narrative prescriptions.
   `python3 -m unittest discover -s tests -p 'test_skill_tools.py'`.
 - `chat/` — group site chat, under development
   ([coordinator chat](../o2/coordinator-chat.md)):
-  - `prova_acp.py` — ACP trial client from 2026-11-14: launches
+  - `trial_acp.py` — ACP trial client from 2026-11-14: launches
     `claude-agent-acp` or `codex-acp` in a directory, sends prepared prompts
     and responds to permission requests, with a JSON Lines log. No test because
     it talks to an external adapter.
