@@ -4,141 +4,148 @@ stato: bozza
 
 # World
 
-Il Mondo è il polo del ciclo su cui l'azione produce effetti e da cui arriva il
-segnale. Il suo confine dipende dal ciclo considerato: nel runtime è il dominio
-servito; nello sviluppo è l'artefatto che si modifica. La **membrana** è
-l'interfaccia attraverso cui il ciclo lo raggiunge e ne osserva gli esiti.
+The World is the pole of the cycle on which action produces effects and from
+which the signal arrives. Its boundary depends on the cycle at hand: in the
+runtime it is the domain served; in development it is the artifact being
+changed. The **membrane** is the interface through which the cycle reaches it
+and observes its outcomes.
 
-Essere Mondo non implica essere non versionato. Un repository adottante è Mondo
-per l'osservatorio di `method`, pur avendo una propria storia Git; i nodi del
-metodo sono il suo Mondo-dev. Versionamento, persistenza e collocazione fisica
-descrivono il supporto, non decidono il ruolo nel ciclo.
+Being World does not imply being unversioned. An adopting repository is World
+for the `method` observatory, while having its own Git history; the method's
+nodes are its dev World. Versioning, persistence and physical location
+describe the medium, they do not decide the role in the cycle.
 
-La cerniera bassa ha tre elementi distinti. L'atto e il grezzo stanno in
-`world`; o3 e i1 sono i due riflessi versionati che baciano la membrana dal lato
-dell'artefatto (i1 può tenere accanto il proprio grezzo locale, ignorato da git:
-cfr. `perceive`). o3 prescrive in avanti il Perform; i1 registra all'indietro il
-Perceive. Il riflesso non è obbligatorio: si crea **on-demand**, quando l'atto o
-il segnale richiede precisione, revisione o durata. Un canovaccio per un
-incontro ad alta posta è o3; l'incontro è `world`; una trascrizione ripulita per
-un confronto scrupoloso è i1.
+The lower hinge has three distinct elements. The act and the raw material are
+in `world`; o3 and i1 are the two versioned reflexes that touch the membrane
+from the artifact's side (i1 can keep its own local raw material next to it,
+ignored by git: cf. `perceive`). o3 prescribes the Perform forward; i1 records
+the Perceive backward. The reflex is not mandatory: it is created
+**on-demand**, when the act or the signal requires precision, review or
+duration. A draft for a high-stakes meeting is o3; the meeting is `world`; a
+cleaned-up transcript for a scrupulous comparison is i1.
 
-La cerniera resta scrivi-poi-leggi attraverso un medium: l'atto modifica il
-Mondo e il segnale ne rende percepibile lo stato successivo. La cerniera
-superiore conserva invece il verdetto nell'artefatto perché possa informare il
-Goal successivo. In entrambi i casi va verificata la durata del medium: alcuni
-effetti restano osservabili, altri segnali sono effimeri e richiedono una
-cattura (cfr. `action-cycle`).
+The hinge stays write-then-read through a medium: the act changes the World
+and the signal makes its next state perceivable. The upper hinge instead keeps
+the verdict in the artifact so that it can inform the next Goal. In both cases
+the duration of the medium must be checked: some effects stay observable,
+other signals are ephemeral and require a capture (cf. `action-cycle`).
 
-## I tre confini
+## The three boundaries
 
-- **`world` vs i1** — la fonte e il segnale appartengono al Mondo; la cattura
-  filtrata per rilevanza appartiene a `i1/`. Una fonte già persistente e
-  accessibile non va duplicata: se ne registra la provenienza in `world.md`. Le
-  fonti possono vivere su Drive, in un altro repository o in un sistema esterno;
-  il loro versionamento non le trasforma in i1 del ciclo osservante. Una
-  cattura che ha senso solo per il ciclo che la legge (snapshot di un feed,
-  log, trascrizione di un giro) non è Mondo: è grezzo di i1, versionato solo
-  nella sua forma filtrata.
-- **i1 vs i2** — il confine è l'attribuzione di significato. Una selezione o
-  trascrizione può restare i1 anche se non riproduce ogni dettaglio; spiegare
-  relazioni, cause o implicazioni è i2. Entrambi sospendono la valenza rispetto
-  al Goal: il giudizio favorevole o sfavorevole appartiene a Compare (i3).
-- **o2 vs o3** — o2 è una superficie di decisione; o3 è una prescrizione
-  versionata dell'atto. L'atto realizzato sta in `world`.
+- **`world` vs i1** — the source and the signal belong to the World; the
+  capture filtered for relevance belongs to `i1/`. A source already persistent
+  and accessible is not duplicated: its provenance is recorded in `world.md`.
+  Sources can live on Drive, in another repository or in an external system;
+  their versioning does not turn them into i1 of the observing cycle. A
+  capture that makes sense only for the cycle that reads it (snapshot of a
+  feed, log, transcript of a round) is not World: it is i1 raw material,
+  versioned only in its filtered form.
+- **i1 vs i2** — the boundary is the attribution of meaning. A selection or
+  transcript can stay i1 even if it does not reproduce every detail;
+  explaining relations, causes or implications is i2. Both suspend valence
+  with respect to the Goal: the favorable or unfavorable judgment belongs to
+  Compare (i3).
+- **o2 vs o3** — o2 is a decision surface; o3 is a versioned prescription of
+  the act. The act carried out is in `world`.
 
-In Norman il Mondo è la scatola nera che risponde all'azione: il ciclo descrive
-come l'utente agisce sull'artefatto e ne valuta la risposta, ma il Mondo resta
-dato, non aperto. Il metodo estende Norman proprio su questo punto. La relazione
-tra runtime cycle e development meta-cycle sdoppia il Mondo: il _Mondo runtime_
-è la realtà su cui l'artefatto agisce (un'email inviata, una transazione, un
-payload pubblicato, un gesto corporeo); il _Mondo di sviluppo_ è l'artefatto
-stesso, su cui si agisce con un commit e di cui si percepisce la risposta come
-lint, audit, test, errore. Ogni sistema runtime è il Mondo di un meta-ciclo di
-sviluppo che lo precede: non l'o3, ma l'artefatto risultante dall'o3. Il metodo
-apre così la scatola nera che Norman lasciava chiusa.
+In Norman the World is the black box that responds to action: the cycle
+describes how the user acts on the artifact and evaluates its response, but
+the World stays given, not opened. The method extends Norman exactly on this
+point. The relation between runtime cycle and development meta-cycle doubles
+the World: the _runtime World_ is the reality the artifact acts on (an email
+sent, a transaction, a published payload, a bodily gesture); the _development
+World_ is the artifact itself, acted on with a commit and whose response is
+perceived as lint, audit, test, error. Every runtime system is the World of a
+development meta-cycle that precedes it: not the o3, but the artifact
+resulting from the o3. The method thus opens the black box that Norman left
+closed.
 
-Il Mondo è l'elemento più specifico al dominio dell'intero ciclo. La meccanica è
-invariante; ciò che cambia è di che cosa è fatto `world` e quali atti e segnali
-lo attraversano. Il Mondo porta fatti favorevoli o sfavorevoli, ma non è la
-sorgente della loro valenza: questa entra in Compare, quando l'artefatto
-confronta i fatti interpretati con un Goal.
+The World is the most domain-specific element of the whole cycle. The
+mechanics are invariant; what changes is what `world` is made of and which
+acts and signals cross it. The World brings favorable or unfavorable facts,
+but it is not the source of their valence: that enters in Compare, when the
+artifact compares the interpreted facts with a Goal.
 
-## Il criterio del significato senza artefatto
+## The criterion of meaning without the artifact
 
-Per distinguere asset del Mondo runtime e substrato interno di uno stadio si usa
-il **test del significato senza artefatto**. Prima si dichiara il ciclo: nel
-meta-ciclo l'artefatto è per definizione il Mondo su cui si interviene, quindi
-questo test non esclude il Mondo-dev.
+To tell assets of the runtime World from the internal substrate of a stage,
+the **test of meaning without the artifact** is used. First the cycle is
+declared: in the meta-cycle the artifact is by definition the World being
+acted on, so this test does not exclude the dev World.
 
-> se l'artefatto sparisse domani, questo contenuto avrebbe ancora significato
-> operativo per il dominio?
+> if the artifact disappeared tomorrow, would this content still have
+> operational meaning for the domain?
 
-Se sì, è Mondo: asset del dominio che l'artefatto legge e serve ma non possiede
-(le foto prodotto nominate per SKU restano utili a sito, listini e operatori
-anche senza BI). Se no, è substrato dello stadio appropriato o traccia o3: un
-report di drift muore senza il ciclo che lo produce e lo legge, un file di
-interscambio fra script è i/o interno, uno snapshot superato dal run successivo
-è cache. La controprova è costitutiva del test: non promuove tutto a `world` —
-un criterio che promuovesse tutto non discriminerebbe nulla.
+If yes, it is World: an asset of the domain that the artifact reads and serves
+but does not own (product photos named by SKU stay useful to the site, price
+lists and operators even without BI). If not, it is substrate of the
+appropriate stage or an o3 trace: a drift report dies without the cycle that
+produces and reads it, an exchange file between scripts is internal i/o, a
+snapshot superseded by the next run is cache. The counter-check is
+constitutive of the test: it does not promote everything to `world` — a
+criterion that promoted everything would discriminate nothing.
 
-Un **indicatore corroborante** è _chi scrive_: un attore del mondo che deposita
-contenuto (l'operatore che nomina immagini per SKU) compie un atto del mondo,
-non una scrittura interna dell'artefatto. L'indicatore non regge da solo come
-criterio — l'artefatto stesso scrive legittimamente contenuto-mondo, perché o3
-scrive effetti nel mondo (un payload pubblicato è Mondo pur essendo scritto
-dall'artefatto) — ma nella direzione «scritto dal mondo → membrana» è forte.
+A **corroborating indicator** is _who writes_: an actor of the world who
+deposits content (the operator who names images by SKU) performs an act of
+the world, not an internal write of the artifact. The indicator does not hold
+up alone as a criterion — the artifact itself legitimately writes world
+content, because o3 writes effects into the world (a published payload is
+World despite being written by the artifact) — but in the direction «written
+by the world → membrane» it is strong.
 
-Il test vale anche alla chiusura di un task: una copia operativa prodotta per
-l'atto può restare su una superficie del Mondo pur avendo perso significato
-autonomo. Quando una collezione si chiede «questo contenuto è mio o del mondo?»
-applica lo stesso criterio. Il test classifica, non autorizza: riconoscere una
-copia consumata non conferisce il permesso di cancellarla dal Mondo (cfr.
-`tasks`, `consent`).
+The test also applies at the closing of a task: an operational copy produced
+for the act can stay on a surface of the World while having lost autonomous
+meaning. When a collection asks «is this content mine or the world's?» it
+applies the same criterion. The test classifies, it does not authorize:
+recognizing a consumed copy does not grant the permission to delete it from
+the World (cf. `tasks`, `consent`).
 
-## Materializzazione fisica
+## Physical materialization
 
-La membrana fisica non ha un nome di path canonico. Il nome canonico identifica
-il **polo** (`world.md`); le superfici concrete si chiamano per ciò che sono
-(`gdrive/`, `client/`, mount, sync, sistema esterno) e sono dichiarate nel
-register. Questo evita la collisione tra il register `world.md` e un symlink
-root `world/`, che in sessione sembra un pezzo del canone invece di una
-superficie host-local. Mount e copie locali restano gitignorati; un repository
-esterno conserva il proprio versionamento. Il register descrive come accedere
-alle fonti senza replicarne un inventario granulare.
+The physical membrane has no canonical path name. The canonical name
+identifies the **pole** (`world.md`); the concrete surfaces are called by what
+they are (`gdrive/`, `client/`, mount, sync, external system) and are declared
+in the register. This avoids the collision between the `world.md` register and
+a root `world/` symlink, which in session looks like a piece of the canon
+instead of a host-local surface. Mounts and local copies stay gitignored; an
+external repository keeps its own versioning. The register describes how to
+access the sources without replicating a granular inventory of them.
 
-La membrana può avere **più superfici fisiche** per lo stesso adottante — la
-cartella sincronizzata, un mount Drive per gli asset, un sistema esterno in
-esercizio — purché **dichiarate** nel register `world.md`: è la dichiarazione a
-tenere onesta la system image, non l'unicità del supporto. Il medium resta una
-decisione tecnica reversibile; se una superficie degrada, il fallback è un altro
-supporto world, non il ritorno a substrato.
+The membrane can have **several physical surfaces** for the same adopter — the
+synced folder, a Drive mount for assets, an external system in operation — as
+long as they are **declared** in the `world.md` register: it is the declaration
+that keeps the system image honest, not the uniqueness of the medium. The
+medium stays a reversible technical decision; if a surface degrades, the
+fallback is another world medium, not a return to substrate.
 
-Il contratto del register root che rende indirizzabile questo polo vive in
-`world-register`; qui resta il modello del Mondo e della sua membrana.
+The contract of the root register that makes this pole addressable lives in
+`world-register`; the model of the World and of its membrane stays here.
 
-## Configurazioni ricorrenti della cerniera bassa
+## Recurring configurations of the lower hinge
 
-Alcune forme ricorrenti di come la cerniera si distribuisce tra `world`, o3 e
-i1, non l'inventario del territorio (che vive nel register `world.md`):
+Some recurring forms of how the hinge is distributed between `world`, o3 and
+i1, not the inventory of the territory (which lives in the `world.md`
+register):
 
-- **dominio riflessivo o personale** — nel Mondo stanno il corpo, le pratiche,
-  gli incontri e i documenti originali; o3 predispone promemoria e canovacci; i1
-  cattura percezioni e trascrizioni solo quando serve durata. Il grezzo è
-  abbondante e quasi mai va versionato.
-- **configurazione dichiarativa** — nel Mondo stanno host, reti, dischi e
-  sistema in esecuzione; o3 è la configurazione o la procedura pronta al deploy;
-  i1 raccoglie log ed errori quando il grezzo non è già persistente altrove. Qui
-  il riflesso i1 è raro proprio perché il Mondo trattiene lo stato da sé.
-- **integrazione di sistemi esterni** — nel Mondo stanno controparti, gestionali
-  e servizi in esercizio, che rispondono con i propri tempi e non si lasciano
-  interrogare a piacere; o3 è il payload o il runbook predisposto; i1 cattura
-  export, risposte ed esiti per l'elaborazione. È la configurazione in cui la
-  cattura i1 pesa di più, perché la fonte può non restare accessibile.
+- **reflective or personal domain** — the World holds the body, practices,
+  meetings and original documents; o3 sets up reminders and drafts; i1
+  captures perceptions and transcripts only when duration is needed. Raw
+  material is abundant and almost never needs versioning.
+- **declarative configuration** — the World holds hosts, networks, disks and
+  the running system; o3 is the configuration or the procedure ready for
+  deployment; i1 gathers logs and errors when the raw material is not already
+  persistent elsewhere. Here the i1 reflex is rare precisely because the World
+  holds the state by itself.
+- **integration of external systems** — the World holds counterparts,
+  management systems and services in operation, which respond on their own
+  time and do not let themselves be queried at will; o3 is the payload or the
+  runbook set up; i1 captures exports, responses and outcomes for processing.
+  It is the configuration in which the i1 capture weighs most, because the
+  source may not stay accessible.
 
-Le tre non esauriscono lo spettro e un adottante può starne a cavallo. Ciò che
-resta invariante è la meccanica: l'atto e il grezzo nel Mondo, i due riflessi
-versionati on-demand.
+The three do not exhaust the spectrum and an adopter can straddle them. What
+stays invariant is the mechanics: the act and the raw material in the World,
+the two versioned reflexes on-demand.
 
 Connessioni:
 

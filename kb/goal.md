@@ -4,127 +4,133 @@ stato: bozza
 
 # Goal
 
-Altitudine intermedia nella gerarchia dell'azione. L'activity theory (Leontiev)
-articola il comportamento su tre livelli: _attività_ (orientata al motivo — il
-perché profondo, il bisogno che muove), _azione_ (subordinata a un goal/scopo
-cosciente — l'obiettivo formulato), _operazione_ (condizionata dal contesto — la
-tecnica adattata alle condizioni correnti). Il goal è il livello medio: più
-concreto del motivo, più intenzionale dell'operazione. La stessa azione può
-servire motivi diversi; la stessa operazione può realizzare goal diversi.
+An intermediate altitude in the hierarchy of action. Activity theory
+(Leontiev) articulates behavior on three levels: _activity_ (oriented to the
+motive — the deep why, the need that moves), _action_ (subordinate to a
+conscious goal/aim — the formulated objective), _operation_ (conditioned by
+the context — the technique adapted to current conditions). The goal is the
+middle level: more concrete than the motive, more intentional than the
+operation. The same action can serve different motives; the same operation can
+realize different goals.
 
-In Norman il goal è l'apice del ciclo di azione: il punto da cui parte
-l'esecuzione (Goal → Plan → Specify → Perform) e a cui torna la valutazione
-(Perceive → Interpret → Compare → _nuovo Goal_). Norman lo presuppone come dato
-— il ciclo descrive come raggiungere un goal, non come formarlo. È il confine
-aperto del modello: tutto ciò che precede l'intenzione resta fuori.
+In Norman the goal is the apex of the action cycle: the point from which
+execution starts (Goal → Plan → Specify → Perform) and to which evaluation
+returns (Perceive → Interpret → Compare → _new Goal_). Norman presupposes it
+as given — the cycle describes how to reach a goal, not how to form it. It is
+the open boundary of the model: everything that precedes the intention stays
+outside.
 
-## Il goal nel metodo
+## The goal in the method
 
-Nel metodo il _goal_ orienta il lavoro; il _task_ è un compito con risultato
-atteso e condizioni concrete. Il plan ne ordina l'esecuzione, mentre `o2/`
-conserva le specifiche che richiedono più contesto. Sono una distinzione
-operativa e le sue materializzazioni, non tre livelli psicologici.
+In the method the _goal_ orients the work; the _task_ is a piece of work with
+an expected result and concrete conditions. The plan orders its execution,
+while `o2/` keeps the specifications that need more context. They are an
+operational distinction and its materializations, not three psychological
+levels.
 
-In Leontiev (§3.5) il task è un goal posto in determinate condizioni; le
-_operazioni_ sono i modi con cui si realizza l'azione. Un task del repository
-può richiedere più azioni e operazioni: la sua posizione nel backlog non lo
-rende automaticamente un'operazione nel senso della fonte.
+In Leontiev (§3.5) the task is a goal set in given conditions; _operations_
+are the ways in which the action is realized. A task of the repository can
+require several actions and operations: its position in the backlog does not
+automatically make it an operation in the sense of the source.
 
-Il polo Goal si sdoppia anche nella relazione runtime/meta-ciclo
-(`development-meta-cycle`): il Goal del ciclo **runtime** tiene gli obiettivi
-costitutivi del dominio (lo scopo per cui l'artefatto in opera esiste), il Goal
-del ciclo di **sviluppo** tiene la posizione auspicata dell'artefatto lungo
-dimensioni candidate comuni — attrito, autonomia dell'umano, temporalità del
-loop. Quell'articolazione, e lo scioglimento dello split dev/runtime, vivono in
-`development-goal`; qui il Goal è trattato nella sua forma generale, comune ai
-due cicli.
+The Goal pole also splits in the runtime/meta-cycle relation
+(`development-meta-cycle`): the Goal of the **runtime** cycle holds the
+constitutive objectives of the domain (the purpose for which the artifact in
+operation exists), the Goal of the **development** cycle holds the desired
+position of the artifact along common candidate dimensions — friction,
+autonomy of the human, temporality of the loop. That articulation, and the
+resolution of the dev/runtime split, live in `development-goal`; here the Goal
+is treated in its general form, common to the two cycles.
 
-## La KB informa il Goal, non lo genera
+## The KB informs the Goal, it does not generate it
 
-Il Goal non viene dalla KB — nasce all'incrocio tra motivo (che viene da sopra,
-dalla vita, dal committente) e KB (che informa, raffina, vincola). Quando la
-valutazione produce un esito, l'i3 lo conserva nel filo finché la tensione resta
-aperta; solo la conoscenza maturata risale nella KB. Il ciclo successivo legge
-l'artefatto persistente — filo corrente e KB stabile — e forma il goal
-successivo. La KB informa il ciclo, ma non è la sorgente del motivo né il
-contenitore automatico di ogni verdetto.
+The Goal does not come from the KB — it arises at the crossing between motive
+(which comes from above, from life, from whoever commissions the work) and KB
+(which informs, refines, constrains). When evaluation produces an outcome, i3
+keeps it in the thread as long as the tension stays open; only matured
+knowledge goes up into the KB. The next cycle reads the persistent artifact —
+current thread and stable KB — and forms the next goal. The KB informs the
+cycle, but it is neither the source of the motive nor the automatic container
+of every verdict.
 
-Questa distinzione ha una conseguenza di progetto: cattura e interpretazione
-sono _goal-guidate sulla rilevanza, neutre sulla valenza_. I goal determinano
-cosa osservare e a quale granularità; il verdetto buono/cattivo appartiene
-all'i3. La KB può conservare valori e giudizi maturati, l'output può proporre
-azioni: devono renderne espliciti fondamento e provenienza. Un i2 già carico di
-valenza riflette il bias di chi lo ha prodotto e annulla la funzione di
-sicurezza dell'arco di valutazione — l'artefatto non riesce più a portare
-cattive notizie.
+This distinction has a design consequence: capture and interpretation are
+_goal-driven on relevance, neutral on valence_. The goals determine what to
+observe and at what granularity; the good/bad verdict belongs to i3. The KB
+can keep matured values and judgments, the output can propose actions: they
+must make their grounds and provenance explicit. An i2 already loaded with
+valence reflects the bias of whoever produced it and cancels the safety
+function of the evaluation arc — the artifact can no longer bring bad news.
 
-## Formazione del Goal dai due archi
+## Goal formation from the two arcs
 
-L'i3 — il Compare di Norman — ha due modalità che il modello originale non
-distingue esplicitamente:
+i3 — Norman's Compare — has two modes that the original model does not
+distinguish explicitly:
 
-- _Verdetto_: confronta l'esito di o3 con un goal esistente; chiude un loop
-  noto. È il Norman puro.
-- _Triage/formazione-goal_: elabora input esogeni (il mondo ha agito da solo —
-  busta paga, normativa, alert) che aprono loop nuovi. Il goal non preesiste: si
-  forma nell'i3.
+- _Verdict_: it compares the outcome of o3 with an existing goal; it closes a
+  known loop. It is pure Norman.
+- _Triage/goal formation_: it processes exogenous inputs (the world acted on
+  its own — payslip, regulation, alert) that open new loops. The goal does not
+  pre-exist: it forms in i3.
 
-Il secondo modo è l'estensione del metodo oltre Norman. Ma il goal-surfacing può
-partire anche dall'arco di esecuzione: predisporre un o3, per esempio un
-canovaccio, rende espliciti vincoli e poste e può rivelare Goal latenti. In
-entrambi i casi il segnale arriva da un arco, mentre la formazione del Goal
-resta un atto riflessivo. Conseguenza per il design dell'autonomia: si può
-delegare la chiusura di loop noti (verdetto), ma decidere cosa conta è la cosa
-meno esternalizzabile nell'artefatto. È il criterio che differenzia un dominio
-dal motivo codificabile e ad alta autonomia da uno personale, il cui motivo
-richiede supervisione permanente.
+The second mode is the method's extension beyond Norman. But goal surfacing
+can also start from the execution arc: setting up an o3, for example a draft,
+makes constraints and stakes explicit and can reveal latent Goals. In both
+cases the signal comes from an arc, while the formation of the Goal remains a
+reflective act. Consequence for the design of autonomy: one can delegate the
+closing of known loops (verdict), but deciding what matters is the least
+outsourceable thing in the artifact. It is the criterion that sets apart a
+domain with an encodable motive and high autonomy from a personal one, whose
+motive requires permanent supervision.
 
-## Il Goal come polo simmetrico al Mondo
+## The Goal as a pole symmetrical to the World
 
-Il Goal e il Mondo sono i confini del ciclo: il primo dichiara la direzione, il
-secondo ciò su cui l'azione insiste. L'artefatto media tra un motivo che riceve
-dal custode e una realtà di cui osserva gli effetti. Nel meta-ciclo la realtà
-modificata è l'artefatto stesso; la simmetria non implica che entrambi i poli
-siano fisicamente esterni o sottratti a ogni controllo.
+Goal and World are the boundaries of the cycle: the first declares the
+direction, the second what the action bears on. The artifact mediates between
+a motive it receives from the custodian and a reality whose effects it
+observes. In the meta-cycle the modified reality is the artifact itself; the
+symmetry does not imply that both poles are physically external or beyond all
+control.
 
-Al Mondo o3 produce un effetto e i1 ne cattura il segnale quando serve. Al Goal
-i3 conserva il giudizio e informa la decisione successiva, mentre o1 declina la
-direzione in lavoro. La persistenza va assicurata secondo il medium: alcuni
-stati del Mondo durano, altri segnali scompaiono. Un confronto utile alla
-sessione successiva va registrato; quando matura in conoscenza riusabile, questa
-risale nella KB.
+At the World o3 produces an effect and i1 captures its signal when needed. At
+the Goal i3 keeps the judgment and informs the next decision, while o1 breaks
+the direction down into work. Persistence must be ensured according to the
+medium: some states of the World last, other signals disappear. A comparison
+useful to the next session must be recorded; when it matures into reusable
+knowledge, that goes up into the KB.
 
-Qui il ciclo si chiude e si riapre. Il goal si declina in task — la coda
-operativa che lo realizza — ma i task non vivono in questo nodo: vivono in
-`o1/plan.md` e `o2/` di ciascun artefatto, compreso `method` per il proprio
-lavoro, perché sono operativi e volatili. Ciò che è stabile, e quindi
-metodologico, è dove avviene il confronto da cui i task nascono: la sintesi
-dello stato corrente che l'i3 mette a paragone con il goal. Il confronto assume
-forme diverse secondo il dominio: stato osservato contro obiettivi personali,
-runtime contro configurazione desiderata, dati pubblicati contro fonti
-operative. La configurazione cambia, la meccanica resta la stessa: lo
-scostamento genera lavoro soltanto dopo essere stato interpretato e giudicato.
+Here the cycle closes and reopens. The goal breaks down into tasks — the
+operational queue that realizes it — but the tasks do not live in this node:
+they live in the `o1/plan.md` and `o2/` of each artifact, including `method`
+for its own work, because they are operational and volatile. What is stable,
+and therefore methodological, is where the comparison from which the tasks
+arise takes place: the synthesis of the current state that i3 sets against the
+goal. The comparison takes different forms depending on the domain: observed
+state against personal objectives, runtime against desired configuration,
+published data against operational sources. The configuration changes, the
+mechanics stay the same: the deviation generates work only after it has been
+interpreted and judged.
 
-Lo stesso lavoro può nascere anche dall'altro polo: al Mondo un i1 esogeno apre
-un goal nuovo per triage, senza un confronto che lo precede (cfr. «Formazione
-del Goal dai due archi» e `world`). I due poli sono dunque le due sorgenti del
-lavoro: il Goal lo rigenera chiudendo loop noti, il Mondo lo apre con segnali
-inattesi.
+The same work can also arise from the other pole: at the World an exogenous i1
+opens a new goal by triage, with no comparison preceding it (cf. «Goal
+formation from the two arcs» and `world`). The two poles are thus the two
+sources of work: the Goal regenerates it by closing known loops, the World
+opens it with unexpected signals.
 
-Il contratto del register root che materializza questo polo vive in
-`goal-register`: motivo, obiettivi e puntatori ai segnali, con lo stato nei
-fili e nel plan. Il Goal di sviluppo dichiara la forma auspicata; lo scarto
-misurato resta sul versante della valutazione. Qui resta il modello del Goal.
+The contract of the root register that materializes this pole lives in
+`goal-register`: motive, objectives and pointers to the signals, with the
+state in the threads and in the plan. The development Goal declares the
+desired form; the measured gap stays on the evaluation side. What stays here
+is the model of the Goal.
 
 ## Riferimenti
 
 - A. N. Leont'ev, _Activity, Consciousness, and Personality_ (1978), §3.5 "The
-  General Structure of Activity" — gerarchia attività/azione/operazione:
-  attività ↔ motivo, azione ↔ goal/scopo cosciente, operazione ↔ condizioni.
+  General Structure of Activity" — hierarchy activity/action/operation:
+  activity ↔ motive, action ↔ conscious goal/aim, operation ↔ conditions.
 - Donald Norman, _The Design of Everyday Things_, Revised and Expanded Edition
-  (2013), Cap. 2 — il Goal come apice del ciclo a sette stadi; cfr.
-  `action-cycle`. Provenienza e limite di disponibilità corrente sono dichiarati
-  nel register `world.md`.
+  (2013), Ch. 2 — the Goal as the apex of the seven-stage cycle; cf.
+  `action-cycle`. Provenance and current availability limits are declared in
+  the `world.md` register.
 
 Connessioni:
 

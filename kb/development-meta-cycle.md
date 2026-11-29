@@ -4,26 +4,26 @@ stato: bozza
 
 # Development meta-cycle
 
-Il runtime cycle usa l'artefatto per agire sul dominio reale. Il development
-meta-cycle usa la stessa geometria a sei atti per modificare l'artefatto stesso:
-edit e commit sono azioni; test, audit e drift sono segnali; il Goal di sviluppo
-descrive la forma desiderata della macchina.
+The runtime cycle uses the artifact to act on the real domain. The development
+meta-cycle uses the same six-act geometry to change the artifact itself: edit
+and commit are actions; tests, audits and drift are signals; the development
+Goal describes the desired form of the machine.
 
-I due movimenti non sono cicli paralleli. La cucitura è questa: **il Mondo del
-meta-ciclo è l'artefatto che diventa la macchina del runtime**. Il runtime resta
-lo scopo; lo sviluppo lo rende più adatto, ispezionabile e correggibile. È il
-bootstrap di Engelbart applicato al repository.
+The two movements are not parallel cycles. The seam is this: **the World of
+the meta-cycle is the artifact that becomes the machine of the runtime**. The
+runtime stays the purpose; development makes it more suitable, inspectable and
+correctable. It is Engelbart's bootstrap applied to the repository.
 
-Ne derivano quattro poli distinti: Goal e Mondo del dominio, Goal di sviluppo e
-artefatto/Mondo-dev. Il gradiente di portabilità cresce avvicinandosi al
-Goal-dev e diminuisce verso il Mondo specifico del dominio.
+Four distinct poles follow: Goal and World of the domain, development Goal and
+artifact/dev World. The portability gradient grows closer to the dev Goal and
+decreases toward the domain-specific World.
 
-La distinzione runtime/dev non coincide con umano/LLM. Entrambi gli agenti
-possono attraversare entrambi i cicli; cambia il grado di autonomia consentito,
-non la geometria. I prodotti intermedi restano punti di controllo condivisi.
+The runtime/dev distinction does not coincide with human/LLM. Both agents can
+cross both cycles; what changes is the degree of autonomy allowed, not the
+geometry. The intermediate products stay shared checkpoints.
 
-Ogni adottante possiede entrambi i movimenti. `action-cycle-matrix` consente di
-verificare sul campo dove siano solidi, deboli, assenti o forzati.
+Every adopter has both movements. `action-cycle-matrix` lets one check in the
+field where they are solid, weak, absent or forced.
 
 Connessioni:
 

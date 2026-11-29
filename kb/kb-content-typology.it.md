@@ -99,9 +99,9 @@ Connessioni:
 
 - [knowledge-base](knowledge-base.it.md)
 - [system-image](system-image.it.md)
-- [development-meta-cycle](development-meta-cycle.md)
-- [goal](goal.md)
-- [world](world.md)
+- [development-meta-cycle](development-meta-cycle.it.md)
+- [goal](goal.it.md)
+- [world](world.it.md)
 - [processing-layers](processing-layers.it.md)
-- [action-cycle-matrix](action-cycle-matrix.md)
+- [action-cycle-matrix](action-cycle-matrix.it.md)
 - [cognitive-fidelity](cognitive-fidelity.it.md)

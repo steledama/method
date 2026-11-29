@@ -4,111 +4,115 @@ stato: bozza
 
 # Development goal
 
-Il polo Goal del **ciclo di sviluppo** (Goal-dev) descrive la forma auspicata
-dell'artefatto. Il metodo propone dimensioni candidate comuni — attrito,
-autonomia e temporalità — lungo cui ogni progetto dichiara la propria posizione
-desiderata. L'uso deve verificarne applicabilità e sufficienza: il dominio
-sceglie la gradualità e può mostrare che una dimensione manca o che una di
-quelle proposte non discrimina casi utili.
+The Goal pole of the **development cycle** (dev Goal) describes the desired
+form of the artifact. The method proposes common candidate dimensions —
+friction, autonomy and temporality — along which each project declares its own
+desired position. Use must check their applicability and sufficiency: the
+domain chooses the gradation and can show that a dimension is missing or that
+one of those proposed does not discriminate useful cases.
 
-## Perché le dimensioni guardano il runtime
+## Why the dimensions look at the runtime
 
-La cucitura tra runtime cycle e development meta-cycle spiega la natura di
-questo polo: poiché il **Mondo-dev è la macchina del runtime**
-(`development-meta-cycle`), gli obiettivi del ciclo di sviluppo sono in larga
-parte **desiderata sulla forma del ciclo runtime**. Il Goal-dev è dunque il
-luogo dove vivono le richieste su come il runtime debba comportarsi — il che
-spiega perché «portabilità» suoni di runtime pur essendo _voluta dallo_
-sviluppo.
+The seam between runtime cycle and development meta-cycle explains the nature
+of this pole: since the **dev World is the machine of the runtime**
+(`development-meta-cycle`), the objectives of the development cycle are
+largely **wishes about the form of the runtime cycle**. The dev Goal is
+therefore the place where the requests about how the runtime must behave live
+— which explains why «portability» sounds like runtime while being _wanted by_
+development.
 
-Il **Goal-runtime** raccoglie gli obiettivi _costitutivi_ del runtime — ciò per
-cui l'artefatto in opera esiste. Il **Goal-dev** raccoglie la _posizione
-auspicata_ lungo le dimensioni comuni: non _cosa_ il runtime persegue, ma _con
-quale forma_ lo persegue. I due poli sono entrambi rivolti al runtime — è la
-cucitura a renderli tali — ma uno tiene lo scopo, l'altro la forma; ed è la
-forma il contenuto dev-specifico che il polo Goal-dev articola.
+The **runtime Goal** gathers the _constitutive_ objectives of the runtime —
+what the artifact in operation exists for. The **dev Goal** gathers the
+_desired position_ along the common dimensions: not _what_ the runtime
+pursues, but _in what form_ it pursues it. Both poles are turned toward the
+runtime — the seam makes them so — but one holds the purpose, the other the
+form; and the form is the dev-specific content that the dev Goal pole
+articulates.
 
-## Le dimensioni candidate
+## The candidate dimensions
 
-Tre dimensioni candidate emerse dal confronto tra adottanti — non un'ontologia
-chiusa. Lo stato `bozza` del nodo segnala precisamente che l'uso deve ancora
-confermare se siano sufficienti e se le due famiglie proposte sotto reggano:
+Three candidate dimensions that emerged from the comparison between adopters
+— not a closed ontology. The `bozza` state of the node signals precisely that
+use still has to confirm whether they are sufficient and whether the two
+families proposed below hold:
 
-- **attrito / fluidità** — quanto il ciclo scorre senza gulf of execution o di
-  evaluation; quanto poco l'artefatto frappone tra intenzione e atto, e tra
-  esito e significato.
-- **autonomia dell'umano** — umano _in-the-loop_ (dentro ogni iterazione) contro
-  _on-the-loop_ (a supervisione); è lo stesso spettro di delegabilità di `goal`
-  (motivo codificabile contro motivo non esternalizzabile).
-- **temporalità del loop** — se il ciclo runtime sia un loop o un atto
-  episodico, e con quale cadenza.
+- **friction / fluidity** — how much the cycle flows without gulfs of
+  execution or evaluation; how little the artifact puts between intention and
+  act, and between outcome and meaning.
+- **autonomy of the human** — human _in-the-loop_ (inside every iteration)
+  against _on-the-loop_ (supervising); it is the same spectrum of delegability
+  as `goal` (encodable motive against non-outsourceable motive).
+- **temporality of the loop** — whether the runtime cycle is a loop or an
+  episodic act, and at what cadence.
 
-Le tre paiono raggrupparsi in **due famiglie**, da verificare: la
-**chiusura/attrito** del ciclo (i golfi) e l'**autonomia/automazione** (la
-posizione dell'umano insieme alla temporalità). La prima misura quanto il ciclo
-è liscio; la seconda quanto può girare senza la mano umana dentro ogni giro.
+The three seem to group into **two families**, to be verified: the
+**closure/friction** of the cycle (the gulfs) and **autonomy/automation** (the
+position of the human together with temporality). The first measures how
+smooth the cycle is; the second how far it can run without the human hand
+inside every round.
 
-## Define contro photograph: il golfo a scala macro
+## Define versus photograph: the gulf at macro scale
 
-Il polo Goal è la **posizione auspicata** — il punto-bersaglio nello spazio
-delle dimensioni, dove l'artefatto _vuole_ stare. Il riempimento del ciclo nella
-matrice (`action-cycle-matrix`) è la **fotografia dello stato attuale**. La
-**distanza** tra i due è il gulf of execution a scala macro che il ciclo di
-sviluppo lavora a chiudere: non la distanza di un singolo atto, ma quella
-dell'intero artefatto dalla forma che si è dato come bersaglio. Il Goal-dev
-dichiara dove si vuole essere, la matrice fotografa dove si è, e lo sviluppo è
-il lavoro che accorcia quella distanza.
+The Goal pole is the **desired position** — the target point in the space of
+the dimensions, where the artifact _wants_ to be. The filling of the cycle in
+the matrix (`action-cycle-matrix`) is the **snapshot of the current state**.
+The **distance** between the two is the gulf of execution at macro scale that
+the development cycle works to close: not the distance of a single act, but
+that of the whole artifact from the form it has given itself as a target. The
+dev Goal declares where one wants to be, the matrix photographs where one is,
+and development is the work that shortens that distance.
 
-## Il punto asintotico: l'artefatto invisibile
+## The asymptotic point: the invisible artifact
 
-Per un runtime delegabile, il metodo propone un punto di fuga: meno lavoro dev
-correttivo e un ciclo che richiede meno interventi manuali. È il telos
-candidato dell'**artefatto invisibile** — sostiene i goal senza aggiungere
-attrito — accostato all'idea di Weiser delle tecnologie che si integrano nella
-pratica fino a sottrarsi all'attenzione (1991).
+For a delegable runtime, the method proposes a vanishing point: less
+corrective dev work and a cycle that requires fewer manual interventions. It
+is the candidate telos of the **invisible artifact** — it supports the goals
+without adding friction — set beside Weiser's idea of technologies that weave
+into practice until they withdraw from attention (1991).
 
-Due precisazioni lo tengono onesto. È un **asintoto, non un bersaglio
-obbligato**: la gradualità resta di dominio — dove il Goal-runtime vuole l'umano
-dentro il giro perché il motivo non è esternalizzabile, l'invisibilità si
-declina come attrito zero della macchina, non come assenza dell'umano. E misura
-la **macchina**, non lo scopo: un artefatto invisibile con goal sbagliati è solo
-un errore che gira da solo.
+Two clarifications keep it honest. It is an **asymptote, not a mandatory
+target**: the gradation stays with the domain — where the runtime Goal wants
+the human inside the round because the motive cannot be outsourced,
+invisibility takes the form of zero friction of the machine, not absence of
+the human. And it measures the **machine**, not the purpose: an invisible
+artifact with wrong goals is just an error that runs by itself.
 
-La **composizione delle code** è un indizio candidato: tabella dev che si svuota
-e runtime ricorrente possono segnalare minore attrito. Non bastano a misurare la
-maturità. Una coda vuota può anche indicare abbandono o problemi non percepiti;
-un nuovo task dev può essere la risposta sana a un dominio che cambia. La
-lettura va accompagnata da esiti runtime, segnali aggiornati e copertura degli
-obiettivi. Cadenza e scheduler sono fonti delle attività programmate, non
-prove della loro efficacia (`plan`, `skill`).
+The **composition of the queues** is a candidate clue: a dev table that empties
+and recurring runtime work can signal less friction. They are not enough to
+measure maturity. An empty queue can also indicate abandonment or unperceived
+problems; a new dev task can be the healthy answer to a changing domain. The
+reading must come with runtime outcomes, updated signals and coverage of the
+objectives. Cadence and scheduler are sources of the scheduled activities, not
+proofs of their effectiveness (`plan`, `skill`).
 
-## Gradualità di dominio e posizione auspicata
+## Domain gradation and desired position
 
-Le posizioni auspicate si confrontano lungo le dimensioni candidate, senza
-forzare il dominio ad adottare una forma unica. Due contrasti ne mostrano l'uso.
-Dove il motivo non è esternalizzabile la supervisione è permanente per
-costituzione — il loop è quotidiano e l'umano resta profondamente _in-the-loop_.
-Dove il motivo è codificabile l'umano si sposta _on-the-loop_ e sorveglia
-attività programmate con confini verificati. Tra i due estremi stanno i cicli episodici,
-che non hanno cadenza fissa ma si aprono su un evento: un set-and-review di
-configurazione, una decisione a posta alta, il segnale di un adottante.
+Desired positions are compared along the candidate dimensions, without forcing
+the domain to adopt a single form. Two contrasts show their use. Where the
+motive cannot be outsourced, supervision is permanent by constitution — the
+loop is daily and the human stays deeply _in-the-loop_. Where the motive is
+encodable, the human moves _on-the-loop_ and oversees scheduled activities
+with verified boundaries. Between the two extremes lie the episodic cycles,
+which have no fixed cadence but open on an event: a configuration
+set-and-review, a high-stakes decision, the signal from an adopter.
 
-Riempire la posizione auspicata _di ciascun adottante_ resta lavoro suo:
-`method` propone le dimensioni comuni. La posizione desiderata vive nella
-sezione «Goal di sviluppo» del register root `goal.md` dell'adottante
-(`goal-register`), coi puntatori ai segnali che permettono il confronto.
-La fotografia attuale vive nelle letture e nei report; il verdetto sullo
-scarto nei fili `i3/`, il lavoro per ridurlo in `o1/plan.md` e `o2/`.
-Il register non ne conserva una seconda copia. Le dimensioni restano
-candidate finché l'uso nei domini non ne conferma sufficienza e confini.
+Filling in the desired position _of each adopter_ stays its own work: `method`
+proposes the common dimensions. The desired position lives in the «Goal di
+sviluppo» section of the adopter's root `goal.md` register (`goal-register`),
+with the pointers to the signals that allow the comparison. The current
+snapshot lives in readings and reports; the verdict on the gap in the `i3/`
+threads, the work to reduce it in `o1/plan.md` and `o2/`. The register does
+not keep a second copy of it. The dimensions remain candidates until use in
+the domains confirms their sufficiency and boundaries.
 
 ## Riferimenti
 
-- Mark Weiser, «The Computer for the 21st Century» (1991), apertura della bozza
-  d'autore dopo l'editing di _Scientific American_, disponibile nella copia
-  ospitata da UC Irvine. Sostiene l'idea di tecnologie integrate nella pratica
-  fino a sottrarsi all'attenzione; l'applicazione a code e cicli del metodo è
-  una proposta locale. Provenienza nel register `world.md`.
+- Mark Weiser, «The Computer for the 21st Century» (1991), opening of the
+  author's draft after the editing of _Scientific American_, available in the
+  copy hosted by UC Irvine. It supports the idea of technologies woven into
+  practice until they withdraw from attention; the application to the queues
+  and cycles of the method is a local proposal. Provenance in the `world.md`
+  register.
 
 Connessioni:
 

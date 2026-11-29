@@ -68,11 +68,11 @@ verifica empirica in `action-cycle-matrix`.
 
 Connessioni:
 
-- [goal](goal.md)
-- [world](world.md)
+- [goal](goal.it.md)
+- [world](world.it.md)
 - [input](input.md)
 - [output](output.md)
 - [processing-layers](processing-layers.it.md)
-- [development-meta-cycle](development-meta-cycle.md)
-- [action-cycle-matrix](action-cycle-matrix.md)
+- [development-meta-cycle](development-meta-cycle.it.md)
+- [action-cycle-matrix](action-cycle-matrix.it.md)
 - [system-image](system-image.it.md)

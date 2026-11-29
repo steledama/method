@@ -71,7 +71,12 @@ link dei gemelli puntano agli altri gemelli quando esistono.
 
 Terzo lotto, stesso giorno: «Fondamenti teorici», dodici nodi coi gemelli.
 
-Prossimi lotti, a gruppi del catalogo: «Poli, archi e rappresentazioni»,
+Quarto lotto, stesso giorno: i poli di «Poli, archi e rappresentazioni»
+(`goal`, `goal-register`, `development-goal`, `world`, `world-register`,
+`development-meta-cycle`, `action-cycle-matrix`).
+
+Prossimi lotti, a gruppi del catalogo: il resto di «Poli, archi e
+rappresentazioni» (archi, stadi, viste),
 «Sviluppo e governo», «Componenti della ricetta»; poi il catalogo `kb/kb.md`
 e il deck.
 

@@ -4,30 +4,29 @@ stato: maturo
 
 # World register
 
-`world.md` rende indirizzabile il polo inferiore del ciclo: descrive il
-territorio che i goal rendono rilevante, le superfici fisiche della membrana e
-la provenienza delle fonti autorevoli. È un register versionato di root,
-gemello di `goal.md`, non una copia del Mondo né una collezione dell'artefatto.
+`world.md` makes the lower pole of the cycle addressable: it describes the
+territory the goals make relevant, the physical surfaces of the membrane and
+the provenance of the authoritative sources. It is a versioned root register,
+twin of `goal.md`, not a copy of the World nor a collection of the artifact.
 
-L'intro, dall'H1 al primo H2, è il polo in sintesi che la home deriva senza
-euristiche. Le sezioni successive offrono profondità on-demand:
+The intro, from the H1 to the first H2, is the pole in summary that the home
+derives without heuristics. The following sections offer depth on demand:
 
-- superfici della membrana — mount, sync, checkout e sistemi esterni, dichiarati
-  una volta con nomi fisici descrittivi;
-- territorio — entità, sistemi, fonti di verità e attori rilevanti;
-- fonti — provenienza, disponibilità e qualità delle fonti-mondo autorevoli che
-  reggono i riferimenti dei nodi.
+- membrane surfaces — mounts, sync, checkouts and external systems, declared
+  once with descriptive physical names;
+- territory — relevant entities, systems, sources of truth and actors;
+- sources — provenance, availability and quality of the authoritative world
+  sources that hold up the references of the nodes.
 
-Territorio e provenienza delle fonti condividono questo register perché sono
-due aspetti dello stesso Mondo. Il register non sostituisce il catalogo
-`kb/kb.md`, non accumula storia o task e non richiede che la
-superficie fisica sia versionata. Una fonte può essere autorevole e persistente
-senza essere nel repository; il register deve dichiararne onestamente
-provenienza, disponibilità e limiti di verifica.
+Territory and source provenance share this register because they are two
+aspects of the same World. The register does not replace the `kb/kb.md`
+catalog, does not accumulate history or tasks and does not require the
+physical surface to be versioned. A source can be authoritative and persistent
+without being in the repository; the register must honestly declare its
+provenance, availability and limits of verification.
 
-Ogni artefatto ha un World register, anche quando il territorio è piccolo. La
-dimensione e il supporto cambiano col dominio; il contratto del polo resta lo
-stesso.
+Every artifact has a World register, even when the territory is small. Size
+and medium change with the domain; the contract of the pole stays the same.
 
 Connessioni:
 

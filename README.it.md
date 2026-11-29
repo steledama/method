@@ -82,7 +82,7 @@ La root rende visibile la struttura del progetto
 nome la sigla del loro stadio (`i1`–`i3`, `o1`–`o3`); ogni item dichiara nel frontmatter la facet
 `ciclo: dev|runtime`, letta dal Mondo su cui insiste — artefatto → `dev`,
 adottanti → `runtime` — dentro la relazione tra runtime cycle e development
-meta-cycle ([development-meta-cycle](kb/development-meta-cycle.md)).
+meta-cycle ([development-meta-cycle](kb/development-meta-cycle.it.md)).
 
 **Collezioni del ciclo**, ciascuna col proprio indice:
 
@@ -123,10 +123,10 @@ ciclo:
 
 - **[goal.md](goal.md)** — il polo superiore: il nord declinato in obiettivi,
   ognuno coi puntatori ai segnali che lo misurano; custode
-  umano ([goal](kb/goal.md))
+  umano ([goal](kb/goal.it.md))
 - **[world.md](world.md)** — il polo inferiore: il territorio (gli adottanti),
   le superfici della membrana e la provenienza delle fonti-mondo autorevoli,
-  base dei `## Riferimenti` (i3) ([world](kb/world.md))
+  base dei `## Riferimenti` (i3) ([world](kb/world.it.md))
 
 Il cruscotto di lavoro è la coppia [`o1/plan.md`](o1/plan.md) (lato esecuzione:
 i task aperti) e [`i3/`](i3/verdicts.md) (lato valutazione: i verdetti aperti).
@@ -156,8 +156,8 @@ I progetti adottanti sono il Mondo runtime, indicizzati nel register
 [`method-observatory`](kb/method-observatory.it.md); la lettura di un repo esistente
 attraverso i sei stadi in [`adoption`](kb/adoption.it.md); la forma della sezione Metodo,
 dei due register e delle connessioni intenzionali vive in
-[`readme`](kb/readme.md), [`goal-register`](kb/goal-register.md),
-[`world-register`](kb/world-register.md) e
+[`readme`](kb/readme.md), [`goal-register`](kb/goal-register.it.md),
+[`world-register`](kb/world-register.it.md) e
 [`method-development`](kb/method-development.md).
 
 ## Lingua

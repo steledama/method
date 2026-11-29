@@ -4,24 +4,25 @@ stato: bozza
 
 # Action cycle matrix
 
-La matrice verifica se il ciclo d'azione descrive davvero un artefatto invece di
-presupporlo. Incrocia i sei atti e i due poli di `action-cycle` con i repository
-o con i cicli `runtime` e `dev` che si vogliono esaminare.
+The matrix checks whether the action cycle really describes an artifact
+instead of presupposing it. It crosses the six acts and the two poles of
+`action-cycle` with the repositories or with the `runtime` and `dev` cycles to
+be examined.
 
-Ogni cella riceve una breve evidenza e un verdetto: **solido** se l'elemento è
-reale e riconoscibile; **debole** se è implicito o immaturo; **forzato** se la
-teoria piega il dominio; **da verificare** se manca l'ispezione; **assente** se
-la mancanza è reale e non necessariamente un difetto.
+Every cell receives a short piece of evidence and a verdict: **solid** if the
+element is real and recognizable; **weak** if it is implicit or immature;
+**forced** if the theory bends the domain; **to be checked** if inspection is
+missing; **absent** if the lack is real and not necessarily a defect.
 
-Il valore della matrice è falsificare. Le celle definite dal metodo stesso non
-provano il modello; un caso forzato pesa più di molti casi solidi. Ogni verifica
-usa artefatti correnti e fonti del repository esaminato, non copie storiche
-incorporate in questo nodo.
+The value of the matrix is to falsify. Cells defined by the method itself do
+not prove the model; a forced case weighs more than many solid cases. Every
+check uses current artifacts and sources of the repository examined, not
+historical copies embedded in this node.
 
-La fotografia quantitativa degli adottanti appartiene all'osservatorio. Qui
-resta soltanto il protocollo riusabile: dichiarare scope e data, compilare le
-celle con evidenze, distinguere assenza da debito e sintetizzare quali archi
-sono maturi, deboli o smentiti.
+The quantitative snapshot of the adopters belongs to the observatory. Only the
+reusable protocol stays here: declare scope and date, fill the cells with
+evidence, tell absence from debt and summarize which arcs are mature, weak or
+refuted.
 
 Connessioni:
 
