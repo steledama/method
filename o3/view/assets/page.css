@@ -1,6 +1,6 @@
-/* Stile canonico delle pagine 1:1 di view/, uguale in ogni repo (kb/view.md).
-   Contratto minimale: token, prosa resa da Pandoc e le sole classi che
-   build_pages.py emette. A distinguere i progetti è l'accento di theme.css. */
+/* Canonical style of the 1:1 pages of view/, the same in every repo (kb/view.md).
+   Minimal contract: tokens, prose rendered by Pandoc and only the classes that
+   build_pages.py emits. The accent in theme.css tells the projects apart. */
 
 :root {
   --bg: #f5f7f8;
@@ -43,7 +43,7 @@ a {
   text-underline-offset: 0.18em;
 }
 
-/* --- Navigazione: home, indice della collezione, filo delle voci --- */
+/* --- Navigation: home, collection index, thread of the items --- */
 .site-nav {
   align-self: start;
   display: flex;
@@ -84,7 +84,7 @@ a {
   text-transform: uppercase;
 }
 
-/* Le voci della collezione sono pallini su un filo d'accento. */
+/* The collection's items are dots on an accent thread. */
 .nav-thread {
   border-left: 2px solid var(--accent);
   list-style: none;
@@ -120,7 +120,7 @@ a {
   background: var(--accent);
 }
 
-/* --- Pagina --- */
+/* --- Page --- */
 .page-body {
   background: var(--panel);
   border: 1px solid var(--line);
@@ -221,7 +221,7 @@ a {
   padding-left: 1rem;
 }
 
-/* Le tabelle scorrono da sole: una coda lunga non dilata la pagina. */
+/* Tables scroll on their own: a long tail does not widen the page. */
 .table-scroll {
   margin: 1rem 0;
   overflow-x: auto;
@@ -245,8 +245,8 @@ a {
   border-bottom: 2px solid var(--accent);
 }
 
-/* Schermo stretto: la navigazione va in orizzontale sopra la pagina, i
-   pallini restano sul filo e le etichette lasciano il posto al tooltip. */
+/* Narrow screen: navigation goes horizontal above the page, the dots stay on
+   the thread and the labels give way to the tooltip. */
 @media (max-width: 760px) {
   body {
     display: block;

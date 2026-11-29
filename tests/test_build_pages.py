@@ -1,6 +1,6 @@
-"""Regressioni di fedeltà delle pagine 1:1: gerarchia, link, immagini, ancore.
+"""Fidelity regressions of the 1:1 pages: hierarchy, links, images, anchors.
 
-Usa Pandoc come la build; eseguire con python3 -m unittest discover -s tests.
+Uses Pandoc like the build; run with python3 -m unittest discover -s tests.
 """
 
 import subprocess
@@ -191,7 +191,7 @@ Conclusione.
             "mailto:utente@example.org",
         ]:
             self.assertIn(target, hrefs)
-        # Ciò che non si rende resta etichetta: nessun link esce da `view/`.
+        # What is not rendered stays a label: no link leaves `view/`.
         self.assertFalse(any(".md" in href or href.startswith("file:") for href in hrefs))
         self.assertNotIn("../../altro.html", hrefs)
         self.assertIn("](../kb/node.md)", markup)
@@ -220,27 +220,27 @@ Conclusione.
 
 
 class Incipit(unittest.TestCase):
-    """L'incipit del README: paragrafo sotto l'H1 o blocco marcato."""
+    """The README's opening: paragraph under the H1 or marked block."""
 
     def incipit(self, text: str) -> str | None:
         with tempfile.TemporaryDirectory() as tmp:
             (Path(tmp) / "README.md").write_text(text, encoding="utf-8")
             return build_system_image.readme_incipit(Path(tmp))
 
-    def test_paragrafo_sotto_h1(self):
+    def test_paragraph_under_h1(self):
         self.assertEqual(
             self.incipit("# T\n\nFa questo\ne quello.\n\nAltro.\n"), "Fa questo e quello."
         )
 
-    def test_blocco_marcato_vince(self):
+    def test_marked_block_wins(self):
         text = "# T\n\nPrimo.\n\n## S\n\n<!-- incipit -->\nScelto\nqui.\n<!-- /incipit -->\n"
         self.assertEqual(self.incipit(text), "Scelto qui.")
 
-    def test_senza_prosa_sotto_h1(self):
+    def test_no_prose_under_h1(self):
         self.assertIsNone(self.incipit("# T\n\n## Sezione\n\nTesto.\n"))
         self.assertIsNone(self.incipit("# T\n\n- voce\n"))
 
-    def test_testo_semplice_per_il_meta(self):
+    def test_plain_text_for_the_meta(self):
         self.assertEqual(
             build_system_image.plain_text("`salute` è _mens sana_ e [link](u) **forte**"),
             "salute è mens sana e link forte",
@@ -252,9 +252,9 @@ if __name__ == "__main__":
 
 
 class EnglishSourcesTest(unittest.TestCase):
-    """Un adottante in inglese: intestazione del plan e Goal di sviluppo."""
+    """English sources: the plan heading and the development Goal."""
 
-    def test_plan_e_goal_in_inglese(self):
+    def test_english_plan_and_goal(self):
         import sources
 
         with tempfile.TemporaryDirectory() as tmp:
@@ -267,9 +267,9 @@ class EnglishSourcesTest(unittest.TestCase):
 
 
 class HomeLanguageTest(unittest.TestCase):
-    """Nomi degli stadi e intestazioni della home seguono `LINGUA`."""
+    """Stage names and home headings follow `LANGUAGE`."""
 
-    def test_home_in_inglese(self):
+    def test_english_home(self):
         project = build_system_image.project
         saved = project.LANGUAGE
         try:

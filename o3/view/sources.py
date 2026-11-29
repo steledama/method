@@ -1,4 +1,4 @@
-"""Parsing condiviso per viste generate e system image."""
+"""Shared parsing for the generated views and the system image."""
 
 from __future__ import annotations
 
@@ -13,8 +13,8 @@ from urllib.parse import urlsplit
 
 import project
 
-# Le poche etichette che la build scrive di suo, nelle due lingue ammesse: i
-# titoli delle pagine si leggono dalle fonti, la sigla la mette `project.py`.
+# The few labels the build writes on its own, in the two allowed languages: page
+# titles are read from the sources, and `project.py` sets the code.
 LABELS = {
     "en": {
         "presentation": "Presentation",
@@ -80,7 +80,7 @@ LABELS = {
 
 
 def label(kind: str) -> str:
-    """Un'etichetta della build nella lingua del repo."""
+    """A build label in the repo's language."""
     if project.LANGUAGE not in LABELS:
         raise SystemExit(
             f"project.py: LANGUAGE «{project.LANGUAGE}» not allowed ({', '.join(LABELS)})"
@@ -104,8 +104,8 @@ class TaskDetail:
     title: str
     ciclo: str
     sintesi: str
-    # La questione di una proposta in attesa del custode; vuota se non ce n'è
-    # (`autonomy.md`, «Decisioni riservate»).
+    # The question of a proposal awaiting the custodian; empty if there is none
+    # (`autonomy.md`, «Reserved decisions and partial stop»).
     decidere: str = ""
 
 
@@ -150,12 +150,11 @@ _INDEX_ENTRY = re.compile(r"^- \[[^\]]+\]\(([^)]+\.md)\)", re.MULTILINE)
 
 
 def o2_index(root: Path) -> list[str]:
-    """I file `o2/` indicizzati da `o2/tasks.md`, come path relativi alla root.
+    """The `o2/` files indexed by `o2/tasks.md`, as paths relative to the root.
 
-    `o2/tasks.md` è l'**unico** indice dei dettagli (cfr. `kb/tasks.md`): è la
-    chiave con cui una riga del plan risolve al proprio file. Le voci che
-    puntano fuori da `o2/` (rimandi ai nodi nel preambolo) non sono voci
-    d'indice.
+    `o2/tasks.md` is the **only** index of the details (see `kb/tasks.md`): it
+    is the key through which a plan row resolves to its file. Entries pointing
+    outside `o2/` (references to nodes in the preamble) are not index entries.
     """
     index = root / "o2" / "tasks.md"
     if not index.exists():
@@ -256,17 +255,17 @@ _DEV_GOAL_HEADING = re.compile(
 
 
 def goal_anchor(key: str) -> str:
-    """L'ancora stabile di un obiettivo in `goal.html`: `ob-1`, `ob-s`.
+    """The stable anchor of an objective in `goal.html`: `ob-1`, `ob-s`.
 
-    Si deriva dalla chiave, non dal titolo: rinominare un obiettivo non rompe
-    i link della colonna `Ob.`, e la numerazione è già stabile per contratto
-    (`kb/goal.md`).
+    It derives from the key, not the title: renaming an objective does not
+    break the links of the `Obj.` column, and the numbering is already stable
+    by contract (`kb/goal.md`).
     """
     return f"ob-{key.lower()}"
 
 
 def goal_heading_key(title: str) -> str | None:
-    """La chiave di un'intestazione di `goal.md`, se è un obiettivo."""
+    """The key of a `goal.md` heading, if it is an objective."""
     match = re.match(r"^(\d+)[.)]\s", title)
     if match:
         return match.group(1)
@@ -276,10 +275,10 @@ def goal_heading_key(title: str) -> str | None:
 
 
 def goal_anchors(root: Path) -> dict[str, str]:
-    """Le chiavi che la colonna `Ob.` del plan può assumere, con la loro ancora.
+    """The keys the plan's `Obj.` column can take, with their anchor.
 
-    Il numero dell'obiettivo runtime, più `S` per il Goal di sviluppo: sono le
-    chiavi del register, non una lista da tenere in sincronia (`kb/goal.md`).
+    The number of each runtime objective, plus `S` for the development Goal:
+    they are the register's keys, not a list to keep in sync (`kb/goal.md`).
     """
     goal = root / "goal.md"
     if not goal.exists():
@@ -292,7 +291,7 @@ def goal_anchors(root: Path) -> dict[str, str]:
 
 
 def goal_titles(root: Path) -> dict[str, str]:
-    """Le chiavi del register con il titolo dell'obiettivo, nell'ordine di `goal.md`."""
+    """The register's keys with the objective's title, in `goal.md` order."""
     goal = root / "goal.md"
     if not goal.exists():
         return {}
@@ -309,12 +308,11 @@ def goal_keys(root: Path) -> set[str]:
 
 
 def _check_obiettivi(root: Path, rows: list[PlanRow]) -> list[str]:
-    """La colonna `Ob.` è derivata dal register: si verifica, non si assume.
+    """The `Obj.` column derives from the register: it is checked, not assumed.
 
-    La direzione task→obiettivo vive solo qui (`kb/plan.md`): una chiave vuota
-    è un task che non serve nessun obiettivo, una chiave che il register non ha
-    è una numerazione andata alla deriva. Entrambe rompono, invece di produrre
-    una vista che tace.
+    The task→objective direction lives only here (`kb/plan.md`): an empty key
+    is a task serving no objective, a key the register lacks is numbering that
+    drifted. Both break the build instead of producing a silent view.
     """
     declared = {row.obiettivo for row in rows if row.obiettivo is not None}
     if not declared:
@@ -338,16 +336,16 @@ def _check_obiettivi(root: Path, rows: list[PlanRow]) -> list[str]:
     return errors
 
 
-# La chiosa apre il suo bullet con l'indice, nelle grafie in uso:
-# «- `w3` — …», «- w1 — …», «- p1 → …», «- **w1 · Titolo** — …».
+# A gloss opens its bullet with the index, in the spellings in use:
+# «- `w3` — …», «- w1 — …», «- p1 → …», «- **w1 · Title** — …».
 _LEGEND_ENTRY = re.compile(r"^\s*[-*]\s+[*`]*([wp]\d+)!?[*`]*\s*[—–:→·-]", re.MULTILINE)
 _DEPENDENCY_INDEX = re.compile(r"\b([wp]\d+)!?(?![\w])")
 
 
 def _check_legenda(root: Path, rows: list[PlanRow]) -> list[str]:
-    """Indici `w`/`p` della colonna `Dip.` contro la legenda del plan
-    (`kb/plan.md`): una chiosa senza riga è il rimando di un task chiuso
-    rimasto nel plan, un indice senza chiosa è un'attesa senza causa."""
+    """`w`/`p` indexes of the `Dep.` column against the plan's legend
+    (`kb/plan.md`): a gloss without a row is the leftover of a closed task, an
+    index without a gloss is a wait without a cause."""
     text = (root / "o1" / "plan.md").read_text(encoding="utf-8")
     legend = set(_LEGEND_ENTRY.findall(text))
     used: dict[str, str] = {}
@@ -422,13 +420,13 @@ def _check_ricorrenze(root: Path) -> list[str]:
 
 
 def check_plan_contract(root: Path, rows: list[PlanRow]) -> None:
-    """Legge plan e `o2/` come un contratto: rompe invece di degradare.
+    """Read the plan and `o2/` as a contract: break instead of degrading.
 
-    Una riga del plan **può** non avere dettaglio (`kb/tasks.md`: il file serve
-    «quando serve contesto»), ma un file `o2/` scollegato, non indicizzato o in
-    contraddizione col plan è una divergenza tra due fonti dello stesso fatto —
-    la vista che la ignora invita ad agire su ciò che il plan non dice più
-    (`kb/view.md`, «Derivata implica verificata»).
+    A plan row **may** have no detail (`kb/tasks.md`: the file exists «when
+    context is needed»), but an `o2/` file that is unbound, unindexed or
+    contradicts the plan is a divergence between two sources of the same fact;
+    a view ignoring it invites acting on what the plan no longer says
+    (`kb/view.md`, «Derived implies verified»).
     """
     errors: list[str] = []
     indexed = o2_index(root)
@@ -486,7 +484,7 @@ class Thread:
 
 
 def i3_index(root: Path) -> list[str]:
-    """I file di `i3/` nell'ordine curato dell'indice `i3/verdicts.md`."""
+    """The `i3/` files in the curated order of the `i3/verdicts.md` index."""
     index = root / "i3" / "verdicts.md"
     if not index.exists():
         return []
@@ -512,12 +510,12 @@ def parse_thread(root: Path, name: str) -> Thread:
 
 
 def check_verdict_contract(root: Path) -> list[Thread]:
-    """Legge `i3/` come contratto: indice, file e obiettivi devono coincidere.
+    """Read `i3/` as a contract: index, files and objectives must match.
 
-    Un filo misura un obiettivo di `goal.md` o non è un filo (`kb/verdict.md`,
-    «Che cosa è un filo»): una chiave vuota o assente dal register rompe la
-    build, come la colonna `Ob.` del plan. Un file fuori indice o una voce
-    senza file sono due fonti dello stesso fatto che divergono.
+    A thread measures a `goal.md` objective or is not a thread
+    (`kb/verdict.md`): an empty key or one missing from the register breaks the
+    build, like the plan's `Obj.` column. A file outside the index or an entry
+    without a file are two sources of the same fact that diverge.
     """
     errors: list[str] = []
     indexed = i3_index(root)
@@ -563,23 +561,23 @@ def parse_task(root: Path, relative: str) -> TaskDetail:
 
 
 def pending_proposals(root: Path) -> list[tuple[str, TaskDetail]]:
-    """I task `o2/` con una proposta da decidere, nell'ordine dell'indice.
+    """The `o2/` tasks with a proposal to decide, in index order.
 
-    La fonte è il campo `decide:` del frontmatter: si toglie quando il
-    custode decide, così una proposta consumata esce dalla home da sola.
+    The source is the frontmatter's `decide:` field: it is removed when the
+    custodian decides, so a consumed proposal leaves the home on its own.
     """
     tasks = [(relative, parse_task(root, relative)) for relative in o2_index(root)]
     return [(relative, task) for relative, task in tasks if task.decidere]
 
 
-# Gli unici schemi che portano fuori dal checkout senza portarsi dietro il
-# disco di chi costruisce: `file:` e i path Windows (`C:\…`, letto come
-# schema `c:`) non sono esterni, e il presidio li ferma.
+# The only schemes that lead outside the checkout without carrying the
+# builder's disk along: `file:` and Windows paths (`C:\…`, read as scheme
+# `c:`) are not external, and the final check stops them.
 _EXTERNAL_SCHEMES = {"http", "https", "mailto"}
 
 
 def is_external(target: str) -> bool:
-    """Un URL web o mail, o un'ancora: resta link anche fuori dal checkout."""
+    """A web or mail URL, or an anchor: it stays a link outside the checkout too."""
     parts = urlsplit(target)
     if target.startswith("#"):
         return True
@@ -589,11 +587,11 @@ def is_external(target: str) -> bool:
 
 
 def inline_markdown(text: str) -> str:
-    """Rende inline markdown (code, bold, link) per la home.
+    """Render inline markdown (code, bold, links) for the home.
 
-    La vista è chiusa su se stessa (`kb/view.md`): un link relativo
-    porterebbe a una fonte fuori da `view/`, quindi se ne
-    rende solo l'etichetta. Restano link gli URL con schema e le ancore.
+    The view is self-contained (`kb/view.md`): a relative link would lead to a
+    source outside `view/`, so only its label is rendered. URLs with a scheme
+    and anchors stay links.
     """
     escaped = html.escape(text)
     escaped = re.sub(r"`([^`]+)`", r"<code>\1</code>", escaped)
@@ -608,11 +606,11 @@ def inline_markdown(text: str) -> str:
     return re.sub(r"\[([^\]]+)\]\(([^)]+)\)", link, escaped)
 
 
-# --- Pandoc e compartimento stagno ---------------------------------------------
+# --- Pandoc and the sealed compartment ----------------------------------------
 
 
 def pandoc_ast(markdown: str) -> dict:
-    """Il Markdown di Pandoc come AST JSON, il formato su cui la build lavora."""
+    """Pandoc Markdown as a JSON AST, the format the build works on."""
     parsed = subprocess.run(
         ["pandoc", "--from=markdown-native_divs", "--to=json"],
         input=markdown,
@@ -644,11 +642,11 @@ def _inside(folder: Path, target: str) -> bool:
 
 
 def close_links(value: object, folder: Path, source: str) -> object:
-    """Chiude l'AST del deck dentro `view/`: il compartimento stagno.
+    """Seal the deck's AST inside `view/`: the sealed compartment.
 
-    Un link che leaves the directory diventa la sua etichetta; un'immagine,
-    anche di sfondo, deve stare nella cartella, altrimenti la build rompe:
-    una tavola che manca non si rende in silenzio (`kb/view.md`).
+    A link leaving the directory becomes its label; an image, background ones
+    included, must be inside the folder or the build breaks: a missing plate is
+    not rendered silently (`kb/view.md`).
     """
     if isinstance(value, list):
         out: list[object] = []
@@ -681,9 +679,9 @@ _URL_ATTR = re.compile(r'(?:href|src|data-background-image)="([^"]*)"|url\(([^)]
 
 
 def check_closed(folder: Path) -> None:
-    """Presidio finale: nessun URL emesso esce da `view/` o punta al vuoto."""
+    """Final check: no emitted URL leaves `view/` or points to nothing."""
     errors: list[str] = []
-    # Le pagine ricalcano i path del repo: stanno nelle sottocartelle.
+    # Pages mirror the repo's paths: they live in subfolders.
     for page in sorted(folder.rglob("*.html")) + sorted(folder.rglob("*.css")):
         base = page.parent
         for match in _URL_ATTR.finditer(page.read_text(encoding="utf-8")):
@@ -701,10 +699,10 @@ def check_closed(folder: Path) -> None:
 
 
 def register_intro(root: Path, name: str) -> str:
-    """Intro di un register di polo (`goal.md`/`world.md`): dall'H1 al primo H2.
+    """Intro of a pole register (`goal.md`/`world.md`): from the H1 to the first H2.
 
-    È il contratto machine-readable dei register: l'intro è il polo in sintesi,
-    reso fedelmente dalla home; le sezioni successive sono profondità on-demand.
+    It is the registers' machine-readable contract: the intro is the pole in
+    brief, rendered faithfully by the home; later sections are depth on demand.
     """
     text = (root / f"{name}.md").read_text(encoding="utf-8")
     pattern = re.compile(r"^# .+?\n(?P<body>.*?)(?=^## |\Z)", re.MULTILINE | re.DOTALL)
@@ -715,13 +713,13 @@ def register_intro(root: Path, name: str) -> str:
 
 
 def deck_exit() -> str:
-    """L'uscita dal deck, da includere dopo `Reveal.initialize`.
+    """The exit from the deck, to include after `Reveal.initialize`.
 
-    Reveal usa Alt+frecce per saltare i frammenti e toglie l'evento al browser,
-    e un solo «indietro» riporta alle viste: Alt+frecce tornano al browser, e un
-    link fisso rende visibile l'uscita. Un `DECK_BUILDER` di dominio deve
-    includere lo stesso frammento: lo verifica `check_deck_exit`. Sta su una riga
-    sola perché il template di pandoc indenterebbe le successive.
+    Reveal uses Alt+arrows to skip fragments and takes the event from the
+    browser, while a single «back» should return to the views: Alt+arrows go
+    back to the browser, and a fixed link makes the exit visible. A domain
+    `DECK_BUILDER` must include the same fragment: `check_deck_exit` verifies
+    it. It stays on one line because pandoc's template would indent the next.
     """
     return (
         f'<a class="deck-exit" href="index.html">← {html.escape(label("views"))}</a>'
@@ -730,15 +728,15 @@ def deck_exit() -> str:
 
 
 def check_deck_exit(page: str) -> None:
-    """Un deck senza il frammento non si pubblica: resterebbe senza uscita."""
+    """A deck without the fragment is not published: it would have no exit."""
     if deck_exit() not in page:
         raise SystemExit("deck: exit to views missing; include sources.deck_exit() in the page")
 
 
 def reveal_page(markdown: str, source: str, title: str, reveal_url: str, folder: Path) -> str:
-    """Il deck Reveal canonico da Markdown: stile, accento e link chiusi.
+    """The canonical Reveal deck from Markdown: style, accent and sealed links.
 
-    È la resa del deck, e la usa anche un builder di dominio che parte da
+    It is the deck rendering, also used by a domain builder starting from
     Markdown (`DECK_BUILDER` in `project.py`).
     """
     document = close_links(pandoc_ast(markdown), folder, source)

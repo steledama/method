@@ -13,7 +13,7 @@
   box-sizing: border-box;
 }
 
-/* --- Poli --- */
+/* --- Poles --- */
 .pole {
   margin: 0 auto;
   max-width: 1180px;
@@ -76,7 +76,7 @@
   padding-top: 0.5rem;
 }
 
-/* --- Slot della matrice --- */
+/* --- Matrix slots --- */
 .arc-dir {
   color: var(--muted);
   font-size: 0.72rem;

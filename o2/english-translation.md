@@ -65,21 +65,32 @@ facet violations (`missing`, `outside the domain`) read differently. Its
 default `DOC_DIRS` still includes `metodo`, from the July layout: whether any
 adopter still relies on it is for the custodian to confirm before removing it.
 
+The `view/` modules, their CSS comments and their tests followed, with
+`tests/test_uscita_deck.py` renamed `tests/test_deck_exit.py`.
+
+## Interface batch for the next minor version
+
+`sources.py` names that adopters import keep their Italian spelling until a
+minor version renames them with a prescription step: the fields `ciclo`,
+`obiettivo` (`PlanRow`, `Thread`), `sintesi`, `decidere` (`TaskDetail`) and the
+plan checks `_check_direzione`, `_check_obiettivi`, `_check_legenda`,
+`_check_ricorrenze`. Known consumers: `salute`'s `build_presentazioni.py`
+(`row.obiettivo`) and the plan contract tests of `salute` and `nixos`; the work
+group must be asked before the tag.
+
 ## Internal code, as patches
 
 No adopter action. Measured on 2026-11-29 by counting Italian identifiers and
 lines per file, largest first:
 
-- `o3/view/sources.py`, `o3/view/publish.py`,
-  `o3/view/build.py`, `o3/view/build_pages.py`, `o3/view/build_system_image.py`
 - `o3/chat/acp.py`, `o3/chat/serve.py`, `o3/chat/chat.html` (identifiers,
   comments and the page title)
-- `o3/canon.py`, `o3/kb_domain.py`, `o3/kb_profile.py`, `o3/view/group.py`
-- `o3/view/assets/page.css` and `deck.css` comments; `pyproject.toml`
+- `o3/canon.py`, `o3/kb_domain.py`, `o3/kb_profile.py`
+- `pyproject.toml`
   description and comments (and whether `RUF001` still needs its reason);
   `.gitignore` and `.gitattributes` comments
-- `tests/`: module docstrings, test names and fixtures in most files;
-  rename `tests/test_uscita_deck.py`. Fixtures that check Italian labels or
+- `tests/`: module docstrings, test names and fixtures of the chat, canon,
+  KB profile and domain tests. Fixtures that check Italian labels or
   Italian adopter content stay Italian on purpose.
 - The Italian text embedded in the deck's illustrations
   (`presentation/assets/*.png`).

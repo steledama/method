@@ -1,13 +1,13 @@
-"""Rende le fonti del ciclo in pagine HTML 1:1, con la navigazione.
+"""Render the cycle's sources into 1:1 HTML pages, with navigation.
 
-Una pagina per ogni `.md` del perimetro (i register `goal.md`, `world.md` e
-`autonomy.md`, e le sei collezioni), allo stesso path del repo con `.html`: `o1/plan.md` diventa
-`view/o1/plan.html`. «1:1» è fedeltà al contenuto e alla struttura della
-fonte (`kb/view.md`): l'intero corpo passa da Pandoc, il frontmatter si rende
-in testa. Un link a un'altra fonte del perimetro diventa il link alla sua
-pagina; un link a ciò che non si rende (nodi, README, script) diventa la sua
-etichetta, così `view/` resta chiusa su se stessa. Le immagini citate si
-copiano accanto alla pagina, allo stesso path relativo.
+One page for every `.md` in scope (the registers `goal.md`, `world.md` and
+`autonomy.md`, and the six collections), at the same path as in the repo with
+`.html`: `o1/plan.md` becomes `view/o1/plan.html`. «1:1» means fidelity to the
+source's content and structure (`kb/view.md`): the whole body goes through
+Pandoc, the frontmatter is rendered at the top. A link to another source in
+scope becomes the link to its page; a link to what is not rendered (nodes,
+README, scripts) becomes its label, so `view/` stays self-contained. Cited
+images are copied beside the page, at the same relative path.
 """
 
 from __future__ import annotations
@@ -34,12 +34,12 @@ from sources import (
     split_frontmatter,
 )
 
-# `autonomy.md` è un register senza polo: la home lo collega dalle proposte,
-# non come stadio del ciclo.
+# `autonomy.md` is a register without a pole: the home links it from the
+# proposals, not as a stage of the cycle.
 REGISTERS = ["goal.md", "world.md", "autonomy.md"]
 
-# Le collezioni nell'ordine della home, ciascuna col proprio indice: il nome
-# dell'indice è canone, uguale in ogni repo (`kb/project-structure.md`).
+# The collections in the home's order, each with its own index: the index name
+# is canon, the same in every repo (`kb/project-structure.md`).
 INDEXES = {
     "o1": "plan.md",
     "o2": "tasks.md",
@@ -54,7 +54,7 @@ IMAGE = re.compile(r"\.(png|jpe?g|gif|svg|webp)$", re.IGNORECASE)
 
 @dataclass(frozen=True)
 class Page:
-    source: str  # path della fonte, relativo alla root: «o2/tasks.md»
+    source: str  # source path, relative to the root: «o2/tasks.md»
     title: str
 
     @property
@@ -72,16 +72,15 @@ def _excluded(relative: str) -> bool:
 
 
 def perimeter(root: Path) -> list[str]:
-    """Le fonti rese: register e collezioni, tracciate o non ignorate da git.
+    """The rendered sources: registers and collections, tracked or not ignored by git.
 
-    Si chiede a git, non al disco, perché ciò che `.gitignore` tiene fuori
-    dal repo (dati locali, cache) non deve entrare in una cartella che si
-    versiona e si serve. I symlink non si seguono: puntano fuori dal
-    checkout. `EXCLUDED` in `project.py` toglie ciò che il repo non vuole
-    esporre.
+    Git is asked rather than the disk, because what `.gitignore` keeps out of
+    the repo (local data, caches) must not enter a folder that is versioned
+    and served. Symlinks are not followed: they point outside the checkout.
+    `EXCLUDED` in `project.py` removes what the repo does not want to expose.
 
-    Le fonti esportate da un commit per la pubblicazione (`publish.py`) non
-    hanno `.git`: lì ogni file è tracciato per costruzione e si legge il disco.
+    Sources exported from a commit for publishing (`publish.py`) have no
+    `.git`: there every file is tracked by construction and the disk is read.
     """
     sources = set()
     for relative in _listed(root):
@@ -140,11 +139,11 @@ def title_of(root: Path, relative: str) -> str:
 
 
 def sequence(root: Path, collection: str, pages: dict[str, Page]) -> list[Page]:
-    """Le voci di una collezione nell'ordine del suo indice, poi le altre.
+    """A collection's items in its index order, then the others.
 
-    L'indice è la sequenza curata: i fili nell'ordine di `verdicts.md`, i task
-    in quello di `tasks.md`. Un file che l'indice non cita resta raggiungibile,
-    in coda, invece di sparire dalla navigazione.
+    The index is the curated sequence: threads in `verdicts.md` order, tasks in
+    `tasks.md` order. A file the index does not cite stays reachable, at the
+    end, instead of disappearing from navigation.
     """
     index = f"{collection}/{INDEXES[collection]}"
     ordered: list[Page] = []
@@ -182,7 +181,7 @@ def _stringify(inlines: list) -> str:
 
 
 class Rewriter:
-    """Chiude l'AST di una pagina dentro `view/`, ricalcando i path del repo."""
+    """Seal a page's AST inside `view/`, mirroring the repo's paths."""
 
     def __init__(self, root: Path, source: str, rendered: set[str], images: dict[str, Path]):
         self.root = root
@@ -192,7 +191,7 @@ class Rewriter:
         self.images = images
 
     def resolve(self, target: str) -> tuple[str, str] | None:
-        """Il path relativo alla root e il frammento, se il target resta nel repo."""
+        """The path relative to the root and the fragment, if the target stays in the repo."""
         parts = urlsplit(target)
         if not parts.path:
             return None
@@ -280,12 +279,12 @@ def _goal_cell(keys: str, base: str) -> list:
 
 
 def _link_plan(blocks: list, rows: list[PlanRow]) -> None:
-    """La tabella del plan collega `Ob.` a `goal.html` e il task alla sua specifica.
+    """The plan table links `Obj.` to `goal.html` and the task to its specification.
 
-    I legami sono quelli che il contratto plan × o2 ha già verificato: la
-    pagina li rende percorribili, non li ricostruisce. Puntano alle fonti
-    `.md`, come un link scritto a mano: la riscrittura verso `.html` è una
-    sola, quella del `Rewriter`.
+    The links are those the plan × o2 contract already verified: the page
+    makes them walkable, it does not rebuild them. They point to the `.md`
+    sources, like a hand-written link: the rewrite to `.html` happens once, in
+    the `Rewriter`.
     """
     table = next((block for block in blocks if block.get("t") == "Table"), None)
     if table is None or not rows:
@@ -311,7 +310,7 @@ def _link_plan(blocks: list, rows: list[PlanRow]) -> None:
 
 
 def _wrap_tables(blocks: list) -> list:
-    """Ogni tabella scorre da sola: su schermo stretto non dilata la pagina."""
+    """Each table scrolls on its own: on a narrow screen it does not widen the page."""
     out = []
     for block in blocks:
         if block.get("t") == "Table":
@@ -422,7 +421,7 @@ def render_page(
 
 
 def render_all(root: Path, rows: list[PlanRow]) -> tuple[dict[str, str], dict[str, Path]]:
-    """Tutte le pagine del perimetro (path in `view/` → HTML) e le immagini citate."""
+    """Every page in scope (path in `view/` → HTML) and the cited images."""
     pages = {relative: Page(relative, title_of(root, relative)) for relative in perimeter(root)}
     images: dict[str, Path] = {}
     outputs = {page.target: render_page(root, page, pages, images, rows) for page in pages.values()}

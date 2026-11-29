@@ -133,9 +133,9 @@ their stage: executable rather than narrative prescriptions.
     home, deck source, domain CSS and scope exclusions.
   - `sources.py` — shared library: plan, task and register parsing, plan × o2
     and i3 × goal contracts, Pandoc and deck rendering; not invoked directly.
-    Plan contract tests: `test_direzione.py` (`## Direction`),
-    `test_legenda.py` (`w`/`p` markers against legend entries) and
-    `test_ricorrenze.py` (`## Recurrences`); `test_uscita_deck.py` checks deck
+    Plan contract tests: `test_direction.py` (`## Direction`),
+    `test_legend.py` (`w`/`p` markers against legend entries) and
+    `test_recurrences.py` (`## Recurrences`); `test_deck_exit.py` checks deck
     output, common fragment and build.
   - `build_pages.py` — 1:1 pages for `goal.md`, `world.md` and the six
     collections, at the same repo paths, with common navigation, links rewritten

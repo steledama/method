@@ -1,7 +1,7 @@
-"""Pubblicazione delle viste: ultima vista buona, fonti pulite, richieste accodate.
+"""Publishing the views: last good view, clean sources, queued requests.
 
-Il builder è finto (copia `goal.md`): qui si prova la meccanica di `publish.py`,
-non la resa. Eseguire con python3 -m unittest discover -s tests.
+The builder is fake (it copies `goal.md`): this tests the mechanics of
+`publish.py`, not the rendering. Run with python3 -m unittest discover -s tests.
 """
 
 import json
@@ -66,14 +66,14 @@ class PublishTest(unittest.TestCase):
     def releases(self) -> list[str]:
         return sorted(path.name for path in (self.dest / "releases").iterdir())
 
-    def test_pubblica_il_commit_non_il_working_tree(self) -> None:
+    def test_publishes_the_commit_not_the_working_tree(self) -> None:
         commit(self.repo, "uno")
         (self.repo / "goal.md").write_text("modifica locale", encoding="utf-8")
         (self.repo / "non-tracciato.md").write_text("x", encoding="utf-8")
         self.assertEqual(self.run_publish(), 0)
         self.assertEqual(served(self.dest), "uno")
 
-    def test_errore_lascia_servita_la_versione_buona(self) -> None:
+    def test_error_keeps_serving_the_good_version(self) -> None:
         commit(self.repo, "uno")
         self.run_publish()
         sha = commit(self.repo, "rotto")
@@ -85,7 +85,7 @@ class PublishTest(unittest.TestCase):
         self.assertIn("contratto violato", status["error"])
         self.assertFalse([name for name in self.releases() if name.endswith(".partial")])
 
-    def test_stato_porta_data_e_marker(self) -> None:
+    def test_status_carries_date_and_marker(self) -> None:
         (self.repo / "i3").mkdir()
         (self.repo / "i3" / "allineamento-metodo.md").write_text(
             "---\ncycle: dev\nmethod_version: v0.4.0\nmethod_commit: "
@@ -116,22 +116,22 @@ class PublishTest(unittest.TestCase):
         status = json.loads((self.dest / "status.json").read_text(encoding="utf-8"))
         self.assertEqual(status["served_marker"], {"method_version": "v0.4.0"})
 
-    def test_tiene_corrente_e_precedente(self) -> None:
+    def test_keeps_current_and_previous(self) -> None:
         for text in ("uno", "due", "tre"):
             commit(self.repo, text)
             self.run_publish()
         self.assertEqual(served(self.dest), "tre")
         self.assertEqual(len(self.releases()), 2)
 
-    def test_stesso_commit_non_ricostruisce(self) -> None:
+    def test_same_commit_does_not_rebuild(self) -> None:
         commit(self.repo, "uno")
         self.run_publish()
         before = self.releases()
         self.assertEqual(self.run_publish(), 0)
         self.assertEqual(self.releases(), before)
 
-    def test_canone_avanzato_ricostruisce_lo_stesso_commit(self) -> None:
-        """Senza builder nel commit la versione è la coppia repo + canone."""
+    def test_advanced_canon_rebuilds_the_same_commit(self) -> None:
+        """Without builders in the commit, the version is the repo + canon pair."""
         commit(self.repo, "uno")
         saved = publish.canon_commit
         try:
@@ -147,7 +147,7 @@ class PublishTest(unittest.TestCase):
         finally:
             publish.canon_commit = saved
 
-    def test_commit_coi_propri_builder_non_dipende_dal_canone(self) -> None:
+    def test_commit_with_own_builders_ignores_the_canon(self) -> None:
         (self.repo / "o3" / "view").mkdir(parents=True)
         (self.repo / "o3" / "view" / "build.py").write_text("", encoding="utf-8")
         sha = commit(self.repo, "uno")
@@ -158,33 +158,33 @@ class PublishTest(unittest.TestCase):
             publish.canon_commit(self.repo, sha), publish.resolve(publish.CANON, "HEAD")
         )
 
-    def test_richiesta_durante_la_build_arriva_comunque(self) -> None:
+    def test_request_during_the_build_still_arrives(self) -> None:
         commit(self.repo, "uno")
 
-        def builder_con_commit_concorrente(
+        def builder_with_concurrent_commit(
             source: Path, out: Path, sha: str, canon: str | None
         ) -> None:
             fake_builder(source, out, sha, canon)
             if (source / "goal.md").read_text(encoding="utf-8") == "uno":
                 commit(self.repo, "due")
-                # La seconda pubblicazione trova il lock e si accoda.
+                # The second publication finds the lock and queues.
                 self.assertEqual(self.run_publish(), 0)
 
-        publish.publish(self.repo, self.dest, builder=builder_con_commit_concorrente)
+        publish.publish(self.repo, self.dest, builder=builder_with_concurrent_commit)
         self.assertEqual(served(self.dest), "due")
         self.assertFalse((self.dest / ".lock").exists())
 
-    def test_interruzione_registrata_nello_stato(self) -> None:
+    def test_interruption_recorded_in_the_status(self) -> None:
         commit(self.repo, "uno")
         self.run_publish()
         sha = commit(self.repo, "due")
 
-        def builder_interrotto(source: Path, out: Path, sha: str, canon: str | None) -> None:
+        def interrupted_builder(source: Path, out: Path, sha: str, canon: str | None) -> None:
             out.mkdir(parents=True)
             raise SystemExit(143)
 
         with self.assertRaises(SystemExit):
-            publish.publish(self.repo, self.dest, builder=builder_interrotto)
+            publish.publish(self.repo, self.dest, builder=interrupted_builder)
         status = json.loads((self.dest / "status.json").read_text(encoding="utf-8"))
         self.assertFalse(status["ok"])
         self.assertEqual(status["requested"], sha)
@@ -192,7 +192,7 @@ class PublishTest(unittest.TestCase):
         self.assertEqual(served(self.dest), "uno")
         self.assertFalse((self.dest / ".lock").exists())
 
-    def test_lock_di_un_processo_morto_si_riprende(self) -> None:
+    def test_lock_of_a_dead_process_is_taken_back(self) -> None:
         commit(self.repo, "uno")
         dead = subprocess.Popen([sys.executable, "-c", "pass"])
         dead.wait()
@@ -201,7 +201,7 @@ class PublishTest(unittest.TestCase):
         self.assertEqual(self.run_publish(), 0)
         self.assertEqual(served(self.dest), "uno")
 
-    def test_lock_di_un_processo_vivo_accoda(self) -> None:
+    def test_lock_of_a_live_process_queues(self) -> None:
         commit(self.repo, "uno")
         (self.dest / "releases").mkdir(parents=True)
         (self.dest / ".lock").write_text(str(os.getpid()), encoding="utf-8")
@@ -209,10 +209,10 @@ class PublishTest(unittest.TestCase):
         self.assertTrue((self.dest / ".pending").exists())
         self.assertIsNone(publish.current(self.dest))
 
-    def test_commit_arrivato_durante_una_build_fallita_si_pubblica(self) -> None:
+    def test_commit_arriving_during_a_failed_build_is_published(self) -> None:
         commit(self.repo, "rotto")
 
-        def builder_che_fallisce_e_vede_un_commit(
+        def failing_builder_that_sees_a_commit(
             source: Path, out: Path, sha: str, canon: str | None
         ) -> None:
             if (source / "goal.md").read_text(encoding="utf-8") == "rotto":
@@ -220,7 +220,7 @@ class PublishTest(unittest.TestCase):
             fake_builder(source, out, sha, canon)
 
         self.assertEqual(
-            publish.publish(self.repo, self.dest, builder=builder_che_fallisce_e_vede_un_commit),
+            publish.publish(self.repo, self.dest, builder=failing_builder_that_sees_a_commit),
             0,
         )
         self.assertEqual(served(self.dest), "buono")
@@ -234,7 +234,7 @@ class ServeCheckTest(unittest.TestCase):
             check=False,
         ).returncode
 
-    def test_codici_di_uscita(self) -> None:
+    def test_exit_codes(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             self.assertEqual(self.check(root), 3)

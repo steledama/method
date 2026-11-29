@@ -1,8 +1,8 @@
-/* Stile canonico del deck Reveal, uguale in ogni repo (kb/presentation.md).
-   Base pulita e leggibile sul tema `white` di Reveal; a distinguere i progetti
-   è solo l'accento, dichiarato in theme.css (generato da project.py).
-   Le classi di dominio (diagrammi, componenti del deck) vivono in un CSS
-   locale del repo, non qui. */
+/* Canonical style of the Reveal deck, the same in every repo (kb/presentation.md).
+   A clean, readable base on Reveal's `white` theme; only the accent tells the
+   projects apart, declared in theme.css (generated from project.py).
+   Domain classes (diagrams, deck components) live in a local CSS of the repo,
+   not here. */
 
 :root {
   --r-main-font-size: 30px;
@@ -26,7 +26,7 @@
   color: var(--accent-ink);
 }
 
-/* Cromo di Reveal sull'accento del progetto. */
+/* Reveal's chrome on the project's accent. */
 .reveal .controls,
 .reveal .progress {
   color: var(--accent);
@@ -79,7 +79,7 @@
   width: 100%;
 }
 
-/* Uscita alle viste: in basso a sinistra, lontana da controlli e numero. */
+/* Exit to the views: bottom left, away from the controls and the number. */
 .deck-exit {
   background: rgba(255, 255, 255, 0.7);
   border-radius: 4px;
@@ -134,13 +134,13 @@
   margin-left: 1.5em;
 }
 
-/* Tavola: l'immagine di sfondo porta già il suo titolo; l'intestazione resta
-   nel sorgente ma non si mostra. */
+/* Plate: the background image already carries its title; the heading stays
+   in the source but is not shown. */
 .reveal section.img h2 {
   display: none;
 }
 
-/* Slide-eroe: una sola idea, grande. */
+/* Hero slide: a single idea, large. */
 .reveal section.hero {
   text-align: center;
 }

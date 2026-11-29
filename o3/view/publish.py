@@ -1,31 +1,31 @@
-"""Pubblica le viste da un commit pulito, conservando l'ultima vista buona.
+"""Publish the views from a clean commit, keeping the last good view.
 
-La vista pubblicata non è `view/` del checkout: vive in una cartella di
-pubblicazione dell'host, fuori dal working tree, con una sottocartella per
-versione in `releases/` e un puntatore `current` che nomina quella servita.
-`serve.py --publish-root` legge il puntatore a ogni richiesta.
+The published view is not the checkout's `view/`: it lives in a publication
+folder on the host, outside the working tree, with one subfolder per version
+in `releases/` and a `current` pointer naming the served one.
+`serve.py --publish-root` reads the pointer on every request.
 
-- **Fonti stabili**: il commit si esporta con `git archive` in una cartella
-  temporanea e la build gira sui builder di quel commit. Né le modifiche
-  locali né i file non tracciati entrano nell'output, e un pull o un edit
-  durante la build non mescolano le revisioni. Se il commit non porta i
-  builder (l'adottante li lancia dal checkout di `method`), si esporta allo
-  stesso modo `o3/view/` dal commit `HEAD` di questo checkout: la vista
-  servita si identifica con la coppia dei due commit, e un canone avanzato
-  la fa ricostruire.
-- **Ultima vista buona**: la build scrive in una cartella `.partial`; solo a
-  build riuscita la cartella prende il suo nome e il puntatore cambia con
-  `os.replace`, atomico anche su Windows. Un errore lascia intatta la
-  versione servita e finisce in `status.json`.
-- **Richieste concorrenti**: un lock serializza le pubblicazioni. Chi lo trova
-  occupato lascia una richiesta pendente e chi lo tiene, finito il giro,
-  ripubblica la revisione più recente: l'ultimo commit richiesto arriva
-  comunque, anche dopo una build fallita. Il lock porta il PID: un lock
-  lasciato da un processo morto (SIGKILL, host spento) si riprende subito, e
-  un SIGTERM chiude il giro dal `finally` come un'uscita normale. Si tengono la versione corrente e la precedente, così una
-  richiesta HTTP iniziata prima dello scambio finisce sulla sua versione.
+- **Stable sources**: the commit is exported with `git archive` into a
+  temporary folder and the build runs with that commit's builders. Neither
+  local changes nor untracked files enter the output, and a pull or an edit
+  during the build does not mix revisions. If the commit does not carry the
+  builders (the adopter launches them from the `method` checkout), `o3/view/`
+  is exported the same way from this checkout's `HEAD`: the served view is
+  identified by the pair of commits, and an advanced canon makes it rebuild.
+- **Last good view**: the build writes into a `.partial` folder; only when the
+  build succeeds does the folder take its name and the pointer change with
+  `os.replace`, atomic on Windows too. An error leaves the served version
+  intact and ends up in `status.json`.
+- **Concurrent requests**: a lock serializes publications. Whoever finds it
+  taken leaves a pending request, and whoever holds it republishes the latest
+  revision at the end of its round: the last requested commit always arrives,
+  even after a failed build. The lock carries the PID: a lock left by a dead
+  process (SIGKILL, host off) is taken back at once, and a SIGTERM closes the
+  round from `finally` like a normal exit. The current and the previous
+  versions are kept, so an HTTP request started before the swap finishes on
+  its own version.
 
-Solo libreria standard: gira anche sugli host Windows.
+Standard library only: it also runs on Windows hosts.
 """
 
 from __future__ import annotations
@@ -50,10 +50,10 @@ POINTER = "current"
 STATUS = "status.json"
 LOCK = ".lock"
 PENDING = ".pending"
-# Oltre questa età un lock non si rispetta neppure se il PID risulta vivo:
-# dopo un riavvio il PID può essere stato riassegnato.
+# Past this age a lock is not respected even if its PID looks alive: after a
+# reboot the PID may have been reassigned.
 STALE_LOCK = 30 * 60
-# Giri massimi per inseguire commit arrivati durante la pubblicazione.
+# Maximum rounds chasing commits that arrive during publication.
 MAX_ROUNDS = 5
 
 Builder = Callable[[Path, Path, str, str | None], None]
@@ -75,7 +75,7 @@ def resolve(repo: Path, rev: str) -> str:
 
 
 def export(repo: Path, commit: str, target: Path, *paths: str) -> None:
-    """Le fonti del commit, senza working tree né file non tracciati."""
+    """The commit's sources, without the working tree or untracked files."""
     archive = subprocess.run(
         ["git", "-C", str(repo), "archive", "--format=tar", commit, *paths],
         capture_output=True,
@@ -86,20 +86,20 @@ def export(repo: Path, commit: str, target: Path, *paths: str) -> None:
 
 
 def carries_builders(repo: Path, commit: str) -> bool:
-    """Il commit porta i propri builder, o li prende dal canone."""
+    """Whether the commit carries its own builders, or takes them from the canon."""
     return bool(git(repo, "ls-tree", "--name-only", commit, "o3/view/build.py"))
 
 
 def canon_commit(repo: Path, commit: str) -> str | None:
-    """Il commit di `method` che rende `commit`, se i builder non sono suoi."""
+    """The `method` commit that renders `commit`, if the builders are not its own."""
     if carries_builders(repo, commit):
         return None
     try:
         return resolve(CANON, "HEAD")
     except (subprocess.CalledProcessError, FileNotFoundError):
         raise RuntimeError(
-            f"{commit[:12]} non porta o3/view/build.py e {CANON} non è un checkout git: "
-            "nessun builder con cui costruire"
+            f"{commit[:12]} does not carry o3/view/build.py and {CANON} is not a git "
+            "checkout: no builders to build with"
         ) from None
 
 
@@ -113,15 +113,15 @@ def run_build(script: Path, cwd: Path, *args: str) -> None:
         check=False,
     )
     if result.returncode != 0:
-        raise RuntimeError((result.stdout + result.stderr).strip() or "build fallita")
+        raise RuntimeError((result.stdout + result.stderr).strip() or "build failed")
 
 
 def build_with_commit_builders(source: Path, out: Path, commit: str, canon: str | None) -> None:
-    """Costruisce da fonti pulite: provenienza intera.
+    """Build from clean sources: full provenance.
 
-    Coi builder del commit stesso, se li porta. Altrimenti con quelli del
-    commit `canon` di `method`, esportati come le fonti: né gli uni né gli
-    altri vengono da un working tree.
+    With the commit's own builders, if it carries them. Otherwise with those of
+    the `method` commit `canon`, exported like the sources: neither comes from a
+    working tree.
     """
     if canon is None:
         run_build(
@@ -145,7 +145,7 @@ def build_with_commit_builders(source: Path, out: Path, commit: str, canon: str 
 
 
 def current(dest: Path) -> str | None:
-    """Il nome della versione servita, se il puntatore nomina una cartella che esiste."""
+    """The served version's name, if the pointer names an existing folder."""
     try:
         name = (dest / POINTER).read_text(encoding="utf-8").strip()
     except FileNotFoundError:
@@ -169,19 +169,19 @@ def served_commit(dest: Path) -> str | None:
 
 
 def served_identity(dest: Path) -> tuple[str | None, str | None]:
-    """Commit reso e commit del canone che l'ha reso: insieme dicono la versione."""
+    """Rendered commit and the canon commit that rendered it: together, the version."""
     data = served_provenance(dest)
     return data.get("commit"), data.get("canon")
 
 
-# Il marker dell'adottante: l'ultimo commit (o tag) del canone recepito. Il
-# nome inglese prevale; quello italiano resta letto finché gli adottanti migrano.
+# The adopter's marker: the last canon commit (or tag) adopted. The English name
+# wins; the Italian one is still read until the adopters have migrated.
 MARKERS = (Path("i3") / "method-alignment.md", Path("i3") / "allineamento-metodo.md")
 _MARKER_FIELD = re.compile(r"^(method_version|method_commit):[ \t]*(\S+)[ \t]*$", re.MULTILINE)
 
 
 def marker(source: Path) -> dict[str, str]:
-    """`method_version` e `method_commit` dal frontmatter del marker, se ci sono."""
+    """`method_version` and `method_commit` from the marker's frontmatter, if present."""
     for name in MARKERS:
         try:
             text = (source / name).read_text(encoding="utf-8")
@@ -197,7 +197,7 @@ def marker(source: Path) -> dict[str, str]:
 
 
 def stamp(out: Path, repo: Path, commit: str, source: Path) -> None:
-    """Aggiunge alla provenienza data del commit e marker: la home di gruppo li mostra."""
+    """Add commit date and marker to the provenance: the group home shows them."""
     path = out / "provenance.json"
     if not path.is_file():
         return
@@ -229,7 +229,7 @@ def write_status(dest: Path, **fields: object) -> None:
 
 def alive(pid: int) -> bool:
     if os.name == "nt":
-        # Su Windows os.kill(pid, 0) termina il processo: si chiede al kernel.
+        # On Windows os.kill(pid, 0) terminates the process: ask the kernel instead.
         import ctypes
 
         kernel32 = ctypes.windll.kernel32
@@ -257,7 +257,7 @@ def stale(lock: Path) -> bool:
     except FileNotFoundError:
         return False
     except ValueError:
-        # Lock appena creato e non ancora scritto: lo rispettiamo.
+        # A lock just created and not yet written: respect it.
         return False
     return pid > 0 and not alive(pid)
 
@@ -276,9 +276,9 @@ def acquire(dest: Path) -> bool:
 
 
 def prune(dest: Path, keep: set[str]) -> None:
-    """Rimuove le versioni non più servite e i resti di build interrotte.
+    """Remove versions no longer served and leftovers of interrupted builds.
 
-    Su Windows una cartella con file aperti non si cancella: resta al giro dopo.
+    On Windows a folder with open files cannot be deleted: it waits for the next round.
     """
     for path in (dest / RELEASES).iterdir():
         if path.name not in keep:
@@ -288,7 +288,7 @@ def prune(dest: Path, keep: set[str]) -> None:
 def publish_once(repo: Path, dest: Path, commit: str, canon: str | None, builder: Builder) -> str:
     name = f"{datetime.now(UTC):%Y%m%dT%H%M%S}-{commit[:12]}"
     if canon:
-        # Lo stesso commit reso da un canone nuovo è un'altra versione.
+        # The same commit rendered by a new canon is another version.
         name += f"-m{canon[:12]}"
     partial = dest / RELEASES / f"{name}.partial"
     with tempfile.TemporaryDirectory(prefix="view-src-") as tmp:
@@ -308,14 +308,14 @@ def publish_once(repo: Path, dest: Path, commit: str, canon: str | None, builder
 
 
 def publish(repo: Path, dest: Path, rev: str = "HEAD", builder: Builder | None = None) -> int:
-    """Pubblica `rev` in `dest`; 0 se la versione servita è quella richiesta."""
+    """Publish `rev` into `dest`; 0 if the served version is the requested one."""
     builder = builder or build_with_commit_builders
     (dest / RELEASES).mkdir(parents=True, exist_ok=True)
     if not acquire(dest):
         (dest / PENDING).touch()
         print(f"publish: publication already in progress in {dest}; request queued")
         return 0
-    # systemd ferma la unit con SIGTERM: diventa un'uscita che passa dal finally.
+    # systemd stops the unit with SIGTERM: it becomes an exit through finally.
     previous_handler = signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
     try:
         result = 0
@@ -335,7 +335,7 @@ def publish(repo: Path, dest: Path, rev: str = "HEAD", builder: Builder | None =
             else:
                 try:
                     name = publish_once(repo, dest, commit, canon, builder)
-                except Exception as error:  # noqa: BLE001 — l'errore va nello stato, non perso
+                except Exception as error:  # noqa: BLE001 — the error goes into the status, not lost
                     write_status(dest, ok=False, requested=commit, error=str(error))
                     print(
                         f"publish: build of {commit[:12]} failed; still serving "
@@ -344,16 +344,16 @@ def publish(repo: Path, dest: Path, rev: str = "HEAD", builder: Builder | None =
                     )
                     result = 1
                 except BaseException:
-                    # SIGTERM o Ctrl-C: la versione servita resta, ma lo stato
-                    # dice che la richiesta non è arrivata.
+                    # SIGTERM or Ctrl-C: the served version stays, but the status
+                    # says the request did not arrive.
                     write_status(dest, ok=False, requested=commit, error="publication interrupted")
                     raise
                 else:
                     write_status(dest, ok=True, requested=commit)
                     print(f"publish: published {name}")
                     result = 0
-            # Un commit arrivato durante la build si pubblica ora, anche se
-            # la build appena chiusa è fallita.
+            # A commit that arrived during the build is published now, even if
+            # the build just closed failed.
             if not (dest / PENDING).exists() and resolve(repo, rev) == commit:
                 return result
         return result

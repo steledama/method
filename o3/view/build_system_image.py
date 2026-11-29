@@ -1,10 +1,10 @@
-"""Genera la home statica della system image: la mappa del ciclo d'azione.
+"""Generate the system image's static home: the map of the action cycle.
 
-La home orienta sul Goal runtime, sui sei atti del ciclo e sul Mondo runtime.
-Runtime cycle e development meta-cycle restano nel modello (cfr. `development-meta-cycle`), ma la home non
-li espone come modalità: ogni slot ha un solo collegamento primario.
-Il CSS condiviso fra i repo resta il contratto minimale delle classi emesse qui,
-non un archivio di componenti previsionali.
+The home orients toward the runtime Goal, the six acts of the cycle and the
+runtime World. Runtime cycle and development meta-cycle stay in the model (see
+`development-meta-cycle`), but the home does not expose them as modes: each
+slot has a single primary link. The CSS shared across repos stays the minimal
+contract of the classes emitted here, not an archive of speculative components.
 """
 
 from __future__ import annotations
@@ -23,22 +23,22 @@ from sources import (
     register_intro,
 )
 
-# --- Struttura della home, canone ------------------------------------------------
+# --- Home structure, canon --------------------------------------------------------
 
-# Le due colonne del ciclo e le posizioni di slot, nell'ordine fedele a Norman:
-# l'esecuzione scende dal Goal al Mondo (o1->o2->o3), la valutazione risale dal
-# Mondo al Goal (i3->i2->i1).
-# Nomi, direzioni e descrizioni seguono la lingua del repo (`LABELS` in
-# `sources.py`, scelte da `LANGUAGE` di `project.py`).
+# The cycle's two columns and slot positions, in the order faithful to Norman:
+# execution goes down from the Goal to the World (o1->o2->o3), evaluation comes
+# up from the World to the Goal (i3->i2->i1).
+# Names, directions and descriptions follow the repo's language (`LABELS` in
+# `sources.py`, chosen by `LANGUAGE` in `project.py`).
 COLUMNS = {
     "execution": ("goes-down", ["o1", "o2", "o3"]),
     "evaluation": ("comes-up", ["i3", "i2", "i1"]),
 }
 
-# Per ciascuno slot: (href, descrizione). L'href è l'indice della collezione,
-# reso allo stesso path del repo. La descrizione è quella del canone: il
-# repo la sostituisce in `project.py` (`DESCRIPTIONS`), non qui, così questo
-# file resta uguale in ogni repo.
+# For each slot: its href, the collection index rendered at the same path as in
+# the repo. The description is the canon's: the repo replaces it in
+# `project.py` (`DESCRIPTIONS`), not here, so this file stays the same in every
+# repo.
 SLOTS = {
     "o1": "o1/plan.html",
     "o2": "o2/tasks.html",
@@ -50,9 +50,9 @@ SLOTS = {
 
 
 def slot_description(key: str) -> str:
-    """La descrizione dello slot: quella di `project.py` se c'è, o il canone.
+    """The slot's description: the one in `project.py` if present, or the canon's.
 
-    `getattr` regge un `project.py` scritto prima del campo.
+    `getattr` copes with a `project.py` written before the field existed.
     """
     local = getattr(project, "DESCRIPTIONS", {})
     unknown = sorted(set(local) - set(SLOTS))
@@ -72,17 +72,17 @@ def readme_title(root: Path) -> str:
 
 
 _INCIPIT = re.compile(r"<!--\s*incipit\s*-->(?P<body>.*?)<!--\s*/incipit\s*-->", re.DOTALL)
-# Righe che non aprono un paragrafo di prosa: titoli, liste, codice, HTML, immagini, tabelle.
+# Lines that do not open a prose paragraph: headings, lists, code, HTML, images, tables.
 _NOT_PROSE = re.compile(r"^(#|[-*+] |\d+[.)] |```|~~~|<|!\[|\||>)")
 
 
 def readme_incipit(root: Path) -> str | None:
-    """L'incipit del README, in Markdown: cosa fa l'artefatto, in tre o quattro righe.
+    """The README's opening, in Markdown: what the artifact does, in three or four lines.
 
-    È il blocco fra `<!-- incipit -->` e `<!-- /incipit -->`, se c'è, oppure
-    il primo paragrafo di prosa subito sotto l'H1. La home della vista lo
-    mostra sotto il titolo e lo pubblica in `<meta name="description">`, da
-    cui lo legge la home del gruppo.
+    It is the block between `<!-- incipit -->` and `<!-- /incipit -->`, if
+    present, or else the first prose paragraph right under the H1. The view's
+    home shows it under the title and publishes it in
+    `<meta name="description">`, where the group home reads it.
     """
     text = (root / "README.md").read_text(encoding="utf-8")
     marked = _INCIPIT.search(text)
@@ -107,20 +107,20 @@ def readme_incipit(root: Path) -> str | None:
 
 
 def emphasis(rendered: str) -> str:
-    """Il corsivo `_x_` o `*x*`, che `inline_markdown` lascia com'è."""
+    """Italics `_x_` or `*x*`, which `inline_markdown` leaves as they are."""
     return re.sub(r"(?<![\w*])([_*])(?=\S)([^_*<]+?)(?<=\S)\1(?![\w*])", r"<em>\2</em>", rendered)
 
 
 def plain_text(markdown: str) -> str:
-    """Il Markdown inline ridotto a testo: link al loro testo, marcatori tolti."""
+    """Inline Markdown reduced to text: links to their text, markers removed."""
     text = re.sub(r"!?\[([^\]]*)\]\([^)]*\)", r"\1", markdown)
     text = re.sub(r"(\*\*|__|\*|_|`)(?=\S)(.+?)(?<=\S)\1", r"\2", text)
     return re.sub(r"\s+", " ", text).strip()
 
 
 def render_block(block: str) -> str:
-    """Rende un blocco markdown fedele: prosa in <p>, liste puntate in <ul>,
-    e il misto lead-in + lista dentro lo stesso blocco."""
+    """Render a markdown block faithfully: prose in <p>, bullet lists in <ul>,
+    and a lead-in plus list mixed within the same block."""
     parts: list[str] = []
     para: list[str] = []
     items: list[str] = []
@@ -168,7 +168,7 @@ def pole_links(items: list[tuple[str, str]], label: str) -> str:
 
 
 def goal_links(root: Path) -> list[tuple[str, str]]:
-    """Ogni obiettivo porta alla sua ancora stabile in `goal.html`."""
+    """Each objective leads to its stable anchor in `goal.html`."""
     links = [(title, f"goal.html#{goal_anchor(key)}") for key, title in goal_titles(root).items()]
     return links + [(label("register"), "goal.html")]
 
@@ -195,8 +195,8 @@ def world_pole_html(root: Path) -> str:
 
 
 def proposals_html(root: Path) -> str:
-    """Le proposte in attesa del custode, dalla release: restano raggiungibili
-    anche quando escono dagli ultimi giri, e il register della delega è a un clic."""
+    """The proposals awaiting the custodian, from the release: they stay reachable
+    even after leaving the latest rounds, and the delegation register is one click away."""
     items = [
         f'          <li><a href="{html.escape(relative.removesuffix(".md") + ".html", quote=True)}">'
         f"{html.escape(task.title)}</a> — {inline_markdown(task.decidere)}</li>"
@@ -248,10 +248,10 @@ def cycle_html() -> str:
 
 
 def provenance_html(provenance: dict[str, str] | None) -> str:
-    """La revisione costruita e il toolchain; senza, la vista si dichiara anteprima.
+    """The built revision and the toolchain; without them the view declares itself a preview.
 
-    La build locale rende il working tree, modifiche e file non tracciati
-    compresi: non le attribuisce a nessun commit (`kb/view.md`).
+    The local build renders the working tree, changes and untracked files
+    included: it attributes them to no commit (`kb/view.md`).
     """
     if not provenance:
         return (
@@ -277,8 +277,8 @@ def render(root: Path, deck: bool, provenance: dict[str, str] | None = None) -> 
         else ""
     )
     lead = f'\n      <p class="lead">{emphasis(inline_markdown(incipit))}</p>' if incipit else ""
-    # Il deck è il racconto curato dell'artefatto, non uno stadio: la home lo
-    # linka come voce a sé.
+    # The deck is the artifact's curated story, not a stage: the home links it
+    # as an entry of its own.
     deck_link = (
         f'\n      <p><a class="deck-link" href="presentation.html">{label("presentation")}</a></p>'
         if deck

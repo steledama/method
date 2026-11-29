@@ -1,7 +1,7 @@
-"""I builder del canone lanciati su un altro repo con `--root`.
+"""The canon's builders launched on another repo with `--root`.
 
-Il repo di prova ha in `o3/view/` il solo `project.py`: è la forma
-dell'adottante che non copia i builder. Usa Pandoc e Prettier come la build.
+The test repo has only `project.py` in `o3/view/`: the shape of an adopter
+that does not copy the builders. It uses Pandoc and Prettier like the build.
 """
 
 import shutil
@@ -61,7 +61,7 @@ class RootTest(unittest.TestCase):
     def tearDown(self) -> None:
         self.tmp.cleanup()
 
-    def test_rende_il_repo_indicato_con_la_sua_identita(self) -> None:
+    def test_renders_the_given_repo_with_its_identity(self) -> None:
         result = build("--root", str(self.root))
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         home = (self.root / "view" / "index.html").read_text(encoding="utf-8")
@@ -71,7 +71,7 @@ class RootTest(unittest.TestCase):
         self.assertIn("#123456", theme)
         self.assertTrue((self.root / "view" / "assets" / "page.css").exists())
 
-    def test_la_provenienza_dichiara_il_canone(self) -> None:
+    def test_provenance_declares_the_canon(self) -> None:
         out = Path(self.tmp.name) / "out"
         result = build(
             "--root", str(self.root), "--out", str(out), "--commit", "c" * 40, "--canon", "d" * 40
@@ -80,13 +80,13 @@ class RootTest(unittest.TestCase):
         self.assertIn('"canon": "' + "d" * 40, (out / "provenance.json").read_text("utf-8"))
         self.assertIn("method dddddddddddd", (out / "index.html").read_text("utf-8"))
 
-    def test_senza_identita_si_ferma(self) -> None:
+    def test_stops_without_identity(self) -> None:
         (self.root / "o3" / "view" / "project.py").unlink()
         result = build("--root", str(self.root), "--check")
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("project.py", result.stderr)
 
-    def test_una_copia_dei_builder_accanto_ferma_la_build(self) -> None:
+    def test_a_copy_of_the_builders_beside_stops_the_build(self) -> None:
         (self.root / "o3" / "view" / "sources.py").write_text("", encoding="utf-8")
         result = build("--root", str(self.root), "--check")
         self.assertNotEqual(result.returncode, 0)
