@@ -4,8 +4,6 @@ A methodological framework and cross-repo observatory for _cognitive artifact
 design_: designing cognitive artifacts that support shared cognition between
 humans and artificial intelligence models across the whole action cycle.
 
-[Leggi in italiano](README.it.md).
-
 This repository has two complementary functions. The first is to keep the
 portable method: reflective KB, input/output layers, the `world` membrane,
 project structure, tools, design principles and the work cycle. The second is
@@ -164,13 +162,10 @@ connections lives in [`readme`](kb/readme.md),
 
 ## Language
 
-The canonical language of `method` is English, Italian is secondary: README,
-`kb/` nodes and deck have a twin copy `name.it.md` derived from English, the
-rest lives in English only. The form is in [`translation`](kb/translation.md).
-The translation proceeds in batches from the task
-[`o2/traduzione-inglese.md`](o2/traduzione-inglese.md): the first batch covers
-this README and the hub; the other nodes, the deck and the working
-collections are still in Italian.
+`method` is written in English only. Structural keys are English in every
+adopting repository too, while the labels of the views follow the language
+each repository declares; the rule and the list of keys are in
+[`language`](kb/language.md).
 
 ## License
 
@@ -185,5 +180,5 @@ whoever redistributes a modified method returns it under the same license.
   `AGENTS.md`, `autonomy.md` and the deck in `presentation/` with its images:
   [CC BY-SA 4.0](LICENSE-docs).
 
-The licenses also cover the translations. Third-party works cited or
+Third-party works cited or
 summarized remain their authors'.

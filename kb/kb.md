@@ -2,7 +2,6 @@
 
 Static catalog of the KB — the homonymous internal index of `kb/`, read on
 demand. Counts and signals are regenerated with `o3/kb_tools.py audit`.
-[Indice in italiano](kb.it.md).
 
 ## General method
 
@@ -30,8 +29,8 @@ demand. Counts and signals are regenerated with `o3/kb_tools.py audit`.
   nodes, health and local tasks
 - [cognitive-fidelity](cognitive-fidelity.md) — Structural, factual and
   semantic verification of the adherence to the real project
-- [translation](translation.md) — Canonical language and derived twin copy:
-  translated perimeter, `fonte:` fingerprint, declared delay and glossary
+- [language](language.md) — English as the single language of the canon:
+  structural keys always English, labels in the language of the repository
 - [design-principles](design-principles.md) — Guiding principles: universal,
   code-based and project-specific
 

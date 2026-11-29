@@ -1,0 +1,68 @@
+---
+stato: iniziale
+---
+
+# Language
+
+The canon has one language, English. Nodes, README, catalog, deck, registers,
+collections, rules, skills and code are written in English only, with no
+translated copies: two languages maintained side by side double every write
+and leave open the question of which one tells the truth, and a twin that
+lags behind is a second source of truth in disguise. Git keeps the Italian
+history of the canon.
+
+An adopter chooses its own language for its own content. What is shared
+across repositories follows two rules:
+
+- **structural keys are always English**, in every repository: the names the
+  tools parse — frontmatter fields and their values, the footer label,
+  sections of the plan and of the registers, table columns, commit trailers,
+  configuration fields. A key has one spelling, so that one tool reads every
+  repository and no parser carries two vocabularies;
+- **labels follow the language of the repository** where a choice is
+  possible: the names of the stages, the headings and the navigation of the
+  views are rendered in the language the repository declares (`LANGUAGE` in
+  `o3/view/project.py`). Where only one can be chosen, it is English.
+
+The language of the files is distinct from that of the conversation with the
+custodian, which stays theirs.
+
+## Structural keys
+
+The keys the tools parse, with the Italian spelling they replace:
+
+- node frontmatter: `status` (`draft`, `initial`, `mature`), was `stato`
+  (`bozza`, `iniziale`, `maturo`); footer `Connections:`, was `Connessioni:`;
+  section `## References`, was `## Riferimenti`;
+- collection items: `cycle: dev|runtime`, was `ciclo`; tasks `summary`, was
+  `sintesi`, and `decide`, was `decidere`; threads `objective`, was
+  `obiettivo`;
+- plan: sections `## Direction`, `## Tasks`, `## Deadlines`,
+  `## Recurrences`, `## Sources to process`, were `## Direzione`, `## Task`,
+  `## Scadenze`, `## Ricorrenze`, `## Fonti da elaborare`; columns
+  `Cycle · Obj. · Task · Dep.`, were `Ciclo · Ob. · Task · Dip.`; recurrence
+  columns `Next · Cadence · Executor · Obj. · Recurrence`, were
+  `Prossima · Cadenza · Esecutore · Ob. · Ricorrenza`; cadences `daily`,
+  `weekly`, `monthly`, `quarterly`, `semiannual`, `yearly`, `biennial`;
+  executors `scheduler`, `round`, `session`, `task`; a term imposed by the
+  World `by <date>`, was `entro <date>`;
+- registers: `## Development goal` in `goal.md`, was `## Goal di sviluppo`;
+  `## Members` in `world.md`, was `## Membri`, with `Title:`,
+  `Introduction:` and the fields `address`, `outside method`, `description`;
+- commit trailers: `Autonomy: agreed|agent`, `Impact: low|medium|high`,
+  `Impact-reason:`, `Outcomes:` with `matter|empty` per stage, `Next:` with
+  `(confirmed)`, `(changed, was <task>; <cause>)` or `none (<reason>)`;
+- configuration: `o3/view/project.py` fields `CODE`, `LANGUAGE`,
+  `DESCRIPTIONS`, `EXCLUDED`, `LOCAL_CSS`, `DECK`, `DECK_BUILDER`.
+
+The list is the reference for the adoption; the contract of each key lives in
+the node that owns it.
+
+Connessioni:
+
+- [node](node.md)
+- [readme](readme.md)
+- [view](view.md)
+- [presentation](presentation.md)
+- [project-structure](project-structure.md)
+- [kb-tools](kb-tools.md)

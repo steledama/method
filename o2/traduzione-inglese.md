@@ -23,7 +23,7 @@ Il 2026-11-07 il custode ha deciso:
   separato;
 - si fissa la forma, le traduzioni non ancora.
 
-La forma vive in [translation](../kb/translation.md); il controllo
+La forma vive in [language](../kb/language.md); il controllo
 deterministico è `o3/translations.py check`, lanciato dal gate di `/commit`.
 
 ## Urgenza dal 2026-11-29
@@ -96,6 +96,23 @@ Restano: le tavole del deck, poi le chiavi
 strutturali del canone (`stato` → `status`, `Connessioni` → `Connections`,
 le sezioni del plan) e le parti in sola lingua: collezioni, register,
 `CLAUDE.md`, `AGENTS.md`, `autonomy.md`.
+
+## Taglio netto, 2026-11-29
+
+Il custode decide che il canone è solo inglese: niente gemelli, niente
+ripieghi italiani nel codice, nei nodi, nelle collezioni, nelle skill. Gli
+adottanti si adeguano subito, con una prescrizione unica. La regola e la
+tabella delle chiavi stanno in `kb/language.md` (era `translation.md`).
+
+Fasi:
+
+1. via i gemelli `.it.md` e `translations.py` (fatto);
+2. chiavi strutturali in inglese senza ripiego, via shim e vecchi nomi;
+3. codice in inglese: identificatori, messaggi, commenti, moduli;
+4. collezioni e register in inglese, nomi dei file compresi, con `CLAUDE.md`,
+   `AGENTS.md`, `autonomy.md`;
+5. skill in inglese;
+6. prescrizione unica per gli adottanti e avviso alle sessioni.
 
 ## Da fare, su indicazione del custode
 

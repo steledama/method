@@ -48,8 +48,7 @@ Characteristics:
   described below; dates live in Git
 - English file name, all lowercase with hyphens, singular as the canonical
   form
-- prose in the canonical language of the project, declared in the README; the
-  other language, if any, lives in a derived twin copy (cf. `translation`)
+- prose in English, like every structural key (cf. `language`)
 - mandatory English H1, consistent with the file name and readable outside it
 - non-hierarchical sections: prefer text labels and first-level bullets to
   nested headings
@@ -171,4 +170,4 @@ Connessioni:
 - [knowledge-base](knowledge-base.md)
 - [cognitive-fidelity](cognitive-fidelity.md)
 - [connection](connection.md)
-- [translation](translation.md)
+- [language](language.md)

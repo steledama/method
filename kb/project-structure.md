@@ -92,8 +92,6 @@ must be removed or relocated.
 - `kb/` nodes in English, lowercase, singular and hyphenated;
 - `kb/*.md` nodes: `stato` frontmatter and `Connessioni:` footer, or the keys
   the repository declares in its `kb_tools` profile;
-- translated copies: twin `name.<lang>.md` with only `fonte:`, they are not
-  nodes (cf. `translation`);
 - collection items: `ciclo: dev|runtime` frontmatter;
 - `o2/` tasks: `sintesi` and `ciclo` frontmatter;
 - README, CLAUDE, AGENTS, registers and indexes: no frontmatter;

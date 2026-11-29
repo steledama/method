@@ -54,11 +54,6 @@ code-based sono gli `scripts/` di dominio. Vivono qui in `o3/` perché il Perfor
   `kb/`: dimensioni, maturità, esclusioni e impronte dei nodi; esce con codice
   1 per stati/frontmatter invalidi, 2 per corpus non leggibile. Non verifica
   fatti o fonti. Test: `python3 -m unittest discover -s tests -p 'test_kb_profile.py'`.
-- `translations.py check` — allineamento delle copie gemelle `nome.<lingua>.md`
-  al sorgente (cfr. [translation](../kb/translation.md)): esce con errore per
-  copia senza sorgente o senza `fonte:`, segnala senza fermare quelle
-  indietro; `fonte <file>` stampa la riga da scrivere nella copia. Lo lancia
-  il gate di `/commit`. Test: `python3 -m unittest discover -s tests -p 'test_translations.py'`.
 - `deadlines.py` — il controllo di scadenze e ricorrenze del plan
   ([plan](../kb/plan.md), «Controllo di scadenze e ricorrenze»). Test: `python3 -m unittest discover -s tests -p 'test_deadlines.py'`.
 - `last_round.py` — l'ultimo giro e l'ultimo `Prossimo:` del repo corrente,

@@ -35,7 +35,7 @@ def strumenti(root: Path) -> list[str]:
 def non_registrati(root: Path) -> list[str]:
     indice = (root / INDICE).read_text(encoding="utf-8")
     # Sotto una cartella l'indice nomina i file col solo nome (`build.py`), e
-    # uno strumento può comparire col suo sottocomando (`translations.py check`).
+    # uno strumento può comparire col suo sottocomando (`kb_tools.py audit`).
     return [
         nome
         for nome in strumenti(root)
