@@ -104,5 +104,5 @@ In ottobre le prime e le terze reggono ovunque. I residui cadono sulla
 seconda: inventari di strumenti in `CLAUDE.md` (`bi`) e stato corrente nel
 README (`crm`, `baserow`). Quest'ultimo è lo stesso movimento che
 `goal-senza-fotografia` ha tolto dal Goal, spostato nella bussola: è un
-segnale aperto in `i1/stato-nel-readme.md`. L'ultimo miglio resta
+segnale aperto in `i1/readme-current-state.md`. L'ultimo miglio resta
 dell'adottante.

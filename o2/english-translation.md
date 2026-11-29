@@ -31,7 +31,9 @@ channel, group memory and skill streamlining tasks and filenames are also in
 English; references to those files have been updated. The canonical skills,
 coordinator chat and English translation task filenames are English as well,
 and the first two task bodies have been translated. All current i3 threads and
-their filenames are in English, with references updated.
+their filenames are in English, with references updated. The remaining i1
+captures and filenames are in English; consumed captures were removed with
+their history preserved in Git.
 
 ## Remaining work
 
