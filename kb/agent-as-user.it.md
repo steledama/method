@@ -167,4 +167,4 @@ Connessioni:
 - [system-image](system-image.it.md)
 - [cognitive-system](cognitive-system.it.md)
 - [skill-composition](skill-composition.md)
-- [session-messaging](session-messaging.md)
+- [session-messaging](session-messaging.it.md)

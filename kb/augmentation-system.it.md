@@ -81,6 +81,6 @@ Connessioni:
 - [cognitive-system](cognitive-system.it.md)
 - [development-meta-cycle](development-meta-cycle.it.md)
 - [cognitive-artifact-design](cognitive-artifact-design.it.md)
-- [method-development](method-development.md)
+- [method-development](method-development.it.md)
 - [knowledge-base](knowledge-base.it.md)
 - [world](world.it.md)

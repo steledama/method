@@ -28,7 +28,7 @@ Lo sviluppo alterna esigenze emerse dagli adottanti e cornici teoriche che
 aiutano a interpretarle. Il canone torna ai progetti come conoscenza e
 prescrizioni, mentre ciascun adottante governa la propria coda. Il criterio e i
 confini di questi movimenti vivono in
-[method-development](kb/method-development.md).
+[method-development](kb/method-development.it.md).
 
 ## Il dominio in breve
 
@@ -158,7 +158,7 @@ attraverso i sei stadi in [`adoption`](kb/adoption.it.md); la forma della sezion
 dei due register e delle connessioni intenzionali vive in
 [`readme`](kb/readme.md), [`goal-register`](kb/goal-register.it.md),
 [`world-register`](kb/world-register.it.md) e
-[`method-development`](kb/method-development.md).
+[`method-development`](kb/method-development.it.md).
 
 ## Lingua
 

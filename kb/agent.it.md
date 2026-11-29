@@ -50,5 +50,5 @@ Connessioni:
 - [knowledge-base](knowledge-base.it.md)
 - [output](output.it.md)
 - [action-cycle](action-cycle.it.md)
-- [consent](consent.md)
-- [session-messaging](session-messaging.md)
+- [consent](consent.it.md)
+- [session-messaging](session-messaging.it.md)

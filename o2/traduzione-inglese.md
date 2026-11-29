@@ -78,8 +78,10 @@ Quarto lotto, stesso giorno: i poli di «Poli, archi e rappresentazioni»
 Quinto lotto, stesso giorno: il resto di «Poli, archi e rappresentazioni»
 (archi, stadi, viste, presentazione, connessione, pace layering).
 
-Prossimi lotti, a gruppi del catalogo:
-«Sviluppo e governo», «Componenti della ricetta»; poi il catalogo `kb/kb.md`
+Sesto lotto, stesso giorno: «Sviluppo e governo» (`method-development`,
+`session-messaging`, `consent`).
+
+Prossimi lotti, a gruppi del catalogo: «Componenti della ricetta»; poi il catalogo `kb/kb.md`
 e il deck.
 
 ## Da fare, su indicazione del custode

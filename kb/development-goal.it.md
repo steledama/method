@@ -117,7 +117,7 @@ Connessioni:
 - [action-cycle](action-cycle.it.md)
 - [development-meta-cycle](development-meta-cycle.it.md)
 - [action-cycle-matrix](action-cycle-matrix.it.md)
-- [method-development](method-development.md)
+- [method-development](method-development.it.md)
 - [plan](plan.md)
 - [skill](skill.md)
 - [world](world.it.md)

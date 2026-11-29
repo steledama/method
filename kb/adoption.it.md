@@ -60,7 +60,7 @@ Connessioni:
 
 - [action-cycle](action-cycle.it.md)
 - [project-structure](project-structure.it.md)
-- [method-development](method-development.md)
+- [method-development](method-development.it.md)
 - [node](node.it.md)
 - [knowledge-base](knowledge-base.it.md)
-- [consent](consent.md)
+- [consent](consent.it.md)

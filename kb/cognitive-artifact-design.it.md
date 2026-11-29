@@ -118,7 +118,7 @@ Connessioni:
 - [skill](skill.md)
 - [source-of-truth](source-of-truth.md)
 - [method-observatory](method-observatory.it.md)
-- [method-development](method-development.md)
+- [method-development](method-development.it.md)
 - [cognitive-fidelity](cognitive-fidelity.it.md)
 - [design-principles](design-principles.it.md)
 - [zettelkasten](zettelkasten.it.md)

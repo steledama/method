@@ -152,6 +152,6 @@ Connessioni:
 - [source-of-truth](source-of-truth.md)
 - [readme](readme.md)
 - [method-observatory](method-observatory.it.md)
-- [method-development](method-development.md)
+- [method-development](method-development.it.md)
 - [project-structure](project-structure.it.md)
 - [processing-layers](processing-layers.it.md)

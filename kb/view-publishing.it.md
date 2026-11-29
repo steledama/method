@@ -211,4 +211,4 @@ Connessioni:
 - [action-cycle](action-cycle.it.md)
 - [constraint](constraint.it.md)
 - [project-structure](project-structure.it.md)
-- [method-development](method-development.md)
+- [method-development](method-development.it.md)

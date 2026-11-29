@@ -105,4 +105,4 @@ Connessioni:
 - [cognitive-fidelity](cognitive-fidelity.it.md)
 - [output](output.it.md)
 - [action-cycle](action-cycle.it.md)
-- [consent](consent.md)
+- [consent](consent.it.md)

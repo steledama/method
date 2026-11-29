@@ -140,7 +140,7 @@ non risultati datati, passi eseguibili o azioni suggerite ai singoli adottanti.
 Connessioni:
 
 - [cognitive-artifact-design](cognitive-artifact-design.it.md)
-- [method-development](method-development.md)
+- [method-development](method-development.it.md)
 - [kb-tools](kb-tools.it.md)
 - [project-structure](project-structure.it.md)
 - [cognitive-fidelity](cognitive-fidelity.it.md)
