@@ -4,18 +4,19 @@ stato: bozza
 
 # Perform (o3)
 
-Perform porta la specifica alla membrana del Mondo. Può essere l'atto stesso,
-quando autorizzato, oppure una prescrizione versionata — messaggio, runbook,
-payload o canovaccio — quando servono revisione, precisione o un altro agente.
-La prescrizione non va confusa con l'effetto reale.
+Perform brings the specification to the membrane of the World. It can be the
+act itself, when authorized, or a versioned prescription — message, runbook,
+payload or draft — when review, precision or another agent are needed. The
+prescription must not be confused with the real effect.
 
-`o3/` conserva strumenti e prescrizioni ancora vive. Quando l'atto è compiuto e
-l'esito è risalito nel Mondo, nei task, nei fili o nella KB, la prescrizione
-consumata viene rimossa; Git ne conserva la storia. Una procedura riusabile
-resta finché mantiene una funzione operativa.
+`o3/` keeps tools and prescriptions still alive. When the act is done and the
+outcome has gone up into the World, the tasks, the threads or the KB, the
+consumed prescription is removed; Git keeps its history. A reusable procedure
+stays as long as it keeps an operational function.
 
-Specificare l'atto può rivelare un'intenzione incompleta. L'eventuale nuovo Goal
-non nasce automaticamente da o3: torna al giudizio di `compare` e del custode.
+Specifying the act can reveal an incomplete intention. Any new Goal does not
+arise automatically from o3: it returns to the judgment of `compare` and of
+the custodian.
 
 Connessioni:
 

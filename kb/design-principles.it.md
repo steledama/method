@@ -103,6 +103,6 @@ Connessioni:
 - [cognitive-artifact-design](cognitive-artifact-design.it.md)
 - [project-structure](project-structure.it.md)
 - [cognitive-fidelity](cognitive-fidelity.it.md)
-- [output](output.md)
+- [output](output.it.md)
 - [action-cycle](action-cycle.it.md)
 - [consent](consent.md)

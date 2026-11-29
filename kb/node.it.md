@@ -167,5 +167,5 @@ Connessioni:
 - [zettelkasten](zettelkasten.it.md)
 - [knowledge-base](knowledge-base.it.md)
 - [cognitive-fidelity](cognitive-fidelity.it.md)
-- [connection](connection.md)
+- [connection](connection.it.md)
 - [translation](translation.it.md)

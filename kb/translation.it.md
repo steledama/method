@@ -65,10 +65,10 @@ all'adottante e si dichiara nel suo README.
 
 Connessioni:
 
-- [view](view.md)
+- [view](view.it.md)
 - [node](node.it.md)
 - [readme](readme.md)
 - [cognitive-fidelity](cognitive-fidelity.it.md)
 - [kb-tools](kb-tools.it.md)
-- [presentation](presentation.md)
+- [presentation](presentation.it.md)
 - [project-structure](project-structure.it.md)

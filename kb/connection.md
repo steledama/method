@@ -4,80 +4,81 @@ stato: maturo
 
 # Connection
 
-La connessione è il modo in cui un nodo si apre alla rete della knowledge base.
-In markdown può essere espressa con due strategie: link inline nel corpo del
-testo o link raccolti a fondo nodo in una sezione finale dedicata. La scelta non
-è puramente estetica: cambia il modo in cui si scrive, si legge e si naviga la
-rete, sia da parte di un umano che di un LLM.
+The connection is the way a node opens onto the network of the knowledge
+base. In markdown it can be expressed with two strategies: inline links in the
+body of the text or links gathered at the end of the node in a dedicated final
+section. The choice is not purely aesthetic: it changes the way the network is
+written, read and navigated, both by a human and by an LLM.
 
-Inline: il link appare nel punto esatto in cui il concetto viene menzionato. Il
-lettore viene segnalato del collegamento nel contesto in cui è rilevante. Il
-testo acquista il ritmo di una rete ipertestuale navigabile subito. Il costo è
-la frammentazione visiva: il corpo del nodo diventa più difficile da leggere
-come prosa, lo stesso nodo può apparire più volte creando rumore, la lista
-completa dei vicini non è mai visibile in un colpo d'occhio.
+Inline: the link appears exactly where the concept is mentioned. The reader is
+signaled the link in the context in which it is relevant. The text takes on
+the rhythm of a hypertext network navigable at once. The cost is visual
+fragmentation: the body of the node becomes harder to read as prose, the same
+node can appear several times creating noise, the full list of neighbors is
+never visible at a glance.
 
-Footer: tutte le connessioni raccolte in una sezione finale dedicata, separata
-dal corpo del nodo. Il corpo diventa prosa pura, leggibile senza interruzioni;
-la sezione Connessioni è l'interfaccia esplicita del nodo verso la rete. Il
-costo è la perdita del contesto immediato: il lettore deve spostarsi in fondo
-per sapere verso dove può navigare. Questo costo è basso per un LLM (che legge
-l'intero nodo in una passata) ma più sentito per un umano che legge scorrendo.
+Footer: all the connections gathered in a dedicated final section, separate
+from the body of the node. The body becomes pure prose, readable without
+interruptions; the Connections section is the explicit interface of the node
+toward the network. The cost is the loss of the immediate context: the reader
+has to go to the bottom to know where they can navigate. This cost is low for
+an LLM (which reads the whole node in one pass) but more felt by a human who
+reads by scrolling.
 
-Le due strategie non si escludono. Il footer è l'interfaccia del nodo, e resta
-obbligatorio: rende visibile l'insieme delle connessioni ed è la base dei
-controlli deterministici (backlink, orfani, deduplica, rinominazioni).
-L'inline è una scelta consapevole che si aggiunge al footer, quando il
-contesto del collegamento conta per chi legge. Pesa soprattutto per un lettore
-umano che scorre, per esempio un repository pubblico letto su GitHub. Il
-percorso «comprendi, poi naviga» è una scelta d'interfaccia, non una
-descrizione universale di come pensano umani e LLM, e non giustifica da solo
-un divieto. L'ordinamento per rilevanza richiede giudizio.
+The two strategies do not exclude each other. The footer is the interface of
+the node, and stays mandatory: it makes the set of connections visible and is
+the basis of the deterministic checks (backlinks, orphans, deduplication,
+renames). The inline link is a deliberate choice added to the footer, when the
+context of the link matters to the reader. It weighs above all for a human
+reader who scrolls, for example a public repository read on GitHub. The path
+«understand, then navigate» is an interface choice, not a universal
+description of how humans and LLMs think, and does not by itself justify a
+ban. Ordering by relevance requires judgment.
 
 Inline:
 
-- il contesto del link è nel testo (si sa perché è collegato)
-- navigazione immediata durante la lettura
-- stesso target può apparire più volte (rumore visivo)
-- lista vicini non leggibile a colpo d'occhio
-- manutenzione manuale costosa per l'umano
+- the context of the link is in the text (one knows why it is linked)
+- immediate navigation while reading
+- the same target can appear several times (visual noise)
+- list of neighbors not readable at a glance
+- manual maintenance costly for the human
 
 Footer:
 
-- corpo del nodo leggibile come prosa pura
-- interfaccia del nodo esplicita e scannable
-- manutenzione delegabile all'LLM (deduplica, ordina)
-- coerente con la struttura a rete: prima comprendi il nodo, poi valuti i vicini
-- il contesto del link non è esplicito nel testo
+- body of the node readable as pure prose
+- explicit and scannable interface of the node
+- maintenance delegable to the LLM (deduplicate, order)
+- consistent with the network structure: first understand the node, then
+  assess the neighbors
+- the context of the link is not explicit in the text
 
-Regole del progetto:
+Rules of the project:
 
-- ogni nodo ha la sezione finale Connessioni, con tutti i suoi vicini
-- un link inline è ammesso e il suo target compare anche nel footer: il
-  controllo è deterministico
-- l'inline serve quando la ragione del collegamento sta nella frase: una
-  definizione alla prima menzione, una fonte, un rimando che spiega un perché
-- si linka la prima menzione, non ogni ripetizione, e si evitano catene di
-  link in una prosa densa; un nodo che si legge bene senza inline ne resta
-  senza
-- il rimando in backtick («cfr. `node`») resta una forma legittima, quando
-  basta nominare il vicino
-- le connessioni nel footer sono deduplicate
-- le connessioni puntano a filename relativi nello stesso folder quando sono
-  nodi della stessa KB
-- i link cross-folder tra kb/ e altre directory sono evitati nei nodi
-- README può linkare liberamente ai nodi perché è un indice, non un nodo
-- `o2/` può linkare a `kb/` con percorso esplicito quando serve contesto
-  operativo
-- le rinominazioni richiedono aggiornamento dei link e audit
+- every node has the final Connections section, with all its neighbors
+- an inline link is allowed and its target also appears in the footer: the
+  check is deterministic
+- inline serves when the reason for the link lies in the sentence: a
+  definition at the first mention, a source, a reference that explains a why
+- link the first mention, not every repetition, and avoid chains of links in
+  dense prose; a node that reads well without inline links stays without them
+- the reference in backticks («cf. `node`») remains a legitimate form, when
+  naming the neighbor is enough
+- the connections in the footer are deduplicated
+- the connections point to relative file names in the same folder when they
+  are nodes of the same KB
+- cross-folder links between kb/ and other directories are avoided in nodes
+- the README can link freely to the nodes because it is an index, not a node
+- `o2/` can link to `kb/` with an explicit path when operational context is
+  needed
+- renames require updating the links and an audit
 
-Ordinamento:
+Ordering:
 
-- prima i nodi più direttamente necessari alla comprensione
-- poi i nodi di contesto o metodo
-- evitare elenchi troppo lunghi se il nodo non dialoga davvero con tutti i
-  target
-- un nodo senza backlink è un segnale da valutare, non automaticamente un errore
+- first the nodes most directly needed for understanding
+- then the nodes of context or method
+- avoid lists that are too long if the node does not really talk with all the
+  targets
+- a node without backlinks is a signal to evaluate, not automatically an error
 
 Connessioni:
 

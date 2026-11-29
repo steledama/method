@@ -4,21 +4,21 @@ stato: bozza
 
 # Compare (i3)
 
-Compare giudica l'interpretazione rispetto al Goal. Se il segnale appartiene a
-un ciclo noto produce un verdetto; se apre una questione non coperta dai goal,
-produce triage e una proposta di formazione-goal. Decidere cosa conta resta una
-responsabilità del custode.
+Compare judges the interpretation against the Goal. If the signal belongs to a
+known cycle it produces a verdict; if it opens a question not covered by the
+goals, it produces triage and a goal-formation proposal. Deciding what matters
+remains a responsibility of the custodian.
 
-Il prodotto persistente può essere conoscenza maturata nella KB oppure un filo
-in `i3/` che conserva una tensione ancora aperta. Il passaggio da
-interpretazione a verdetto non è automatico e non può essere più certo delle
-fonti disponibili.
+The persistent product can be matured knowledge in the KB or a thread in
+`i3/` that keeps a tension still open. The passage from interpretation to
+verdict is not automatic and cannot be more certain than the available
+sources.
 
-Un filo conserva una tensione corrente, non la cronaca della sua
-osservazione. Un segnale continuo riporta il conto delle letture, la prima e
-l'ultima cattura e le sole letture che hanno mosso il giudizio, non una frase
-per giro. La soglia oltre cui un presidio si ricompatta è un parametro
-dell'adottante.
+A thread keeps a current tension, not the chronicle of its observation. A
+continuous signal reports the count of the readings, the first and the last
+capture and only the readings that moved the judgment, not a sentence per
+round. The threshold beyond which a safeguard is compacted is a parameter of
+the adopter.
 
 Connessioni:
 

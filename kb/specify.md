@@ -4,21 +4,21 @@ stato: bozza
 
 # Specify (o2)
 
-Specify traduce il piano in una superficie che permette di scegliere e
-controllare l'azione. La forma segue la domanda: può essere un task, una
-tabella, un diagramma, una presentazione o un'altra vista, purché renda
-espliciti alternative, risorse e vincoli.
+Specify translates the plan into a surface that lets one choose and control
+the action. Form follows the question: it can be a task, a table, a diagram, a
+presentation or another view, as long as it makes alternatives, resources and
+constraints explicit.
 
-Una buona specifica offre:
+A good specification offers:
 
-- **visibilità** dello stato e delle azioni possibili;
-- **feedback** con cui riconoscere l'esito;
-- **mapping** tra concetti e risorse reali;
-- **constraint** contro omissioni o atti sbagliati.
+- **visibility** of the state and of the possible actions;
+- **feedback** with which to recognize the outcome;
+- **mapping** between concepts and real resources;
+- **constraint** against omissions or wrong acts.
 
-Lo scope `exec specify` controlla la qualità dei task in `o2/`; non tutte le
-superfici o2 sono però task. L'atomo definisce la funzione, mentre `tasks` e
-`view` ne descrivono due materializzazioni.
+The `exec specify` scope checks the quality of the tasks in `o2/`; not all o2
+surfaces are tasks, though. The atom defines the function, while `tasks` and
+`view` describe two of its materializations.
 
 Connessioni:
 

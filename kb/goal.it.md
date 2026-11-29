@@ -132,7 +132,7 @@ Connessioni:
 - [goal-register](goal-register.it.md)
 - [development-goal](development-goal.it.md)
 - [development-meta-cycle](development-meta-cycle.it.md)
-- [input](input.md)
+- [input](input.it.md)
 - [world](world.it.md)
 - [plan](plan.md)
 - [tasks](tasks.md)

@@ -116,7 +116,7 @@ Connessioni:
 - [system-image](system-image.it.md)
 - [processing-layers](processing-layers.it.md)
 - [cognitive-system](cognitive-system.it.md)
-- [output](output.md)
+- [output](output.it.md)
 - [cognitive-fidelity](cognitive-fidelity.it.md)
 - [cognitive-artifact-design](cognitive-artifact-design.it.md)
 - [agent-as-user](agent-as-user.it.md)

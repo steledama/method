@@ -70,8 +70,8 @@ Connessioni:
 
 - [goal](goal.it.md)
 - [world](world.it.md)
-- [input](input.md)
-- [output](output.md)
+- [input](input.it.md)
+- [output](output.it.md)
 - [processing-layers](processing-layers.it.md)
 - [development-meta-cycle](development-meta-cycle.it.md)
 - [action-cycle-matrix](action-cycle-matrix.it.md)

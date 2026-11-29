@@ -48,7 +48,7 @@ Connessioni:
 - [system-image](system-image.it.md)
 - [cognitive-system](cognitive-system.it.md)
 - [knowledge-base](knowledge-base.it.md)
-- [output](output.md)
+- [output](output.it.md)
 - [action-cycle](action-cycle.it.md)
 - [consent](consent.md)
 - [session-messaging](session-messaging.md)

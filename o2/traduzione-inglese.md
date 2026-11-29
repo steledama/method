@@ -75,8 +75,10 @@ Quarto lotto, stesso giorno: i poli di «Poli, archi e rappresentazioni»
 (`goal`, `goal-register`, `development-goal`, `world`, `world-register`,
 `development-meta-cycle`, `action-cycle-matrix`).
 
-Prossimi lotti, a gruppi del catalogo: il resto di «Poli, archi e
-rappresentazioni» (archi, stadi, viste),
+Quinto lotto, stesso giorno: il resto di «Poli, archi e rappresentazioni»
+(archi, stadi, viste, presentazione, connessione, pace layering).
+
+Prossimi lotti, a gruppi del catalogo:
 «Sviluppo e governo», «Componenti della ricetta»; poi il catalogo `kb/kb.md`
 e il deck.
 

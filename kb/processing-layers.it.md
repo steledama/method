@@ -38,5 +38,5 @@ Connessioni:
 - [action-cycle](action-cycle.it.md)
 - [system-image](system-image.it.md)
 - [knowledge-base](knowledge-base.it.md)
-- [input](input.md)
-- [output](output.md)
+- [input](input.it.md)
+- [output](output.it.md)

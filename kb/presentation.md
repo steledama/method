@@ -4,88 +4,89 @@ stato: bozza
 
 # Presentation
 
-La presentazione è il **racconto curato dell'artefatto**: un deck principale che
-spiega com'è fatto il progetto e perché, a chi lo incontra senza percorrerne le
-collezioni. È scritta, non derivata. Se una vista (`view`) traduce una fonte
-senza diventarne una seconda, la presentazione è essa stessa una fonte: un
-argomento composto, con un ordine, delle tavole e delle omissioni scelte.
+The presentation is the **curated account of the artifact**: a main deck that
+explains how the project is made and why, to whoever meets it without walking
+through its collections. It is written, not derived. If a view (`view`)
+translates a source without becoming a second one, the presentation is itself a
+source: a composed argument, with an order, plates and chosen omissions.
 
-## Distinta dalle viste e dall'interpretazione
+## Distinct from the views and from interpretation
 
-Due confusioni da tenere fuori.
+Two confusions to keep out.
 
-- **Non è una vista.** Una vista si rigenera e la sua freschezza è un gesto
-  meccanico; il deck si scrive, e la sua freschezza è un giudizio: quando
-  cambia ciò che racconta, va riletto. Per questo non vive in `view/`, dove
-  tutto è generato, ma in `presentation/`: la sorgente `presentation.md` e
-  le tavole accanto. La build la rende in `view/presentation.html` e la home
-  la linka come voce a sé.
-- **Non è uno stadio.** Il racconto dell'artefatto non interpreta i segnali del
-  Mondo: tenerlo in `i2/` mescola la superficie curata con le letture che
-  attendono riscontro, e fa sembrare interpretazione ciò che è esposizione.
-  `i2/` resta alle sintesi che interpretano i segnali.
+- **It is not a view.** A view is regenerated and its freshness is a
+  mechanical gesture; the deck is written, and its freshness is a judgment:
+  when what it tells changes, it must be reread. That is why it does not live
+  in `view/`, where everything is generated, but in `presentation/`: the
+  `presentation.md` source and the plates next to it. The build renders it in
+  `view/presentation.html` and the home links it as an entry of its own.
+- **It is not a stage.** The account of the artifact does not interpret the
+  signals of the World: keeping it in `i2/` mixes the curated surface with the
+  readings waiting for a check, and makes exposition look like
+  interpretation. `i2/` stays for the syntheses that interpret the signals.
 
-## Approfondimenti annidati
+## Nested deep dives
 
-Il deck principale può aprire sotto-deck, anche su più livelli. La home
-continua a offrire una sola voce per la presentazione; ciascun livello deve
-permettere di tornare a quello da cui è stato aperto e di raggiungere le viste.
-Il builder di dominio verifica che ogni collegamento a un livello abbia una
-destinazione e che ogni livello sia raggiungibile dal principale: un riferimento
-mancante o un livello orfano ferma la build. Le risorse locali restano chiuse
-in `view/` secondo il contratto delle viste.
+The main deck can open sub-decks, even on several levels. The home keeps
+offering a single entry for the presentation; each level must allow going back
+to the one it was opened from and reaching the views. The domain builder
+checks that every link to a level has a destination and that every level is
+reachable from the main one: a missing reference or an orphan level stops the
+build. Local resources stay closed in `view/` according to the contract of the
+views.
 
-La sintassi dei collegamenti, i nomi delle pagine e la navigazione sono locali:
-una pagina per livello e livelli montati nella stessa pagina sono entrambe
-forme ammesse. Il canone non prescrive uno script comune. Le pagine operative
-di dominio fuori dalla presentazione restano locali; un collegamento dedicato
-nella home canonica attende un secondo caso, oltre a quello di `salute`.
+The syntax of the links, the names of the pages and the navigation are local:
+one page per level and levels mounted in the same page are both allowed forms.
+The canon does not prescribe a common script. The operational domain pages
+outside the presentation stay local; a dedicated link in the canonical home
+waits for a second case, beyond that of `salute`.
 
-## Fedeltà alle fonti
+## Fidelity to the sources
 
-Il deck comprime: ogni slide sceglie una tensione e ne tace altre. La
-compressione è legittima finché ciò che afferma resta riconducibile a una fonte
-del repo — un nodo, una sintesi, un register — e non introduce tesi che il
-canone non regge. Una tavola che semplifica un concetto deve semplificarlo
-nella direzione del nodo, non in quella più raccontabile (`verdict`, «Il
-verdetto non può essere più sicuro del materiale»). Il deck non sostituisce le
-fonti: chi vuole il dettaglio apre le pagine.
+The deck compresses: every slide chooses one tension and leaves others
+unsaid. Compression is legitimate as long as what it states stays traceable to
+a source of the repository — a node, a synthesis, a register — and does not
+introduce theses the canon does not support. A plate that simplifies a concept
+must simplify it in the direction of the node, not in the more tellable one
+(`verdict`, «Il verdetto non può essere più sicuro del materiale»). The deck
+does not replace the sources: whoever wants the detail opens the pages.
 
-Negli adottanti il deck può essere generato dai dati del repo da un builder di
-dominio (`DECK_BUILDER` in `o3/view/project.py`), invece che scritto in
-Markdown (`DECK`). Il vincolo va dalle fonti al deck, mai dal deck alle fonti:
-il builder legge una fonte curata in `presentation/`, i registri di `i1/` per
-le serie e il plan per le scadenze, e non dà forma a una collezione-stadio. Un
-builder che legge `i2/` con un contratto di sezioni o di marcature è il segno
-dell'inversione: la collezione si scrive per il deck, le letture diventano uno
-stampo e i dati si fermano, perché ciò che il deck mostra non si rilegge più
-come lettura. Se il deck porta anche una lettura del Mondo, quella resta in
-`i2/` con provenienza e ipotesi, e la fonte curata vi rimanda. Dove passa il
-confine fra racconto e interpretazione lo decide il repo; la direzione del
-vincolo no.
+In the adopters the deck can be generated from the data of the repository by a
+domain builder (`DECK_BUILDER` in `o3/view/project.py`), instead of being
+written in Markdown (`DECK`). The constraint goes from the sources to the deck,
+never from the deck to the sources: the builder reads a curated source in
+`presentation/`, the registers of `i1/` for the series and the plan for the
+deadlines, and does not give form to a stage collection. A builder that reads
+`i2/` with a contract of sections or markings is the sign of the inversion: the
+collection is written for the deck, the readings become a mold and the data
+stop, because what the deck shows is no longer reread as a reading. If the
+deck also carries a reading of the World, that stays in `i2/` with provenance
+and hypotheses, and the curated source points to it. Where the boundary
+between account and interpretation runs is decided by the repository; the
+direction of the constraint is not.
 
-## Forma
+## Form
 
-Il deck ha un'uscita, perché nessun gesto ovvio riporta alle viste: Alt+frecce
-restano al browser, e Reveal rinuncia al salto dei frammenti che i deck non
-usano, e un link fisso «← viste» sta in ogni deck. È un frammento comune
-(`sources.deck_exit`) che anche un builder di dominio include, e la build rompe
-se manca.
+The deck has an exit, because no obvious gesture leads back to the views:
+Alt+arrows stay with the browser, Reveal gives up the fragment jump that the
+decks do not use, and a fixed «← viste» link is in every deck. It is a common
+fragment (`sources.deck_exit`) that a domain builder includes too, and the
+build breaks if it is missing.
 
-Reveal, caricato da CDN senza dipendenze installate: l'HTML si apre via
-`file://` e la rete serve solo al framework; per l'uso offline Reveal si
-vendorizza. Il deck ha un CSS canonico, `deck.css`, uguale in ogni repo — base
-pulita sul tema `white`, titoli con barra d'accento, cover, slide `hero` e
-tavola —; le classi di dominio vivono in un CSS locale dichiarato in
-`CSS_LOCALI`. Le tavole si citano come `assets/<nome>`, hanno la fonte accanto
-al deck e la build le copia in `view/assets/`; una tavola che manca rompe la
-build.
+Reveal, loaded from a CDN without installed dependencies: the HTML opens via
+`file://` and the network serves only the framework; for offline use Reveal is
+vendored. The deck has a canonical CSS, `deck.css`, the same in every
+repository — a clean base on the `white` theme, titles with an accent bar,
+cover, `hero` slide and plate —; domain classes live in a local CSS declared in
+`CSS_LOCALI`. Plates are cited as `assets/<name>`, have their source next to
+the deck and the build copies them into `view/assets/`; a missing plate breaks
+the build.
 
-HTML e CSS nativi bastano per layout e componenti; SVG inline quando serve
-controllo geometrico. Motori di diagrammi come Mermaid introducono parser e
-dipendenze runtime sproporzionati per un racconto curato e non fanno parte del
-pattern di default. Il PDF per stampa o distribuzione esce dall'export del deck
-e non si versiona.
+Native HTML and CSS are enough for layout and components; inline SVG when
+geometric control is needed. Diagram engines such as Mermaid introduce parsers
+and runtime dependencies out of proportion for a curated account and are not
+part of the default pattern. The PDF for print or distribution comes out of
+the deck export and is not versioned.
 
 Connessioni:
 

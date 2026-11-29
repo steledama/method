@@ -4,20 +4,21 @@ stato: bozza
 
 # Input
 
-L'input è l'arco di valutazione che risale dal Mondo al Goal. Rende il sistema
-correggibile trasformando un segnale in giudizio attraverso tre atti:
+Input is the evaluation arc that goes up from the World to the Goal. It makes
+the system correctable by turning a signal into a judgment through three
+acts:
 
-- `perceive` (i1): cattura senza attribuire valenza;
-- `interpret` (i2): costruisce significato;
-- `compare` (i3): valuta rispetto al Goal o apre il triage di un Goal nuovo.
+- `perceive` (i1): capture without attributing valence;
+- `interpret` (i2): build meaning;
+- `compare` (i3): evaluate against the Goal or open the triage of a new Goal.
 
-Il segnale può essere feedback a un atto precedente oppure esogeno, perché il
-Mondo non si limita a rispondere. Gli artefatti persistenti sono on-demand: si
-scrive ciò che altrimenti andrebbe perso o deve essere condiviso.
+The signal can be feedback to a previous act or exogenous, because the World
+does not only respond. Persistent artifacts are on-demand: one writes what
+would otherwise be lost or must be shared.
 
-L'arco è speculare a `output`: i1↔o3 alla membrana, i2↔o2 al centro, i3↔o1
-vicino al Goal. La geometria complessiva vive in `action-cycle`; questo nodo
-mantiene soltanto la funzione dell'arco.
+The arc mirrors `output`: i1↔o3 at the membrane, i2↔o2 in the middle, i3↔o1
+near the Goal. The overall geometry lives in `action-cycle`; this node keeps
+only the function of the arc.
 
 Connessioni:
 

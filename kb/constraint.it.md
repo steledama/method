@@ -72,5 +72,5 @@ Connessioni:
 - [processing-layers](processing-layers.it.md)
 - [cognitive-fidelity](cognitive-fidelity.it.md)
 - [system-image](system-image.it.md)
-- [view](view.md)
+- [view](view.it.md)
 - [agent-as-user](agent-as-user.it.md)

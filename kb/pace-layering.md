@@ -4,71 +4,71 @@ stato: maturo
 
 # Pace layering
 
-Pace layering è il principio per cui un sistema complesso e durevole non cambia
-tutto alla stessa velocità: è composto da strati con frequenze di cambiamento
-diverse, e la sua salute nasce dall'accoppiamento tra strati lenti e strati
-veloci, non dal bloccare il cambiamento. Gli strati lenti danno stabilità,
-continuità e memoria; gli strati veloci danno innovazione, adattamento e
-apprendimento. Un sistema sano lascia che gli strati veloci sperimentino e che
-gli strati lenti assorbano solo ciò che ha retto la prova, mantenendo i due
-accoppiati ma disaccoppiati nel ritmo.
+Pace layering is the principle by which a complex and durable system does not
+change everything at the same speed: it is made of layers with different
+frequencies of change, and its health comes from the coupling between slow
+and fast layers, not from blocking change. Slow layers give stability,
+continuity and memory; fast layers give innovation, adaptation and learning. A
+healthy system lets the fast layers experiment and the slow layers absorb only
+what has passed the test, keeping the two coupled but decoupled in rhythm.
 
-Nel metodo, "conoscenza stabile" indica conoscenza riusabile oltre il singolo
-giro, non immutabile. I contenuti hanno ritmi diversi, ma la collocazione si
-decide prima per funzione e denotazione: un runbook longevo resta operativo; un
-concetto aggiornato spesso può restare un nodo; un catalogo resta un indice
-anche se cambia più rapidamente dei file che elenca.
+In the method, "stable knowledge" means knowledge reusable beyond a single
+round, not immutable. Contents have different rhythms, but placement is decided
+first by function and denotation: a long-lived runbook stays operational; a
+frequently updated concept can stay a node; a catalog stays an index even if it
+changes faster than the files it lists.
 
-La frequenza è un controllo dell'accoppiamento. Quando una stessa superficie
-mescola un modello durevole con stato transitorio, ogni aggiornamento dello
-stato costringe a riaprire il modello e aumenta il rischio di drift. Separare le
-responsabilità consente a ciascuna di cambiare al proprio ritmo. Il filing back
-porta negli strati più lenti ciò che è diventato riusabile, conservando nelle
-collezioni del ciclo il lavoro e le osservazioni che lo hanno prodotto.
+Frequency is a check on coupling. When the same surface mixes a durable model
+with transient state, every update of the state forces the model to be
+reopened and increases the risk of drift. Separating the responsibilities lets
+each one change at its own rhythm. Filing back brings into the slower layers
+what has become reusable, keeping in the cycle collections the work and the
+observations that produced it.
 
-Le strutture lente del dominio, come un vocabolario o una tassonomia, si
-rivedono di rado e su un'analisi globale, non caso per caso nel giro veloce.
-La memoria della revisione è il dato stesso: le righe classificate e i residui,
-come le voci `altro`, che l'analisi ritroverà. Annotarli uno per uno in un task
-duplica la fonte di verità e incolla lo strato veloce al lento.
+The slow structures of the domain, such as a vocabulary or a taxonomy, are
+revised rarely and on a global analysis, not case by case in the fast round.
+The memory of the revision is the data itself: the classified rows and the
+residues, such as the `altro` entries, that the analysis will find again.
+Noting them one by one in a task duplicates the source of truth and glues the
+fast layer to the slow one.
 
-Brand fonda il caso architettonico sul lavoro di Frank Duffy: un edificio non è
-una cosa unica, ma una sovrapposizione di componenti con longevità diversa.
-Duffy distingue Shell, Services, Scenery e Set; Brand li traduce ed espande nei
-sei strati Site, Structure, Skin, Services, Space plan e Stuff. Il punto
-trasferibile non è la lista edilizia in sé, ma la relazione tra ritmi: Site e
-Structure sono lenti e vincolanti, Stuff e Space plan sono veloci e
-sperimentali, Services e Skin stanno nel mezzo. Quando gli strati sono troppo
-incollati, i lenti bloccano il flusso dei veloci e i veloci lacerano i lenti con
-cambiamenti continui. Un artefatto adattivo lascia quindi "slippage" tra strati:
-abbastanza connessione da funzionare come sistema, abbastanza separazione da
-permettere a ogni strato di cambiare alla propria frequenza.
+Brand grounds the architectural case on the work of Frank Duffy: a building is
+not a single thing, but an overlay of components with different longevity.
+Duffy distinguishes Shell, Services, Scenery and Set; Brand translates and
+expands them into the six layers Site, Structure, Skin, Services, Space plan
+and Stuff. The transferable point is not the building list itself, but the
+relation between rhythms: Site and Structure are slow and constraining, Stuff
+and Space plan are fast and experimental, Services and Skin are in the middle.
+When the layers are glued too tightly, the slow ones block the flow of the fast
+ones and the fast ones tear the slow ones with continuous changes. An adaptive
+artifact therefore leaves "slippage" between layers: enough connection to work
+as a system, enough separation to let each layer change at its own frequency.
 
-La dinamica è bidirezionale. Gli strati lenti dominano il comportamento
-ordinario del sistema: vincolano ciò che gli strati veloci possono fare. Ma gli
-strati veloci sono il luogo della variazione e della prova; quando una
-variazione veloce si ripete abbastanza, può risalire e trasformare uno strato
-più lento. In _The Clock of the Long Now_, Brand generalizza questa grammatica
-alla civiltà: fashion/art, commerce, infrastructure, governance, culture,
-nature. Gli strati veloci innovano e imparano; quelli lenti stabilizzano,
-ricordano e impongono continuità. Nel metodo questo distingue bene esperimento,
-adozione e filing back: il lavoro di sessione e i repo adottanti propongono; il
-metodo portabile dispone solo dopo che un cambiamento ha mostrato tenuta oltre
-il caso locale.
+The dynamic is bidirectional. Slow layers dominate the ordinary behavior of the
+system: they constrain what the fast layers can do. But the fast layers are
+the place of variation and testing; when a fast variation repeats often
+enough, it can rise and transform a slower layer. In _The Clock of the Long
+Now_, Brand generalizes this grammar to civilization: fashion/art, commerce,
+infrastructure, governance, culture, nature. Fast layers innovate and learn;
+slow ones stabilize, remember and impose continuity. In the method this
+clearly separates experiment, adoption and filing back: the work of the
+session and the adopting repositories propose; the portable method disposes
+only after a change has shown it holds beyond the local case.
 
 ## Riferimenti
 
-- Stewart Brand, _How Buildings Learn: What Happens After They're Built_ (1994),
-  cap. 2 "Shearing Layers": fonte disponibile per la mediazione del lavoro di
-  Frank Duffy e per l'espansione nei sei strati Site, Structure, Skin, Services,
-  Space plan, Stuff; formula il vincolo dei lenti sui veloci, la risalita dei
-  veloci nei lenti e l'imperativo progettuale di lasciare slittamento tra
-  sistemi a passo diverso. Il testo primario di Duffy non è registrato e non
-  sostiene direttamente questo nodo
-- Stewart Brand, _The Clock of the Long Now_ (1999), cap. "The Order of
-  Civilization": generalizza il concetto alla civiltà come scala Fashion/art,
-  Commerce, Infrastructure, Governance, Culture, Nature e condensa la dinamica
-  in "fast learns, slow remembers" e "fast proposes, slow disposes"
+- Stewart Brand, _How Buildings Learn: What Happens After They're Built_
+  (1994), ch. 2 "Shearing Layers": available source for the mediation of Frank
+  Duffy's work and for the expansion into the six layers Site, Structure, Skin,
+  Services, Space plan, Stuff; it formulates the constraint of the slow on the
+  fast, the rise of the fast into the slow and the design imperative of
+  leaving slippage between systems at different paces. Duffy's primary text is
+  not recorded and does not directly support this node
+- Stewart Brand, _The Clock of the Long Now_ (1999), ch. "The Order of
+  Civilization": it generalizes the concept to civilization as the scale
+  Fashion/art, Commerce, Infrastructure, Governance, Culture, Nature and
+  condenses the dynamic into "fast learns, slow remembers" and "fast
+  proposes, slow disposes"
 
 Connessioni:
 

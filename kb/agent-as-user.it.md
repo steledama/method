@@ -163,7 +163,7 @@ Connessioni:
 - [agent](agent.it.md)
 - [skill](skill.md)
 - [claude](claude.md)
-- [perceive](perceive.md)
+- [perceive](perceive.it.md)
 - [system-image](system-image.it.md)
 - [cognitive-system](cognitive-system.it.md)
 - [skill-composition](skill-composition.md)

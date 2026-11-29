@@ -4,26 +4,26 @@ stato: bozza
 
 # Output
 
-L'output è l'arco di esecuzione che scende dal Goal al Mondo. Trasforma
-conoscenza e intenzione in azione attraverso tre altitudini:
+Output is the execution arc that goes down from the Goal to the World. It
+turns knowledge and intention into action through three altitudes:
 
-- **o1 / Plan** — direzione e struttura leggibili dalla macchina;
-- **o2 / Specify** — superficie di decisione che rende concrete alternative e
-  vincoli;
-- **o3 / Perform** — atto o prescrizione pronta a incontrare il Mondo.
+- **o1 / Plan** — direction and structure readable by the machine;
+- **o2 / Specify** — a decision surface that makes alternatives and
+  constraints concrete;
+- **o3 / Perform** — an act or a prescription ready to meet the World.
 
-Lo strato esiste perché una KB atomica non deve diventare anche dashboard,
-presentazione e backlog. Le sintesi orientate all'azione vivono fuori dai nodi
-stabili e assumono la forma richiesta dalla domanda: tabella, testo, grafico,
-vista o dato strutturato.
+The layer exists because an atomic KB must not also become dashboard,
+presentation and backlog. Action-oriented syntheses live outside the stable
+nodes and take the form the question requires: table, text, chart, view or
+structured data.
 
-Fonte di verità e artefatto versionato non coincidono sempre. Dati sensibili,
-voluminosi o rigenerabili possono restare locali; trasformazioni, schemi e
-risultati editoriali si versionano quando servono riproducibilità e revisione.
+Source of truth and versioned artifact do not always coincide. Sensitive,
+voluminous or regenerable data can stay local; transformations, schemas and
+editorial results are versioned when reproducibility and review are needed.
 
-L'arco è speculare a `input`. La qualità non dipende dalla quantità di output ma
-dalla capacità di ridurre il gulf of execution: rendere visibile cosa fare,
-mostrare feedback, rispettare il dominio e impedire omissioni rilevanti.
+The arc mirrors `input`. Quality does not depend on the quantity of output but
+on the ability to reduce the gulf of execution: making visible what to do,
+showing feedback, respecting the domain and preventing relevant omissions.
 
 Connessioni:
 

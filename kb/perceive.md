@@ -4,39 +4,40 @@ stato: bozza
 
 # Perceive (i1)
 
-Perceive cattura ciò che arriva dal Mondo prima di interpretarlo. Il segnale può
-essere feedback a un atto oppure un evento esogeno. La registrazione è
-goal-guidata nella rilevanza ma neutra nella valenza: selezionare cosa osservare
-non autorizza ancora a dire se sia buono, cattivo o vero.
+Perceive captures what arrives from the World before interpreting it. The
+signal can be feedback to an act or an exogenous event. Recording is
+goal-driven in relevance but neutral in valence: selecting what to observe
+does not yet authorize saying whether it is good, bad or true.
 
-La cattura persistente è on-demand. Se la fonte resta accessibile e precisa non
-serve duplicarla; `i1/` conserva solo materiale effimero o segnali che
-richiedono un riflesso stabile. Quando il segnale è stato interpretato e il suo
-contenuto è risalito, la copia consumata si elimina dall'indice e dalla
-collezione.
+Persistent capture is on-demand. If the source stays accessible and precise
+there is no need to duplicate it; `i1/` keeps only ephemeral material or
+signals that need a stable reflex. When the signal has been interpreted and
+its content has gone up, the consumed copy is removed from the index and from
+the collection.
 
-Una cattura che rimanda la promozione a un andamento dichiara una soglia
-contabile: N casi in M giri o in un intervallo, con la fonte del conteggio
-(trailer dei commit, log, altre catture). Il perceive la conta a
-ogni giro e, raggiunta la soglia, compie la promozione dichiarata. Una soglia
-che nessuno conta, come «quando mostrano un andamento», è un cartello: la
-promozione non arriva e i casi restano sparsi nei commit (giro di `salute`,
-2026-10-28, sulle anomalie dell'orologio).
+A capture that postpones promotion to a trend declares a countable threshold:
+N cases in M rounds or in an interval, with the source of the count (commit
+trailers, logs, other captures). Perceive counts it at every round and, once
+the threshold is reached, carries out the declared promotion. A threshold that
+nobody counts, such as «when they show a trend», is a sign: the promotion
+never comes and the cases stay scattered in the commits (`salute` round,
+2026-10-28, on the clock anomalies).
 
-Il grezzo che serve alla percezione ma non va versionato può stare in `i1/`,
-ignorato da git: snapshot di feed, code di elaborazione, log e trascrizioni
-delle sessioni. È locale all'host che lo produce, tenuto con una
-retention, e non si pubblica: la vista serve solo i `.md` versionati. Versionata
-resta la cattura filtrata, scritta on-demand quando il grezzo porta un segnale
-che deve durare. La regola `.gitignore` precede la prima scrittura, perché un
-file non ignorato sporca il working tree e confonde il perimetro del commit.
-Il grezzo già persistente e raggiungibile altrove non si sposta: si sposta in
-`i1/` solo quando lì lo raggiunge chi percepisce.
+Raw material that perception needs but that must not be versioned can stay in
+`i1/`, ignored by git: feed snapshots, processing queues, logs and session
+transcripts. It is local to the host that produces it, kept with a retention,
+and not published: the view serves only the versioned `.md` files. What stays
+versioned is the filtered capture, written on demand when the raw material
+carries a signal that must last. The `.gitignore` rule comes before the first
+write, because a file that is not ignored dirties the working tree and
+confuses the perimeter of the commit. Raw material already persistent and
+reachable elsewhere is not moved: it moves into `i1/` only when that is where
+whoever perceives reaches it.
 
-Fra le percezioni ci sono anche i dinieghi dei permessi. Sono il feedback
-dello strumento all'agente: ciascuno si classifica come vincolo voluto,
-lacuna o attrito dell'harness, senza assorbirlo come incidente della
-sessione (`agent-as-user`).
+Permission denials are among the perceptions too. They are the feedback of the
+tool to the agent: each one is classified as an intended constraint, a gap or
+a harness friction, without absorbing it as an incident of the session
+(`agent-as-user`).
 
 Connessioni:
 

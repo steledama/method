@@ -4,159 +4,161 @@ stato: bozza
 
 # View
 
-La view è una rappresentazione navigabile e derivata: rende leggibile una
-sorgente del progetto senza diventare una seconda fonte di verità. È la cerniera
-o2/i2 del metodo (cfr. `action-cycle`): o2 quando orienta una decisione, i2
-quando viene letta per attribuire significato a ciò che sintetizza.
+The view is a navigable and derived representation: it makes a source of the
+project readable without becoming a second source of truth. It is the o2/i2
+hinge of the method (cf. `action-cycle`): o2 when it orients a decision, i2
+when it is read to give meaning to what it summarizes.
 
-Nel metodo la forma segue la domanda: pagina, tabella di confronto, grafico,
-canvas e home statica sono forme alternative, scelte secondo cosa devono far
-capire o decidere. Questo nodo tiene la **disciplina della derivazione** — a
-quali obblighi una vista risponde — e la forma della cartella `view/`: le
-pagine che rendono le fonti e il confine che le chiude. La build che le
-produce, il servizio e la pubblicazione stanno in `view-publishing`. Il
-racconto curato dell'artefatto, scritto e non derivato, è un'altra cosa e vive
-in `presentation`.
+In the method form follows the question: page, comparison table, chart,
+canvas and static home are alternative forms, chosen according to what they
+must make understood or decided. This node keeps the **discipline of
+derivation** — which obligations a view answers to — and the form of the
+`view/` folder: the pages that render the sources and the boundary that closes
+them. The build that produces them, serving and publishing are in
+`view-publishing`. The curated account of the artifact, written and not
+derived, is something else and lives in `presentation`.
 
-## Vista derivata, mai seconda fonte
+## Derived view, never a second source
 
-Una view si genera dalle fonti e il suo contenuto non si mantiene a mano se
-esiste una sorgente canonica. La
-sorgente resta nel file-ciclo o nella collezione-stadio; la view cambia la forma
-di lettura.
+A view is generated from the sources and its content is not maintained by hand
+if a canonical source exists. The source stays in the cycle file or in the
+stage collection; the view changes the form of reading.
 
-Le sorgenti restano pure: le collezioni non incorporano l'HTML generato, e ogni
-sezione della vista deriva da una sorgente sola — così nessuna divergenza è
-rappresentabile. Quali viste esistano in un repo e da cosa derivino è una
-fotografia della sua macchina: vive nell'indice della collezione che le genera,
-non qui.
+Sources stay pure: collections do not embed the generated HTML, and every
+section of the view derives from a single source — so no divergence can be
+represented. Which views exist in a repository and what they derive from is a
+snapshot of its machine: it lives in the index of the collection that
+generates them, not here.
 
-Una vista mantenuta a mano è una seconda fonte di verità travestita, anche
-quando si dichiara derivata. Non degrada in modo uniforme: diverge dove la
-sorgente si muove, cioè sul fatto più fresco — quello per cui la si apre. Il
-danno non è l'incompletezza ma l'**inversione**: continua a proporre l'azione
-che la sorgente ha appena ritirato. Ne segue che il test giusto non è un
-campione sul contenuto vecchio, ma il confronto con l'ultima modifica della
-fonte.
+A view maintained by hand is a second source of truth in disguise, even when
+it declares itself derived. It does not degrade uniformly: it diverges where
+the source moves, that is on the freshest fact — the one for which one opens
+it. The damage is not incompleteness but **inversion**: it keeps proposing the
+action that the source has just withdrawn. It follows that the right test is
+not a sample on the old content, but the comparison with the latest change of
+the source.
 
-## Derivata implica verificata
+## Derived implies verified
 
-Generare non basta quando le sorgenti sono più d'una e possono contraddirsi: il
-generatore le legge come un **contratto** ed esce con errore invece di produrre
-un output plausibile — un valore dichiarato due volte che diverge, una sorgente
-non indicizzata dove l'indice è la chiave, una riga che non risolve al proprio
-dettaglio. È una forcing function (`constraint`), e prende il posto del
-controllo periodico: gli audit strutturali non attraversano il confine tra una
-vista e ciò da cui deriva, quindi la domanda utile non è chi controlla le viste
-ma quali viste non sono ancora generate — e, tra quelle generate, quali derivano
-da più fonti senza verificarle.
+Generating is not enough when the sources are more than one and can
+contradict each other: the generator reads them as a **contract** and exits
+with an error instead of producing a plausible output — a value declared twice
+that diverges, an unindexed source where the index is the key, a row that does
+not resolve to its detail. It is a forcing function (`constraint`), and it
+takes the place of the periodic check: structural audits do not cross the
+boundary between a view and what it derives from, so the useful question is
+not who checks the views but which views are not yet generated — and, among
+those generated, which derive from several sources without verifying them.
 
-Quando il generatore incontra una sorgente difforme dallo schema maggioritario,
-la difformità si legge prima di normalizzarla: può essere un secondo
-significato, e allora è il contratto ad ammettere entrambe le forme. Appiattire
-la fonte sulla forma prevista dal parser distrugge informazione in silenzio.
+When the generator meets a source that departs from the majority schema, the
+departure is read before normalizing it: it can be a second meaning, and then
+it is the contract that admits both forms. Flattening the source onto the form
+expected by the parser destroys information silently.
 
-## Il contratto è strutturale, non nominale
+## The contract is structural, not nominal
 
-Gli indici di Perceive e Perform possono avere intestazioni e gerarchie
-editoriali diverse secondo il dominio. Un generatore condiviso non deve
-selezionare il contenuto in base al lessico del proprio repository: rende
-l'intera struttura della fonte nell'ordine dichiarato, conservando anche
-sottosezioni e annidamenti. Il contratto distingue queste intestazioni libere
-dalle chiavi nominali esplicitamente concordate con un parser, come le colonne
-del plan o le sezioni di un register.
+The indexes of Perceive and Perform can have different editorial headings and
+hierarchies depending on the domain. A shared generator must not select
+content based on the vocabulary of its own repository: it renders the whole
+structure of the source in the declared order, keeping subsections and nesting
+too. The contract tells these free headings apart from the nominal keys
+explicitly agreed with a parser, such as the columns of the plan or the
+sections of a register. The agreed keys follow the language of the
+repository, and the parser accepts both the Italian and the English form.
 
-Il linguaggio supportato e i suoi limiti devono essere espliciti. Un generatore
-può usare un renderer Markdown esistente oppure un sottoinsieme dichiarato;
-in quest'ultimo caso rifiuta i costrutti che non sa rendere, invece di
-appiattirli in silenzio. Conservare tutte le parole non basta se si perde la
-relazione fra un elemento e i suoi sottoelementi. Un'estensione del formato si
-verifica su questi rapporti e sui link relativi, senza normalizzare le fonti
-per adattarle a un parser incompleto.
+The supported language and its limits must be explicit. A generator can use an
+existing Markdown renderer or a declared subset; in the latter case it rejects
+the constructs it cannot render, instead of flattening them silently. Keeping
+all the words is not enough if the relation between an element and its
+subelements is lost. An extension of the format is checked on these relations
+and on the relative links, without normalizing the sources to fit an
+incomplete parser.
 
-## Freschezza: la vista non è più vecchia delle sue fonti
+## Freshness: the view is no older than its sources
 
-Il contratto verifica la coerenza fra le fonti **quando il generatore gira**, e
-per questo non può nulla contro il difetto opposto: il generatore che non è più
-stato eseguito. Sono due obblighi distinti della stessa vista — coerente con le
-fonti, e non più vecchia delle fonti — e il secondo si soddisfa solo fuori dal
-generatore, nell'atto che cambia le fonti.
+The contract checks consistency between the sources **when the generator
+runs**, and for this reason it can do nothing against the opposite defect: the
+generator that has not been run again. They are two distinct obligations of
+the same view — consistent with the sources, and no older than the sources —
+and the second is met only outside the generator, in the act that changes the
+sources.
 
-Il rimedio non è descrivere le fonti di ogni vista in un manifesto leggibile da
-uno strumento: il generatore le conosce già, e un elenco parallelo sarebbe la
-seconda rappresentazione che diverge — è anche ciò che rende irrilevante la
-differenza fra una vista a fonti nominate e una che le raccoglie con un glob. Il
-rimedio è **rigenerare**, e il prezzo è quasi nullo perché la generazione è
-deterministica.
+The remedy is not describing the sources of every view in a manifest readable
+by a tool: the generator already knows them, and a parallel list would be the
+second representation that diverges — it is also what makes irrelevant the
+difference between a view with named sources and one that collects them with
+a glob. The remedy is to **regenerate**, and the price is almost nothing
+because generation is deterministic.
 
-Rigenerare, però, non chiede di versionare l'output. Una vista versionata
-porta un debito: va rigenerata nell'atto stesso che tocca le sue fonti, la sua
-storia raddoppia quella delle fonti con HTML derivato, e l'output dipende dal
-toolchain dell'host, così un commit fatto altrove porta rumore presentato come
-freschezza. E il gesto che doveva pagare il debito non reggeva: in
-`economia` un giro `exec` ha cambiato plan e task senza rigenerare, e la vista
-versionata, servita sulle reti private, ha continuato a mostrare un task già
-ritirato. Le viste perciò **non si versionano**: `view/` è ignorata da git,
-si genera dal checkout con la build e si pubblica dall'host privilegiato.
-L'obbligo di freschezza non scompare: si sposta dove la vista si legge.
+Regenerating, however, does not require versioning the output. A versioned
+view carries a debt: it must be regenerated in the same act that touches its
+sources, its history doubles that of the sources with derived HTML, and the
+output depends on the host's toolchain, so a commit made elsewhere brings
+noise presented as freshness. And the gesture that was supposed to pay the
+debt did not hold: in `economia` an `exec` round changed plan and tasks
+without regenerating, and the versioned view, served on the private networks,
+kept showing a task already withdrawn. Views are therefore **not versioned**:
+`view/` is ignored by git, it is generated from the checkout with the build
+and published by the privileged host. The obligation of freshness does not
+disappear: it moves to where the view is read.
 
-- **In locale** la build rende il working tree, modifiche e file non tracciati
-  compresi, e la home lo dichiara come **anteprima**: non attribuisce a nessun
-  commit ciò che rende.
-- **Nel gate di `/commit`** la build resta una **verifica**: contratti e
-  presidio devono passare, ma il suo output non entra nel commit e non
-  sostituisce la vista pubblicata.
-- **La vista pubblicata** deriva da un commit pulito ed espone quel commit
-  (`view-publishing`, «Pubblicazione»): la sua freschezza è la distanza fra la revisione
-  servita e il riferimento remoto, misurabile senza aprire una pagina.
+- **Locally** the build renders the working tree, changes and untracked files
+  included, and the home declares it as a **preview**: it does not attribute
+  what it renders to any commit.
+- **In the `/commit` gate** the build stays a **check**: contracts and
+  safeguard must pass, but its output does not enter the commit and does not
+  replace the published view.
+- **The published view** derives from a clean commit and exposes that commit
+  (`view-publishing`, «Pubblicazione»): its freshness is the distance between
+  the served revision and the remote reference, measurable without opening a
+  page.
 
-La ricostruzione dopo un aggiornamento la fa il servizio dell'host. Non è
-l'hook host-locale scartato in passato: quello era stato non dichiarato dentro
-il repo, che si rompeva in silenzio dopo un rename; il servizio è
-configurazione dichiarata dove l'host tiene la propria (in `method`, il repo
-`nixos`), con uno stato leggibile, e un suo guasto lascia servita l'ultima
-vista buona invece di una vista falsa.
+Rebuilding after an update is done by the host's service. It is not the
+host-local hook discarded in the past: that one was undeclared state inside
+the repository, which broke silently after a rename; the service is
+configuration declared where the host keeps its own (for `method`, the `nixos`
+repository), with a readable state, and a failure of it leaves served the last
+good view instead of a false view.
 
-## Pagine 1:1 e perimetro
+## 1:1 pages and perimeter
 
-La vista canonica è la **pagina**: la traduzione 1:1 di un `.md` in HTML, con
-la navigazione. «1:1» è fedeltà al contenuto e alla struttura della fonte — il
-corpo intero, il frontmatter reso in testa —, non una restrizione della nozione
-di vista derivata, che può restare una sintesi o un grafico quando la domanda
-lo chiede.
+The canonical view is the **page**: the 1:1 translation of a `.md` into HTML,
+with navigation. «1:1» is fidelity to the content and structure of the source
+— the whole body, the frontmatter rendered at the top —, not a restriction of
+the notion of derived view, which can stay a synthesis or a chart when the
+question asks for it.
 
-Il perimetro reso è dichiarato: i register `goal.md` e `world.md` e le sei
-collezioni del ciclo, indici e item. Restano fuori, per ora in ogni repo, i
-nodi `kb/`, README e le istruzioni per gli agenti. Ciò che `.gitignore` tiene
-fuori dal repo resta fuori anche da `view/`, i symlink non si seguono e ogni
-repo può escludere per pattern ciò che non vuole esporre (`ESCLUSE` in
-`o3/view/project.py`): le viste possono essere servite, quindi il perimetro è
-anche una decisione sui dati.
+The rendered perimeter is declared: the `goal.md` and `world.md` registers and
+the six collections of the cycle, indexes and items. Left out, for now in
+every repository, are the `kb/` nodes, the README and the instructions for the
+agents. What `.gitignore` keeps out of the repository stays out of `view/`
+too, symlinks are not followed and every repository can exclude by pattern
+what it does not want to expose (`ESCLUSE` in `o3/view/project.py`): views can
+be served, so the perimeter is also a decision about data.
 
-Le pagine **ricalcano i path del repo**: `o1/plan.md` diventa
-`view/o1/plan.html`. Così la riscrittura dei link è meccanica — un link a una
-fonte del perimetro diventa il link alla sua pagina, un link a ciò che non si
-rende diventa la sua etichetta — e le immagini citate si copiano accanto alla
-pagina allo stesso path relativo. I legami che i contratti verificano si
-rendono percorribili: la chiave `Ob.` del plan e l'`obiettivo:` di un filo
-portano all'ancora stabile dell'obiettivo in `goal.html` (`ob-1`, `ob-s`),
-derivata dalla chiave e non dal titolo; un task del plan porta alla sua
-specifica in `o2/`.
+The pages **mirror the paths of the repository**: `o1/plan.md` becomes
+`view/o1/plan.html`. So rewriting the links is mechanical — a link to a source
+in the perimeter becomes the link to its page, a link to something not
+rendered becomes its label — and the images cited are copied next to the page
+at the same relative path. The bonds the contracts verify are made walkable:
+the `Ob.` key of the plan and the `obiettivo:` of a thread lead to the stable
+anchor of the objective in `goal.html` (`ob-1`, `ob-s`), derived from the key
+and not from the title; a task of the plan leads to its specification in
+`o2/`.
 
-La navigazione è comune a ogni pagina: la home, l'indice della collezione e le
-voci della collezione come pallini su un filo d'accento, nell'ordine
-dell'indice — la sequenza curata, non l'ordine alfabetico. Su schermo stretto
-la barra va in orizzontale e le tabelle scorrono da sole.
+Navigation is common to every page: the home, the index of the collection and
+the entries of the collection as dots on an accent thread, in the order of the
+index — the curated sequence, not alphabetical order. On a narrow screen the
+bar goes horizontal and tables scroll by themselves.
 
-## Compartimento stagno
+## Watertight compartment
 
-`view/` si apre e si serve da sola: nessun URL emesso esce dalla cartella.
-Restano link le ancore, i file della cartella e gli URL web o mail; `file:` e i
-path di un disco locale non sono esterni e restano etichetta. La cartella è
-tutta generata: ciò che la build non produce più si rimuove, così una fonte
-cancellata non lascia una pagina orfana. Il builder rompe se un'immagine manca
-o un URL esce dalla cartella: è il «derivata implica verificata» applicato al
-confine.
+`view/` opens and is served by itself: no emitted URL leaves the folder.
+Anchors, files of the folder and web or mail URLs stay links; `file:` and
+paths of a local disk are not external and stay labels. The folder is all
+generated: what the build no longer produces is removed, so a deleted source
+leaves no orphan page. The builder breaks if an image is missing or a URL
+leaves the folder: it is «derived implies verified» applied to the boundary.
 
 Connessioni:
 
