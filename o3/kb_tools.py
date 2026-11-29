@@ -119,6 +119,67 @@ STOPWORDS = {
     "verso",
     "viene",
 }
+# English function words of six letters or more: the canon is English, and an
+# adopter's KB may be in either language.
+STOPWORDS |= {
+    "across",
+    "action",
+    "actually",
+    "after",
+    "again",
+    "against",
+    "almost",
+    "already",
+    "always",
+    "another",
+    "anything",
+    "around",
+    "before",
+    "because",
+    "become",
+    "becomes",
+    "behind",
+    "beside",
+    "between",
+    "beyond",
+    "cannot",
+    "during",
+    "either",
+    "enough",
+    "everything",
+    "except",
+    "further",
+    "himself",
+    "however",
+    "inside",
+    "instead",
+    "itself",
+    "neither",
+    "nothing",
+    "others",
+    "otherwise",
+    "outside",
+    "perhaps",
+    "rather",
+    "should",
+    "simply",
+    "something",
+    "themselves",
+    "therefore",
+    "though",
+    "through",
+    "toward",
+    "towards",
+    "unless",
+    "until",
+    "whatever",
+    "whether",
+    "whereas",
+    "which",
+    "within",
+    "without",
+    "yourself",
+}
 
 
 @dataclass(frozen=True)
@@ -696,6 +757,7 @@ def term_candidates(root: Path, limit: int = 12) -> list[dict[str, int | str]]:
             word = word.strip("-").lower()
             singular = word.removesuffix("i")
             singular_e = f"{word[:-1]}e" if word.endswith("i") else word
+            singular_s = word.removesuffix("s")
             if word in STOPWORDS or deaccent(word) in STOPWORDS:
                 continue
             if word in existing or deaccent(word) in existing:
@@ -703,6 +765,8 @@ def term_candidates(root: Path, limit: int = 12) -> list[dict[str, int | str]]:
             if singular in existing or deaccent(singular) in existing:
                 continue
             if singular_e in existing or deaccent(singular_e) in existing:
+                continue
+            if singular_s in existing:
                 continue
             file_occurrences[word].add(node_key(root, path))
             total_occurrences[word] += 1

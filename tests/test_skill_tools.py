@@ -67,6 +67,25 @@ class ClassificazioneTests(unittest.TestCase):
         self.assertIsNone(MODULE.composizione(["---", "composes: eval", "---"]))
         self.assertIsNone(MODULE.composizione(["# senza frontmatter"]))
 
+    def test_english_announcement_prohibition_and_call(self):
+        tipo = MODULE.tipo
+        self.assertEqual(
+            tipo("git -C", "from the repo, without `git -C`: the permissions"), "annuncio"
+        )
+        self.assertEqual(tipo("git push --force", "do NOT `git push --force`"), "annuncio")
+        self.assertEqual(tipo("echo rc=$?", "an `echo rc=$?` gets them all denied"), "annuncio")
+        riga = "A round without changed files is committed with `git commit --allow-empty`"
+        self.assertEqual(tipo("git commit --allow-empty", riga), "comando")
+        self.assertTrue(MODULE.CARTELLO.search("- do NOT use `--no-verify`"))
+        self.assertTrue(MODULE.CARTELLO.search("- do NOT `push --force` without a request"))
+        self.assertTrue(MODULE.CARTELLO.search("`git -C` is not allowed by the patterns"))
+        self.assertFalse(MODULE.CARTELLO.search("Run `git status` and read the diff"))
+        self.assertTrue(MODULE.VERBO_CHIAMATA.search("then run "))
+        self.assertTrue(MODULE.VERBO_CHIAMATA.search("the round hands off to "))
+        self.assertTrue(MODULE.VERBO_CHIAMATA.search("poi esegui "))
+        self.assertFalse(MODULE.VERBO_CHIAMATA.search("the outcome is closed by "))
+        self.assertFalse(MODULE.VERBO_CHIAMATA.search("the trailers of the invoked scopes"))
+
     def test_announcement_model_and_command(self):
         self.assertEqual(MODULE.tipo("git -C", "dal repo, senza `git -C`: i permessi"), "annuncio")
         riga = "un `echo rc=$?` aggiunto le fa negare tutte"

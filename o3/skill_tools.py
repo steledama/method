@@ -38,23 +38,34 @@ SEPARATORI = re.compile(r"\s*(?:&&|\|\||;)\s*|\s+\|\s+")
 SEGNAPOSTO = re.compile(r"<[^>]+>|…|\.\.\.|\[-[^\]]*\]|(?<=\w)\|(?=\w)")
 VARIABILE = re.compile(r"\$\{?\w+")
 # Un gesto retto da una negazione annuncia un vincolo, non lo esegue: «senza `X`»,
-# «non usare `X`», oppure «`X` … le fa negare».
+# «non usare `X`», oppure «`X` … le fa negare». Le forme sono in italiano e in
+# inglese: il canone è inglese, gli adottanti scrivono le skill nella loro lingua.
+_VERBI_NEGATI = r"(?:use|run|launch|execute|call|invoke)"
 ANNUNCIO_PRIMA = re.compile(
-    r"(?<!\w)(né|senza|niente|mai|non usare|non usarl[oa]|non lanciare|non eseguire|non si concede)"
-    r"\s+(?:(?:un|uno|una|il|lo|la|l'|i|gli|le)\s+)?$",
+    r"(?<!\w)(né|senza|niente|mai|non usare|non usarl[oa]|non lanciare|non eseguire|non si concede"
+    rf"|without|never(?:\s+{_VERBI_NEGATI})?|nor|no|do(?:\s+not|n't)(?:\s+{_VERBI_NEGATI})?)"
+    r"\s+(?:(?:un|uno|una|il|lo|la|l'|i|gli|le|a|an|the)\s+)?$",
     re.IGNORECASE,
 )
-ANNUNCIO_DOPO = re.compile(r"^[^.;:]{0,40}\b(negat\w*|negar\w*|vietat\w*)", re.IGNORECASE)
+ANNUNCIO_DOPO = re.compile(
+    r"^[^.;:]{0,40}\b(negat\w*|negar\w*|vietat\w*|denied|forbidden|prohibited|not allowed)",
+    re.IGNORECASE,
+)
 COMPONE = re.compile(r"^\s+composes:\s*(.+)$")
 CARTELLO = re.compile(
     r"\b(non usare|non usarl[oa]|non è concess[oa]|non sono concessi|è negat[oa]|sono negati"
-    r"|vietat[oa]|mai usare|non lanciare|non eseguire)\b",
+    r"|vietat[oa]|mai usare|non lanciare|non eseguire"
+    rf"|do(?:\s+not|n't)\s+(?:{_VERBI_NEGATI}\b|(?=`))|never\s+{_VERBI_NEGATI}\b"
+    r"|(?:is|are)\s+(?:denied|not\s+(?:allowed|granted))|forbidden|prohibited)",
     re.IGNORECASE,
 )
 VERBO_CHIAMATA = re.compile(
     r"\b(esegui|eseguire|eseguendo|invoca|invocare|invocando|chiama|chiamare|chiamando"
     r"|lancia|lanciare|lanciando|avvia|avviare|avviando|segui|seguire|seguendo"
-    r"|usa|usare|usando|passa a|passare a|delega a|delegare a)\b",
+    r"|usa|usare|usando|passa a|passare a|delega a|delegare a"
+    r"|runs?|running|invokes?|invoking|calls?|calling|launch(?:es)?|launching"
+    r"|starts?|starting|follows?|following|uses?|using"
+    r"|(?:hands?|handing) off to|delegates? to|delegating to|pass(?:es)? to|passing to)\b",
     re.IGNORECASE,
 )
 RIMANDO = re.compile(r"(?<![\w.])(?:\.\./)*(?:kb|o3|method)/[\w./-]+")

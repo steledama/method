@@ -1,5 +1,5 @@
 ---
-summary: "Complete the English-only canon: settle the adopter-facing interface and cut a minor version for the adopters on v0.7.0, then fix the language-dependent heuristics and translate the remaining internal code, tests and deck illustrations as patches."
+summary: "Complete the English-only canon after v0.8.0: translate the remaining internal code, reports, tests and deck illustrations as patch versions, with no adopter action."
 cycle: dev
 ---
 
@@ -34,11 +34,10 @@ the KB audit pass):
   `o3/view/group.py` serve adopters writing in Italian and stay; so do
   earlier Italian slugs quoted as history in `i2/` and `o2/`.
 
-## Before the next minor version
+## Version 0.8.0
 
-What an adopter on `v0.7.0` would otherwise have to adopt twice:
-
-Done on 2026-11-29, decided by the custodian: the contribution channel is
+Settled before tagging, so that adopters on `v0.7.0` adopt once. Done on
+2026-11-29, decided by the custodian: the contribution channel is
 English (`.github/ISSUE_TEMPLATE/signal.md`, the PR template, labels `signal`
 and `proposal`); the prescription `canone-pubblicato-nel-readme` is now
 `published-canon-in-readme`, and `english-only` asks adopters to rename its
@@ -46,27 +45,17 @@ marker entry; the procedure is `o3/adopter-entry.md`. The home adopters that
 already adopted `english-only` must rename the entry with their next
 `/method` review.
 
-Remaining:
-
-- Write the release notes in English: `english-only` as the prescription to
-  adopt, the range `v0.7.0..<tag>`, and the note that internal translation
-  continues as patches. Cutting the tag needs the custodian's authorization
-  (`autonomy.md`, «Cases that delimit the criterion»).
+`v0.8.0` was tagged on `cb39aac` the same day, with the custodian's
+authorization and English release notes: `english-only` is the prescription
+to adopt from `v0.7.0`.
 
 ## Behavior the translation broke
 
-The translated canon exposes heuristics that read only Italian prose. They
-must read both languages, since adopters keep theirs, not switch to English:
-
-- `o3/skill_tools.py` recognizes negations, prohibitions and call verbs only
-  in Italian (`ANNUNCIO_PRIMA`, `ANNUNCIO_DOPO`, `CARTELLO`,
-  `VERBO_CHIAMATA`): on the English skills its audit reports no prohibitions
-  and no calls, a silent false negative. Its report is also still in Italian.
-- `o3/kb_tools.py terms` has Italian-only `STOPWORDS`: on the English KB the
-  top candidates are words such as `without`.
-
-Both need tests with English and Italian input before the translation of
-their identifiers.
+Fixed on 2026-11-29 for `v0.8.1`: `o3/skill_tools.py` recognizes negations,
+prohibitions and call verbs in English as well as Italian, and
+`o3/kb_tools.py terms` skips English function words and `-s` plurals of
+existing nodes. Both have tests in both languages; adopters keep their
+language. The `skill_tools.py` report itself is still Italian.
 
 ## Internal code, as patches
 

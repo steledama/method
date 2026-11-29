@@ -136,6 +136,20 @@ class KbToolsRootTest(unittest.TestCase):
         self.assertIn({"term": "orchard", "files": 3, "occurrences": 6}, terms)
         self.assertNotIn("footerword", [item["term"] for item in terms])
 
+    def test_terms_skip_english_and_italian_function_words_and_plurals(self):
+        self.profile('catalog = "kb/indice.md"\n')
+        (self.root / "kb" / "orchard.md").write_text("# orchard\n\nx\n")
+        for name in ("alfa", "beta", "gamma"):
+            (self.root / "kb" / f"{name}.md").write_text(
+                f"# {name}\n\n" + "without because orchards questo grafting\n" * 2
+            )
+        result = run(self.root, "terms")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        terms = [item["term"] for item in json.loads(result.stdout)]
+        self.assertIn("grafting", terms)
+        for word in ("without", "because", "orchards", "questo"):
+            self.assertNotIn(word, terms)
+
     def test_json_interfaces_use_english_connection_and_node_fields(self):
         self.profile('catalog = "kb/indice.md"\n')
         audit = self.audit()
