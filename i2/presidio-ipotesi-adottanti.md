@@ -11,7 +11,7 @@ il custode ha ratificato solo la regola minima, recepita in
 [interpret](../kb/interpret.md) e prescritta in
 `o3/presidio-ipotesi.md`, recepita da tutti gli adottanti e chiusa il
 2026-10-26.
-La [misura sulla potatura del canone](potatura-fili-e-verifiche.md) è distinta.
+La [misura sulla potatura del canone](pruning-threads-and-checks.md) è distinta.
 
 ## Protocollo e provenienza
 
