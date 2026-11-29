@@ -65,7 +65,13 @@ La pausa legata all'osservazione del ciclo senza custode è finita il
 - **Strumenti.** Le etichette che gli strumenti cercano nei testi (per
   esempio `Connessioni:` in `o3/kb_tools.py`, le sezioni delle viste) vanno
   rese bilingui o tradotte insieme al lotto che le tocca, perché l'audit non
-  si rompa.
+  si rompa. Dal 2026-11-29 è un blocco reale: `sdr`, in inglese, non passa
+  l'audit perché `o3/kb_tools.py` riconosce solo `stato:`, i suoi valori e
+  `Connessioni:`, e il profilo non li rinomina
+  ([diffusione-oltre-custode-unico](diffusione-oltre-custode-unico.md),
+  «Adozione di `sdr`», attrito 1). Le chiavi strutturali vanno fissate col
+  primo lotto. Il glossario deve fissare anche «custode» (`sdr` usa
+  «custodian»).
 - **Nomi dei file.** Oggi convivono indici in inglese (`prescriptions.md`,
   `verdicts.md`) e strumenti in italiano (`prescrizioni.py`, `scadenze.py`,
   `lanciatore.py`), e item delle collezioni in italiano. Il 2026-11-29 il

@@ -141,8 +141,58 @@ canone in italiano. È il primo adottante pubblico in inglese, e il custode lo
 legge come motivo per anticipare la traduzione
 ([traduzione-inglese](traduzione-inglese.md)).
 
-Evidenze, da aggiungere man mano che l'adozione procede: passi fatti, pezzi
-copiati, dubbi, attriti.
+### Esito e evidenze
+
+Adozione minima fatta il 2026-11-29 (`sdr` `cb3c091`): README «Method»,
+symlink `method/`, `goal.md`, `world.md`, sezione Method di `CLAUDE.md`;
+niente `AGENTS.md`, collezioni, skill né marker. `nixos` dichiara `sdr` come
+fonte e membro del gruppo casa (`nixos` `64316c8`). Note riportate dalla
+sessione `sdr`, via Herdr e su richiesta del custode.
+
+Forma dei record decisa in `sdr` col custode: i record di `decisions/` sono
+i nodi della kb;
+
+- superseding ibrido: rifinitura in place con la storia in git, record nuovo
+  solo quando cambia la scelta;
+- frontmatter con il solo `status: proposed|accepted|superseded`, al posto
+  di `stato`;
+- link inline tenuti per i lettori su GitHub, come deviazione dichiarata, più
+  il footer `Connections:`;
+- catalogo nella lista «Records» del README.
+
+Scheletro copiato a mano, cioè ciò che `method init` dovrebbe generare:
+symlink, frase della sezione Metodo, «Disciplina» e il pattern «Signals /
+Measurement gap» di `goal.md`, l'apertura delle «Superfici della membrana»
+di `world.md`, in `CLAUDE.md` bootstrap, strumenti in `method/../o3/` e
+regola Herdr. Tutto tradotto a mano: per un adottante inglese `init` deve
+avere i testi nella sua lingua. `CLAUDE.md` preesisteva con regole proprie:
+`init` aggiunge una sezione, non genera il file.
+
+Attriti:
+
+1. **`kb_tools` legato all'italiano** (bloccante): riconosce solo `stato:`,
+   i suoi valori e `Connessioni:`, scritti nel codice; il profilo
+   `kb_tools.toml` non li rinomina, quindi un adottante inglese non passa
+   l'audit. Va con la traduzione ([traduzione-inglese](traduzione-inglese.md),
+   «Strumenti»).
+2. **`status` al posto di `stato`** (bloccante): `kb/node.md` ammette facet
+   di dominio _oltre_ `stato`, non al suo posto. Il ciclo di vita di un ADR e
+   la maturità di un nodo sono assi diversi; da sanzionare o respingere.
+3. **Symlink in un repo pubblico**: su GitHub `method/` è un link pendente e
+   il link all'hub è morto per il lettore; `sdr` aggiunge il link a
+   `github.com/steledama/method`. `kb/readme.md` presuppone il checkout
+   accanto.
+4. **Catalogo nel README**: per una kb piccola e pubblica il catalogo è il
+   percorso del lettore, contro `kb/readme.md` («senza diventare catalogo»)
+   e il catalogo canonico in `kb/`.
+5. **Marker obbligato**: `o3/ingresso-adottante.md` chiede
+   `i3/allineamento-metodo.md`, contro «collezioni solo quando servono».
+6. **Segnali vuoti**: senza `i3/` ogni obiettivo di `goal.md` è un
+   «measurement gap»; `init` dovrebbe proporlo come default esplicito.
+7. **`AGENTS.md`**: `kb/project-structure.md` lo elenca, l'impostazione no;
+   `init` deve dire se è minimo.
+8. **«custode» in inglese**: `sdr` usa «custodian»; il glossario della
+   traduzione deve fissarlo.
 
 ## Dipendenze
 

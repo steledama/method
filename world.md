@@ -1,6 +1,6 @@
 # World
 
-Il Mondo runtime di `method` ha due facce: gli **otto progetti adottanti**, da cui
+Il Mondo runtime di `method` ha due facce: i **nove progetti adottanti**, da cui
 emerge l'esigenza dal basso e a cui torna la propagazione, e le **fonti teoriche
 su `gdrive/`**, da cui il canone trae il proprio pavimento. Il Mondo di sviluppo
 è l'artefatto che custodisce il canone, con i nodi `kb/` e la loro coerenza al
@@ -18,7 +18,7 @@ sono copie del registro `o3/presentations.nix` di `nixos` e, per
 coordinatore di ciascun gruppo.
 
 Su `deck` vivono solo i checkout dei repo di casa (`method`, `nixos`,
-`economia`, `salute`): sono gli unici che `method` legge dal vivo. Gli
+`economia`, `salute`, `sdr`): sono gli unici che `method` legge dal vivo. Gli
 adottanti di lavoro sono territorio, non checkout da leggere: sono mantenuti
 da altri, li legge il loro coordinatore `nixos-lavoro` e per loro fa fede la
 versione del canone che dichiarano (`kb/method-development.md`,
@@ -44,6 +44,11 @@ versione del canone che dichiarano (`kb/method-development.md`,
 - **[salute](https://github.com/steledama/salute)** — Benessere, pratica,
   filosofia e salute personale — checkout `~/salute` su `deck` (doppio salto:
   `ssh norvegia`, poi `ssh deck`); accento `#be123c`; vista `deck:8002/salute/`, nel sito del gruppo casa
+- **[sdr](https://github.com/steledama/sdr)** — Setup Decision Records, i
+  perché della postazione di cui `nixos` è il come; pubblico, in inglese,
+  adottato il 2026-11-29 (`sdr` `cb3c091`) — checkout `~/sdr` su `deck`;
+  accento e vista ancora da scegliere col coordinatore `nixos`, nel gruppo
+  casa (`nixos` `64316c8`)
 - **[danea-auto](https://github.com/tt-sviluppo/danea-auto)** — Automazioni
   AHK/PowerShell di Danea Easyfatt su una postazione Windows produttiva —
   checkout `~/danea-auto` su `danea2`, dove gira anche il runtime; accento `#7e22ce`; vista `danea2:8001`, in elenco nel sito del gruppo lavoro
