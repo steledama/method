@@ -9,67 +9,27 @@ user-invocable: true
 
 Perform the evaluation arm of the cycle, in the order of the stages: `perceive`
 → `interpret` → `compare`. The argument selects the stage, the default is
-`all` (the whole sequence). Every invoked stage returns an explicit outcome and
-can **close in one line** when it has no matter («no new signal»): the empty
-closing is a legitimate outcome, not a skipped step.
-
-The outcome of every invoked stage is recorded in the commit that closes the
-round, with a countable trailer (`matter` if the stage produced or changed
-something, `empty` if it closed in one line; stages not invoked do not
-appear):
+`all` (the whole sequence). Every invoked stage runs at least its **minimum**,
+written at the end of its section, and returns an explicit outcome; it can
+close in one line («no new signal»). The commit that closes the round carries
+one word per invoked stage, with `--allow-empty` if no file changed:
 
 ```
 Outcomes: perceive=empty interpret=matter compare=matter
 ```
 
-`empty` means that the stage ran, with its **minimum**, and found no matter; a
-skipped stage is not `empty`, it stays out of the trailer. A line that records
-only the round itself (a marker, a cursor, the count of a reading that does not
-move) is not matter: the stage stays `empty` (`nixos` round of 2026-11-08). The
-minimum of every stage, written at the end of its section, is the readings
-that leave a trace in the transcript; an adopter adapts it in the prompt of
-the cycle by adding the gestures of the domain, without removing any (`nixos`
-case of 2026-11-07: for twenty days six stages declared, `goal.md` never
-read).
+What counts as `matter`, the skipped stage, the closing and the moment of the
+commit, common to `eval` and `exec`, are in `kb/skill.md`, «Canonical skills
+and stages». Use this skill when a round produces outcomes, at the start of a
+strategic session, or when threads and notes grow out of control; after events
+of the World, `eval` runs before `exec`: truth before priorities. This is the
+canonical copy: adopters fork it and parametrize it on their domain signals.
 
-A round without changed files, when the commit is requested, is closed by
-`/commit` with `--allow-empty` and the same trailer: the all-empty round is
-precisely what the measure must count. The count is
-`git log --format='%(trailers:key=Outcomes,valueonly)'`.
-
-It is the skill symmetrical to `exec`: this one keeps evaluation honest, that
-one execution; the `goal.md` register is the hinge both check from opposite
-sides. Use it when a round of the cycle produces outcomes (an adopted
-propagation, an evaluated perception, a ratified verdict), at the start of a
-strategic session, or when threads and notes seem to grow out of control. After
-events of the world the **post-event protocol** applies: `eval` → `exec` —
-truth before priorities (`economia` pilot, 2026-07-12). This is the canonical
-copy of the skill: the adopters fork it and parametrize it on their own domain
-signals.
-
-**Common gate, authority before the act**: read `autonomy.md` together with
-the operational authorizations of `CLAUDE.md` and the current request. In the
-cycle delegated by the custodian the ordinary outcomes are applied without
-intermediate confirmations, with verified sources and explicit uncertainty.
-Changes of purposes, territory or autonomy criteria, acts outside the
-delegation and decisive uncertainties the sources cannot resolve stay with the
-custodian. Suspend only the point that requires a decision and continue the
-independent work. Without an applicable delegation, propose; the color of the
-impact grants no authority.
-
-Close the requested scopes with the checks, the outcome per stage and the
-commit proposal. This skill is a base and does not call other skills
-(`kb/skill-composition.md`): commit and push, within the limits of
-`CLAUDE.md`, are performed by `/commit` when the custodian or the composite
-`/cycle` asks for them, and it writes the trailers from the outcomes received.
-In the interactive session the moment of the commit is agreed with the
-custodian (`kb/consent.md`): a cycle requested up to the commit includes it,
-the following exchanges do not. In the joint cycle the order is `eval → exec →
-commit`, without mandatory confirmations between the arcs; invoking a single
-arc does not extend the scope. The final report distinguishes applied
-decisions, reasons, uncertainties and pending proposals. The presence of the
-custodian is not a ratification of every change; the trailers follow whoever
-decided it.
+**Common gate, authority before the act**: read `autonomy.md` with the
+authorizations of `CLAUDE.md` and the current request. Ordinary outcomes are
+applied within `delegated-cycle`; what `delegation-boundary` reserves stays a
+proposal, and only that point is suspended. This skill does not call others:
+commit and push belong to `/commit`.
 
 ## `perceive` — gathering the raw material
 
@@ -129,46 +89,30 @@ Three obligations on the `i2/` syntheses:
   new synthesis. They are evidence of what the project decided, wrote or
   assessed; they do not on their own prove the external facts they report.
 
-**Pending hypotheses** (cf. `kb/interpret.md`): read the `i2/` index, the
-threads reached by `i3/verdicts.md`, the `## Deadlines` and the
-`## Recurrences` of `o1/plan.md`, following the references to the hypotheses
-even when there are no new signals. Every pending hypothesis declares horizon
-and check with source: check whether the event or the review has arrived,
-compare the available check with the criterion and bring the corrections into
-the dependent readings. Tell apart missing data, expired review and resolved
-hypothesis. Propose the safeguard where it is missing; a thread with criterion,
-count and date can already be enough. Do not introduce facets, containers or
-hypotheses to fill an empty collection. Declare which hypotheses you
-reexamined and what remains unchecked.
+The rules for the next two gestures are in `kb/interpret.md`.
 
-**Reading that does not move** (cf. `kb/interpret.md`): a review that neither
-confirms nor refutes the hypothesis and does not change its cost, horizon or
-check adds no sentence: it updates the count, N cases out of M readings, and
-the pointer to the capture of the last reading. In the safeguard stay the
-cases that moved the hypothesis, the first and the last capture and the count;
-the chronicle lives in the `i1/` captures and in the Git history. A safeguard
-grown into a chronicle is compacted at the first round that touches it,
-bringing into the count the readings that did not move it; the line threshold
-that signals it is a local parameter of the adopter. The review is declared
-anyway in the outcome of the stage.
+**Pending hypotheses**: read the `i2/` index, the threads reached by
+`i3/verdicts.md`, the `## Deadlines` and the `## Recurrences` of
+`o1/plan.md`, following the references to the hypotheses even when there are
+no new signals. For each, check whether the event or the review has arrived
+and whether the available check meets the criterion; tell apart missing data,
+expired review and resolved hypothesis, and bring the corrections into the
+dependent readings. Propose the safeguard where it is missing, without filling
+an empty collection. A review that does not move the hypothesis updates only
+its count and the pointer to the last capture; a safeguard grown into a
+chronicle is compacted at the first round that touches it. Declare which
+hypotheses you reexamined and what remains unchecked.
 
-**Hypotheses formed in the round** (cf. `kb/interpret.md`): reread what the
-round wrote or touched, in any file and in the commit message you are
-preparing, looking for the form, not the intention: a «because», a
-«therefore», a prediction, a generalization from a few cases. The form signals
-a candidate; the test is whether the claim goes beyond the data. A «therefore»
-that is arithmetic on measures is a **derivation**: it stays where it is and
-declares the provenance «derived» (`kb/verdict.md`). A «therefore» or a
-«because» that adds an assumption is a **hypothesis**: bring it into the
-safeguard (the relevant `i2/` synthesis, the project's register of hypotheses
-or a thread with a criterion) with claim, provenance, what would refute it and
-horizon. An `o2/` task carries the work: it can point to a hypothesis, not
-host it. The hypotheses already written in the touched files are treated the
-same way: they emerge when a round passes through them, without sweeps of the
-archive. A refuted hypothesis is quoted and marked refuted, with the datum that
-refutes it; it is not rewritten silently. A round that forms, confirms or
-refutes a hypothesis records `interpret=matter`, even if the text arises
-elsewhere.
+**Hypotheses formed in the round**: reread what the round wrote or touched,
+the commit message and the final report included, looking for the form, not
+the intention: a «because», a «therefore», a prediction, «only», «all» or
+«none» said of a sample. A derivation declares the provenance «derived»
+(`kb/verdict.md`); a hypothesis goes into its safeguard with claim,
+provenance, what would refute it and horizon, never into an `o2/` task; a
+refuted one is quoted and marked refuted. Hypotheses already written in the
+touched files are treated the same way, without sweeps of the archive. A round
+that forms, confirms or refutes a hypothesis records `interpret=matter`, even
+if the text arises elsewhere.
 
 Outcome: which syntheses were born or changed, against which material they
 were checked, which hypotheses were born, confirmed or refuted, which claims

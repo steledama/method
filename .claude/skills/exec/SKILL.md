@@ -5,70 +5,33 @@ user-invocable: true
 
 Perform the execution arm of the cycle, in the order of the stages: `plan` →
 `specify` → `perform`. The argument selects the stage, the default is `all`
-(the whole sequence). Every invoked stage returns an explicit outcome and can
-**close in one line** when it has no matter («consistent queue, no
-intervention»): the empty closing is a legitimate outcome, not a skipped step.
-
-The outcome of every invoked stage is recorded in the commit that closes the
-round, with a countable trailer (`matter` if the stage produced or changed
-something, `empty` if it closed in one line; stages not invoked do not
-appear):
+(the whole sequence). Every invoked stage runs at least its **minimum**, written
+at the end of its section, and returns an explicit outcome; it can close in one
+line («consistent queue, no intervention»). The commit that closes the round
+carries one word per invoked stage, with `--allow-empty` if no file changed,
+and, when `plan` ran, the next task (step 4 of `plan`) with the title of the
+plan row:
 
 ```
 Outcomes: plan=matter specify=empty perform=empty
-```
-
-As in `eval`, `empty` is the stage that ran with its **minimum**, at the end
-of its section, without finding matter; the skipped stage stays out of the
-trailer.
-
-A round without changed files, when the commit is requested, is closed by
-`/commit` with `--allow-empty` and the same trailer. The count is
-`git log --format='%(trailers:key=Outcomes,valueonly)'`.
-
-A round that invokes `plan` also records in the same commit the next task
-(step 4 of `plan`), with the title of the plan row:
-
-```
 Next: <task> (confirmed)
 Next: <task> (changed, was <task>; <cause in a few words>)
 Next: none (<reason>)
 ```
 
-It is the skill symmetrical to `eval`: this one keeps execution honest, that
-one evaluation; the `goal.md` register is the hinge both check from opposite
-sides. Use it at the start of a session when you must choose what to tackle,
-and at the end of a session when methodological decisions, generalizations
-emerged from the adopters or restructurings of nodes may have changed
-priorities, dependencies or completeness of the tasks. After events of the
-world it runs **last** in the post-event protocol (`eval` → `exec`):
-priorities are reassessed on fresh verdicts, not stale ones. This is the
-canonical copy of the skill: the adopters fork it and parametrize it on their
-own domain signals.
+What counts as `matter`, the skipped stage, the closing and the moment of the
+commit, common to `eval` and `exec`, are in `kb/skill.md`, «Canonical skills
+and stages». Use this skill at the start of a session to choose what to
+tackle, and at its end when decisions, adopters' generalizations or node
+restructurings may have moved priorities, dependencies or tasks; after events
+of the World it runs after `eval`, on fresh verdicts. This is the canonical
+copy: adopters fork it and parametrize it on their domain signals.
 
-**Common gate, authority before the act**: read `autonomy.md` together with
-the operational authorizations of `CLAUDE.md` and the current request. In the
-cycle delegated by the custodian the ordinary outcomes are applied without
-intermediate confirmations, with verified sources and explicit uncertainty.
-Changes of purposes, territory or autonomy criteria, acts outside the
-delegation and decisive uncertainties the sources cannot resolve stay with the
-custodian. Suspend only the point that requires a decision and continue the
-independent work. Without an applicable delegation, propose; the color of the
-impact grants no authority.
-
-Close the requested scopes with the checks, the outcome per stage and the
-commit proposal. This skill is a base and does not call other skills
-(`kb/skill-composition.md`): commit and push, within the limits of
-`CLAUDE.md`, are performed by `/commit` when the custodian or the composite
-`/cycle` asks for them, and it writes the trailers from the outcomes received.
-In the interactive session the moment of the commit is agreed with the
-custodian (`kb/consent.md`): a cycle requested up to the commit includes it,
-the following exchanges do not. In the joint cycle the order is `eval → exec →
-commit`, without mandatory confirmations between the arcs; invoking a single
-arc does not extend the scope. The final report distinguishes applied
-decisions, reasons, uncertainties and pending proposals. The presence of the
-custodian is not a ratification of every change; the trailers follow whoever
-decided it.
+**Common gate, authority before the act**: read `autonomy.md` with the
+authorizations of `CLAUDE.md` and the current request. Ordinary outcomes are
+applied within `delegated-cycle`; what `delegation-boundary` reserves stays a
+proposal, and only that point is suspended. This skill does not call others:
+commit and push belong to `/commit`.
 
 ## `plan` — the queue
 
@@ -125,25 +88,13 @@ the generator does not cover stays with judgment:
   removal); the state of the work stays in the plan and in the threads,
   without copying it into the register. The opposite direction
   (objective→signal/thread) belongs to `eval compare`
-- run `python3 o3/deadlines.py` (`kb/plan.md`, «Check of deadlines and
-  recurrences»): chain at 45 days, window waits, past `by:` and form findings.
-  Do not redo the comparison of the dates by hand. Exit 1 says something
-  expired: it is handled here and does not stop the commit. A form finding is
-  corrected in the plan
-- `## Recurrences` (`kb/plan.md`, «Recurrences»): a `task` row whose date has
-  arrived opens the ordinary task and advances; a due `session` row is
-  signaled to the custodian in the report; a row without a procedure is a
-  finding. They are not candidates for `Next:`
-- `## Deadlines` and tactical windows: rows expired or consumed. A deadline
-  that asks for a move of ours before the date has the task that prepares it:
-  the «by…» row without a task is a finding, and the round creates the task
-  because planning is delegated. Where the domain mirrors the deadlines on
-  another surface, such as a calendar, the comparison goes both ways and tells
-  the fixed commitment from the target date (`kb/plan.md`, «Time and
-  sources»)
-- wake-up of the waits (`kb/plan.md`, «Wake-up»): every `w` declares `probe:`
-  or `arrival:`, every `w` and every `p` declares `by:`; a gloss without them
-  is a finding to correct
+- run `python3 o3/deadlines.py` and do not redo the comparison of the dates by
+  hand: exit 1 says something expired, handled here without stopping the
+  commit. Its output, `## Recurrences`, `## Deadlines` and the glosses of the
+  waits are handled as `kb/plan.md` says («Wake-up», «Recurrences», «Time and
+  sources»): form findings are corrected in the plan, a «by…» deadline without
+  the task that prepares it gets the task, a due `session` recurrence goes to
+  the custodian in the report, and recurrences are not candidates for `Next:`
 
 **3. Reassess state, dependencies and priorities**
 

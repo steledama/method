@@ -91,6 +91,26 @@ not change files. Without this trace an empty closing cannot be told from a
 stage never invoked, and the judgment on the division into stages loses its
 only measure.
 
+`empty` means the stage ran with its **minimum** — the readings, written at the
+end of its section, that leave a trace in the transcript — and found no
+matter; a skipped stage stays out of the trailer. A line that records only the
+round itself, such as a marker, a cursor or the count of a reading that does
+not move, is not matter (`nixos` round of 2026-11-08). An adopter adapts the
+minimum by adding the gestures of its domain, without removing any (`nixos`,
+2026-11-07: for twenty days six stages declared, `goal.md` never read). A
+round without changed files is committed with `--allow-empty`: the all-empty
+round is what the measure must count, with
+`git log --format='%(trailers:key=Outcomes,valueonly)'`.
+
+The arms are bases (`skill-composition`): they close with checks, one outcome
+per stage and a commit proposal, and `/commit` writes the trailers from the
+outcomes received. In session the moment of the commit is agreed (`consent`):
+a cycle requested up to the commit includes it, the following exchanges do
+not, and invoking one arm does not extend the scope to the other. The final
+report separates applied decisions, reasons, uncertainties and pending
+proposals; the custodian's presence does not ratify every change, and the
+trailers follow whoever decided it.
+
 The round that goes through `exec plan` also leaves in the same commit its
 point of arrival: the **next task**, confirmed or changed with respect to the
 previous one (`Next:` trailer). It is the outlet of the chain of the cycle,
