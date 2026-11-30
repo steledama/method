@@ -23,7 +23,7 @@ removed with its row here; history remains in Git
 One row per signal: state and follow-up live in the capture.
 
 - [Delegation cases: a long message across hosts and a publication against the register](delegation-cases-nixos-2026-11-27.md) — from `nixos`, two cases: numbered parts and sha256 across hosts, an authorized external act against a `goal.md` objective.
-- [Delegation cases: moving abbinatore to `svezia`](delegation-cases-abbinatore-2026-11-20.md) — from `abbinatore`, two cases: a sample check reported as complete, deadlock between Herdr sessions.
+- [Delegation case: moving abbinatore to `svezia`](delegation-cases-abbinatore-2026-11-20.md) — from `abbinatore`, the open case: deadlock between Herdr sessions.
 - [A top-level domain page has no place on the canonical home](domain-page-home-salute-2026-11-18.md) — from `salute`, one case.
 - [A gate check without its host tool stops every commit](gate-missing-host-tool-danea-auto-2026-11-02.md) — from `danea-auto`, one case.
 - [A perpetual register is a kind of i1, and registers do not classify file natures](perpetual-register-versus-capture.md) — from `nixos`, awaiting a second signal.

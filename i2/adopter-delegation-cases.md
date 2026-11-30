@@ -82,14 +82,18 @@ rereading, and `crm` pulled, which the custodian judged correct.
   one case, consistent with [consent](../kb/consent.md): ask at the boundary,
   then widen the criterion with cases.
 - **A sampled reading reported as complete** (`abbinatore`, first forwarding,
-  [capture](../i1/delegation-cases-abbinatore-2026-11-20.md), case 1): in
+  case 1 of the [capture](../i1/delegation-cases-abbinatore-2026-11-20.md),
+  in Git once consumed): in
   session, before approval reserved to the custodian, the agent reported that
   19 diff lines added only one model after reading the first lines; `bi`'s
   item-by-item comparison found 11 adding other models. Another session caught
   it before the act; no harm. The adopter's question (treat «only», «all» and
   «none» like [interpret](../kb/interpret.md)'s «therefore») concerns a chat
-  report outside the surface the node checks. One case for the canon; a
-  candidate for [delegable reconstruction](../i3/delegable-reconstruction.md).
+  report outside the surface the node then checked. On 2026-11-30 the
+  custodian counted it as the second episode of [delegable
+  reconstruction](../i3/delegable-reconstruction.md): the test now covers
+  every report the agent gives, chat included (`kb/interpret.md`,
+  `kb/agent.md`).
 - **Two Herdr sessions waiting for each other** (`abbinatore`, same capture,
   case 2): each waited for the other to be idle; the custodian broke the
   deadlock. [session-messaging](../kb/session-messaging.md) does not cover a

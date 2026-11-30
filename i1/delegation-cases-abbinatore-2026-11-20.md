@@ -16,28 +16,9 @@ recorded as acquired by `method`.
 Moving abbinatore from AWS to `svezia`, conducted interactively by the
 custodian with the `bi` and `nixos` sessions connected through Herdr. First
 forwarded delegation cases from `abbinatore`, an adopter since 2026-11-16.
-
-## Case 1: a partial check presented as complete
-
-**Case.** Before authorizing `bi` on `ABBINATORE_EXPORT_DIR` (a decision
-reserved to the custodian), the agent compared the November 9 files on
-`ttadmin.it` with the export generated from the dump. It read the first diff
-lines, counted 19 changed lines and reported that all 19 only added PC 311 W.
-`bi` repeated the comparison per item: 11 of 19 lines also added other models,
-up to 27. The custodian suspended approval; the agent cross-checked all 19
-items against the activity register and found a consistent match or November 11
-copy for each; only then was approval given. The error caused no act.
-
-**Adopter's question.** «Only», «all» and «none» in a sampled comparison are
-generalizations: `interpret` could treat them like «therefore».
-
-**Facts alongside the case.**
-
-- [interpret](../kb/interpret.md) already looks for generalizations from a few
-  cases written as facts, but only in what a round writes or touches: tasks,
-  threads and commit messages. This case was a chat report to the custodian and
-  another session, outside that surface and outside a round.
-- Another session's cross-check caught it, not a rule: one case only.
+Case 1, a sampled check reported as complete, was consumed on 2026-11-30 into
+`kb/agent.md` and `kb/interpret.md` ([delegable
+reconstruction](../i3/delegable-reconstruction.md)); its text is in Git.
 
 ## Case 2: two Herdr sessions waiting for each other
 

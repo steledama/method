@@ -13,30 +13,34 @@ safeguard lives in `eval`'s `compare` scope. The motivation — three `economia`
 episodes differing in content but all drifting toward a more tellable story —
 is in the node and Git.
 
+## The boundary, decided on 2026-11-30
+
+The custodian counted the `abbinatore` case of 2026-11-20
+(case 1 of the [capture](../i1/delegation-cases-abbinatore-2026-11-20.md), in Git once consumed) as the
+second episode: a comparison sampled but reported as complete («the 19 lines
+only add…»), caught by another session's cross-check before a reserved act.
+Whether the claim came in a chat report or a written reconstruction is not the
+deciding point, and the rule must hold outside the round, all the more since
+the unattended round was retired on 2026-11-23 and every cycle now happens in
+session. The qualification is in the canon: reconstruction on verified
+material is delegable, a claim beyond the material read is handed over as a
+hypothesis with its coverage (`kb/agent.md`), and the search for undeclared
+generalizations covers every report the agent gives, with «only», «all» and
+«none» on a sample stating what was read (`kb/interpret.md`).
+
 ## Open tensions
 
-- **The checkpoint.** The costliest case was produced by an agent and caught by
-  a human by chance: the custodian was asking about something else. Human
-  custody in the Development goal covers _decisions_ on purposes, territory and
-  delegation; here it caught a _reconstruction_, which the method treats as
-  delegable work. The hypothesis is that reconstruction based on already
-  verified material is delegable, but synthesis deriving a new claim is not.
-  A second episode in another adopter would decide whether to record a
-  qualification in `goal`/`agent` or treat it as local to low-delegability
-  domains. Candidate, 2026-11-20, in `abbinatore`
-  ([capture](../i1/delegation-cases-abbinatore-2026-11-20.md), case 1): a comparison
-  sampled but reported as complete («the 19 lines only add…»), a claim beyond
-  the material read and toward the cleaner story. It differs in two ways: it
-  was an in-session report, not a round reconstruction, and another session's
-  cross-check caught it before the act, not a human by chance. The custodian
-  decides whether it counts as a second episode; an adopter reading attributing
-  the error to a rushed handoff instead of generalization would weaken it.
+- **Does the rule work in chat?** Two episodes were caught by chance or by
+  another session, not by the rule, which until now did not reach reports
+  outside the round. Check: delegation cases forwarded by adopters and the
+  custodian's sample reviews (`autonomy.md`, «Oversight»). Refuted by a sampled
+  claim reported as complete after this change; strengthened by reports that
+  state their coverage. Horizon: the next delegation case on the subject, or
+  review by 2027-01-31.
 - **Retractions.** In `economia` a local artifact records wrong predictions as
   an antidote to overconfidence. It is one instance: it rises to canon if a
-  second adopter develops it independently.
-
-Neither has a date: adopters' `compare` scope brings them to the surface, and
-they may emerge from adopter contributions.
+  second adopter develops it independently. No date: adopters' `compare` scope
+  and their contributions bring it to the surface.
 
 ## Relevance to delegation
 

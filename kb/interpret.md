@@ -36,7 +36,13 @@ The most insidious hypotheses are the **undeclared** ones: a «because», a
 «therefore», a prediction or a generalization from a few cases written as
 facts, inside a task, a thread or a commit message. They are sought from the
 form, not from introspection, in what a round writes or touches: the form
-signals the candidate, the test is whether the claim goes beyond the data. A
+signals the candidate, the test is whether the claim goes beyond the data.
+The same test holds outside the round, in every report the agent gives: an
+answer in chat, a summary to the custodian or a message to another session
+carry the same claims and often precede an act. «Only», «all» and «none» said
+of a sample are generalizations: the report states what was read out of what
+(«the first lines of 19», «19 of 19»), and a claim wider than the reading is
+either checked or declared as a hypothesis before it supports a decision. A
 «therefore» that is arithmetic on measures is a derivation and declares only
 its provenance; a causal explanation, an expectation about the future or a
 conclusion that adds an assumption is a hypothesis, and goes into the

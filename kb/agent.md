@@ -18,6 +18,18 @@ remains the decision on purposes, territory and conditions of the delegation,
 including its revocation; human presence in every step is not a requirement of
 it (`consent`).
 
+Delegation covers **reconstruction**, not the **new claim**. Reordering,
+summarizing and connecting material already verified is delegable work; a
+claim that goes beyond the material read — a generalization from a sample, an
+explanation, the cleaner version of a story — is not delegated as a fact: the
+agent hands it over as a hypothesis with the coverage it rests on, whatever
+the form, a round's synthesis or an answer in chat (`interpret`). The drift
+goes toward the better story, and the check that caught it twice was not a
+rule: once the custodian by chance, once another session's cross-check before
+a reserved act (`economia`, July 2026; `abbinatore`, 2026-11-20). Before a
+decision reserved to the custodian, the material the agent's report rests on
+is checked in full or the report says it was sampled.
+
 The human/LLM case presents an asymmetry: the human integrates the artifact
 with personal experience and memory; the LLM rebuilds the context of the
 project mostly from the persistent artifact, together with the current
