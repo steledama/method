@@ -17,14 +17,12 @@ among nodes.
 
 ## Open tensions
 
-Five experimental hypotheses, each with the case that would decide it:
+Four experimental hypotheses, each with the case that would decide it:
 
 - `kb-content-typology`: the fourth region, «machine norm», awaits a second
   independent external specimen.
 - `action-cycle-matrix`: remains provisional until further real cases falsify
   or corroborate its cells.
-- `EXTENDED_FACETS`: held in `nixos` and in the justified absence of facets in
-  `bi`; the `tipo:` case in `economia` remains to observe.
 - `skill`, `.agents/skills/` directory: the Agent Skills specification makes
   pi read it, and it appears in Codex and Claude Code. If a real test confirms
   all three load it, skill content can live there and harness wrappers shrink.
@@ -34,6 +32,14 @@ Five experimental hypotheses, each with the case that would decide it:
   skills, no generic verb, collisions checked per harness, short aliases for
   old names. The two hypotheses come from the skill design task closed
   2026-11-12 (in Git).
+
+The extended-facet mechanism (`kb/node.md`, `EXTENDED_FACETS` in
+`kb_tools.py`) is no longer open: after `nixos` and the justified absence in
+`bi`, the awaited `economia` case is observed. `economia` declares
+`tipo: persona | immobile | successione` in its `o3/kb_tools.toml` since
+`004f42c` (2026-11-12), its commit gate runs the canonical `facets` check, and
+the check reported 0 violations on 2026-11-30 (measured). It corroborates the
+mechanism on a third domain; it does not promote `kb/node.md`'s state.
 
 Source limits remain declared in `world.md`. The thread closes when the
 hypotheses are decided or their safeguards move to a destination reachable by

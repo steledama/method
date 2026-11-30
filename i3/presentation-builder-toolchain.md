@@ -21,7 +21,7 @@ default is already UTF-8.
 **reveal.js coupled to pandoc.** The build wrapper pinned `reveal.js@5.1.0`,
 but pandoc writes plugin paths according to its own version. Pandoc 3.12 writes
 reveal 6 paths (`dist/plugin/notes.js`); those files do not exist in 5.1.0 and
-the slides stay blank. `deck` and `svezia` have pandoc 3.7.0.2, which still
+the slides stay blank. `deck` and `svezia` then had pandoc 3.7.0.2, which still
 writes 5.x paths: Linux hosts did not see the problem. Updating pandoc on the
 hosts alone could blank every fork's slides without changing a repo file.
 
@@ -59,3 +59,8 @@ the next template change.
   slides without errors until someone updates the threshold in `build.py`.
   Checking that plugin paths actually exist would close the gap, but requires
   network access during build; do not do it until the case recurs.
+- The threshold is now one release away on the home host: on 2026-11-30 `deck`
+  runs pandoc 3.11 (measured, after the `nixos` update of 2026-11-29), `svezia`
+  still 3.7.0.2. The next pandoc minor on `deck` moves its builds to the
+  reveal 6 branch, so far exercised on Linux only by the mock test; the first
+  real build after that update is the check to read.

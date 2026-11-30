@@ -13,9 +13,9 @@ in `i3/` threads, history in Git; only tasks and their planning state stay here.
 This repository stewards the portable method for distribution to people the
 custodian does not know, with groups of repos coordinated by one member. The
 coordinator's tools reached groups in `v0.4.0`, and the direction is decided:
-a dedicated entry point, group site and chat. The skills are being streamlined
-and made into an English canon for adopters, alongside the English-only
-migration; identity and distribution follow, namely a name and a versioned
+a dedicated entry point, group site and chat. The canon has been English only
+since `v0.9.0`; the skills are being streamlined and then made into a canon for
+adopters; identity and distribution follow, namely a name and a versioned
 package.
 
 ## Tasks
@@ -42,10 +42,8 @@ Wait (`w`) and pause (`p`) legend, with wake-up and review deadline
 Dependencies follow the specifications: Skills from the canon parameterizes
 already streamlined skills so adopters receive them once; `/cycle` from chat
 waits for canonical skills, and group memory starts from its episodes.
-Translation was brought forward on 2026-11-29 because `sdr`, a public English
-adopter, reads `kb/`: README, nodes, skills and registers are in English;
-the deck illustrations remain. The name does not block language,
-only the package: distribution awaits both. The shared canon is decided; the
+Of the translation only the deck illustrations remain, with no dependants. The
+name blocks only the package, not the skills' canon. The shared canon is decided; the
 migration follows the stages.
 
 ## Recurrences

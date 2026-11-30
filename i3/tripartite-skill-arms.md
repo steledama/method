@@ -16,7 +16,7 @@ its exit clause.
 
 **The tripartition stays as it is for now.** The custodian decides on counts of
 the historical `Esiti:` trailer from the 2026-11-02 audit
-(`i3/audit-adottanti.md`): no stage is empty in every repository, and long empty
+(`i3/audit-adottanti.md`, retired 2026-11-23, in Git): no stage is empty in every repository, and long empty
 series have a domain or rule explanation (`perform` in the round that does not
 execute tasks, since 29 October). The verdict consumes task `p1`. The measure's
 limit remains: historical `materia`/`vuoto` says whether a stage produced

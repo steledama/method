@@ -46,7 +46,14 @@ What the translation taught, for the next interface change:
   `test_publish.py`): a patch that only rewords messages can still break them,
   and the release notes should say so;
 - a tool can break unnoticed by a rename when no test covers its command
-  (`skill_tools.py rank` after the `adopters.py` rename).
+  (`skill_tools.py rank` after the `adopters.py` rename);
+- renaming the round keys without legacy forms leaves history unreadable to
+  the tool: on 2026-11-30 `last_round.py` found no round in 500 commits,
+  because the last one (`2c10c63`) is `docs(ciclo)` with `Esiti:` and
+  `Prossimo:`. The first English round of each repository falls back on the
+  skill's `--since` rule and reads the old trailers by hand; from that round on
+  the tool reads its own. A transient gap, chosen with the shims dropped, to
+  state in the release notes of the next key change.
 
 ## Italian kept on purpose
 
