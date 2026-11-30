@@ -14,22 +14,21 @@ This repository stewards the portable method for distribution to people the
 custodian does not know, with groups of repos coordinated by one member. The
 coordinator's tools reached groups in `v0.4.0`, and the direction is decided:
 a dedicated entry point, group site and chat. The canon has been English only
-since `v0.9.0`; the skills are being streamlined and then made into a canon for
+since `v0.9.0`; the skills, streamlined, are being made into a canon for
 adopters; identity and distribution follow, namely a name and a versioned
 package.
 
 ## Tasks
 
-| Cycle   | Obj. | Task                         | Dep.                           |
-| ------- | ---- | ---------------------------- | ------------------------------ |
-| dev     | S    | Streamline `eval` and `exec` | —                              |
-| dev     | S    | English translation          | —                              |
-| dev     | S    | Skills from the canon        | ↳ Streamline `eval` and `exec` |
-| dev     | S    | Coordinator chat             | ↳ Skills from the canon        |
-| dev     | S    | Group memory                 | ↳ Coordinator chat             |
-| dev     | S    | Project name                 | —                              |
-| dev     | S    | Beyond a single custodian    | ↳ Project name                 |
-| runtime | 3    | Incoming channel             | w1                             |
+| Cycle   | Obj. | Task                      | Dep.                    |
+| ------- | ---- | ------------------------- | ----------------------- |
+| dev     | S    | English translation       | —                       |
+| dev     | S    | Skills from the canon     | —                       |
+| dev     | S    | Coordinator chat          | ↳ Skills from the canon |
+| dev     | S    | Group memory              | ↳ Coordinator chat      |
+| dev     | S    | Project name              | —                       |
+| dev     | S    | Beyond a single custodian | ↳ Project name          |
+| runtime | 3    | Incoming channel          | w1                      |
 
 Wait (`w`) and pause (`p`) legend, with wake-up and review deadline
 (`kb/plan.md`, «Wake-up»):
@@ -40,7 +39,7 @@ Wait (`w`) and pause (`p`) legend, with wake-up and review deadline
   by: 2026-12-31
 
 Dependencies follow the specifications: Skills from the canon parameterizes
-already streamlined skills so adopters receive them once; `/cycle` from chat
+the streamlined skills so adopters receive them once; `/cycle` from chat
 waits for canonical skills, and group memory starts from its episodes.
 Of the translation only the deck illustrations remain, with no dependants. The
 name blocks only the package, not the skills' canon. The shared canon is decided; the

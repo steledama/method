@@ -9,7 +9,6 @@ dependencies in [plan](../kb/plan.md). Only the open task list remains here.
 
 In execution order; state and decisions live in each task file.
 
-- [streamline-skills.md](streamline-skills.md) — streamline `eval` and `exec` with measurements, item by item, before making them canonical.
 - [english-translation.md](english-translation.md) — English-only canon done and adopted by all nine adopters at `v0.9.0`; the Italian text in the deck illustrations remains, for a dedicated session.
 - [skills-from-canon.md](skills-from-canon.md) — move skills from adopter forks to a parameterized canon with a local profile, like the view builders; chosen by the custodian, to implement after streamlining.
 - [coordinator-chat.md](coordinator-chat.md) — group-site chat opening ACP sessions with Claude Code or Codex in a repo, with approvals showing diffs and unchanged governance; builds on the trial client.

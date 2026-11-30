@@ -61,9 +61,11 @@ verified.
 
 ## Relationships
 
-- [Streamline skills](streamline-skills.md) comes first. This task changes where
-  skills live, not their length, and parameterizes the already streamlined
-  skills: adopters move from fork to canon in one adoption, absorbing the cuts.
+- Streamlining came first, closed on 2026-11-30 (in Git): `eval` and `exec`
+  point to `kb/skill.md`, `kb/interpret.md` and `kb/plan.md` for shared rules,
+  and `skill_tools.py repeat` repeats the measure. This task changes where
+  skills live, not their length: adopters move from fork to canon in one
+  adoption, absorbing the cuts.
 - [Beyond a single custodian](beyond-single-custodian.md): an adopter
   other than the custodian cannot manually realign forks.
 - In `casa`, `o2/parametrizzare-le-skill.md` is the adopter side.
