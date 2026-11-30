@@ -28,7 +28,8 @@ and tools are local forks that require judgment.
 The marker lives in the adopter's `i3/method-alignment.md`, not in the root.
 The root hosts the `method` symlink to the canon (`../method/kb`); a similarly
 named marker beside it would be an ambiguous signifier, not an honest ledger
-(`i3/allineamento-marker-stadio.md` in the `method` repository). It is both a
+(thread `i3/allineamento-marker-stadio.md` of the `method` repository, closed
+in `9e9e3be` and kept in Git). It is both a
 machine-readable cursor and a verdict, merged in one i3 file updated in place
 with the current state, not a log. It has `cycle: dev` because the relation to
 `method` concerns the adopter's artifact, not the runtime World it manages:
