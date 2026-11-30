@@ -85,7 +85,8 @@ their stage: executable rather than narrative prescriptions.
   staging, `after` checks trailers. Test:
   `python3 -m unittest discover -s tests -p 'test_commit_gate.py'`.
 - `skill_tools.py` — deterministic skill and permission measurements and
-  checks, without judgment ([skill](../kb/skill.md)). Test:
+  checks, without judgment ([skill](../kb/skill.md)): `audit`, `rank`, and
+  `repeat` for verbatim repetition of nodes and other skills per section. Test:
   `python3 -m unittest discover -s tests -p 'test_skill_tools.py'`.
 - `chat/` — group site chat, under development
   ([coordinator chat](../o2/coordinator-chat.md)):

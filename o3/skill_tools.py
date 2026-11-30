@@ -491,6 +491,73 @@ def rank(root: Path) -> str:
     return "\n".join(["## Skill ranking", "", *lines])
 
 
+SHINGLE = 6
+SECTION = re.compile(r"^(?:## |\*\*\d+[a-z]?\. )")
+WORD = re.compile(r"[a-z0-9`'’-]+")
+
+
+def shingles(text: str, k: int = SHINGLE) -> set[tuple[str, ...]]:
+    """Runs of k consecutive lowercase words: verbatim repetition, not paraphrase."""
+    words = WORD.findall(text.lower())
+    return {tuple(words[i : i + k]) for i in range(len(words) - k + 1)}
+
+
+def sections(lines: list[str]) -> list[tuple[str, int, list[str]]]:
+    """(title, first line, lines): split at `## ` headings and bold numbered steps."""
+    found, title, start, body = [], "preamble", 1, []
+    for number, line in enumerate(lines, 1):
+        if SECTION.match(line):
+            found.append((title, start, body))
+            title, start, body = line.strip("#* ").strip(), number, []
+        body.append(line)
+    found.append((title, start, body))
+    return [entry for entry in found if shingles("\n".join(entry[2]))]
+
+
+def nodes_of(root: Path) -> dict[str, set[tuple[str, ...]]]:
+    """Shingles of the local `kb/` nodes and, in an adopter, of the canon's."""
+    dirs = [root / "kb"]
+    if (link := root / "method").exists() and link.resolve() != dirs[0].resolve():
+        dirs.append(link)
+    found = {}
+    for directory in dirs:
+        prefix = "" if directory == dirs[0] else "method/"
+        for path in sorted(directory.glob("*.md")):
+            found[prefix + path.name] = shingles(path.read_text(encoding="utf-8"))
+    return found
+
+
+def repeat(root: Path, only: str | None = None) -> str:
+    """Per section, the share of its shingles found in nodes and in other skills."""
+    skills = read_skills(root)
+    nodes = nodes_of(root)
+    every_node = set().union(*nodes.values()) if nodes else set()
+    own = {s.name: shingles("\n".join(s.lines)) for s in skills}
+    out = [
+        "## Repetition in the skills",
+        "",
+        f"Share of each section's {SHINGLE}-word runs also found in `kb/` nodes and in the",
+        "other skills, with the nodes sharing most. Limit: verbatim only, a paraphrase",
+        "of a node escapes; reading decides whether a repeated rule is a cut.",
+    ]
+    for skill in skills:
+        if only and skill.name != only:
+            continue
+        others = set().union(*(v for k, v in own.items() if k != skill.name))
+        out += ["", f"### {skill.name}", ""]
+        for title, start, body in sections(skill.lines):
+            runs = shingles("\n".join(body))
+            top = sorted(((len(runs & v), n) for n, v in nodes.items()), reverse=True)[:2]
+            near = ", ".join(f"{n} {c}" for c, n in top if c)
+            out.append(
+                f"- {title[:50]} (line {start}, {len(body)} lines): "
+                f"{100 * len(runs & every_node) // len(runs)}% in nodes, "
+                f"{100 * len(runs & others) // len(runs)}% in other skills"
+                + (f"; {near}" if near else "")
+            )
+    return "\n".join(out)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = parser.add_subparsers(dest="command", required=True)
@@ -498,8 +565,18 @@ def main(argv: list[str] | None = None) -> int:
     p_audit.add_argument("--root", type=Path, default=Path("."))
     p_rank = sub.add_parser("rank", help="lines of the skills in method and in the adopters")
     p_rank.add_argument("--root", type=Path, default=Path("."))
+    p_repeat = sub.add_parser(
+        "repeat", help="per section, verbatim repetition of the nodes and of the other skills"
+    )
+    p_repeat.add_argument("--root", type=Path, default=Path("."))
+    p_repeat.add_argument("--skill", help="only this skill")
     args = parser.parse_args(argv)
-    print(audit(args.root) if args.command == "audit" else rank(args.root))
+    if args.command == "audit":
+        print(audit(args.root))
+    elif args.command == "rank":
+        print(rank(args.root))
+    else:
+        print(repeat(args.root, args.skill))
     return 0
 
 

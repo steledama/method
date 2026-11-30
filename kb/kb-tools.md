@@ -64,7 +64,10 @@ the prohibitions written with or without deny and the calls between skills,
 tests the `Next:` trailer examples of the skills against the
 `commit_gate.py` gate, flags prose that ties the reason for a confirmation to
 the trailer instead of the body, and measures the divergence of copies from
-the canon. Commands, prohibitions, calls and trailers are read also in the
+the canon. `repeat` measures, per section, the share of six-word runs also
+found in the `kb/` nodes (the canon's too, in an adopter) and in the other
+skills: the verbatim repetition a streamlining starts from, while paraphrase
+stays to reading. Commands, prohibitions, calls and trailers are read also in the
 files next to `SKILL.md`: an extracted branch carries procedure, and outside
 the check the measure would improve by hiding the gestures. Commands and
 prohibitions are also listed in `CLAUDE.md` and `AGENTS.md`. Calls between

@@ -195,5 +195,50 @@ class AuditTests(unittest.TestCase):
         self.assertEqual(ranking, "## Skill ranking\n\n- method exec 2\n- method commit 1")
 
 
+class RepeatTests(unittest.TestCase):
+    RULE = "a review that does not move the hypothesis updates only its count"
+
+    def test_sections_split_at_headings_and_numbered_steps(self):
+        lines = [
+            "intro words here for the preamble",
+            "## `plan` — the queue",
+            "",
+            "**1. Gather the current context**",
+            "read the plan and the goal register now",
+        ]
+        titles = [(t, start) for t, start, _ in MODULE.sections(lines)]
+        self.assertEqual(titles, [("preamble", 1), ("1. Gather the current context", 4)])
+
+    def test_shares_against_nodes_and_other_skills(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            write(root, "kb/interpret.md", f"# Interpret\n\n{self.RULE}.\n")
+            write(
+                root,
+                ".claude/skills/eval/SKILL.md",
+                f"## `interpret`\n\n{self.RULE}.\n\n## `compare`\n\nread every thread against the goal register first\n",
+            )
+            write(
+                root,
+                ".claude/skills/exec/SKILL.md",
+                "## `plan`\n\nread every thread against the goal register first\n",
+            )
+            report = MODULE.repeat(root, "eval")
+        self.assertIn(
+            "- `interpret` (line 1, 4 lines): 87% in nodes, 0% in other skills; interpret.md 7",
+            report,
+        )
+        self.assertIn("- `compare` (line 5, 3 lines): 0% in nodes, 75% in other skills", report)
+        self.assertNotIn("### exec", report)
+
+    def test_adopter_reads_the_canon_through_its_symlink(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            canon, adopter = Path(tmp) / "method", Path(tmp) / "repo"
+            write(canon, "kb/interpret.md", f"{self.RULE}\n")
+            write(adopter, "kb/local.md", "a local node about the domain only\n")
+            (adopter / "method").symlink_to(canon / "kb")
+            self.assertEqual(sorted(MODULE.nodes_of(adopter)), ["local.md", "method/interpret.md"])
+
+
 if __name__ == "__main__":
     unittest.main()
