@@ -37,7 +37,7 @@ verified.
 
 - Canonical skills are written in English, the canon's language: their
   translation was decided by the custodian on 2026-11-29
-  ([English translation](english-translation.md)), so adopters receive form and
+  (English translation, closed on 2026-11-30, in Git), so adopters receive form and
   language in one step.
 - Canonical skills are written for any repo, without saying `method` when
   they mean «the repo».

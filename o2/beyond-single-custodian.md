@@ -75,8 +75,8 @@ The emerging form, to decide when resuming the task:
 4. **A group that grows on its own**: start with one instance and add members
    in its `world.md`, the minimal case already supported by the group site
    (`kb/view-publishing.md`, «Group site»).
-5. **Name and language**: [project name](project-name.md) and
-   [English translation](english-translation.md).
+5. **Name and language**: [project name](project-name.md); the English
+   translation closed on 2026-11-30 (in Git).
 
 The symlink remains the custodian's and `method`'s own development mode; the
 versioned package would be the distribution mode from the same source. A Git
@@ -130,7 +130,8 @@ Setup forwarded by Herdr to `sdr` and `nixos` sessions:
 
 The language is not forced: `sdr` stays English and at that time coexisted with
 an Italian canon. As the first public English adopter, the custodian considered
-it a reason to bring forward [English translation](english-translation.md).
+it a reason to bring forward the English translation, closed on 2026-11-30
+(in Git).
 
 ### Outcome and evidence
 
@@ -162,7 +163,7 @@ Friction observed at the time:
 1. **`kb_tools` tied to Italian** (blocking): it recognized only `stato:`, its
    values and `Connessioni:`, hard-coded; `kb_tools.toml` did not rename them,
    so an English adopter could not pass audit. Addressed with translation
-   ([English translation](english-translation.md)).
+   (English translation, closed on 2026-11-30, in Git).
 2. **`status` instead of `stato`** (blocking): `kb/node.md` allowed domain
    facets _in addition to_ `stato`, not instead. ADR lifecycle and node
    maturity are different axes; accept or reject that substitution.
@@ -225,8 +226,8 @@ point the following remained open:
 The direction was decided 2026-11-24: method keeps its own entry point, group
 site and chat instead of running on an existing runtime
 ([coordinator chat](coordinator-chat.md)); publishing and installation remain
-in this task. It also relates to [project name](project-name.md) and
-[English translation](english-translation.md).
+in this task. It also relates to [project name](project-name.md); the English translation closed on
+2026-11-30 (in Git).
 
 On 2026-11-14 the custodian set the group coordinator's direction: one site per
 artifact group, not per repo. For view publishing this is a partial answer,

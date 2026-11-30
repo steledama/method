@@ -72,6 +72,12 @@ The keys the tools parse, with the Italian spelling they replace:
   candidates `term`, `files`, `occurrences`, hub entries `node`, `backlinks`,
   and `backlinks` command field `node` replace the former Italian field names.
 
+Some Italian stays in the canon's tools on purpose, because it serves adopters
+that write in Italian: the `it` label tables of `o3/view/sources.py` and
+`o3/view/group.py`, the Italian alternatives of the heuristics that read prose
+(`skill_tools.py`, `kb_tools.py terms`) with the test fixtures that exercise
+them, and earlier Italian slugs quoted as history.
+
 The list is the reference for the adoption; the contract of each key lives in
 the node that owns it.
 

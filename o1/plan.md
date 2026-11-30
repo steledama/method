@@ -22,7 +22,6 @@ package.
 
 | Cycle   | Obj. | Task                      | Dep.                    |
 | ------- | ---- | ------------------------- | ----------------------- |
-| dev     | S    | English translation       | —                       |
 | dev     | S    | Skills from the canon     | —                       |
 | dev     | S    | Coordinator chat          | ↳ Skills from the canon |
 | dev     | S    | Group memory              | ↳ Coordinator chat      |
@@ -41,8 +40,7 @@ Wait (`w`) and pause (`p`) legend, with wake-up and review deadline
 Dependencies follow the specifications: Skills from the canon parameterizes
 the streamlined skills so adopters receive them once; `/cycle` from chat
 waits for canonical skills, and group memory starts from its episodes.
-Of the translation only the deck illustrations remain, with no dependants. The
-name blocks only the package, not the skills' canon. The shared canon is decided; the
+The name blocks only the package, not the skills' canon. The shared canon is decided; the
 migration follows the stages.
 
 ## Recurrences

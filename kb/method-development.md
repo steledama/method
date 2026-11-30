@@ -116,6 +116,18 @@ closed on the version it declares, because `method` does not read its
 repository. The custodian's repositories that do dogfooding read `main` via
 symlink: it is the development mode, not the distribution mode.
 
+A change of interface reaches further than its documentation, as the move to
+an English-only canon showed (`v0.8.0`–`v0.9.0`, 2026-11-29). Heuristics that
+read prose fall silent when the language they read changes, so they read every
+language in use and have tests in each. A command line can escape a
+prescription that claims to list them all: the tools' `argparse` definitions
+are searched, not only the documentation. Adopters' local tests may pin canon
+diagnostics, so a patch that only rewords messages can still break them, and
+the notes say so. A command that no test covers breaks unnoticed by a rename.
+Renaming the keys of the history, such as the round trailers, without reading
+the old forms leaves the history unreadable to the tool until the first round
+under the new keys: a transient gap to state in the notes.
+
 ## Contributing to the canon
 
 The channel depends on ownership, not on `method/` being a writable symlink.
