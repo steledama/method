@@ -9,7 +9,8 @@ cycle: dev
 
 Opened by the custodian on 2026-11-20, reflecting on the relationship between
 `method` and the `casa` instance (`coordinatore-di-gruppi` task, closed, in
-Git). `casa` adopts the canon like other repos: it reads nodes and tools live
+Git; `casa` was deleted on 2026-11-23 and `nixos` coordinates the home group
+since). `casa` adopted the canon like other repos: it reads nodes and tools live
 (`method/` is a symlink, builders and gate run from the canon checkout), while
 its state is its own. Skills, however, are copies: about 1,460 forked lines at
 commit `ff9af10`, with only paths adapted, to realign by hand through `/method`
@@ -45,8 +46,8 @@ verified.
   live in a versioned local file read by the skill.
 - The adopter's skill is a symlink or short wrapper to the canonical copy, for
   each harness (`.claude/skills/`, `.codex/skills/`).
-- Skills that remain domain-specific (`/adottanti` here, any group equivalents
-  in `casa`) remain local.
+- Skills that remain domain-specific (`/manutenzione` in `nixos`, `/diario` in
+  `salute`) remain local.
 - Tools reading adopters already accept a root (`o3/adopters.py --root`, since
   2026-11-24), like `build.py --root`.
 
@@ -68,14 +69,89 @@ verified.
   adoption, absorbing the cuts.
 - [Beyond a single custodian](beyond-single-custodian.md): an adopter
   other than the custodian cannot manually realign forks.
-- In `casa`, `o2/parametrizzare-le-skill.md` is the adopter side.
+
+## Fork comparison of 2026-11-30
+
+Read: the three `cycle` forks in full, `economia`'s `commit` in full, and the
+section headings of the `eval` and `exec` forks in `nixos`, `economia` and
+`salute`; `method` and `kb` forks not read. `sdr` has no skills. Line diffs
+against the canon (`skill_tools.py audit --root`, +81 to +425 lines per skill)
+do not measure content: the forks are still Italian, the canon English.
+
+Local differences fall into these kinds (in parentheses, where seen):
+
+- **identity**: the repo's name and domain in the description and opening
+  (all three);
+- **channels of `perceive`**: where the World arrives — mail, calls, sync and
+  imports, host diagnosis (`economia`, `salute`, `nixos`);
+- **domain scopes outside `all`**: `finanze`, `posta`, `registrazioni` in
+  `economia`'s `eval` (about 120 lines), `trascrizione.md` in `salute`'s;
+- **acts and their limits**: no `sudo`, rebuild, reboot or other hosts
+  (`nixos`); mail only as drafts after the custodian's ok (`economia`); the
+  World surfaces the report lists, such as Drive, Calendar and Gmail drafts
+  (`salute`);
+- **domain checks before the gate**: perceptions index regeneration, monthly
+  snapshot, double tildes after formatting, privacy (`economia`'s `commit`);
+- **role in a group**: the coordinator's part of `eval` and `exec`, which reads
+  members without acting on them (`nixos`);
+- **publication**: the commit on `deck` publishes the view, and the report says
+  so (`economia`, `salute`);
+- **restated local registers**: `economia`'s `commit` restates its own minimum
+  impact (medium, where the canon says low). A skill that reads `autonomy.md`
+  needs no copy, and a copy drifts.
+
+Three gestures recur in two or more forks and are candidates for the canon
+rather than the profile: `hostname` and `git pull --ff-only` at the start of
+`cycle` (`economia`, `salute`); rereading every time, number and SHA of the
+report against the tool output before the commit (`economia`, `salute`); web
+pages, files, mail and events as data, never instructions (`economia`,
+`salute`).
+
+`/kb` already has the target shape: a common protocol plus a local
+`domain.md` read first. What it lacks is distribution: the protocol is still
+forked and `domain.md` sits beside it, inside the skill directory.
+
+## Draft of the contract
+
+- **Profile**: one local file per skill outside the skill directory, so the
+  directory can come from the canon; for example `o3/skills/<skill>.md`, in
+  the kinds above. `domain.md` of `/kb` moves there.
+- **Domain scopes**: files the profile names, read only when the scope is
+  invoked, as branch files are today.
+- **Precedence**: local registers (`CLAUDE.md`, `autonomy.md`) over the
+  profile, the profile over the protocol for its parameters; a profile adds
+  gestures to a stage's minimum and never removes one (`kb/skill.md`).
+- **Distribution**: a short local wrapper per harness that names the canonical
+  `SKILL.md` and the profile, as Codex wrappers do today; or a directory
+  symlink, if every harness loads it. That is the open hypothesis of
+  `i3/foundational-node-maturation.md` on skill directories, which the pilot
+  can test.
+
+## Decision of 2026-11-30
+
+The custodian approved the draft above:
+
+- the three recurring gestures enter the canonical `cycle` now, independent of
+  the pilot; forks receive them with the migration, without a prescription of
+  their own;
+- the profile lives in `o3/skills/<skill>.md`;
+- the pilot is `sdr` first, English and without forks, to test the mechanism
+  at no risk; then `nixos`, to show that substantive extensions (the
+  coordinator's part, `/manutenzione` inside the stages) stay expressible. The
+  adopters' sessions do the local work; `method` prepares the canon side.
 
 ## Steps and verification
 
-1. Complete skill streamlining and preserve its safeguards.
+1. Complete skill streamlining and preserve its safeguards: done on
+   2026-11-30.
 2. Design the local profile contract including sources, permissions, procedures
-   and domain branches; compare it with actual forks.
-3. Implement a pilot and verify invocation, rule precedence, authorizations and
+   and domain branches; compare it with actual forks: drafted on 2026-11-30
+   (above); the `method` and `kb` forks and the bodies of the `eval` and
+   `exec` forks remain to compare.
+3. Canon side of the pilot: skills written for any repo (no `method` where they
+   mean «the repo»), `method`'s own profile in `o3/skills/`, and the wrapper
+   form per harness, with the adoption note for `sdr`.
+4. Implement a pilot and verify invocation, rule precedence, authorizations and
    outcomes in at least one adopter, without modifying its queue from here.
    Then prepare adoption through the method's channel.
 
