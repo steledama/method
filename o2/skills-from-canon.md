@@ -111,6 +111,53 @@ pages, files, mail and events as data, never instructions (`economia`,
 `domain.md` read first. What it lacks is distribution: the protocol is still
 forked and `domain.md` sits beside it, inside the skill directory.
 
+## Fork comparison, second part (2026-12-03)
+
+Read: the `method` forks of `nixos` in full and of `salute` and `economia` by
+diff between them; the `kb` forks by diff; the openings and `perceive` of the
+three `eval` forks, `nixos`'s coordinator part and `perform` file,
+`economia`'s exec steps 3a and local closure, and the domain gestures of the
+`exec` forks by search. Not read line by line: `interpret` and `compare` of
+the `eval` forks, the `exec` plan bodies beyond the search.
+
+- **Restated canon is the largest share.** All three `eval` forks open by
+  restating what `kb/skill.md` now holds once (`matter`/`empty`, minimum,
+  `--allow-empty`, commit moment): the streamlined canon absorbs it at
+  migration, nothing to put in a profile.
+- **Forks drift where nobody looks.** `salute`'s and `economia`'s `method`
+  forks are the canon translated, differing only in stale references (the old
+  root marker, a closed thread); `economia`'s `kb` fork lacks the skill review
+  section the other two have. Copies age even when nobody means to adapt
+  them: the case for the canon, measured.
+- **Kinds confirmed** from the first part: perceive channels, now with cadence,
+  command and feedback per channel (`salute`'s table of adapters); acts and
+  their limits, down to which file area allows which act (`nixos`'s
+  `perform`: home level performed, system level prepared and stopped); the
+  coordinator's part, about 45 lines across `eval` and `exec`, which a profile
+  section per stage can carry.
+- **New kinds**:
+  - **local tools inside a step**: index regeneration after a capture
+    (`economia`), verification commands and tools to preserve during a
+    `/method` review (`nixos`);
+  - **domain constraints on judgment**: no diagnosis or therapy born from the
+    evaluation (`salute`); no domain data in a case forwarded to `method`
+    (`economia`);
+  - **domain examples for the lenses of 3b and the trends of 3c**: the canon
+    already leaves them to the adopter, the profile gives them a place
+    (`salute`, `economia`);
+  - **local form conventions**: the plan's gloss anchored on the bold title
+    instead of a key (`economia`).
+- **Single-fork gestures, not canon yet**: a diagnostic mode that reads
+  without syncing or importing (`salute`); a stage that cannot be verified
+  stops with a reason instead of an invented outcome (`salute`); comparing
+  deadlines with a calendar (`salute`, `economia`) is a perceive channel of
+  theirs, not a canonical gesture.
+- **Profile size**: what remains local after removing restated canon looks
+  like tens of lines per skill, not hundreds, except the coordinator part and
+  domain scopes (`economia`'s `finanze`, `posta`, `registrazioni`), which stay
+  scope files named by the profile. Derived from the reading above, not
+  measured.
+
 ## Draft of the contract
 
 - **Profile**: one local file per skill outside the skill directory, so the
@@ -146,8 +193,8 @@ The custodian approved the draft above:
    2026-11-30.
 2. Design the local profile contract including sources, permissions, procedures
    and domain branches; compare it with actual forks: drafted on 2026-11-30
-   (above); the `method` and `kb` forks and the bodies of the `eval` and
-   `exec` forks remain to compare.
+   (above); completed on 2026-12-03 with the `method` and `kb` forks and the
+   bodies of the `eval` and `exec` forks (second part above).
 3. Canon side of the pilot: skills written for any repo (no `method` where they
    mean «the repo»), `method`'s own profile in `o3/skills/`, and the wrapper
    form per harness, with the adoption note for `sdr`.
