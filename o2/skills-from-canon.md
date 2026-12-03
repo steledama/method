@@ -232,8 +232,10 @@ without the gate's profile, and the gate accepts a directory in `--scope`;
 `last_round.py` and `deadlines.py` take `--root`, with tests; `wrapper.md`
 says that profiles name the protocol as text and that a new session may be
 needed; `eval` `compare` treats a correction of internal coherence as cleanup,
-not as an impact. The verdict on the form waits for `nixos`, as the
-prescription says.
+not as an impact. The verdict on the form waits for `nixos`. The prescription
+`o3/skills-pilot-sdr.md` closed when `sdr` moved its marker to `2266d2b`
+(`sdr` `d515365`, in Git); `sdr` reviewed it by reading the canonical
+`/method` protocol, which it does not install.
 
 ## Steps and verification
 
