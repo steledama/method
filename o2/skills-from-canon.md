@@ -198,6 +198,14 @@ The custodian approved the draft above:
 3. Canon side of the pilot: skills written for any repo (no `method` where they
    mean «the repo»), `method`'s own profile in `o3/skills/`, and the wrapper
    form per harness, with the adoption note for `sdr`.
+   `/commit` first, on 2026-12-03, to fix the form: the protocol reads
+   `o3/skills/commit.md` and names its sections (canon root, checks before
+   the gate, after the formatter, publication, domain constraints); canon
+   nodes and tools are cited through `<canon>`, the push follows `CLAUDE.md`
+   instead of a date of this repository. `method`'s profile carries node
+   portability and propagation, which only the canon needs. The wrapper form
+   is in `o3/skills/wrapper.md`. Next: `eval`, `exec` and `cycle`, then the
+   note for `sdr`.
 4. Implement a pilot and verify invocation, rule precedence, authorizations and
    outcomes in at least one adopter, without modifying its queue from here.
    Then prepare adoption through the method's channel.

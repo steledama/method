@@ -1,14 +1,36 @@
 ---
-description: Creates a git commit following the conventions of the `method` repository
+description: Creates, verifies and publishes a git commit of the repository following its conventions, its gate and its local profile
 user-invocable: true
 ---
 
-Creates a git commit following the conventions of the project. This is the
-canonical copy of the skill: the adopters fork it and parametrize it on their
-own sources of truth. It is a base (`kb/skill-composition.md`): from the
+Creates a git commit following the conventions of the repository. This is
+the canonical protocol, shared by every repository that adopts the method:
+what is the repository's own lives in its **profile**, `o3/skills/commit.md`,
+read before acting. It is a base (`<canon>/kb/skill-composition.md`): from the
 working tree to a verified and published commit. The deterministic part is
-the tool `o3/commit_gate.py`, with the local profile `o3/commit_gate.toml`
-(formatters and checks of the repository); the judgment stays here.
+the canon's tool `commit_gate.py`, with the repository's profile
+`o3/commit_gate.toml` (formatters and checks); the judgment stays here.
+
+## Profile and precedence
+
+Read `o3/skills/commit.md` when it exists. It declares, in the sections it
+needs:
+
+- **canon root**: where the canon's tools are, `.` in the canon itself,
+  `method/..` in an adopter with the symlink; written `<canon>` below;
+- **checks before the gate**: the repository's judgments and regenerations
+  that come before step 1 of the procedure, each with its trigger;
+- **after the formatter**: semantic checks on what the formatters changed;
+- **publication**: what the push publishes besides the branch, for the
+  report;
+- **domain constraints**: what this repository never commits or always
+  declares.
+
+Precedence: the local registers (`CLAUDE.md`, `autonomy.md`) over the
+profile, the profile over this protocol for its parameters. A profile adds
+gestures and never removes one of this protocol; it does not restate the
+registers, which the protocol already reads. Without a profile the protocol
+holds alone, with `<canon>` at `method/..`.
 
 ## Pre-commit: checks and limits of the delegation
 
@@ -24,14 +46,8 @@ by the gate at step 3 of the procedure. Resolve within the mandate what it
 reports; do not start `kb review` implicitly, the deep semantic review kept
 apart from the ordinary gate.
 
-**1c. Portability of the node** — For every new node in `kb/`: check that it
-is methodological and applicable to at least two different projects. A
-concept specific to a single domain does not belong in `method`'s `kb/`.
-
-**1d. Propagation** — If a node was renamed or moved, check the intentional
-connections actually involved, without rebuilding inventories of the canonical
-paths. The adoption happens in the adopting repository with its `/method`;
-here the change of canon is made readable (`kb/method-development.md`).
+**1b. The profile's checks** — Carry out the checks before the gate that
+the profile declares, when their trigger applies.
 
 **2. Thread in i3/** — If the change alters a verdict, update in place the
 relevant thread within the current delegation: current state and reason, not a
@@ -45,11 +61,11 @@ update of the thread.
 any decisions follow the limit of the delegation.
 
 - **i2 — are the views still true?** It is not a question of judgment: the
-  gate runs the build check (`python3 o3/view/build.py --check`). Contracts
+  gate runs the build check (`python3 <canon>/o3/view/build.py --check`, with `--root .` in an adopter). Contracts
   between the sources and the watertight compartment must pass; an error is
   corrected in the sources before the commit. The output does not enter the
   commit: `view/` is ignored by git and the host rebuilds the published view
-  from the commit (cf. `kb/view.md`, «Freshness»). Judgment stays only on what
+  from the commit (cf. `<canon>/kb/view.md`, «Freshness»). Judgment stays only on what
   the build does not cover: a synthesis artifact (`i2/`) whose _meaning_ has
   changed must be rethought, not just re-derived — it is the safeguard of
   cognitive fidelity (an assumption that changes meaning without being
@@ -75,13 +91,14 @@ Once the pre-checks are resolved (or skipped), proceed with the commit:
    foreign file, from another session or a leftover, stops the commit: do not
    include it, do not format it and report it.
 
-3. Run `python3 o3/commit_gate.py before --scope <files of the change>`: it
+3. Run `python3 <canon>/o3/commit_gate.py before --scope <files of the change>`: it
    repeats the comparison before writing (exit 3 if it finds files outside the
    scope, without formatting anything), formats the files and runs the checks
    of the profile, each only when due. A failed check stops the commit until
    it is corrected; a missing formatter is reported and skipped. Without
-   `--scope` the gate takes the whole working tree. Right before staging run
-   `python3 o3/commit_gate.py check`: with 3 a file changed or appeared after
+   `--scope` the gate takes the whole working tree. Then the profile's checks
+   after the formatter, if any; a correction repeats the gate. Right before
+   staging run `python3 <canon>/o3/commit_gate.py check`: with 3 a file changed or appeared after
    the gate, and the commit stops. Then stage, also in full (`git add -A`).
 
 4. Write a concise commit message:
@@ -94,12 +111,12 @@ Once the pre-checks are resolved (or skipped), proceed with the commit:
    Exception: if the commit closes a round of `eval` or `exec`, the subject is
    `docs(cycle): …` and after the line comes the `Outcomes:` trailer with one
    word per invoked stage (`matter` or `empty`). A round without changed files
-   is committed anyway, with `--allow-empty` (cf. `kb/skill.md`). If the round
+   is committed anyway, with `--allow-empty` (cf. `<canon>/kb/skill.md`). If the round
    invoked `exec plan`, also add `Next:` with the next task, `(confirmed)` or
    `(changed, was <task>; <cause>)`, or `none (<reason>)`, as `plan` closes
    it.
 
-   Every commit declares who decided it (cf. `kb/consent.md`, deferred
+   Every commit declares who decided it (cf. `<canon>/kb/consent.md`, deferred
    consent):
 
    - `Autonomy: agreed` if the custodian decided or ratified the concrete
@@ -130,15 +147,16 @@ Once the pre-checks are resolved (or skipped), proceed with the commit:
    Impact-reason: delegated-cycle (autonomy.md, verdict corrected on a verified source)"
    ```
 
-6. Run `python3 o3/commit_gate.py after`: it checks the trailers of the last
+6. Run `python3 <canon>/o3/commit_gate.py after`: it checks the trailers of the last
    commit, including the co-authorship ones that must not be added. If it
    reports an error, correct with `git commit --amend` as long as the commit
    is not published; after the push the history is not rewritten, the error is
    declared.
 
-7. Run `git push` of the current branch to `origin` (authorized by the
-   custodian on 2026-10-08, `CLAUDE.md` «Remote push») and report SHA and
-   outcome. If the push is refused do not force it: stop and report.
+7. If `CLAUDE.md` authorizes it, run `git push` of the current branch to
+   `origin` and report SHA, outcome and what the profile says the push
+   publishes; without the authorization the commit stays local and the report
+   says so. If the push is refused do not force it: stop and report.
 
 IMPORTANT:
 

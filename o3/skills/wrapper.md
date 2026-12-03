@@ -1,0 +1,45 @@
+# Wrapper of a canonical skill
+
+An adopter does not fork a canonical skill: it keeps, for each harness, a
+short wrapper that names the canonical protocol and the repository's profile.
+The content lives once in the canon; the repository's part lives in
+`o3/skills/<skill>.md`. Pilot form, to be verified in `sdr` and `nixos`
+(`o2/skills-from-canon.md`).
+
+## Claude Code — `.claude/skills/<skill>/SKILL.md`
+
+```markdown
+---
+description: <the canonical description, unchanged>
+user-invocable: true
+---
+
+Follow the canonical protocol `method/../.claude/skills/<skill>/SKILL.md`
+with this repository's profile `o3/skills/<skill>.md`: read both before
+acting. The protocol says what the profile may add and what wins. This file
+holds nothing else.
+```
+
+The description is copied from the canonical frontmatter, because the
+harness triggers the skill on it before reading anything; it changes only
+when the canon's does.
+
+## Codex — `.codex/skills/<skill>/SKILL.md`
+
+```markdown
+---
+name: <skill>
+description: <the canonical description, unchanged>
+---
+
+Read the canonical protocol `../../../method/../.claude/skills/<skill>/SKILL.md`
+and this repository's profile `../../../o3/skills/<skill>.md`, and follow
+them. Codex has no Skill tool: where the protocol asks to invoke a skill,
+open that skill's wrapper and read what it names.
+```
+
+## In the canon itself
+
+`method` has no wrapper for Claude Code: its `.claude/skills/` is the
+canonical copy, which reads `o3/skills/<skill>.md` like any adopter's. Its
+Codex wrappers stay as they are.
