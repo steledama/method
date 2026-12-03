@@ -63,5 +63,5 @@ the canon accepts or rejects it without `method` reading the work repo.
 
 Connections:
 
-- [diffusione-oltre-custode-unico](beyond-single-custodian.md)
+- [beyond a single custodian](beyond-single-custodian.md)
 - [method-observatory](../kb/method-observatory.md)

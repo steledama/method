@@ -40,7 +40,11 @@ The trial in `casa` on `deck`, with `claude-agent-acp` 0.107.0 and `codex-acp`
 - **The same client** worked with both without changing a line.
 - Transcripts remain where each harness leaves them, as a record.
 
-Not tested: a full `/cycle`, which awaits parameterization of `casa` skills.
+Not tested: a full `/cycle`. `casa` was deleted on 2026-11-23 and `nixos`
+coordinates the home group since: the server now opens on it
+(`serve.py --instance ~/nixos`), and the full `/cycle` waits for `nixos`'s
+skills from the canon, the second pilot after `sdr`
+([skills from the canon](skills-from-canon.md), «Decision of 2026-11-30»).
 
 ## Expected result
 
@@ -91,7 +95,7 @@ set to `false` in `~/.codex/config.toml`. The custodian later removed
 ## Steps
 
 1. ~~Minimal server for `casa` on `localhost`~~ done 2026-11-20:
-   `o3/chat/serve.py --istanza ~/casa`, port 8100, with `acp.py` and
+   `o3/chat/serve.py --istanza ~/casa` (today `--instance ~/nixos`), port 8100, with `acp.py` and
    `chat.html`. Server-Sent Events, permissions pending custodian choice with
    diff, adapter-declared modes, interruption and closure; `Host` and `Origin`
    safeguards against pages from other sites. Live-tested with
@@ -109,9 +113,11 @@ set to `false` in `~/.codex/config.toml`. The custodian later removed
    closed in the panel); elsewhere the panel remains empty and nothing is
    exposed. Chat is a user service in `nixos` (`6f23d99`, `chat-gruppo-casa`
    on `127.0.0.1:8100`, never in the firewall), passing `--chat` to the `casa`
-   site: both a `claude` and a `codex` session were tested there.
+   site: both a `claude` and a `codex` session were tested there. The unit
+   now serves the `nixos` instance (`o3/modules/home/presentations.nix`).
 5. Access: authentication, then exposure on private networks.
-6. A full `/cycle` from chat after parameterizing `casa` skills.
+6. A full `/cycle` from chat in `nixos`, after its pilot of skills from the
+   canon.
 
 Inter-session coordination remains open: Herdr does not see sessions opened by
 chat (see the originating task).

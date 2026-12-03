@@ -36,7 +36,13 @@ generalizations covers every report the agent gives, with «only», «all» and
   custodian's sample reviews (`autonomy.md`, «Oversight»). Refuted by a sampled
   claim reported as complete after this change; strengthened by reports that
   state their coverage. Horizon: the next delegation case on the subject, or
-  review by 2027-01-31.
+  review by 2027-01-31. **First case after the change, against**: on
+  2026-12-03 the `method` agent stated in chat what a `nixos` fork lacked
+  without reading it, and was wrong on two of three points
+  ([capture](../i1/delegation-case-method-2026-12-03.md)). Its own later
+  reading caught it before any act, so the gap is in writing the report, not
+  in checking before acting. One case: it does not refute the rule alone, and
+  the review weighs it with the next ones.
 - **Retractions.** In `economia` a local artifact records wrong predictions as
   an antidote to overconfidence. It is one instance: it rises to canon if a
   second adopter develops it independently. No date: adopters' `compare` scope

@@ -25,7 +25,9 @@ files the rereading marked. The extra cost in tokens is accepted knowingly; it
 falls under the exit clause below: a candidate symptom of «too much» is step
 1b returning only `holds` for many rounds, countable as round commits whose
 body carries no rereading line; one of «it paid off» is a correction found by
-the rereading and by no other step.
+the rereading and by no other step. `nixos`, `salute` and `economia` ported
+step 1b on 2026-12-03 (markers at `0aa52d7`), `economia` every round despite
+21 tasks: the measure can be read in four repositories.
 
 ## November verdict (custodian, 2026-11-02)
 

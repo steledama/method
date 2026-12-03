@@ -148,9 +148,11 @@ it; a project starting from zero needs its own name more.
 
 ## Cost of change
 
-`method` appears in the `method/` symlink of eight adopters, `/method` skill,
-remote repository and canonical references. The change requires a prescription
-to the eight and should happen once, after the final choice.
+`method` appears in the `/method` skill, the remote repository, the canonical
+references and every adopter: nine in `world.md` on 2026-12-03. The home ones
+read it through the `method/` symlink, the work ones at a version tag since
+`v0.2.0`, so the rename also needs a release whose notes carry the
+prescription. It should happen once, after the final choice.
 
 ## Steps
 

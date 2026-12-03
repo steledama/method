@@ -22,6 +22,7 @@ removed with its row here; history remains in Git
 
 One row per signal: state and follow-up live in the capture.
 
+- [Delegation case: a fork's content stated without reading the fork](delegation-case-method-2026-12-03.md) — from `method` itself, one case against `i3/delegable-reconstruction.md`.
 - [Delegation cases: a long message across hosts and a publication against the register](delegation-cases-nixos-2026-11-27.md) — from `nixos`, two cases: numbered parts and sha256 across hosts, an authorized external act against a `goal.md` objective.
 - [Delegation case: moving abbinatore to `svezia`](delegation-cases-abbinatore-2026-11-20.md) — from `abbinatore`, the open case: deadlock between Herdr sessions.
 - [A top-level domain page has no place on the canonical home](domain-page-home-salute-2026-11-18.md) — from `salute`, one case.

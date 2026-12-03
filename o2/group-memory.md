@@ -58,4 +58,4 @@ to retain it as-is, with the reason.
 
 Connections:
 
-- [chat-del-coordinatore](coordinator-chat.md)
+- [coordinator chat](coordinator-chat.md)
