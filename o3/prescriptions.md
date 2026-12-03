@@ -33,6 +33,8 @@ customizes the **last mile** against its real state.
 
 Prescriptions adopted by all adopters leave the index; their history is in Git.
 
+- [Canonical skills instead of forks](skills-from-canon.md) — for every adopter that forks the method's skills: wrappers and local profiles in place of the forks, keys and tokens in English, one round before the forks leave. Adopted by `sdr` and `nixos` in the pilots.
+
 ## Procedures
 
 Permanent runbooks that `method` executes on itself as observatory, not recipes
@@ -44,8 +46,7 @@ for adopters to adopt: they remain as long as needed.
 - `skills/` — profiles of the canonical skills: `method`'s own
   (`skills/commit.md`, `eval.md`, `exec.md`, `cycle.md`, `kb.md`, read by the
   protocols like any adopter's) and the
-  [wrapper form](skills/wrapper.md) adopters use instead of a fork. Pilot of
-  [skills from the canon](../o2/skills-from-canon.md).
+  [wrapper form](skills/wrapper.md) adopters use instead of a fork.
 
 ## Tools
 

@@ -273,9 +273,11 @@ ran its first round with it (`5622db0`): `/cycle` invoked `eval all`,
   `i1/delegation-case-nixos-2026-12-03.md`.
 
 The prescription `o3/skills-pilot-nixos.md` closed with this report (in Git);
-`nixos`'s marker moves with its next `/method`.
+`nixos` adopted the corrections and moved its marker to `77ea4c1` (`nixos`
+`1421a71`).
 
-**Verdict on the form** (agent's reading, 2026-12-03): it holds. Across a
+**Verdict on the form** (agent's reading, confirmed by the custodian on
+2026-12-03): it holds. Across a
 repository with little to say and one with a group, a host perimeter and a
 domain procedure, every fork found a place, the profiles are a quarter of the
 forks, precedence went as the contract says and the round's outcomes did not
@@ -315,8 +317,10 @@ wrappers, a register with gates the protocol does not write.
    Then prepare adoption through the method's channel. `sdr` done on
    2026-12-03 (findings above); `nixos` next, with the coordinator's part and
    `/manutenzione` inside the stages, done on 2026-12-03 (`nixos` `5622db0`,
-   findings above). Next: the adoption prescription for the other adopters,
-   with a minor version.
+   findings above). The custodian confirmed the verdict on the form the same
+   day; the adoption path is the prescription `o3/skills-from-canon.md`,
+   released with `v0.11.0`. The completion criterion is met: the task closes
+   at the next round.
 
 The task closes when shared protocol and profile are exercised in the pilot and
 the adoption path is documented; no fork is removed before local verification.

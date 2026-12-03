@@ -71,9 +71,9 @@ it assumed reading every adopter; the channel is being redesigned around
 incoming issues and PRs ([incoming channel](o2/incoming-channel.md)).
 
 Skills are interfaces to versioned tools, not documentation: see
-[skill](kb/skill.md). Adopters currently fork and parameterize them; migration
-to a shared canon with local profiles has been decided but not yet implemented
-([skills from the canon](o2/skills-from-canon.md)).
+[skill](kb/skill.md). Adopters replace their forks with a wrapper per harness
+and a local profile per skill, the form piloted in `sdr` and `nixos`
+([prescription](o3/skills-from-canon.md)).
 
 ## Memory
 
