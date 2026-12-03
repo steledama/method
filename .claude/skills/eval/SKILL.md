@@ -38,6 +38,8 @@ canonical protocol, shared by every repository that adopts the method.
 - **thresholds**: the numbers this repository fixes where the protocol
   leaves judgment, such as the size at which a thread or a hypothesis
   safeguard is compacted, with the stage that applies each;
+- **surfaces of the cascade**: what besides the `i2/` syntheses is reread
+  when a claim or a value falls, for `interpret`;
 - **signals of `compare`**: what besides the audit the verdict reads;
 - **domain constraints**: judgments this repository's evaluation never makes;
 - **domain scopes**: the files of the scopes outside `all`, read only when
@@ -102,7 +104,8 @@ Three obligations on the `i2/` syntheses:
   derived quantity is not a keystone.
 - **Backward cascade**: when a claim changes or falls, look for the `i2/`
   syntheses that used it and correct them — first the explicit references,
-  then the semantic candidates to check. Recognizing every implicit
+  then the semantic candidates to check, then the surfaces of the cascade
+  the profile names. Recognizing every implicit
   dependency is not promised: what was not checked is declared.
 - **Home material first**: the `o2/` file, the outgoing correspondence, the
   credibility assessment already written in the KB must be read before the

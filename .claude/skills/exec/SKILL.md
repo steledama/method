@@ -35,8 +35,9 @@ that adopts the method.
   dependencies;
 - **examples of the lenses of 3b**: what mandate, sequence and second-order
   effects look like in this repository;
-- **wide window of 3c**: the signals and thresholds whose trend is read, and
-  the channels of the waits that go through the custodian;
+- **wide window of 3c**: the signals and thresholds whose trend is read, the
+  horizon of the chain of deadlines and the surfaces it is compared with, such
+  as a calendar, and the channels of the waits that go through the custodian;
 - **local conventions of the plan**: anchors of the glosses, column names,
   closing steps of a task;
 - **criteria of `specify`**: what a task of this domain declares besides
@@ -191,9 +192,10 @@ round»). Reread the wide window too:
 - **still decisions**: a task with `decide:`, or with a step waiting for the
   custodian, still for more than 7 days is signaled to the custodian in the
   report, with the days of waiting
-- **chain of the deadlines** at 45 days, from the output of `<canon>/o3/deadlines.py`
-  of step 2, read as a sequence: a link without a task or without a date is a
-  finding of step 2
+- **chain of the deadlines** at 45 days, or at the horizon of the profile,
+  from the output of `<canon>/o3/deadlines.py` of step 2, read as a sequence
+  and against the surfaces the profile names: a link without a task or
+  without a date, or missing on one side, is a finding of step 2
 - **channels of the waits**: an `arrival:` from a channel the round does not
   read for a missing permission or tool is not renewed silently: it is a gap
   to propose (`<canon>/kb/plan.md`, «Wake-up»)

@@ -286,6 +286,25 @@ into «signals of `compare`». The canon now names «thresholds» in `eval`: a
 parameter of the protocol, not a register. Codex wrappers written, not
 tested.
 
+`salute` adopted it on 2026-12-03 (`468601f`, first round `bcbda50`): Claude
+and Codex wrappers, keys renamed, no fork gesture lost. Four departures:
+
+- the first domain scope with its own file (`eval trascrizione`, named in
+  «domain scopes»): the contract already covers it; not invoked in the
+  round;
+- the domain cascade of `interpret` (which surfaces to reread when a value
+  falls) had no section and went into «domain constraints»: `eval` now names
+  «surfaces of the cascade»;
+- the 90-day comparison of deadlines and calendar, both ways, went into
+  «local conventions of the plan»: `exec` now puts horizon and compared
+  surfaces in the «wide window of 3c»;
+- `last_round.py` did not find the earlier rounds, written with Italian
+  subject and trailers (`docs(ciclo)`, `Esiti:`, `Prossimo:`): the transient
+  gap of a renamed history key (`kb/method-development.md`, «Versions»),
+  closed by the first round under the canonical keys.
+
+Codex not tried in any adopter so far.
+
 **Verdict on the form** (agent's reading, confirmed by the custodian on
 2026-12-03): it holds. Across a
 repository with little to say and one with a group, a host perimeter and a
