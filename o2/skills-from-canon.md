@@ -187,6 +187,16 @@ The custodian approved the draft above:
   coordinator's part, `/manutenzione` inside the stages) stay expressible. The
   adopters' sessions do the local work; `method` prepares the canon side.
 
+## Pilot findings
+
+- **`sdr`, before its first round (2026-12-03)**: without
+  `o3/commit_gate.toml` the gate runs no formatter and no check, while
+  `/commit` assumes the KB audit and the view check come from it. `sdr` runs
+  them by hand as its `CLAUDE.md` says. A gap of the protocol, to correct
+  with the round's report, before `nixos`, not during the pilot. `sdr`
+  installs two profiles with one section each (`eval` channels, `exec`
+  acts) and leaves the absence of `autonomy.md` implicit, to observe it.
+
 ## Steps and verification
 
 1. Complete skill streamlining and preserve its safeguards: done on
