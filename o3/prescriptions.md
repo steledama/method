@@ -33,7 +33,7 @@ customizes the **last mile** against its real state.
 
 Prescriptions adopted by all adopters leave the index; their history is in Git.
 
-None open since 2026-12-03.
+- [Pilot: canonical skills in `nixos`](skills-pilot-nixos.md) — for `nixos` only: forks mapped onto protocols, profiles with the coordinator's part and `/manutenzione`, one round, a report on expressiveness and precedence.
 
 ## Procedures
 

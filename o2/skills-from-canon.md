@@ -269,7 +269,8 @@ not as an impact. The verdict on the form waits for `nixos`. The prescription
    outcomes in at least one adopter, without modifying its queue from here.
    Then prepare adoption through the method's channel. `sdr` done on
    2026-12-03 (findings above); `nixos` next, with the coordinator's part and
-   `/manutenzione` inside the stages.
+   `/manutenzione` inside the stages: prescription `o3/skills-pilot-nixos.md`
+   (2026-12-03).
 
 The task closes when shared protocol and profile are exercised in the pilot and
 the adoption path is documented; no fork is removed before local verification.
