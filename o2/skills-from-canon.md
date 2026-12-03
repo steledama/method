@@ -209,8 +209,9 @@ The custodian approved the draft above:
    protocol and local profile», each protocol lists only its sections, and
    `method`'s part (adopters' markers and issues as channels, the canon's
    events of step 3, the examples of the lenses, prescriptions as acts) lives
-   in `o3/skills/`. Remaining: `kb` and `method` protocols, and the adoption
-   note for `sdr`.
+   in `o3/skills/`. The adoption note for `sdr` is the prescription
+   `o3/skills-pilot-sdr.md` (2026-12-03). Remaining: `kb` and `method`
+   protocols, before `nixos`'s pilot.
 4. Implement a pilot and verify invocation, rule precedence, authorizations and
    outcomes in at least one adopter, without modifying its queue from here.
    Then prepare adoption through the method's channel.

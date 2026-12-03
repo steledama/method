@@ -33,7 +33,7 @@ customizes the **last mile** against its real state.
 
 Prescriptions adopted by all adopters leave the index; their history is in Git.
 
-None open since 2026-11-29.
+- [Pilot: canonical skills in `sdr`](skills-pilot-sdr.md) — for `sdr` only: wrappers and profiles instead of forks, one round, a report on invocation, precedence and missing registers.
 
 ## Procedures
 
