@@ -276,6 +276,16 @@ The prescription `o3/skills-pilot-nixos.md` closed with this report (in Git);
 `nixos` adopted the corrections and moved its marker to `77ea4c1` (`nixos`
 `1421a71`).
 
+`economia` adopted the prescription on 2026-12-03 (`e759819`, `c8aad9a`,
+first round `888d36e`): six profiles, its finance, mail and transcription
+procedures as domain scopes, keys renamed with a correspondence line for
+older commits, the history fixed in Italian by `CLAUDE.md`. One departure:
+its compaction thresholds (120 lines for an `i3/` thread, 25 for one
+hypothesis), applied in `interpret` and `compare`, had no section and went
+into «signals of `compare`». The canon now names «thresholds» in `eval`: a
+parameter of the protocol, not a register. Codex wrappers written, not
+tested.
+
 **Verdict on the form** (agent's reading, confirmed by the custodian on
 2026-12-03): it holds. Across a
 repository with little to say and one with a group, a host perimeter and a

@@ -27,8 +27,8 @@ harness triggers the skill on it before reading anything; it changes only
 when the canon's does. `metadata` is copied too where the canon has it: a
 composite such as `cycle` declares there the skills it composes, and
 `skill_tools.py audit` reads it from the wrapper (`nixos` pilot). A new
-wrapper may be seen only by a new Claude Code session; `nixos` saw its own in
-the same session.
+wrapper may be seen only by a new Claude Code session; `nixos` and `economia`
+saw theirs in the same session.
 
 A profile names its protocol as text, not as a link: a relative path through
 `method/` resolves differently whether the symlink is followed or not

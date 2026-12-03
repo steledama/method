@@ -35,6 +35,9 @@ canonical protocol, shared by every repository that adopts the method.
   canon, with the domain data they must leave out;
 - **examples of provenance**: what measured, declared by third parties and
   derived look like in this domain, for `interpret`;
+- **thresholds**: the numbers this repository fixes where the protocol
+  leaves judgment, such as the size at which a thread or a hypothesis
+  safeguard is compacted, with the stage that applies each;
 - **signals of `compare`**: what besides the audit the verdict reads;
 - **domain constraints**: judgments this repository's evaluation never makes;
 - **domain scopes**: the files of the scopes outside `all`, read only when
@@ -117,7 +120,8 @@ expired review and resolved hypothesis, and bring the corrections into the
 dependent readings. Propose the safeguard where it is missing, without filling
 an empty collection. A review that does not move the hypothesis updates only
 its count and the pointer to the last capture; a safeguard grown into a
-chronicle is compacted at the first round that touches it. Declare which
+chronicle, or past the profile's threshold, is compacted at the first round
+that touches it. Declare which
 hypotheses you reexamined and what remains unchecked.
 
 **Hypotheses formed in the round**: reread what the round wrote or touched,
@@ -181,7 +185,8 @@ of `compare` in the profile and the `i1/` perceptions not yet evaluated.
   the chronology is the git history of the file, not its body. A continuous
   signal reports the count, the first and the last capture and only the
   readings that moved the judgment, not a sentence or a link per round
-  (`<canon>/kb/compare.md`).
+  (`<canon>/kb/compare.md`). A thread past the profile's threshold is
+  compacted.
 
 **3. Two-way coverage with `goal.md`**
 
