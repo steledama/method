@@ -288,6 +288,13 @@ class MainTests(unittest.TestCase):
         with contextlib.redirect_stderr(io.StringIO()):
             self.assertEqual(MODULE.main(["--plan", "/missing/plan.md"]), 2)
 
+    def test_root_reads_another_repository(self):
+        with tempfile.TemporaryDirectory() as folder:
+            (Path(folder) / "o1").mkdir()
+            (Path(folder) / "o1" / "plan.md").write_text("## Deadlines\n", encoding="utf-8")
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(MODULE.main(["--root", folder, "--today", "2026-12-03"]), 0)
+
 
 if __name__ == "__main__":
     unittest.main()

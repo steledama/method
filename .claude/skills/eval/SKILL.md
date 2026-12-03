@@ -252,7 +252,9 @@ A bullet list, not executed: every verdict changed in this round that implies
 changes to `o1/plan.md`/`o2/` (priorities, waits dissolved, deadlines,
 superseded tasks), as input for the downstream `exec plan`. Every entry names
 the verdict and the reading that moved it (`<canon>/kb/action-cycle.md`, «Go up before
-going down»). An `i1/` fact that seems to ask for a change to the plan without
+going down»). A correction of internal coherence, such as a stale reference or
+a row that contradicts its own task, is cleanup of step 4, not an impact: it
+needs no verdict. An `i1/` fact that seems to ask for a change to the plan without
 a verdict covering it does not pass as an impact: first ask which reading
 explains it and which verdict changes, and write the missing link. The handoff
 is input, not command: the receiving scope keeps its judgment and declares the

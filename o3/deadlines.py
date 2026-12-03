@@ -387,14 +387,15 @@ def report(text: str, profile: Profile, today: date, window: int) -> tuple[str, 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Check of the plan's deadlines and recurrences")
-    parser.add_argument("--plan", type=Path, default=PLAN)
-    parser.add_argument("--profile", type=Path, default=PROFILE)
+    parser.add_argument("--root", type=Path, default=Path("."), help="the repository to read")
+    parser.add_argument("--plan", type=Path, default=PLAN, help="relative to --root")
+    parser.add_argument("--profile", type=Path, default=PROFILE, help="relative to --root")
     parser.add_argument("--today", type=date.fromisoformat, default=date.today())
     parser.add_argument("--days", type=int, default=WINDOW)
     args = parser.parse_args(argv)
     try:
-        text = args.plan.read_text(encoding="utf-8")
-        profile = read_profile(args.profile)
+        text = (args.root / args.plan).read_text(encoding="utf-8")
+        profile = read_profile(args.root / args.profile)
     except (OSError, ProfileError) as error:
         print(f"deadlines: {error}", file=sys.stderr)
         return 2

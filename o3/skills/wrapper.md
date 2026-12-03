@@ -22,7 +22,13 @@ holds nothing else.
 
 The description is copied from the canonical frontmatter, because the
 harness triggers the skill on it before reading anything; it changes only
-when the canon's does.
+when the canon's does. A new wrapper may be seen only by a new Claude Code
+session.
+
+A profile names its protocol as text, not as a link: a relative path through
+`method/` resolves differently whether the symlink is followed or not
+(`sdr` pilot). `method`'s own profiles link because they live inside the
+canon.
 
 ## Codex — `.codex/skills/<skill>/SKILL.md`
 

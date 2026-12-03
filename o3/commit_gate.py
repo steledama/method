@@ -77,7 +77,11 @@ def changed(root: Path) -> list[str]:
 
 
 def in_scope(path: str, scope: list[str]) -> bool:
-    return any(path == entry or fnmatch.fnmatch(path, entry) for entry in scope)
+    """An exact path, a glob, or a directory that contains the path."""
+    return any(
+        path == entry or fnmatch.fnmatch(path, entry) or path.startswith(entry.rstrip("/") + "/")
+        for entry in scope
+    )
 
 
 def normalize_scope(scope: list[str]) -> list[str]:

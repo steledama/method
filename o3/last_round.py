@@ -39,9 +39,17 @@ FORMAT = (
 LIMIT = 500  # commits read backwards
 
 
-def history(limit: int = LIMIT) -> list[list[str]]:
+def history(limit: int = LIMIT, root: str = ".") -> list[list[str]]:
     result = subprocess.run(
-        ["git", "log", f"-{limit}", f"--format={FORMAT}", "--date=format:%Y-%m-%d %H:%M"],
+        [
+            "git",
+            "-C",
+            root,
+            "log",
+            f"-{limit}",
+            f"--format={FORMAT}",
+            "--date=format:%Y-%m-%d %H:%M",
+        ],
         capture_output=True,
         text=True,
         check=False,
@@ -72,9 +80,10 @@ def last(entries: list[list[str]], body: bool = False) -> list[str]:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--root", default=".", help="the repository to read")
     parser.add_argument("--body", action="store_true", help="whole message of the round")
     args = parser.parse_args(argv)
-    print("\n".join(last(history(), args.body)))
+    print("\n".join(last(history(root=args.root), args.body)))
     return 0
 
 

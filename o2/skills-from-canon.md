@@ -214,6 +214,26 @@ The custodian approved the draft above:
     wrote the path as text. `wrapper.md` should say so, and `method`'s own
     profiles link only because they are inside the canon;
   - new skills may appear only in a new Claude Code session.
+- **`sdr`, first round (`sdr` `dad7430`, 2026-12-03)**: `cycle` invoked
+  `eval`, `exec` and `commit` through the wrappers, the two profiles were
+  read, `cycle` and `commit` worked without one, and `CLAUDE.md` won over
+  protocol and profile where they met (manual checks, push), as expected.
+  Outcomes `perceive=empty interpret=empty compare=matter plan=matter
+specify=empty perform=empty`, first `Next:` trailer. Findings: the
+  protocols send to `delegated-cycle` and `delegation-boundary`, which do not
+  exist without `autonomy.md`, and do not say what to do then; `last_round.py`
+  and `deadlines.py` did not take `--root` like the other tools; `compare`
+  step 7 asks a verdict for every impact, and a correction of internal
+  coherence had none.
+
+Corrected in the canon the same day, before `nixos`: `kb/skill.md` says what
+a protocol does without a register; `/commit` says what to run by hand
+without the gate's profile, and the gate accepts a directory in `--scope`;
+`last_round.py` and `deadlines.py` take `--root`, with tests; `wrapper.md`
+says that profiles name the protocol as text and that a new session may be
+needed; `eval` `compare` treats a correction of internal coherence as cleanup,
+not as an impact. The verdict on the form waits for `nixos`, as the
+prescription says.
 
 ## Steps and verification
 
@@ -245,7 +265,9 @@ The custodian approved the draft above:
    it is verified only by gate and audit until `sdr` runs it.
 4. Implement a pilot and verify invocation, rule precedence, authorizations and
    outcomes in at least one adopter, without modifying its queue from here.
-   Then prepare adoption through the method's channel.
+   Then prepare adoption through the method's channel. `sdr` done on
+   2026-12-03 (findings above); `nixos` next, with the coordinator's part and
+   `/manutenzione` inside the stages.
 
 The task closes when shared protocol and profile are exercised in the pilot and
 the adoption path is documented; no fork is removed before local verification.

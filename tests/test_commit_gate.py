@@ -213,5 +213,15 @@ class ScopeTests(unittest.TestCase):
         self.assertEqual(self.check(), MODULE.OUT_OF_SCOPE)
 
 
+class ScopeEntryTests(unittest.TestCase):
+    def test_directory_glob_and_exact_path(self):
+        self.assertTrue(MODULE.in_scope("o3/skills/eval.md", ["o3/skills"]))
+        self.assertTrue(MODULE.in_scope("o3/skills/eval.md", ["o3/skills/"]))
+        self.assertTrue(MODULE.in_scope("o3/skills/eval.md", ["o3/skills/*.md"]))
+        self.assertTrue(MODULE.in_scope("goal.md", ["goal.md"]))
+        self.assertFalse(MODULE.in_scope("o3/skillsx/a.md", ["o3/skills"]))
+        self.assertFalse(MODULE.in_scope("o3/view/build.py", ["o3/skills"]))
+
+
 if __name__ == "__main__":
     unittest.main()

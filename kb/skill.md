@@ -143,7 +143,12 @@ itself reads its own profiles in the same way. The form is being piloted
   gestures to a stage's minimum and never removes one, and it does not
   restate the registers, which the protocol already reads;
 - **without a profile** the protocol holds alone, with `<canon>` at
-  `method/..`.
+  `method/..`;
+- **without a register** the protocol does not invent it: without
+  `autonomy.md` there is no delegated cycle, every outcome beyond the checks is
+  a proposal the custodian ratifies at the commit (`Autonomy: agreed`), and
+  the steps that read the register, such as the delegation cases, have no
+  object; the report says so (`sdr` pilot, 2026-12-03).
 
 ## Domain skills
 

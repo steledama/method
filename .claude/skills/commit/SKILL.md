@@ -90,7 +90,11 @@ Once the pre-checks are resolved (or skipped), proceed with the commit:
    scope, without formatting anything), formats the files and runs the checks
    of the profile, each only when due. A failed check stops the commit until
    it is corrected; a missing formatter is reported and skipped. Without
-   `--scope` the gate takes the whole working tree. Then the profile's checks
+   `--scope` the gate takes the whole working tree; a scope entry can be a
+   file, a glob or a directory. Without `o3/commit_gate.toml` the gate checks
+   only scope, fingerprint and trailers: run by hand the checks the
+   repository's `CLAUDE.md` asks, such as the KB audit and the view check, and
+   report them. Then the profile's checks
    after the formatter, if any; a correction repeats the gate. Right before
    staging run `python3 <canon>/o3/commit_gate.py check`: with 3 a file changed or appeared after
    the gate, and the commit stops. Then stage, also in full (`git add -A`).

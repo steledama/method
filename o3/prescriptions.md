@@ -67,10 +67,12 @@ their stage: executable rather than narrative prescriptions.
   node size, maturity, exclusions and fingerprints; exits 1 for invalid
   states/frontmatter, 2 for unreadable corpus. Does not verify facts or
   sources. Test: `python3 -m unittest discover -s tests -p 'test_kb_profile.py'`.
-- `deadlines.py` — checks plan deadlines and recurrences
+- `deadlines.py` — checks plan deadlines and recurrences, of another
+  repository with `--root`
   ([plan](../kb/plan.md), «Check of deadlines and recurrences»). Test:
   `python3 -m unittest discover -s tests -p 'test_deadlines.py'`.
-- `last_round.py` — the current repo's last round and last `Next:`, without
+- `last_round.py` — the repo's last round and last `Next:` (`--root` for
+  another one), without
   spellings to quote. Tests in `tests/test_last_round.py`.
 - `adopters.py` — read-only view of adopters declared in `world.md`: `status`,
   `log` and `show` of their interface with the canon. With `--root DIR`, reads a

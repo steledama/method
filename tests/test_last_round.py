@@ -47,9 +47,11 @@ class LastRoundTests(unittest.TestCase):
                 lines = MODULE.last(MODULE.history())
             finally:
                 os.chdir(cwd)
+            from_root = MODULE.last(MODULE.history(root=tmp))
         self.assertTrue(lines[0].endswith("docs(cycle): round of 10/11"))
         self.assertEqual(lines[1], "Outcomes: perceive=empty")
         self.assertTrue(lines[2].startswith("Next: Two (changed) ("))
+        self.assertEqual(from_root, lines)
 
 
 if __name__ == "__main__":
