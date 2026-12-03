@@ -260,7 +260,7 @@ not as an impact. The verdict on the form waits for `nixos`. The prescription
    `method`'s part (adopters' markers and issues as channels, the canon's
    events of step 3, the examples of the lenses, prescriptions as acts) lives
    in `o3/skills/`. The adoption note for `sdr` is the prescription
-   `o3/skills-pilot-sdr.md` (2026-12-03). `kb` followed: its `domain.md`
+   `o3/skills-pilot-sdr.md` (2026-12-03, closed the same day, in Git). `kb` followed: its `domain.md`
    moved to `o3/skills/kb.md`. `/method` too, the same day: it reads
    `o3/skills/method.md` (canon root, surfaces, what to preserve,
    verification) and checks wrappers and profiles. The canon side is complete;
