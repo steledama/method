@@ -45,15 +45,36 @@ git status --short
 git log --oneline -5
 ```
 
-Read `o1/plan.md`, the `goal.md` register, the recent threads in `i3/` and the
-`o2/` files needed to understand the open tasks. If the goal is only a health
-check, you can limit yourself to the titles/frontmatter of the `o2/` files.
+Read `o1/plan.md`, the `goal.md` register and the recent threads in `i3/`;
+the `o2/` files are read in full at step 1b.
 
 Look for the **pending handoffs**: the «impacts on the plan» of an
 `eval compare` just run and the i1 captures with o1 impacts not yet consumed.
 They are input, not commands: consume them with judgment and declare the
 divergences (e.g. a dependency that stays `world` even if the punctual wait is
 dissolved).
+
+**1b. Reread every task with the keys of the round**
+
+Before touching the queue, reread in full every live `o2/` file, not its
+frontmatter: the handoffs go from the verdicts to the tasks they noticed, so
+no other step crosses every task with every key (custodian, 2026-12-03). The
+keys are those the round has just gathered: new `i1/` captures, `i2/` readings
+written or corrected, `i3/` verdicts, `goal.md`. For every task write one
+line with an outcome and the key that moves it:
+
+- **holds** — no key touches it, or the keys confirm it
+- **specification to correct** — a fact or a reading has made a step, a
+  constraint or a feedback stale: `specify` corrects it in this round
+- **to reorder** — priority or dependency moved: it enters step 3
+- **to close** — consumed or superseded: it enters step 2
+- **to question** — a verdict cracks its reason to exist or its objective:
+  it goes to the custodian in the report, or back to `eval` if the missing
+  link is a reading or a verdict (step 4, «Go up before going down»)
+
+A plan row without an `o2/` file is reread in its row. Steps 2-4 consume these
+outcomes; the full list goes in the report, the non-`holds` lines in the body
+of the commit.
 
 **2. Check the o1↔o2 consistency with the generator**
 
@@ -224,8 +245,8 @@ thread. If the post-event protocol was respected the list is normally
 If it is not empty, signal it to the custodian: the return movement is the
 exception to be justified, not an automatic second round.
 
-Minimum: `o1/plan.md`, `goal.md`, the last `Next:` trailer, the bodies of the
-rounds of the week of step 3c and `python3 o3/view/build.py --check`, where the
+Minimum: `o1/plan.md`, `goal.md`, every live `o2/` file reread at step 1b, the
+last `Next:` trailer, the bodies of the rounds of the week of step 3c and `python3 o3/view/build.py --check`, where the
 repository has the generator.
 
 ## `specify` — the internal quality of the tasks
@@ -233,8 +254,10 @@ repository has the generator.
 Sharp boundary toward `plan`: `plan` looks at the correspondence and the order
 of the rows (the plan as a queue, generator included), `specify` at the
 internal quality of the `o2/` files — the correspondence is not checked twice.
-For every live `o2/` file (or for those touched recently, if the round is
-light):
+`plan` asks whether a task is still right (step 1b), `specify` whether it is
+written well: it works on the files that step 1b marked **specification to
+correct** and on those `plan` created or changed, without rereading the
+others. On them:
 
 - every substantial task has its file: a task that lives only as a plan row
   and is accumulating context is a missing `o2/` file
@@ -251,8 +274,8 @@ light):
 Outcome: which files are fine, which have a defect and which one, or the
 closing in one line.
 
-Minimum: the `o2/` files the news of the round touches, or the frontmatter of
-`o2/` when it touches none.
+Minimum: the `o2/` files step 1b marked and those `plan` touched; with none,
+the outcome is `empty`.
 
 ## `perform` — the act and its collection
 

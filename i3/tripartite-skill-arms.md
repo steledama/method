@@ -12,6 +12,21 @@ motivation and history. The open tension here is the wager that rigidity pays
 more in self-correcting quality than it costs in writes and invocations, with
 its exit clause.
 
+## Full rereading of the tasks (custodian, 2026-12-03)
+
+**`exec plan` rereads every live task before touching the queue, in every
+round.** The custodian kept asking in session for a joint review of the plan
+task by task: the rounds looked at the delta, `plan` could stop at the
+frontmatter and `specify` at the files touched recently, so no stage crossed
+every task with the keys gathered by `perceive`, `interpret` and `compare`. The
+new step 1b fills the gap inside `plan`, without a new stage: `plan` asks
+whether a task is still right, `specify` whether it is written well, on the
+files the rereading marked. The extra cost in tokens is accepted knowingly; it
+falls under the exit clause below: a candidate symptom of «too much» is step
+1b returning only `holds` for many rounds, countable as round commits whose
+body carries no rereading line; one of «it paid off» is a correction found by
+the rereading and by no other step.
+
 ## November verdict (custodian, 2026-11-02)
 
 **The tripartition stays as it is for now.** The custodian decides on counts of

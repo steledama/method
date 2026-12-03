@@ -80,6 +80,11 @@ round, so every round can do its own piece well while the whole misses what
 repeats, what is still and what expires in weeks. That is why every round also
 rereads a window wider than the delta:
 
+- every live task, reread in full with the keys the round has just gathered
+  (captures, readings, verdicts, objectives): the handoffs go from the
+  verdicts to the tasks they noticed, and only the rereading crosses each
+  task with each key. It costs tokens on every round, and it is the only
+  way to see whether the whole queue still holds (custodian, 2026-12-03);
 - the reports of the recent rounds, because a finding that comes back
   identical in several rounds without outcome is a ritual postponement: it
   becomes a step of a task, a rule or a signal to the custodian in the report;
