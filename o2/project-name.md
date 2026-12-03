@@ -13,6 +13,17 @@ of origin. The project occupies the same space as Hermes Agent and OpenClaw;
 the custodian wants to avoid the latter's chain of renamings. The choice is
 also to be made with whoever designs the logo.
 
+## Decision of 2026-12-03
+
+The custodian pauses the choice (`p1`): name, domain and logo are the
+project's identity package, the last thing to decide, to be proposed
+with conviction once the project is mature, not before. The real deadline
+is the first publication of the versioned package
+([beyond a single custodian](beyond-single-custodian.md)): until then a rename
+touches the custodian's repos and some tags, after it names published to
+people and registries. The 2026-11-13 checks are a snapshot: steps 2-4 redo
+them when the pause ends.
+
 ## The OpenClaw lesson
 
 Three names in one week in January 2026:

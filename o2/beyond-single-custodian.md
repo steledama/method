@@ -1,5 +1,5 @@
 ---
-summary: "The method moves beyond a single custodian: on 2026-11-23 distribution became a project purpose. Versioned method can be adopted by people unknown to the custodian in repos he does not control; signals arrive through issues and PRs rather than audits. tt-sviluppo is the first adopter treated as external. View publishing and a versioned package still need separate tasks."
+summary: "The method moves beyond a single custodian: on 2026-11-23 distribution became a project purpose. Versioned method can be adopted by people unknown to the custodian in repos he does not control; signals arrive through issues and PRs rather than audits. tt-sviluppo is the first adopter treated as external. View publishing became its own task on 2026-12-03; the versioned package remains, after the project name."
 cycle: dev
 ---
 
@@ -35,16 +35,9 @@ Two surfaces already show it:
 
 ## Findings on 2026-11-13
 
-- Publishing is the checkout owner's choice: work lean on text alone, or serve
-  the view, convenient for humans but with build and serving costs.
-- A versioned host list in the repo does not scale: cloners have their own
-  hosts, and listed names mean nothing to them. A checkout-local switch remains,
-  but it was unversioned: decide how to make it readable, for example declared
-  by the rendering.
-- Host exclusivity exists to prevent renderings at different versions. Each
-  rendering already starts from a clean commit and declares the commit served:
-  whether the single-host rule is still needed must be decided here, not in
-  advance. Until then the canon stays as it is.
+The three findings on view publishing moved to
+[view publishing](view-publishing.md) on 2026-12-03.
+
 - The production and standby roles of `nixos-lavoro`, on which the old task's
   evidence rested, no longer exist: `svezia` is the server, `norvegia` the
   development workstation.
@@ -226,7 +219,10 @@ point the following remained open:
 The direction was decided 2026-11-24: method keeps its own entry point, group
 site and chat instead of running on an existing runtime
 ([coordinator chat](coordinator-chat.md)); publishing and installation remain
-in this task. It also relates to [project name](project-name.md); the English translation closed on
+in this task. The dependency on [project name](project-name.md) holds for the versioned
+package only: a package published under a provisional name would make the
+rename reach registries and strangers (custodian, 2026-12-03). View publishing
+is its own task and does not wait for it. The English translation closed on
 2026-11-30 (in Git).
 
 On 2026-11-14 the custodian set the group coordinator's direction: one site per
@@ -237,10 +233,12 @@ valid while there is one custodian; adoption by strangers remains here.
 
 Distribution became a purpose on 2026-11-23. The task closes when the three
 surfaces are divided into executable work: observation in the
-[incoming channel](incoming-channel.md); view publishing and the versioned
-package remain.
+[incoming channel](incoming-channel.md), view publishing in
+[view publishing](view-publishing.md) since 2026-12-03; the versioned package
+remains, after the project name.
 
 Connections:
 
 - [view-publishing](../kb/view-publishing.md)
 - [method-observatory](../kb/method-observatory.md)
+- [view publishing](view-publishing.md)
