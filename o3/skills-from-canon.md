@@ -8,7 +8,7 @@ A prescription for **every adopter** that forks the method's skills: the
 forks of `cycle`, `eval`, `exec`, `commit`, `kb` and `method` give way to one
 wrapper per harness and one local profile per skill. The form was piloted in
 `sdr` (`dad7430`) and `nixos` (`5622db0`) and judged to hold by the custodian
-on 2026-12-03 ([skills from the canon](../o2/skills-from-canon.md)). `sdr`
+on 2026-12-03 (task skills from the canon, closed that day, in Git). `sdr`
 and `nixos` already adopted it through their pilots. The adopter's session
 does the work, with its own rules and custodian; the notes below are clues to
 verify locally.
@@ -30,7 +30,9 @@ of the fork's size (`nixos`: 349 lines against about 1400).
   included where the canon has it.
 - The six protocols in `method/../.claude/skills/`, each with the list of
   sections its profile may carry.
-- The pilots' findings in `method/../o2/skills-from-canon.md`.
+- The pilots' findings: already corrected in the protocols; their record is
+  the Git history of `o2/skills-from-canon.md` in `method`, closed on
+  2026-12-03.
 
 ## Steps
 

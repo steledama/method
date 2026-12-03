@@ -64,7 +64,8 @@ The emerging form, to decide when resuming the task:
    skeleton (`goal.md`, `world.md`, collections, identity file), only what the
    adopter owns and maintains.
 3. **Skills from the canon**: prerequisite, because one cannot distribute what
-   each adopter must then rewrite ([skills from the canon](skills-from-canon.md)).
+   each adopter must then rewrite; met in `v0.11.0`, protocols with local
+   profiles (`kb/skill.md`, prescription `o3/skills-from-canon.md`).
 4. **A group that grows on its own**: start with one instance and add members
    in its `world.md`, the minimal case already supported by the group site
    (`kb/view-publishing.md`, «Group site»).
@@ -74,7 +75,7 @@ The emerging form, to decide when resuming the task:
 The symlink remains the custodian's and `method`'s own development mode; the
 versioned package would be the distribution mode from the same source. A Git
 fork of `method` as the instance base was rejected
-([skills from the canon](skills-from-canon.md), «Origin»).
+(task skills from the canon, «Origin», closed 2026-12-03, in Git).
 
 ## Decision of 2026-11-23
 
@@ -103,8 +104,8 @@ he does not control. The approach begins immediately:
 The custodian has `sdr` (Setup Decision Records) adopt the method: a public
 English repo recording workstation decisions, the «why» of which `nixos` is
 the «how». Adoption is manual, without a tool: a `method init` written then
-would generate forked skills that streamlining and
-[skills from the canon](skills-from-canon.md) are about to change. `sdr` is a
+would generate forked skills that streamlining and skills from the canon
+(closed 2026-12-03, in Git) were about to change. `sdr` is a
 field test; its steps and friction become empirical specification here.
 
 Setup forwarded by Herdr to `sdr` and `nixos` sessions:

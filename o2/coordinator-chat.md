@@ -42,9 +42,8 @@ The trial in `casa` on `deck`, with `claude-agent-acp` 0.107.0 and `codex-acp`
 
 Not tested: a full `/cycle`. `casa` was deleted on 2026-11-23 and `nixos`
 coordinates the home group since: the server now opens on it
-(`serve.py --instance ~/nixos`), and the full `/cycle` waits for `nixos`'s
-skills from the canon, the second pilot after `sdr`
-([skills from the canon](skills-from-canon.md), «Decision of 2026-11-30»).
+(`serve.py --instance ~/nixos`). `nixos` runs the canonical skills since its
+pilot (`5622db0`, 2026-12-03), so a full `/cycle` from chat can be tried.
 
 ## Expected result
 
@@ -116,8 +115,8 @@ set to `false` in `~/.codex/config.toml`. The custodian later removed
    site: both a `claude` and a `codex` session were tested there. The unit
    now serves the `nixos` instance (`o3/modules/home/presentations.nix`).
 5. Access: authentication, then exposure on private networks.
-6. A full `/cycle` from chat in `nixos`, after its pilot of skills from the
-   canon.
+6. A full `/cycle` from chat in `nixos`, which runs the canonical skills
+   since 2026-12-03.
 
 Inter-session coordination remains open: Herdr does not see sessions opened by
 chat (see the originating task).

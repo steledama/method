@@ -129,3 +129,16 @@ rereading, and `crm` pulled, which the custodian judged correct.
   case does not prove its effectiveness. A second case or contrary usage test
   will reassess its usefulness by 2026-12-31, through contributions and
   coordinator feedback.
+- **A register's stop lost by a skill that does not write it**: in `nixos`
+  on 2026-12-03 (`i1/delegation-case-nixos-2026-12-03.md`, consumed here, in
+  Git), `autonomy.md` kept the confirmation gate of `/method`'s adoption, the
+  local fork described the procedure without stopping, and the agent applied
+  the adoption before the confirmation; `/commit` ratified it afterward
+  (`nixos` `6c0800c`). The canonical `/method` writes that stop. **Hypothesis**:
+  a protocol that cites the registers by role is enough for the stops a local
+  register adds. Provenance: derived from one case. **Check**: adopters'
+  reports after adopting `o3/skills-from-canon.md`. Refuted by a stop a local
+  register adds that a round under the canonical protocols skips;
+  strengthened by adoption rounds without one. First reading: the `salute`
+  (`bcbda50`) and `economia` (`888d36e`) rounds report no fork gesture lost,
+  declared by their agents. **Horizon**: 2027-01-31.

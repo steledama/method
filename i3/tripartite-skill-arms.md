@@ -27,7 +27,11 @@ falls under the exit clause below: a candidate symptom of «too much» is step
 body carries no rereading line; one of «it paid off» is a correction found by
 the rereading and by no other step. `nixos`, `salute` and `economia` ported
 step 1b on 2026-12-03 (markers at `0aa52d7`), `economia` every round despite
-21 tasks: the measure can be read in four repositories.
+21 tasks: the measure can be read in four repositories, all under the
+canonical protocol since 2026-12-03 (`o3/skills-from-canon.md`). First «it
+paid off» case: in the `nixos` round `5622db0` the rereading found a
+correction no other step saw, a task missing the coordinator the new profiles
+name (declared by `nixos`'s report).
 
 ## November verdict (custodian, 2026-11-02)
 
