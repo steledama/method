@@ -12,16 +12,20 @@ Use `/kb [audit|review]` from the root of the repository; default `audit`.
 - `review`: audit followed by a full reading, check of the claims selected by
   relevance and judgment on the usefulness of the knowledge.
 
-First read [domain.md](domain.md), the profile of the repository: it declares
-sources, commands, conventions and domain tests. Operational paths are
-relative to the root of the repository; this link is relative to the
-directory of the skill.
+First read the profile of the repository, `o3/skills/kb.md`, under the
+contract of `<canon>/kb/skill.md`, «Canonical protocol and local profile».
+Its sections:
 
-This file is the common protocol, maintained in `method` and distributed as a
-versioned fork. `domain.md` stays local, also in `method`. When taking up
-updates with `/method`, compare protocol, profile and tools separately; keep
-the justified adaptations. The Codex wrapper points to this skill without
-duplicating its instructions.
+- **canon root**: written `<canon>` below;
+- **audit and perimeters**: the corpus, its exclusions and the commands of
+  the audit;
+- **domain review**: what the domain asks of the review, its sources and the
+  navigation tests to choose from;
+- **after an intervention**: formatters, tests and builds to rerun.
+
+Operational paths are relative to the root of the repository. This file is
+the canonical protocol, shared by every repository that adopts the method;
+the profile stays local, also in the canon.
 
 A request for diagnosis does not authorize corrections. If the custodian has
 already asked for the intervention too, apply it after formulating the
@@ -49,12 +53,11 @@ declared maturity and frequent terms direct attention, without quality
 thresholds or obligations to create nodes.
 
 The profile also declares the guardian of the skills, `skill_tools.py audit`,
-launched from the canon's checkout (`method/../o3/skill_tools.py` in an
-adopter, `~/method/o3/skill_tools.py` on Windows): size and growth,
+launched from the canon's checkout (`<canon>/o3/skill_tools.py`): size and growth,
 references, commands written against the session permissions, bans written
 with or without deny, calls between skills, trailer examples against the gate,
 divergence from the canonical copies. They are candidates: the classification
-stays a judgment (`kb/agent-as-user.md`, `kb/skill-composition.md`).
+stays a judgment (`<canon>/kb/agent-as-user.md`, `<canon>/kb/skill-composition.md`).
 
 Close the audit with corpus, checks run/not run, anomalies and limits. Do not
 start the review implicitly. The light checks of the entries that the profile

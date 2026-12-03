@@ -1,4 +1,11 @@
-# KB profile — method
+# Profile of `kb` — method
+
+The repository's own part of the canonical
+[`kb`](../../.claude/skills/kb/SKILL.md).
+
+## Canon root
+
+`.`: this repository is the canon.
 
 The canonical KB to read is `kb/`. The local corpus is `kb/**/*.md`, excluding
 `kb/kb.md`; do not follow symlinks toward other corpora.

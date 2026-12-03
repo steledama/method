@@ -210,8 +210,11 @@ The custodian approved the draft above:
    `method`'s part (adopters' markers and issues as channels, the canon's
    events of step 3, the examples of the lenses, prescriptions as acts) lives
    in `o3/skills/`. The adoption note for `sdr` is the prescription
-   `o3/skills-pilot-sdr.md` (2026-12-03). Remaining: `kb` and `method`
-   protocols, before `nixos`'s pilot.
+   `o3/skills-pilot-sdr.md` (2026-12-03). `kb` followed: its `domain.md`
+   moved to `o3/skills/kb.md`. `/method` too, the same day: it reads
+   `o3/skills/method.md` (canon root, surfaces, what to preserve,
+   verification) and checks wrappers and profiles. The canon side is complete;
+   it is verified only by gate and audit until `sdr` runs it.
 4. Implement a pilot and verify invocation, rule precedence, authorizations and
    outcomes in at least one adopter, without modifying its queue from here.
    Then prepare adoption through the method's channel.

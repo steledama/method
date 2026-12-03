@@ -5,9 +5,19 @@ user-invocable: true
 
 # method
 
-Run this skill from the root of a repository that adopts `method`. The
-canonical copy lives in the `method` repository; each adopter forks it and may
-add local surfaces without changing the marker protocol.
+Run this skill from the root of a repository that adopts `method`. This is
+the canonical protocol; the adopter's part lives in its profile,
+`o3/skills/method.md`, read first under the contract of the canon's
+`kb/skill.md`, «Canonical protocol and local profile». Its sections:
+
+- **canon root**: where the `method` checkout is, when not through the
+  `method/` symlink (step 1);
+- **surfaces**: what step 4 checks besides the common list;
+- **to preserve**: local formatters, tools, sources of truth and checklists
+  that an adoption must not overwrite;
+- **verification**: the commands to run after applying, beyond the audit.
+
+A profile adds surfaces and checks; it does not change the marker protocol.
 
 The review compares the evolution of the method with the current local state.
 It is not a mechanical diff between repositories: methodological nodes normally
@@ -146,14 +156,17 @@ Compare commits in the interval with the current local state:
   `goal.md` and `world.md` registers, `i1/`–`o3/` collections,
   `presentation/`, `view/`);
 - local references to shared methodological nodes;
-- `.claude/skills/` and `.codex/skills/`;
+- `.claude/skills/` and `.codex/skills/`: a wrapper names a protocol that
+  still exists and keeps its canonical description; a profile in
+  `o3/skills/` uses only the sections its protocol names and adds without
+  removing. A skill still forked needs judgment, as before the canon;
 - forked tools in `o3/`;
 - applicable structural conventions;
 - intentional adaptations already recorded.
 
 Use targeted searches (`rg`) and individual file diffs. Do not blindly copy
-canonical skills: preserve local formatters, commands, sources of truth and
-domain checklists.
+canonical text into a fork: preserve what the profile lists, and local
+formatters, commands, sources of truth and domain checklists.
 
 ### 5. Classify each change
 
@@ -197,6 +210,6 @@ and leave `method_commit` unchanged. If the repository still has a root
 `method-review.md` or `method.md`, move it to `i3/method-alignment.md` as
 part of this closing, not as a separate item.
 
-Report the interval reviewed, open prescriptions and their outcomes, counts by
+Run the verification the profile declares before reporting. Report the interval reviewed, open prescriptions and their outcomes, counts by
 outcome, changed files, local tasks created or updated, the new marker or why
 it stayed put, and the explicit limit on unverified host configurations.
