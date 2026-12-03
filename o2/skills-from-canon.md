@@ -237,6 +237,16 @@ not as an impact. The verdict on the form waits for `nixos`. The prescription
 (`sdr` `d515365`, in Git); `sdr` reviewed it by reading the canonical
 `/method` protocol, which it does not install.
 
+`nixos`, before writing its map (2026-12-03), raised the language: the first
+adopter with `autonomy.md` in Italian. Its keys (`ciclo-delegato`,
+`confine-delega`) differ from those the protocols cite, `/commit` imposed
+English on an Italian history, and `eval` cited an `autonomy.md` section,
+«Supervision», that not even `method`'s register has. The custodian chose
+English verbatim for what tools and other repositories read (keys, profile
+section titles, outcome tokens, trailers), the repository's language for the
+prose, and the history's language as a rule of `CLAUDE.md`: `kb/skill.md`,
+«language»; `/commit` and `eval` corrected. `nixos` renames its keys.
+
 ## Steps and verification
 
 1. Complete skill streamlining and preserve its safeguards: done on

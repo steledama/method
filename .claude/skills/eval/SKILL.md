@@ -264,7 +264,7 @@ Minimum: `goal.md`, `i3/verdicts.md` and every thread `i3/*.md`, each at least
 to the question «is it still true?» against the signals of the round. The
 minimum measures the reading: the trace of step 6 makes the judgment
 checkable. Naming them does not prove that the judgment holds: that stays with
-the sample reviews (`autonomy.md`, «Supervision»).
+the sample reviews of the section of `autonomy.md` on supervision.
 
 ## Operational notes
 

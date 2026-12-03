@@ -148,7 +148,16 @@ itself reads its own profiles in the same way. The form is being piloted
   `autonomy.md` there is no delegated cycle, every outcome beyond the checks is
   a proposal the custodian ratifies at the commit (`Autonomy: agreed`), and
   the steps that read the register, such as the delegation cases, have no
-  object; the report says so (`sdr` pilot, 2026-12-03).
+  object; the report says so (`sdr` pilot, 2026-12-03);
+- **language**: what a tool or another repository reads or counts stays
+  verbatim in English: the criterion keys of the registers
+  (`delegated-cycle`, `delegation-boundary`), the section titles of the
+  profile, the outcome tokens (`matter`, `holds`, `updated`…) and the
+  trailers. The prose of profile, report and commit body, and the titles of
+  the registers' sections, are in the repository's language; a protocol
+  cites a register's section by its role, not by its title. The language of
+  the history is a rule of `CLAUDE.md`, not of the profile (`nixos` pilot,
+  2026-12-03).
 
 ## Domain skills
 

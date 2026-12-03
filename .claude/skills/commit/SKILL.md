@@ -103,7 +103,9 @@ Once the pre-checks are resolved (or skipped), proceed with the commit:
    - Use conventional commits: `type(scope): description`
    - Common types: `feat`, `fix`, `refactor`, `docs`, `chore`
    - Scope: area or node, e.g. `docs(kb)`, `docs(tasks)`, `refactor(root)`
-   - One line, under 72 characters, in English
+   - One line, under 72 characters, in the language the repository's
+     `CLAUDE.md` sets for its history, English if it says nothing; type,
+     scope and trailers stay in English
    - Focused on the operational why of the change
 
    Exception: if the commit closes a round of `eval` or `exec`, the subject is
