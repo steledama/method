@@ -19,11 +19,26 @@ Outcomes: perceive=empty interpret=matter compare=matter
 ```
 
 What counts as `matter`, the skipped stage, the closing and the moment of the
-commit, common to `eval` and `exec`, are in `kb/skill.md`, «Canonical skills
+commit, common to `eval` and `exec`, are in `<canon>/kb/skill.md`, «Canonical skills
 and stages». Use this skill when a round produces outcomes, at the start of a
 strategic session, or when threads and notes grow out of control; after events
 of the World, `eval` runs before `exec`: truth before priorities. This is the
-canonical copy: adopters fork it and parametrize it on their domain signals.
+canonical protocol, shared by every repository that adopts the method.
+
+**Profile**: read `o3/skills/eval.md` when it exists, under the contract of
+`<canon>/kb/skill.md`, «Canonical protocol and local profile». Its sections:
+
+- **canon root**: written `<canon>` below;
+- **channels of `perceive`**: where the World arrives, with cadence, command
+  and feedback for each, and the tool that evaluates the `probe:`s if any;
+- **cases of the delegation**: where they are captured and how they reach the
+  canon, with the domain data they must leave out;
+- **signals of `compare`**: what besides the audit the verdict reads;
+- **domain constraints**: judgments this repository's evaluation never makes;
+- **domain scopes**: the files of the scopes outside `all`, read only when
+  invoked;
+- **group role**: what the stages add when the repository coordinates a
+  group.
 
 **Common gate, authority before the act**: read `autonomy.md` with the
 authorizations of `CLAUDE.md` and the current request. Ordinary outcomes are
@@ -37,20 +52,18 @@ Valence-neutral: here the signal is captured. The i1→i2 boundary is the
 attribution of meaning; the judgment against the Goal enters in Compare (i3).
 Interpretation also suspends valence, keeping explanation and verdict apart.
 
-1. Gather what arrives from the World. In `method` the channels are: the
-   `i3/method-alignment.md` markers of the adopters (from the checkouts
-   declared in the territory of `world.md`, remote ssh surfaces included), the
-   outcomes already produced by `kb` (which stays a cross-cutting diagnostic
-   capability: its diagnosis is acquired as a signal, not run implicitly from
-   here), the signals the custodian brings from another repository, issues and
-   pull requests (`o2/incoming-channel.md`). Compare the incoming facts with
+1. Gather what arrives from the World through the channels of the profile,
+   the outcomes already produced by `kb` (which stays a cross-cutting
+   diagnostic capability: its diagnosis is acquired as a signal, not run
+   implicitly from here) and the signals the custodian brings from another
+   repository. Compare the incoming facts with
    the `arrival:` `w`s of the plan, using the declared channel as the map of
    the search; read the outcome of the `probe:`s from the tool of the
-   repository that evaluates them, if there is one (`kb/plan.md`,
+   repository that evaluates them, if there is one (`<canon>/kb/plan.md`,
    «Wake-up»).
 2. Capture in `i1/` (item plus entry in `i1/perceptions.md`) **only** what is
    ephemeral or what for precision and duration asks for a stable reflex (cf.
-   `kb/perceive.md`): persistent raw material stays out, reachable from its
+   `<canon>/kb/perceive.md`): persistent raw material stays out, reachable from its
    source.
 3. Gather the **cases of the delegation** (`autonomy.md`) that emerged in use
    since the last round: an ambiguous boundary, a stop, a reconstruction
@@ -60,24 +73,25 @@ Interpretation also suspends valence, keeping explanation and verdict apart.
    alternatives, check (fact, statement or interpretation; if missing, horizon
    and source of the review) and question for the method. A suggested
    criterion is a hypothesis, not an applicable rule. In the adopters the
-   capture stays reachable in `i1/`, marked «to forward» until `method`
-   acquires it; in `method` the cases arrive as i1 signals. No case is
+   capture stays reachable in `i1/`, marked «to forward» until the canon
+   acquires it by the way the profile declares; in the canon the cases
+   arrive as i1 signals. No case is
    produced just to complete the round.
 4. For every capture in `i1/` with a promotion threshold, count the cases from
    the source it declares and, once the threshold is reached, carry out the
    declared promotion. A threshold that cannot be counted is rewritten with N,
    M and the source if the cases give them; otherwise it becomes a proposal
-   (`kb/perceive.md`).
+   (`<canon>/kb/perceive.md`).
 5. Outcome: what came in, what was captured and why, what stays out.
 
 Minimum: the channels of step 1.
 
 ## `interpret` — distilling into syntheses
 
-Oriented by the goals on relevance, neutral on valence (cf. `kb/goal.md`).
+Oriented by the goals on relevance, neutral on valence (cf. `<canon>/kb/goal.md`).
 Three obligations on the `i2/` syntheses:
 
-- **Provenance of the quantities** (cf. `kb/verdict.md`): a number that enters
+- **Provenance of the quantities** (cf. `<canon>/kb/verdict.md`): a number that enters
   a synthesis declares whether it is measured, declared by third parties or
   derived from statements. A derived quantity is not a keystone.
 - **Backward cascade**: when a claim changes or falls, look for the `i2/`
@@ -89,7 +103,7 @@ Three obligations on the `i2/` syntheses:
   new synthesis. They are evidence of what the project decided, wrote or
   assessed; they do not on their own prove the external facts they report.
 
-The rules for the next two gestures are in `kb/interpret.md`.
+The rules for the next two gestures are in `<canon>/kb/interpret.md`.
 
 **Pending hypotheses**: read the `i2/` index, the threads reached by
 `i3/verdicts.md`, the `## Deadlines` and the `## Recurrences` of
@@ -107,7 +121,7 @@ hypotheses you reexamined and what remains unchecked.
 the commit message and the final report included, looking for the form, not
 the intention: a «because», a «therefore», a prediction, «only», «all» or
 «none» said of a sample. A derivation declares the provenance «derived»
-(`kb/verdict.md`); a hypothesis goes into its safeguard with claim,
+(`<canon>/kb/verdict.md`); a hypothesis goes into its safeguard with claim,
 provenance, what would refute it and horizon, never into an `o2/` task; a
 refuted one is quoted and marked refuted. Hypotheses already written in the
 touched files are treated the same way, without sweeps of the archive. A round
@@ -127,16 +141,15 @@ round.
 **1. Gather the current context**
 
 Read `goal.md`, `i3/verdicts.md` and every thread `i3/*.md`; then
-`o1/plan.md` and the events since the last round: `python3 o3/last_round.py`
+`o1/plan.md` and the events since the last round: `python3 <canon>/o3/last_round.py`
 gives the commit of the round (subject `docs(cycle)` with `Outcomes:`) without
 spellings to quote, `git log --oneline <commit>..HEAD` the events, all of
 them. A fixed-number window loses the custodian's work between two rounds
 (`nixos`, 2026-11-08: 35 commits against `-15`). Without a previous round, the
 date of the last review applies, with `--since`. The real signals are the
 outcomes of `perceive` and `interpret` of this round, the audit
-(`o3/kb_tools.py audit`), the `i3/method-alignment.md` markers of the adopters
-(from the checkouts declared in the territory of `world.md`) and the `i1/`
-perceptions not yet evaluated.
+(`<canon>/o3/kb_tools.py audit`, with `--root .` in an adopter), the signals
+of `compare` in the profile and the `i1/` perceptions not yet evaluated.
 
 **2. Five questions for every thread**
 
@@ -146,7 +159,7 @@ perceptions not yet evaluated.
   that feeds the thread**: `exec plan` looks at plan↔`o2/`, this stage looks at
   thread↔signals, and thread↔`o2/` belongs to nobody else — it is often the
   freshest and most cautious record, and the thread that is more optimistic
-  than its own task already has its refutation at home (`kb/verdict.md`).
+  than its own task already has its refutation at home (`<canon>/kb/verdict.md`).
 - **Is it more certain than its material?** On the thread that sounds better
   than the others — more elegant, more quantified, more favorable — take one
   step more, not one less: do the quantities that hold up the thesis carry
@@ -158,14 +171,14 @@ perceptions not yet evaluated.
 - **Is it still open?** Stable verdict, no tension and no other live function
   → the thread closes: file removed, entry removed from `i3/verdicts.md`,
   history in git. Files that keep current cursors or contracts stay; the
-  alignment markers are governed by `method`.
+  alignment markers are governed by `/method`.
 - **Is it still _one_ thread?** If it has grown multi-topic, propose the
   split; every thread holds a single tension.
 - **Is it state, not log?** Prune historical paragraphs and dated sequences:
   the chronology is the git history of the file, not its body. A continuous
   signal reports the count, the first and the last capture and only the
   readings that moved the judgment, not a sentence or a link per round
-  (`kb/compare.md`).
+  (`<canon>/kb/compare.md`).
 
 **3. Two-way coverage with `goal.md`**
 
@@ -180,7 +193,7 @@ perceptions not yet evaluated.
   register (propose it), or it is not a verdict — a stable motivation to bring
   into the node, pending hypotheses to keep reachable with horizon and check
   with source in the relevant node or reading, follow-up of a prescription to
-  leave to the audit (`kb/verdict.md`, «What a thread is»). Do not confuse the
+  leave to the audit (`<canon>/kb/verdict.md`, «What a thread is»). Do not confuse the
   provenance of the signal with the objective measured.
 - Orphan signals (`i1/` perceptions that no thread evaluates, markers nobody
   reads) must be brought up.
@@ -194,7 +207,7 @@ task if they are operational context of execution. Same lens on the `o2/`
 tasks: session journals are pruned at closing. It is the twin of the
 «hygiene» step of `exec plan`, looked at from the opposite side.
 
-Run `python3 o3/deadlines.py` (`kb/plan.md`, «Check of deadlines and
+Run `python3 <canon>/o3/deadlines.py` (`<canon>/kb/plan.md`, «Check of deadlines and
 recurrences»): a row `skipped` several times, or that for many occurrences
 produces nothing, is a candidate for a lower cadence or for removal. The
 number in parentheses says how many occurrences it lost; the removal stays a
@@ -211,14 +224,14 @@ reads the copy you are removing, machines included. In `method` the footer
 `## Dettagli task` was a second index for the reader but the only key with
 which the generator resolved a plan row to its `o2/`: once the footer was
 pruned, the task view stayed empty for seventeen days without anything
-breaking (`kb/view.md`, «Derived implies verified»).
+breaking (`<canon>/kb/view.md`, «Derived implies verified»).
 
 **5. Goal formation (the second mode of i3)**
 
 Exogenous inputs that do not close known loops but open new ones (a perception
 from an adopter that fits no objective, an imported theoretical frame) →
 propose the new thread or the change to the register. Always as a proposal:
-deciding what matters belongs to the custodian (`kb/goal.md`).
+deciding what matters belongs to the custodian (`<canon>/kb/goal.md`).
 
 **6. Apply within the delegation, propose beyond the boundary**
 
@@ -238,7 +251,7 @@ no matter, declare it and close according to the common gate.
 A bullet list, not executed: every verdict changed in this round that implies
 changes to `o1/plan.md`/`o2/` (priorities, waits dissolved, deadlines,
 superseded tasks), as input for the downstream `exec plan`. Every entry names
-the verdict and the reading that moved it (`kb/action-cycle.md`, «Go up before
+the verdict and the reading that moved it (`<canon>/kb/action-cycle.md`, «Go up before
 going down»). An `i1/` fact that seems to ask for a change to the plan without
 a verdict covering it does not pass as an impact: first ask which reading
 explains it and which verdict changes, and write the missing link. The handoff

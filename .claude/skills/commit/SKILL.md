@@ -11,13 +11,13 @@ working tree to a verified and published commit. The deterministic part is
 the canon's tool `commit_gate.py`, with the repository's profile
 `o3/commit_gate.toml` (formatters and checks); the judgment stays here.
 
-## Profile and precedence
+## Profile
 
-Read `o3/skills/commit.md` when it exists. It declares, in the sections it
-needs:
+Read `o3/skills/commit.md` when it exists, under the contract of
+`<canon>/kb/skill.md`, «Canonical protocol and local profile» (canon root,
+precedence, adds without removing). Its sections:
 
-- **canon root**: where the canon's tools are, `.` in the canon itself,
-  `method/..` in an adopter with the symlink; written `<canon>` below;
+- **canon root**: written `<canon>` below;
 - **checks before the gate**: the repository's judgments and regenerations
   that come before step 1 of the procedure, each with its trigger;
 - **after the formatter**: semantic checks on what the formatters changed;
@@ -25,12 +25,6 @@ needs:
   report;
 - **domain constraints**: what this repository never commits or always
   declares.
-
-Precedence: the local registers (`CLAUDE.md`, `autonomy.md`) over the
-profile, the profile over this protocol for its parameters. A profile adds
-gestures and never removes one of this protocol; it does not restate the
-registers, which the protocol already reads. Without a profile the protocol
-holds alone, with `<canon>` at `method/..`.
 
 ## Pre-commit: checks and limits of the delegation
 

@@ -9,11 +9,22 @@ Perform a full round of the action cycle: `eval all`, then `exec all`, then
 `/commit`, invoking the repository's `eval`, `exec` and `commit` skills. It is
 the **joint cycle** of [`autonomy.md`](../../../autonomy.md): truth before
 priorities, priorities before the commit. The skill adds no stages or
-judgments: it is the composite (`kb/skill-composition.md`), it decides order
+judgments: it is the composite (`<canon>/kb/skill-composition.md`), it decides order
 and conditions and passes to `/commit` the outcomes of `eval` and `exec`,
 which stay distinct and countable in the `Outcomes:` trailer (cf.
-`kb/skill.md`, `kb/action-cycle.md`). This is the canonical copy: the adopters
-fork it and parametrize it on their own domain.
+`<canon>/kb/skill.md`, `<canon>/kb/action-cycle.md`). This is the canonical protocol, shared
+by every repository that adopts the method.
+
+**Profile**: read `o3/skills/cycle.md` when it exists, under the contract of
+`<canon>/kb/skill.md`, «Canonical protocol and local profile». Its sections:
+
+- **canon root**: written `<canon>` below;
+- **start**: what recognizing the host means here, such as the default
+  target of the stages, and what the pull publishes;
+- **domain procedure**: the recurring procedure whose diagnosis is a channel
+  of `perceive` and whose acts live in `perform`;
+- **report**: what the final report adds, such as the surfaces of the World
+  it touched.
 
 The custodian starts the cycle in session, within `delegated-cycle`; the rules
 of the session and the points reserved by `delegation-boundary` still apply.

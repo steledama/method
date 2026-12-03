@@ -204,7 +204,12 @@ The custodian approved the draft above:
    nodes and tools are cited through `<canon>`, the push follows `CLAUDE.md`
    instead of a date of this repository. `method`'s profile carries node
    portability and propagation, which only the canon needs. The wrapper form
-   is in `o3/skills/wrapper.md`. Next: `eval`, `exec` and `cycle`, then the
+   is in `o3/skills/wrapper.md`. The same day `eval`, `exec` and `cycle`
+   followed: the shared contract moved once into `kb/skill.md`, «Canonical
+   protocol and local profile», each protocol lists only its sections, and
+   `method`'s part (adopters' markers and issues as channels, the canon's
+   events of step 3, the examples of the lenses, prescriptions as acts) lives
+   in `o3/skills/`. Remaining: `kb` and `method` protocols, and the adoption
    note for `sdr`.
 4. Implement a pilot and verify invocation, rule precedence, authorizations and
    outcomes in at least one adopter, without modifying its queue from here.

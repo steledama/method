@@ -44,7 +44,8 @@ for adopters to adopt: they remain as long as needed.
   adoption and adds the new repo to its members; `method` records the territory
   entry. Neither governs the new repository's queue.
 - `skills/` — profiles of the canonical skills: `method`'s own
-  (`skills/commit.md`, read by `/commit` like any adopter's) and the
+  (`skills/commit.md`, `eval.md`, `exec.md`, `cycle.md`, read by the
+  protocols like any adopter's) and the
   [wrapper form](skills/wrapper.md) adopters use instead of a fork. Pilot of
   [skills from the canon](../o2/skills-from-canon.md).
 

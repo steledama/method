@@ -120,6 +120,31 @@ silence, and a change of priority is seen by comparing two rounds without
 depending on the agent's judgment. `plan=empty` with `Next: … (confirmed)`
 says that the queue has been reexamined and holds.
 
+## Canonical protocol and local profile
+
+A canonical skill is a protocol shared by every repository that adopts the
+method; what belongs to one repository lives in its **profile**,
+`o3/skills/<skill>.md`, which the protocol reads before acting. An adopter
+does not fork the protocol: it keeps, for each harness, a short wrapper that
+names protocol and profile (`o3/skills/wrapper.md` in the canon). The canon
+itself reads its own profiles in the same way. The form is being piloted
+(`o2/skills-from-canon.md`) and the contract holds for every protocol:
+
+- **canon root**: the profile declares where the canon's tools and nodes are,
+  `.` in the canon and `method/..` in an adopter with the symlink; the
+  protocol writes it `<canon>` and cites nodes as `<canon>/kb/<node>.md`;
+- **sections named by the protocol**: each protocol lists the sections its
+  profile may carry, such as the channels of `perceive` or the checks before
+  the gate; a profile does not invent others;
+- **domain scopes**: files the profile names, read only when their scope is
+  invoked, outside the `all` sweep;
+- **precedence**: the local registers (`CLAUDE.md`, `autonomy.md`) over the
+  profile, the profile over the protocol for its parameters. A profile adds
+  gestures to a stage's minimum and never removes one, and it does not
+  restate the registers, which the protocol already reads;
+- **without a profile** the protocol holds alone, with `<canon>` at
+  `method/..`.
+
 ## Domain skills
 
 A capability dependent on the domain lives in the repository that uses it. It
