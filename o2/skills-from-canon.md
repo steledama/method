@@ -196,6 +196,24 @@ The custodian approved the draft above:
   with the round's report, before `nixos`, not during the pilot. `sdr`
   installs two profiles with one section each (`eval` channels, `exec`
   acts) and leaves the absence of `autonomy.md` implicit, to observe it.
+- **`sdr`, installation (`sdr` `85e61ed`, 2026-12-03)**: four wrappers, the
+  two profiles, `CLAUDE.md` listing skills and profiles; audit and view check
+  run by hand. Findings:
+  - the gate without a profile prints «no formatter or check declared» and
+    exits 0: the first finding, confirmed;
+  - `--scope` does not accept a directory: `in_scope` in `commit_gate.py`
+    matches the exact path or a glob, so `o3/skills` puts its files out of
+    scope (exit 3). The protocol does not say it; the tool could accept a
+    directory prefix;
+  - the index of `o3/skills/` was not asked in `sdr`: the check that asked it
+    in `method` is `method`'s own domain check (`o3/kb_domain.py`), not the
+    canon's audit. The note forwarded to `sdr` generalized from `method`
+    without reading where the check lives;
+  - a profile cannot link its protocol reliably: `method/../.claude/…`
+    resolves differently whether the symlink is followed or not, so `sdr`
+    wrote the path as text. `wrapper.md` should say so, and `method`'s own
+    profiles link only because they are inside the canon;
+  - new skills may appear only in a new Claude Code session.
 
 ## Steps and verification
 
