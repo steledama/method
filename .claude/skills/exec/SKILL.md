@@ -39,6 +39,8 @@ that adopts the method.
   the channels of the waits that go through the custodian;
 - **local conventions of the plan**: anchors of the glosses, column names,
   closing steps of a task;
+- **criteria of `specify`**: what a task of this domain declares besides
+  the four properties, such as host, command and expected outcome of an act;
 - **acts and their limits**: which acts `perform` performs and where it stops,
   down to the file areas that allow each act;
 - **group role**: what the stages add when the repository coordinates a
@@ -276,7 +278,8 @@ others. On them:
   specification makes visible what the perform will have to do (visibility),
   declares how one will know it worked (feedback), maps the concepts of the
   task onto the real resources (mapping), and writes the constraints that
-  prevent the wrong act (constraint)
+  prevent the wrong act (constraint), with the profile's criteria of
+  `specify`
 
 Outcome: which files are fine, which have a defect and which one, or the
 closing in one line.

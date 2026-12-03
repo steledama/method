@@ -12,6 +12,8 @@ The content lives once in the canon; the repository's part lives in
 ---
 description: <the canonical description, unchanged>
 user-invocable: true
+metadata: # only if the canonical frontmatter has it
+  composes: <unchanged>
 ---
 
 Follow the canonical protocol `method/../.claude/skills/<skill>/SKILL.md`
@@ -22,8 +24,11 @@ holds nothing else.
 
 The description is copied from the canonical frontmatter, because the
 harness triggers the skill on it before reading anything; it changes only
-when the canon's does. A new wrapper may be seen only by a new Claude Code
-session.
+when the canon's does. `metadata` is copied too where the canon has it: a
+composite such as `cycle` declares there the skills it composes, and
+`skill_tools.py audit` reads it from the wrapper (`nixos` pilot). A new
+wrapper may be seen only by a new Claude Code session; `nixos` saw its own in
+the same session.
 
 A profile names its protocol as text, not as a link: a relative path through
 `method/` resolves differently whether the symlink is followed or not

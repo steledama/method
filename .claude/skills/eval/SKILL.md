@@ -33,6 +33,8 @@ canonical protocol, shared by every repository that adopts the method.
   and feedback for each, and the tool that evaluates the `probe:`s if any;
 - **cases of the delegation**: where they are captured and how they reach the
   canon, with the domain data they must leave out;
+- **examples of provenance**: what measured, declared by third parties and
+  derived look like in this domain, for `interpret`;
 - **signals of `compare`**: what besides the audit the verdict reads;
 - **domain constraints**: judgments this repository's evaluation never makes;
 - **domain scopes**: the files of the scopes outside `all`, read only when
@@ -93,7 +95,8 @@ Three obligations on the `i2/` syntheses:
 
 - **Provenance of the quantities** (cf. `<canon>/kb/verdict.md`): a number that enters
   a synthesis declares whether it is measured, declared by third parties or
-  derived from statements. A derived quantity is not a keystone.
+  derived from statements, with the profile's examples of provenance. A
+  derived quantity is not a keystone.
 - **Backward cascade**: when a claim changes or falls, look for the `i2/`
   syntheses that used it and correct them — first the explicit references,
   then the semantic candidates to check. Recognizing every implicit

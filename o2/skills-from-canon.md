@@ -247,6 +247,41 @@ section titles, outcome tokens, trailers), the repository's language for the
 prose, and the history's language as a rule of `CLAUDE.md`: `kb/skill.md`,
 «language»; `/commit` and `eval` corrected. `nixos` renames its keys.
 
+`nixos` installed the form on 2026-12-03 (`0f98cea`, language `72dc8bb`) and
+ran its first round with it (`5622db0`): `/cycle` invoked `eval all`,
+`exec all` and `/commit` through the wrappers and read the profiles.
+
+- **Expressiveness**: six profiles, 349 lines against about 1400 of the
+  forks, no scope file. Two contents found no section: the `specify`
+  criteria for tasks with an act (host, command, expected outcome; system or
+  home; order between hosts) and the provenance examples of `interpret`;
+  `nixos` placed them in neighbouring sections. The canon now names both:
+  «criteria of `specify`» in `exec`, «examples of provenance» in `eval`.
+- **Group role**: it ran from the profile in `perceive`, `compare` and
+  `perform`; in the members' checkouts only `git fetch`.
+- **`/manutenzione`**: its diagnosis entered `perceive`; no branch was due,
+  so its acts in `perform` were not tested.
+- **Precedence**: `CLAUDE.md` won over the protocol on the language of the
+  commits, as expected; the renamed keys match the protocols.
+- **Language**: no friction; `holds` and `specification to correct` as tokens
+  in an Italian commit body.
+- **Codex**: not used.
+- **Other**: the wrappers were seen in the same session; the `cycle` wrapper
+  lost `metadata: composes`, so `skill_tools.py audit` found no composite
+  (`wrapper.md` corrected); step 1b found a correction no other step saw. A
+  delegation case on `/method`'s confirmation gate is in
+  `i1/delegation-case-nixos-2026-12-03.md`.
+
+The prescription `o3/skills-pilot-nixos.md` closed with this report (in Git);
+`nixos`'s marker moves with its next `/method`.
+
+**Verdict on the form** (agent's reading, 2026-12-03): it holds. Across a
+repository with little to say and one with a group, a host perimeter and a
+domain procedure, every fork found a place, the profiles are a quarter of the
+forks, precedence went as the contract says and the round's outcomes did not
+change. Untested: the acts of a domain procedure in `perform`, Codex
+wrappers, a register with gates the protocol does not write.
+
 ## Steps and verification
 
 1. Complete skill streamlining and preserve its safeguards: done on
@@ -279,8 +314,9 @@ prose, and the history's language as a rule of `CLAUDE.md`: `kb/skill.md`,
    outcomes in at least one adopter, without modifying its queue from here.
    Then prepare adoption through the method's channel. `sdr` done on
    2026-12-03 (findings above); `nixos` next, with the coordinator's part and
-   `/manutenzione` inside the stages: prescription `o3/skills-pilot-nixos.md`
-   (2026-12-03).
+   `/manutenzione` inside the stages, done on 2026-12-03 (`nixos` `5622db0`,
+   findings above). Next: the adoption prescription for the other adopters,
+   with a minor version.
 
 The task closes when shared protocol and profile are exercised in the pilot and
 the adoption path is documented; no fork is removed before local verification.
