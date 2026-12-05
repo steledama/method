@@ -51,9 +51,9 @@ provides them:
   approving it and without typing into the pane.
 - **No merging with the input field.** A text already in the recipient's field
   may be a message written and not yet sent: the send must not merge with it.
-  Where the tool waits for rest and refuses an agent waiting for input, that
-  guarantee is the tool's; otherwise the field is read before sending (see the
-  Herdr case below).
+  Waiting for rest and refusing an agent waiting for input do not give this
+  guarantee: the field is read before typing (see the current tool), or the
+  message goes as mail, which types nothing.
 - **Confirmed start, no double send.** The send confirmation does not prove
   that the turn started: the start is confirmed, and after a timeout or an
   error state and pane are reread before retrying.
@@ -120,9 +120,14 @@ Limit observed (2026-12-05, `nixos` session on deck): the answer of
 `ask-agent` may contain only the progress of the turn; the final report is
 read with `tuios capture-pane -s "$TUIOS_SESSION" -w <pane> --scrollback`. A
 sender who needs the outcome reads the pane after `ask-agent` returns.
-Not yet verified: whether `ask-agent` protects a text left unsent in the
-recipient's field; until verified, the field is read with `capture-pane`
-before sending to an agent at rest.
+Measured on 2026-12-05 (TUIOS 0.13.3, Claude Code recipient at rest):
+`ask-agent` does **not** protect the input field. With `BOZZA NON INVIATA`
+left unsent in the field, the question was appended to it and sent together
+(`BOZZA NON INVIATARispondi solo: PONG`). Before `ask-agent` or `queue` the
+field is therefore read with `tuios capture-pane --ansi`, with the dim
+suggestion rule of the Herdr case below; any other text stops the send and
+goes back to the custodian, or the message goes as mail
+(`send-agent-message`), which types nothing.
 
 ### Herdr, in transition
 
