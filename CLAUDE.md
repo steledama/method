@@ -34,12 +34,13 @@ push, without intermediate confirmations for ordinary outcomes. Ask on reserved
 points and continue independent work. Presence in chat is not prior ratification
 of the agent's decisions. The cycle starts in session.
 
-## Communication between sessions with Herdr
+## Communication between sessions
 
-When the custodian asks to pass a message to another open session, use Herdr,
-not the harness's internal messaging tools: the channel stays agnostic to
-harness and model. The protocol (environment check, recipient selection,
-sending and turn confirmation) is in [session-messaging](kb/session-messaging.md).
+When the custodian asks to pass a message to another open session, use the
+channel's current tool (TUIOS, decided in `sdr`; Herdr in transition), not the
+harness's internal messaging tools: the channel stays agnostic to harness and
+model. The protocol by capabilities and the tool exception are in
+[session-messaging](kb/session-messaging.md).
 
 Sending requires the custodian's explicit request; identify the message as
 forwarded from the method session and preserve the recipient session's rules

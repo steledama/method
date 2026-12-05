@@ -119,8 +119,8 @@ demand. Counts and signals are regenerated with `o3/kb_tools.py audit`.
   and top-down) in alternation and cross-examination; versions and
   contributions
 - [session-messaging](session-messaging.md) — Channel between agent sessions
-  agnostic to harness and model: Herdr, sending protocol and limits of the
-  delegation
+  agnostic to harness and model: protocol by capabilities, current tool
+  (TUIOS) as a declared exception, limits of the delegation
 - [consent](consent.md) — Recognizing the authority already granted, asking
   for consent when it is missing and respecting its scope; twin on the
   verification side
