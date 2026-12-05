@@ -61,13 +61,13 @@ versioned files; a home adopter's service keeps working unchanged.
 
 - Nothing changes in the custodian's development mode on `deck` before step 4
   is decided.
-- Authentication and exposure of the chat belong to
-  [coordinator chat](coordinator-chat.md), step 5; this task decides views only,
-  and declares where the two meet.
+- Dialogue with the sessions is not on the site: it goes through TUIOS
+  ([session messaging](../kb/session-messaging.md)); this task decides views
+  only.
 - Hosts, ports and triggers remain matters of the host, not of the canon.
 
 Connections:
 
 - [view-publishing](../kb/view-publishing.md)
 - [beyond a single custodian](beyond-single-custodian.md)
-- [coordinator chat](coordinator-chat.md)
+- [session messaging](../kb/session-messaging.md)

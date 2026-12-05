@@ -209,6 +209,15 @@ the service manager stops it for too many starts (report from `nixos-lavoro`
 on `svezia`, 2026-11-23). The canon is not a member of the groups: the
 instances adopt it, and its view stays on its own.
 
+The group site lists the repositories and their views; it does not hold the
+dialogue with the agents. That goes through the tool of the
+[session channel](session-messaging.md), today TUIOS, which reaches the
+sessions from every host and from the browser (`tuios-web`). It is a declared
+exception, like the channel's: a dependency on a tool chosen by the custodian
+in `sdr` (record 0012), preferred to an implementation of the canon that would
+not reach its quality. The canon's own chat over ACP, embedded in the home,
+was retired on 2026-12-05 (code and task in Git, until `e60be8c`).
+
 Connections:
 
 - [view](view.md)
@@ -217,3 +226,4 @@ Connections:
 - [constraint](constraint.md)
 - [project-structure](project-structure.md)
 - [method-development](method-development.md)
+- [session-messaging](session-messaging.md)

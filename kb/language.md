@@ -65,7 +65,7 @@ The keys the tools parse, with the Italian spelling they replace:
   `prescriptions.py check|close`; `adopters.py status|log|show`;
   `canon.py log|distance --from`;
   `serve.py --group BASE --instance NAME`, status route `/_status`;
-  `chat/serve.py --instance`; the marker `i3/method-alignment.md`, whose
+  the marker `i3/method-alignment.md`, whose
   entries say `adopted`; a checkout on another host declared as
   ``checkout `~/name` on `host` ``; the round commit `docs(cycle)`.
 - `kb_tools.py` JSON: audit `connections_count`, migration `connections`, term

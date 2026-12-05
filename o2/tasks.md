@@ -9,7 +9,6 @@ dependencies in [plan](../kb/plan.md). Only the open task list remains here.
 
 In execution order; state and decisions live in each task file.
 
-- [coordinator-chat.md](coordinator-chat.md) — group-site chat opening ACP sessions with Claude Code or Codex in a repo, with approvals showing diffs and unchanged governance; builds on the trial client.
 - [group-memory.md](group-memory.md) — group episodes in derived SQLite outside Git, with access declared in the delegation; the custodian decides the memory rule in `CLAUDE.md`.
 - [view-publishing.md](view-publishing.md) — how an adopter the custodian does not know publishes its views, or not, without host lists in the repo; split from beyond a single custodian on 2026-12-03.
 - [project-name.md](project-name.md) — a Pali proper name in place of `method`: verified candidates, custodian's choice and trademark research to do.

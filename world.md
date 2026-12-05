@@ -27,8 +27,8 @@ them (`kb/method-development.md`, «Versions»).
   coordinator of the home group (`salute`, `economia`), replacing the `casa`
   instance deleted that day; private since 2026-11-23 because the coordinator
   writes to members — checkout `~/nixos` on `deck`; accent `#c2410c`; view
-  `deck:8002/nixos/`; the home group site at `deck:8002` and chat run from
-  `~/nixos` (`nixos` `afd5e8d`).
+  `deck:8002/nixos/`; the home group site at `deck:8002` runs from
+  `~/nixos` (`nixos` `afd5e8d`; chat removed in `0d21610`).
 - **[nixos-lavoro](https://github.com/tt-sviluppo/nixos)** — Declarative NixOS
   configuration of the `svezia` server and `norvegia` development workstation,
   separated from the home repo on 2026-11-04 — checkout `~/nixos` on `svezia`;

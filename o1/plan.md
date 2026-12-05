@@ -13,22 +13,22 @@ in `i3/` threads, history in Git; only tasks and their planning state stay here.
 This repository stewards the portable method for distribution to people the
 custodian does not know, with groups of repos coordinated by one member. The
 coordinator's tools reached groups in `v0.4.0`, and the direction is decided:
-a dedicated entry point, group site and chat. The canon has been English only
+a dedicated entry point and group site, with dialogue delegated to the
+session channel's tool (TUIOS, a declared exception, since 2026-12-05). The canon has been English only
 since `v0.9.0`, and since `v0.11.0` the skills are canonical protocols that
-adopters read with a local profile instead of forking; chat and memory for
-groups come next, identity and distribution follow, namely a name and a
+adopters read with a local profile instead of forking; memory for groups comes
+next, identity and distribution follow, namely a name and a
 versioned package.
 
 ## Tasks
 
-| Cycle   | Obj. | Task                      | Dep.               |
-| ------- | ---- | ------------------------- | ------------------ |
-| dev     | S    | Coordinator chat          | —                  |
-| dev     | S    | Group memory              | ↳ Coordinator chat |
-| dev     | S    | View publishing           | —                  |
-| dev     | S    | Project name              | p1                 |
-| dev     | S    | Beyond a single custodian | ↳ Project name     |
-| runtime | 3    | Incoming channel          | w1                 |
+| Cycle   | Obj. | Task                      | Dep.           |
+| ------- | ---- | ------------------------- | -------------- |
+| dev     | S    | Group memory              | —              |
+| dev     | S    | View publishing           | —              |
+| dev     | S    | Project name              | p1             |
+| dev     | S    | Beyond a single custodian | ↳ Project name |
+| runtime | 3    | Incoming channel          | w1             |
 
 Wait (`w`) and pause (`p`) legend, with wake-up and review deadline
 (`kb/plan.md`, «Wake-up»):
@@ -43,9 +43,8 @@ Wait (`w`) and pause (`p`) legend, with wake-up and review deadline
   first issue or PR from an adopter on `steledama/method`, seen in session;
   by: 2026-12-31
 
-Dependencies follow the specifications: group memory starts from the
-episodes of the coordinator chat; the name blocks only the package, not view
-publishing.
+Dependencies follow the specifications: the name blocks only the package, not
+view publishing.
 
 ## Recurrences
 

@@ -82,9 +82,6 @@ LABELS = {
         "presentation": "Presentazione",
         "unpublished": "non ancora pubblicato",
         "intro": "Gli artefatti e i repository del gruppo.",
-        "chat": "Chat di coordinamento",
-        "chat_open": "Apri a tutta pagina",
-        "chat_note": "Raggiungibile solo dal PC che la ospita: ascolta su loopback.",
     },
     "en": {
         "title": "Group",
@@ -100,9 +97,6 @@ LABELS = {
         "presentation": "Presentation",
         "unpublished": "not published yet",
         "intro": "The artifacts and repositories of the group.",
-        "chat": "Coordination chat",
-        "chat_open": "Open full page",
-        "chat_note": "Reachable only from the host PC: it listens on loopback.",
     },
 }
 
@@ -403,12 +397,11 @@ def _code(text: str) -> str:
     return re.sub(r"`([^`]+)`", r"<code>\1</code>", text)
 
 
-def home(base: Path, instance: str, chat: str | None = None) -> str:
+def home(base: Path, instance: str) -> str:
     """The home of the group: the instance and the members, each toward its views.
 
-    With `chat`, the address of the coordinator's chat (`o3/chat/serve.py`), the
-    home embeds it in a frame. The chat listens only on loopback: the frame works
-    from the browser of the host PC, elsewhere it stays empty.
+    Dialogue with the sessions is not here: it goes through the session channel's
+    tool (`kb/session-messaging.md`).
     """
     language, found = read(base, instance)
     labels = LABELS[language]
@@ -484,17 +477,6 @@ def home(base: Path, instance: str, chat: str | None = None) -> str:
             "      </li>"
         )
     group_title = found.title or f"{labels['title']} {instance}"
-    chat_section = ""
-    if chat:
-        address = html.escape(chat, quote=True)
-        chat_section = (
-            '      <section class="chat">\n'
-            f"        <h2>{html.escape(labels['chat'])}"
-            f' <a href="{address}" target="_blank" rel="noopener">{html.escape(labels["chat_open"])}</a></h2>\n'
-            f'        <iframe src="{address}" title="{html.escape(labels["chat"], quote=True)}"></iframe>\n'
-            f'        <p class="note">{html.escape(labels["chat_note"])}</p>\n'
-            "      </section>\n"
-        )
     return f"""<!doctype html>
 <html lang="{language}">
   <head>
@@ -519,18 +501,13 @@ def home(base: Path, instance: str, chat: str | None = None) -> str:
       .warn {{ color: var(--warn); font-weight: 600; }}
       .missing {{ color: var(--muted); font-style: italic; }}
       a {{ color: var(--accent, inherit); font-weight: 600; }}
-      .chat {{ margin: 0 0 1.5rem; }}
-      .chat h2 {{ font-size: 1.15rem; margin: 0 0 .5rem; display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }}
-      .chat h2 a {{ font-size: .85rem; }}
-      .chat iframe {{ display: block; width: 100%; height: 75vh; border: 1px solid var(--line); border-radius: 8px; background: var(--card); }}
-      .note {{ color: var(--muted); font-size: .85rem; margin: .25rem 0 0; }}
     </style>
   </head>
   <body>
     <main>
       <h1>{html.escape(group_title)}</h1>
       <p class="intro">{html.escape(found.intro or labels["intro"])}</p>
-{chat_section}      <ul>
+      <ul>
 {chr(10).join(cards)}
       </ul>
     </main>

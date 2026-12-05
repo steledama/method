@@ -111,6 +111,10 @@ How TUIOS covers the protocol (`tuios --skill` for the current syntax):
 - other host: `tuios hosts` holds an ssh link per host, and sessions, agents
   and mail reach across it. **Measured** on 2026-12-05 from deck to svezia:
   question and answer in one step, without opening the reverse access.
+- browser: `tuios-web` reaches the same sessions from a phone or another
+  device (custodian, 2026-12-05, prefix `ctrl+b` included); for this reason the
+  group site no longer embeds a chat of its own
+  ([view-publishing](view-publishing.md)).
 
 Limit observed (2026-12-05, `nixos` session on deck): the answer of
 `ask-agent` may contain only the progress of the turn; the final report is
@@ -158,3 +162,4 @@ Connections:
 - [tasks](tasks.md)
 - [verdict](verdict.md)
 - [agent-as-user](agent-as-user.md)
+- [view-publishing](view-publishing.md)

@@ -183,11 +183,6 @@ class SiteTests(unittest.TestCase):
         self.assertNotIn('href="salute/"', body)
         self.assertNotIn("<iframe", body)
 
-    def test_home_embeds_the_chat(self):
-        body = group.home(self.base, "casa", "http://localhost:8100/")
-        self.assertIn('<iframe src="http://localhost:8100/"', body)
-        self.assertIn('href="http://localhost:8100/" target="_blank"', body)
-
     def test_view_of_a_member(self):
         self.assertEqual(self.get("/nixos/o1/plan.html"), (200, "plan"))
         self.assertEqual(json.loads(self.get("/nixos/_status")[1]), {"ok": True})

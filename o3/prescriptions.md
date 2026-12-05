@@ -94,23 +94,6 @@ their stage: executable rather than narrative prescriptions.
   checks, without judgment ([skill](../kb/skill.md)): `audit`, `rank`, and
   `repeat` for verbatim repetition of nodes and other skills per section. Test:
   `python3 -m unittest discover -s tests -p 'test_skill_tools.py'`.
-- `chat/` — group site chat, under development
-  ([coordinator chat](../o2/coordinator-chat.md)):
-  - `trial_acp.py` — ACP trial client from 2026-11-14: launches
-    `claude-agent-acp` or `codex-acp` in a directory, sends prepared prompts
-    and responds to permission requests, with a JSON Lines log. No test because
-    it talks to an external adapter.
-  - `serve.py` — loopback-only chat server:
-    `python3 method/../o3/chat/serve.py --instance <instance checkout>`, port 8100. Renders `chat.html`, opens sessions in group repos (the instance and
-    `## Members` with neighboring checkouts), and rejects non-loopback `Host`
-    and foreign `Origin` values.
-  - `acp.py` — one ACP session for chat: launches the adapter, translates the
-    protocol into numbered events and holds permission requests until the
-    custodian chooses; no automatic response.
-  - `chat.html` — page for repo and harness choice, streaming messages, tool
-    calls, plan, permissions with diff and adapter-declared modes. Tests of
-    `serve.py` and `acp.py` with a fake adapter:
-    `python3 -m unittest discover -s tests -p 'test_chat.py'`.
 - `view/` — view builders launched from this checkout for each repo (canon,
   see [view](../kb/view.md)):
   - `build.py` — **single entry point**: `python3 o3/view/build.py` checks

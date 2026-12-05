@@ -9,8 +9,9 @@ cycle: dev
 
 Split on 2026-11-24 from the closed `coordinatore-di-gruppi` task (in Git),
 «Memory» section, when the rest was complete: home coordination moved to
-`nixos`, the group site was built, chat is in
-[coordinator chat](coordinator-chat.md).
+`nixos`, the group site was built. The coordinator chat was retired on
+2026-12-05: dialogue with the sessions goes through TUIOS
+([session messaging](../kb/session-messaging.md)).
 
 The custodian considers memory an open question: the method currently closes
 it, probably a gap. The `CLAUDE.md` «Memory» rule arose against harness memory:
@@ -26,7 +27,7 @@ Agent's proposed distinction:
 
 - **memory**: knowledge, decisions, verdicts. Remains versioned in the repo;
 - **recollection**: episodes — conversations, cycles, denials. Goes in SQLite.
-  Some already exists, scattered among harness transcripts and the chat log.
+  Some already exists, scattered among harness transcripts and the TUIOS mail.
 
 ## Conditions
 
@@ -45,7 +46,7 @@ and Buzz (integration study closed 2026-11-24, in Git):
 
 ## Steps
 
-1. Gather from real episodes (chat, sessions, cycles) which questions
+1. Gather from real episodes (sessions, messages, cycles) which questions
    recollection should make answerable and which currently have no answer.
 2. Propose a schema, location on the coordinator host and access modes.
 3. Bring the proposed change to the `CLAUDE.md` «Memory» rule to the custodian.
@@ -58,4 +59,4 @@ to retain it as-is, with the reason.
 
 Connections:
 
-- [coordinator chat](coordinator-chat.md)
+- [session messaging](../kb/session-messaging.md)

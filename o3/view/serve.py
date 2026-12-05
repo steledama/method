@@ -96,7 +96,6 @@ class GroupHandler(ViewHandler):
 
     base: Path
     instance: str
-    chat: str | None = None
 
     def send_head(self):
         parts = urlsplit(self.path)
@@ -104,7 +103,7 @@ class GroupHandler(ViewHandler):
         if path in {"/", "/index.html"}:
             return self.send_bytes(
                 "text/html; charset=utf-8",
-                group.home(self.base, self.instance, self.chat).encode("utf-8"),
+                group.home(self.base, self.instance).encode("utf-8"),
             )
         name, slash, rest = path.lstrip("/").partition("/")
         if name not in group.names(self.base, self.instance):
@@ -203,9 +202,6 @@ def main() -> None:
     )
     parser.add_argument("--instance", help="with --group: the instance that declares the members")
     parser.add_argument(
-        "--chat", help="with --group: address of the coordinator's chat to embed in the home"
-    )
-    parser.add_argument(
         "--check",
         action="store_true",
         help=f"with --publish-root: exits with 0 if a valid version exists, {NO_VALID_VERSION} if not",
@@ -214,8 +210,6 @@ def main() -> None:
 
     if bool(args.group) != bool(args.instance):
         parser.error("--group and --instance go together")
-    if args.chat and not args.group:
-        parser.error("--chat requires --group")
     if args.group and args.publish_root:
         parser.error("--group and --publish-root are alternatives")
     if args.check and not (args.publish_root or args.group):
@@ -230,7 +224,7 @@ def main() -> None:
         handler = type(
             "Handler",
             (GroupHandler,),
-            {"base": base, "instance": args.instance, "chat": args.chat},
+            {"base": base, "instance": args.instance},
         )
     elif args.publish_root:
         root = args.publish_root.resolve()
