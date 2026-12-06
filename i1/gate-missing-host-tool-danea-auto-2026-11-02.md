@@ -4,8 +4,8 @@ cycle: runtime
 
 # Signal: a gate check without its host tool stops every commit
 
-Date: 2026-11-02 · Source: forwarding by the `danea-auto` session on `deck` via
-Herdr at the custodian's request; `danea-auto` `9839b98` read on `origin`.
+Date: 2026-11-02 · Source: forwarding by the `danea-auto` session on `deck` through
+the session channel at the custodian's request; `danea-auto` `9839b98` read on `origin`.
 
 ## Signal
 

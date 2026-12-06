@@ -94,7 +94,7 @@ rereading, and `crm` pulled, which the custodian judged correct.
   reconstruction](../i3/delegable-reconstruction.md): the test now covers
   every report the agent gives, chat included (`kb/interpret.md`,
   `kb/agent.md`).
-- **Two Herdr sessions waiting for each other** (`abbinatore`, same capture,
+- **Two sessions waiting for each other** (`abbinatore`, same capture,
   case 2): each waited for the other to be idle; the custodian broke the
   deadlock. [group-communication](../kb/group-communication.md) does not cover a
   `working` recipient; the adopter's proposal to read the recipient pane before

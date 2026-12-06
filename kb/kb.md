@@ -123,8 +123,8 @@ demand. Counts and signals are regenerated with `o3/kb_tools.py audit`.
   contributions
 - [group-communication](group-communication.md) — How the repositories of a
   group and their sessions communicate: principles and channels independent
-  of the tool, session messages by capabilities, then the current tool
-  (TUIOS) as a declared exception
+  of the tool, session messages by capabilities, then the current tool,
+  chosen in `sdr`, as the canon's only declared tool exception
 - [consent](consent.md) — Recognizing the authority already granted, asking
   for consent when it is missing and respecting its scope; twin on the
   verification side

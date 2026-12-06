@@ -140,18 +140,24 @@ tool are not copied: they live here and are updated once.
 
 ## Current tool
 
-What follows is specific to the tool the custodian currently judges best
-suited, and holds only as long as it is in use. The general part above stays
-the criterion: a tool that does not offer a capability of the protocol needs
-a declared workaround here, and the next tool is measured against the same
-list.
+This section is the only place in the canon that names the tool of the
+session channel, and the canon's only tool exception to its agnostic intent:
+elsewhere the canon says «the current tool of the session channel» and points
+here. The choice belongs to the custodian's workstation and is decided in
+`sdr`, not in the canon; this section follows it. When the choice changes in
+`sdr`, this section is rewritten, the dependencies listed below are checked,
+and nothing else; a tool no longer chosen leaves the canon, and its
+instructions stay in Git.
 
-The agnostic intent does not hold at the level of the tool: today the channel
-depends on one. It is **TUIOS** (0.13.3), decided by the custodian in `sdr`,
-record 0012 (`kb/0012-terminal-tuios.md`, commit `b4c4600`, 2026-12-05), which supersedes record 0006 (Herdr). The
-choice of multiplexer belongs to the custodian's workstation, not to the
-canon: this node follows it, and a change of tool is decided there and
-reported here.
+The general part above stays the criterion: a tool that does not offer a
+capability of the protocol needs a declared workaround here, and the next tool
+is measured against the same list.
+
+- **Tool**: TUIOS (0.13.3), `sdr` record 0012 (`kb/0012-terminal-tuios.md`,
+  commit `b4c4600`, 2026-12-05).
+- **Dependencies elsewhere in the canon**: the group site carries no chat of
+  its own because the tool also reaches the sessions from the browser
+  ([view-publishing](view-publishing.md), «Group site»).
 
 ### TUIOS
 
@@ -185,23 +191,6 @@ left unsent in the field, the question was appended to it and sent together
 (`BOZZA NON INVIATARispondi solo: PONG`). Under the rule of the protocol the
 field is not read before `ask-agent` or `queue`: a merged message is sent
 again, and `send-agent-message` is the way that types nothing.
-
-### Herdr, in transition
-
-Herdr stays in use while a collaborator works with it (record 0012,
-Consequences). Its full protocol is in this node's history, under its former name
-(`git show 2e1fabd:kb/session-messaging.md`).
-In brief, for a session that still runs inside Herdr:
-
-- environment `test "${HERDR_ENV:-}" = 1`; recipient from
-  `herdr agent list`; send with `herdr agent prompt <pane-id> "<message>"`
-  and, on an idle agent, `--wait --until working --timeout 10000`;
-- the field is not read before sending, as in the protocol;
-- an `ssh` pane to another host is not recognized as an agent: one uses
-  `herdr pane read`, `send-text` then `send-keys Enter`, messages under 1000
-  characters because longer ones are truncated in blocks across SSH
-  (2026-11-26, deck to svezia), and the end of the turn is derived by
-  rereading the pane.
 
 Connections:
 

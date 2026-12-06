@@ -14,7 +14,7 @@ This repository stewards the portable method for distribution to people the
 custodian does not know, with groups of repos coordinated by one member. The
 coordinator's tools reached groups in `v0.4.0`, and the direction is decided:
 a dedicated entry point and group site, with dialogue delegated to the
-session channel's tool (TUIOS, a declared exception, since 2026-12-05). The canon has been English only
+session channel's current tool (a declared exception, since 2026-12-05). The canon has been English only
 since `v0.9.0`, and since `v0.11.0` the skills are canonical protocols that
 adopters read with a local profile instead of forking; memory for groups comes
 next, identity and distribution follow, namely a name and a

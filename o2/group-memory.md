@@ -10,8 +10,8 @@ cycle: dev
 Split on 2026-11-24 from the closed `coordinatore-di-gruppi` task (in Git),
 «Memory» section, when the rest was complete: home coordination moved to
 `nixos`, the group site was built. The coordinator chat was retired on
-2026-12-05: dialogue with the sessions goes through TUIOS
-([group communication](../kb/group-communication.md)).
+2026-12-05: dialogue with the sessions goes through the current tool of the session
+channel ([group communication](../kb/group-communication.md), «Current tool»).
 
 The custodian considers memory an open question: the method currently closes
 it, probably a gap. The `CLAUDE.md` «Memory» rule arose against harness memory:
@@ -27,7 +27,7 @@ Agent's proposed distinction:
 
 - **memory**: knowledge, decisions, verdicts. Remains versioned in the repo;
 - **recollection**: episodes — conversations, cycles, denials. Goes in SQLite.
-  Some already exists, scattered among harness transcripts and the TUIOS mail.
+  Some already exists, scattered among harness transcripts and the mail of the session channel.
 
 ## Conditions
 

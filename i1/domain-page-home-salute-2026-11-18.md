@@ -4,8 +4,8 @@ cycle: runtime
 
 # Signal: a top-level domain page has no place on the canonical home
 
-Date: 2026-11-18 · Source: forwarding by the `salute` session on `deck` via
-Herdr at the custodian's request; `salute` `ba52e68` cited in the forwarding.
+Date: 2026-11-18 · Source: forwarding by the `salute` session on `deck` through
+the session channel at the custodian's request; `salute` `ba52e68` cited in the forwarding.
 
 ## Signal
 

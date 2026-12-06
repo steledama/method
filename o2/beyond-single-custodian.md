@@ -109,7 +109,7 @@ would generate forked skills that streamlining and skills from the canon
 (closed 2026-12-03, in Git) were about to change. `sdr` is a
 field test; its steps and friction become empirical specification here.
 
-Setup forwarded by Herdr to `sdr` and `nixos` sessions:
+Setup forwarded through the session channel to `sdr` and `nixos` sessions:
 
 - In `sdr`, from its own session: README Method section (`kb/readme.md`),
   `method/` symlink, `goal.md`, `world.md`, `CLAUDE.md`; collections only when
@@ -132,7 +132,7 @@ it a reason to bring forward the English translation, closed on 2026-11-30
 
 Minimal adoption on 2026-11-29 (`sdr` `cb3c091`): README «Method», `method/`
 symlink, `goal.md`, `world.md`, Method section in `CLAUDE.md`; no `AGENTS.md`,
-collections, skills or marker. Notes reported by the `sdr` session via Herdr at
+collections, skills or marker. Notes reported by the `sdr` session through the session channel at
 the custodian's request. `nixos` declared `sdr` as source and home-group member
 (`nixos` `64316c8`).
 
@@ -149,7 +149,7 @@ Record form decided in `sdr` with the custodian:
 Skeleton copied by hand — what `method init` would need to generate: symlink,
 Method-section sentence, Goal register discipline and «Signals / Measurement
 gap» pattern, opening of `world.md`'s «Membrane surfaces», and in `CLAUDE.md`
-bootstrap, tools in `method/../o3/` and Herdr rule. All translated by hand: for
+bootstrap, tools in `method/../o3/` and the session-channel rule. All translated by hand: for
 an English adopter `init` must have texts in its language. `CLAUDE.md` already
 had its own rules: `init` adds a section, it does not generate the file.
 
@@ -220,8 +220,8 @@ point the following remained open:
 
 The direction was decided 2026-11-24: method keeps its own entry point and
 group site instead of running on an existing runtime; since 2026-12-05 the
-dialogue with the sessions goes through TUIOS, a declared exception
-([group communication](../kb/group-communication.md)); publishing and installation remain
+dialogue with the sessions goes through the current tool of the session
+channel, a declared exception ([group communication](../kb/group-communication.md), «Current tool»); publishing and installation remain
 in this task. The dependency on [project name](project-name.md) holds for the versioned
 package only: a package published under a provisional name would make the
 rename reach registries and strangers (custodian, 2026-12-03). View publishing

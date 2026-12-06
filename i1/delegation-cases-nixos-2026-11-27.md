@@ -6,7 +6,7 @@ cycle: runtime
 
 Date: 2026-11-27 · Sources: `nixos` `i1/messaggio-lungo-fra-host.md` and
 `i1/pubblicazione-contro-il-register.md` at `331462c`, read in the `~/nixos`
-checkout, and forwarding by the `nixos` session on `deck` via Herdr at the
+checkout, and forwarding by the `nixos` session on `deck` through the session channel at the
 custodian's request. Situations, behavior and checks are reported by the
 adopter's agent. In the source repo the cases remain marked for forwarding
 until recorded as acquired by `method`.
@@ -15,7 +15,7 @@ until recorded as acquired by `method`.
 
 **Case.** The custodian asked to pass an unversioned 2,162-byte Markdown file
 from the `nixos` session on `deck` to a Codex CLI session on `svezia`, open in
-a Herdr `ssh` pane. Copying the file from `deck` to the work host would have
+an `ssh` pane of the terminal multiplexer. Copying the file from `deck` to the work host would have
 been an act on a work host. The agent divided it into four parts under 1,000
 characters, numbered 1/4 through 4/4; it asked the recipient not to act before
 the last and to acknowledge each part only. Before each `Enter` it checked an
