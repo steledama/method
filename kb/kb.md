@@ -121,9 +121,10 @@ demand. Counts and signals are regenerated with `o3/kb_tools.py audit`.
 - [method-development](method-development.md) — The two movements (bottom-up
   and top-down) in alternation and cross-examination; versions and
   contributions
-- [session-messaging](session-messaging.md) — Channel between agent sessions
-  agnostic to harness and model: protocol by capabilities, current tool
-  (TUIOS) as a declared exception, limits of the delegation
+- [group-communication](group-communication.md) — How the repositories of a
+  group and their sessions communicate: principles and channels independent
+  of the tool, session messages by capabilities, then the current tool
+  (TUIOS) as a declared exception
 - [consent](consent.md) — Recognizing the authority already granted, asking
   for consent when it is missing and respecting its scope; twin on the
   verification side

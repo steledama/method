@@ -62,7 +62,7 @@ versioned files; a home adopter's service keeps working unchanged.
 - Nothing changes in the custodian's development mode on `deck` before step 4
   is decided.
 - Dialogue with the sessions is not on the site: it goes through TUIOS
-  ([session messaging](../kb/session-messaging.md)); this task decides views
+  ([group communication](../kb/group-communication.md)); this task decides views
   only.
 - Hosts, ports and triggers remain matters of the host, not of the canon.
 
@@ -70,4 +70,4 @@ Connections:
 
 - [view-publishing](../kb/view-publishing.md)
 - [beyond a single custodian](beyond-single-custodian.md)
-- [session messaging](../kb/session-messaging.md)
+- [group communication](../kb/group-communication.md)

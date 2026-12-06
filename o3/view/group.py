@@ -401,7 +401,7 @@ def home(base: Path, instance: str) -> str:
     """The home of the group: the instance and the members, each toward its views.
 
     Dialogue with the sessions is not here: it goes through the session channel's
-    tool (`kb/session-messaging.md`).
+    tool (`kb/group-communication.md`).
     """
     language, found = read(base, instance)
     labels = LABELS[language]

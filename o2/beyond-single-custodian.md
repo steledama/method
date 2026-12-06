@@ -221,7 +221,7 @@ point the following remained open:
 The direction was decided 2026-11-24: method keeps its own entry point and
 group site instead of running on an existing runtime; since 2026-12-05 the
 dialogue with the sessions goes through TUIOS, a declared exception
-([session messaging](../kb/session-messaging.md)); publishing and installation remain
+([group communication](../kb/group-communication.md)); publishing and installation remain
 in this task. The dependency on [project name](project-name.md) holds for the versioned
 package only: a package published under a provisional name would make the
 rename reach registries and strangers (custodian, 2026-12-03). View publishing

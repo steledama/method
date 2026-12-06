@@ -35,7 +35,7 @@ disappear in the textual form: a harness suggestion in the input field then
 gets confused with a message written and not sent. The signal must be sought
 in the form that keeps it, for example the ANSI codes of a terminal, or made
 explicit; where it cannot be perceived, the prudent reading applies
-(`session-messaging`).
+(`group-communication`).
 
 ## The denial is a perception
 
@@ -169,4 +169,4 @@ Connections:
 - [system-image](system-image.md)
 - [cognitive-system](cognitive-system.md)
 - [skill-composition](skill-composition.md)
-- [session-messaging](session-messaging.md)
+- [group-communication](group-communication.md)

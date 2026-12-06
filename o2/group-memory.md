@@ -11,7 +11,7 @@ Split on 2026-11-24 from the closed `coordinatore-di-gruppi` task (in Git),
 «Memory» section, when the rest was complete: home coordination moved to
 `nixos`, the group site was built. The coordinator chat was retired on
 2026-12-05: dialogue with the sessions goes through TUIOS
-([session messaging](../kb/session-messaging.md)).
+([group communication](../kb/group-communication.md)).
 
 The custodian considers memory an open question: the method currently closes
 it, probably a gap. The `CLAUDE.md` «Memory» rule arose against harness memory:
@@ -59,4 +59,4 @@ to retain it as-is, with the reason.
 
 Connections:
 
-- [session messaging](../kb/session-messaging.md)
+- [group communication](../kb/group-communication.md)

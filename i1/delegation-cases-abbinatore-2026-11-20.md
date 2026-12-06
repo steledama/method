@@ -31,7 +31,7 @@ the bottom of its own pane, which `bi` read. Sending anyway was rejected: it
 would have queued the message behind the custodian's text already in `bi`'s
 input field.
 
-**Adopter's question.** In [session-messaging](../kb/session-messaging.md),
+**Adopter's question.** In [session-messaging](../kb/group-communication.md),
 read a `working` recipient's pane before waiting; if it is waiting for the
 sender, leave the reply in one's own pane and end the turn.
 

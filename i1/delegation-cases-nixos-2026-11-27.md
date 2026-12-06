@@ -24,7 +24,7 @@ sha256. The file arrived intact. Codex's count of 2,140 seemed wrong: it was
 characters rather than bytes. The custodian approved writing the file at the
 recipient. The case later closed by versioning the content.
 
-**Adopter's question.** In [session-messaging](../kb/session-messaging.md),
+**Adopter's question.** In [session-messaging](../kb/group-communication.md),
 «Session on another host»: send unversioned content in numbered, acknowledged
 parts and verify finally with a byte-level sha256 instead of character count.
 

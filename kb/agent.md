@@ -64,4 +64,4 @@ Connections:
 - [output](output.md)
 - [action-cycle](action-cycle.md)
 - [consent](consent.md)
-- [session-messaging](session-messaging.md)
+- [group-communication](group-communication.md)

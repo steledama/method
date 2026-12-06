@@ -96,7 +96,7 @@ rereading, and `crm` pulled, which the custodian judged correct.
   `kb/agent.md`).
 - **Two Herdr sessions waiting for each other** (`abbinatore`, same capture,
   case 2): each waited for the other to be idle; the custodian broke the
-  deadlock. [session-messaging](../kb/session-messaging.md) does not cover a
+  deadlock. [group-communication](../kb/group-communication.md) does not cover a
   `working` recipient; the adopter's proposal to read the recipient pane before
   waiting is a single-case hypothesis, with no node change until a second
   deadlock confirms it.
