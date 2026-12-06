@@ -24,11 +24,11 @@ versioned package.
 
 | Cycle   | Obj. | Task                      | Dep.           |
 | ------- | ---- | ------------------------- | -------------- |
+| runtime | 3    | Incoming channel          | —              |
 | dev     | S    | Group memory              | —              |
 | dev     | S    | View publishing           | —              |
 | dev     | S    | Project name              | p1             |
 | dev     | S    | Beyond a single custodian | ↳ Project name |
-| runtime | 3    | Incoming channel          | w1             |
 
 Wait (`w`) and pause (`p`) legend, with wake-up and review deadline
 (`kb/plan.md`, «Wake-up»):
@@ -38,10 +38,6 @@ Wait (`w`) and pause (`p`) legend, with wake-up and review deadline
   latest before the first publication of the versioned package, after which a
   rename reaches people and registries that cannot be recalled
   (`o2/project-name.md`); by: 2027-02-28
-- `w1` — 2026-11-24: design the skill that routes contributions on the first
-  real issue, not in advance (`o2/incoming-channel.md`, step 4); arrival: the
-  first issue or PR from an adopter on `steledama/method`, seen in session;
-  by: 2026-12-31
 
 Dependencies follow the specifications: the name blocks only the package, not
 view publishing.

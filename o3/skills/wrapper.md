@@ -4,7 +4,7 @@ An adopter does not fork a canonical skill: it keeps, for each harness, a
 short wrapper that names the canonical protocol and the repository's profile.
 The content lives once in the canon; the repository's part lives in
 `o3/skills/<skill>.md`. Piloted in `sdr` and `nixos`, adopted on 2026-12-03
-(`o3/skills-from-canon.md`).
+(prescription `skills-from-canon`, closed on 2026-12-06, in Git).
 
 ## Claude Code — `.claude/skills/<skill>/SKILL.md`
 

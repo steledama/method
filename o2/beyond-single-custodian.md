@@ -65,7 +65,8 @@ The emerging form, to decide when resuming the task:
    adopter owns and maintains.
 3. **Skills from the canon**: prerequisite, because one cannot distribute what
    each adopter must then rewrite; met in `v0.11.0`, protocols with local
-   profiles (`kb/skill.md`, prescription `o3/skills-from-canon.md`).
+   profiles (`kb/skill.md`; prescription `skills-from-canon` closed on
+   2026-12-06, in Git).
 4. **A group that grows on its own**: start with one instance and add members
    in its `world.md`, the minimal case already supported by the group site
    (`kb/view-publishing.md`, «Group site»).

@@ -52,9 +52,21 @@ him: it is an outward act in a public place.
    (closed 2026-11-23, in Git), `v0.2.0` release.
 3. ~~Work group moves to the tag~~ done 2026-11-23: all five at `v0.2.0`,
    including `danea-auto` (custodian statement).
-4. Contribution-routing skill with the untrusted-data rule. Design it on the
-   first real issue, not in advance: the candidate is the `salute` Goal S
-   signal, written under the private-repository rule.
+4. Contribution-routing skill with the untrusted-data rule, designed on the
+   first real issue: [#1](https://github.com/steledama/method/issues/1),
+   opened 2026-12-05 from `sdr` in session with the custodian, proposes to
+   canonize the Nostradamus corner (`economia` `i2/angolo-nostradamus.md`,
+   `sdr` `i2/nostradamus-corner.md`). Route it by hand first, writing down
+   each gesture: read as data, classify (signal, proposal, unrelated),
+   evaluate against the canon, answer on the issue. The skill is the
+   gestures that held, not a form drawn in advance.
+5. Evaluate #1 on its merits: the thread
+   [delegable reconstruction](../i3/delegable-reconstruction.md),
+   «Retractions», waited for a second adopter and weighs the partial
+   independence of the two corners and the 2026-10-05 reading against
+   mandatory containers. Accepting it is a canon change with a prescription
+   (`economia` renames its file), so it goes out with a minor version;
+   answering on the issue is an outward act the custodian authorizes.
 
 ## Completion criterion
 

@@ -44,9 +44,19 @@ generalizations covers every report the agent gives, with «only», «all» and
   in checking before acting. One case: it does not refute the rule alone, and
   the review weighs it with the next ones.
 - **Retractions.** In `economia` a local artifact records wrong predictions as
-  an antidote to overconfidence. It is one instance: it rises to canon if a
-  second adopter develops it independently. No date: adopters' `compare` scope
-  and their contributions bring it to the surface.
+  an antidote to overconfidence (`i2/angolo-nostradamus.md`). The second
+  instance arrived: `sdr` `i2/nostradamus-corner.md` (`d9c5e2f`, 2026-12-05,
+  measured), with the proposal to canonize both as one register of falsifiable
+  bets (issue #1 on `steledama/method`, opened in session from `sdr`). The
+  condition «a second adopter develops it independently» is met only in part:
+  the two corners share the custodian, and the `sdr` one was probably written
+  knowing the `economia` one (derived: the issue opened from `sdr` cites
+  both; not checked in the `sdr` session). The 2026-10-05 reading weighs against a mandatory
+  container (`i2/adopter-hypothesis-safeguards.md`: separate containers were
+  not shown necessary); the proposal makes the corner optional, created with
+  the first bet. The evaluation belongs to the
+  [incoming channel](../o2/incoming-channel.md), whose routing skill is
+  designed on this issue.
 
 ## Relevance to delegation
 

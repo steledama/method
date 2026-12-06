@@ -128,7 +128,7 @@ method; what belongs to one repository lives in its **profile**,
 does not fork the protocol: it keeps, for each harness, a short wrapper that
 names protocol and profile (`o3/skills/wrapper.md` in the canon). The canon
 itself reads its own profiles in the same way. The form was piloted in `sdr`
-and `nixos` and adopted on 2026-12-03 (`o3/skills-from-canon.md`); the
+and `nixos` and adopted on 2026-12-03 (prescription `skills-from-canon`, in Git); the
 contract holds for every protocol:
 
 - **canon root**: the profile declares where the canon's tools and nodes are,
@@ -197,8 +197,9 @@ universal. On 2026-11-29 the custodian chose to bring the common skills toward
 a shared canonical protocol and versioned local profiles, keeping the
 substantial extensions of the domain. After two pilots the
 custodian judged the form to hold (2026-12-03): each adopter replaces its
-forks following `o3/skills-from-canon.md`, and until then its forks stay
-operational and align with `method`.
+forks following the prescription `skills-from-canon` of `v0.11.0` (closed
+for the readable adopters on 2026-12-06, in Git), and an adopter on an
+earlier version keeps its forks operational until it adopts that version.
 Conceptual criteria stay in the nodes, without becoming a second procedure.
 
 Connections:

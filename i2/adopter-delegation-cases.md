@@ -137,7 +137,8 @@ rereading, and `crm` pulled, which the custodian judged correct.
   (`nixos` `6c0800c`). The canonical `/method` writes that stop. **Hypothesis**:
   a protocol that cites the registers by role is enough for the stops a local
   register adds. Provenance: derived from one case. **Check**: adopters'
-  reports after adopting `o3/skills-from-canon.md`. Refuted by a stop a local
+  reports after adopting the prescription `skills-from-canon` (closed
+  2026-12-06, in Git). Refuted by a stop a local
   register adds that a round under the canonical protocols skips;
   strengthened by adoption rounds without one. First reading: the `salute`
   (`bcbda50`) and `economia` (`888d36e`) rounds report no fork gesture lost,

@@ -74,7 +74,7 @@ incoming issues and PRs ([incoming channel](o2/incoming-channel.md)).
 Skills are interfaces to versioned tools, not documentation: see
 [skill](kb/skill.md). Adopters replace their forks with a wrapper per harness
 and a local profile per skill, the form piloted in `sdr` and `nixos`
-([prescription](o3/skills-from-canon.md)).
+(prescription `skills-from-canon`, `v0.11.0`, closed on 2026-12-06, in Git).
 
 ## Memory
 

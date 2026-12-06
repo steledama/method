@@ -33,7 +33,7 @@ customizes the **last mile** against its real state.
 
 Prescriptions adopted by all adopters leave the index; their history is in Git.
 
-- [Canonical skills instead of forks](skills-from-canon.md) — for every adopter that forks the method's skills: wrappers and local profiles in place of the forks, keys and tokens in English, one round before the forks leave. Adopted by `sdr` and `nixos` in the pilots.
+None open since 2026-12-06.
 
 ## Procedures
 
