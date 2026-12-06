@@ -92,11 +92,13 @@ provides them:
   working, at rest, or waiting for a person. An agent waiting for a person
   has an open dialog: it is read and one goes back to the custodian, without
   approving it and without typing into the pane.
-- **No merging with the input field.** A text already in the recipient's field
-  may be a message written and not yet sent: the send must not merge with it.
-  Waiting for rest and refusing an agent waiting for input do not give this
-  guarantee: the field is read before typing (see the current tool), or the
-  message goes as mail, which types nothing.
+- **Send without reading the input field.** The message is sent without
+  checking the recipient's field first; if it merges with a text already
+  there, it is sent again. A collision is rare and loses nothing, at most it
+  merges or interrupts a message; the check was fragile, because a harness
+  suggestion differs from a written draft only in a rendering attribute,
+  lost by any reading without color codes. Whoever wants nothing typed into
+  the field sends mail (custodian, 2026-12-06).
 - **Confirmed start, no double send.** The send confirmation does not prove
   that the turn started: the start is confirmed, and after a timeout or an
   error state and pane are reread before retrying.
@@ -180,29 +182,21 @@ sender who needs the outcome reads the pane after `ask-agent` returns.
 Measured on 2026-12-05 (TUIOS 0.13.3, Claude Code recipient at rest):
 `ask-agent` does **not** protect the input field. With `BOZZA NON INVIATA`
 left unsent in the field, the question was appended to it and sent together
-(`BOZZA NON INVIATARispondi solo: PONG`). Before `ask-agent` or `queue` the
-field is therefore read with `tuios capture-pane --ansi`, with the dim
-suggestion rule of the Herdr case below; any other text stops the send and
-goes back to the custodian, or the message goes as mail
-(`send-agent-message`), which types nothing.
+(`BOZZA NON INVIATARispondi solo: PONG`). Under the rule of the protocol the
+field is not read before `ask-agent` or `queue`: a merged message is sent
+again, and `send-agent-message` is the way that types nothing.
 
 ### Herdr, in transition
 
 Herdr stays in use while a collaborator works with it (record 0012,
-Consequences). Its protocol, with the input-field rules derived from the
-rendering, is in this node's history, under its former name
+Consequences). Its full protocol is in this node's history, under its former name
 (`git show 2e1fabd:kb/session-messaging.md`).
 In brief, for a session that still runs inside Herdr:
 
 - environment `test "${HERDR_ENV:-}" = 1`; recipient from
   `herdr agent list`; send with `herdr agent prompt <pane-id> "<message>"`
   and, on an idle agent, `--wait --until working --timeout 10000`;
-- the field is read with `herdr agent read <pane-id> --format ansi`: for
-  Claude Code a text entirely in the dim attribute (`ESC[2m` … `ESC[0m`) is a
-  suggestion and the field counts as empty, a single character outside the dim
-  stops the send; for Codex CLI the dim `Ask Codex to do anything` after `›`
-  is the empty field; a reading without color codes sends anyway (custodian,
-  2026-11-08);
+- the field is not read before sending, as in the protocol;
 - an `ssh` pane to another host is not recognized as an agent: one uses
   `herdr pane read`, `send-text` then `send-keys Enter`, messages under 1000
   characters because longer ones are truncated in blocks across SSH

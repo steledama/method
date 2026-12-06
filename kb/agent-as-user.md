@@ -34,8 +34,9 @@ text. Color, the dimmed grey of a suggestion, the position on a screen
 disappear in the textual form: a harness suggestion in the input field then
 gets confused with a message written and not sent. The signal must be sought
 in the form that keeps it, for example the ANSI codes of a terminal, or made
-explicit; where it cannot be perceived, the prudent reading applies
-(`group-communication`).
+explicit. Where the check stays fragile and a mistake costs little, the rule
+can drop it instead: session messages are sent without reading the input
+field, and a merged message is sent again (`group-communication`).
 
 ## The denial is a perception
 
