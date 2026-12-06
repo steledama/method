@@ -42,9 +42,13 @@ generations produce the same output: determinism makes regeneration a
 mechanical gesture instead of a decision.
 
 Views are uniform across projects: what sets them apart is the **code** and an
-**accent color** unique per project. Code, language, accent, stage
-descriptions on the home, deck and exclusions are declared in a single file,
-`o3/view/project.py`; the build writes the accent into
+**accent color**. Code, language, stage descriptions on the home, deck and
+exclusions are declared in a single file, `o3/view/project.py`. The accent is
+assigned by whoever publishes the view, with `--accent #rrggbb`: it is a
+property of the group, not of the repository («Accent of the group»).
+`ACCENT` in `project.py` is only the fallback, for the preview and for a view
+built where the publisher's configuration does not reach; without either the
+view is a neutral grey. The build writes the accent into
 `view/assets/theme.css`. The home stays minimal, pure navigation affordance:
 the registers in summary, the proposals waiting for the custodian, the six
 stages toward their indexes, the deck as an entry of its own. The proposals
@@ -110,7 +114,9 @@ it. The contract is portable, independent of the host's system:
   working tree. A pull or an edit during the build does not mix the
   revisions;
 - **provenance**: the published home exposes the hash of the commit built and
-  the toolchain that rendered it, also recorded in a file next to the output.
+  the toolchain that rendered it, also recorded in a file next to the output
+  together with the assigned accent: the same commit in another color is
+  another version, and a changed color republishes it.
   When the builders come from the canon the version is the pair of the two
   commits: the home exposes both, and an advanced canon makes the same commit
   be rebuilt;
@@ -193,6 +199,25 @@ and the fallback of a member that does not publish yet. The instance stays at
 the top, declared coordinator. The labels follow the language of the
 instance, `LINGUA` of its `project.py`. The detailed contract is in
 `o3/view/gruppo.py`.
+
+### Accent of the group
+
+Distinct colors are a property of the set: only who sees all the members can
+avoid two that are confused at a glance, and a nearby shade of the same hue is
+not enough. So the **coordinator** assigns the accent of every member, itself
+included, unique within the group, and uses it on what it configures: the
+views it publishes (`--accent`) and the session channel, when its current tool
+lets a session carry a color ([group communication](group-communication.md)).
+A repository that publishes alone is a group of one and assigns its own; a
+repository served by a host that coordinates it without its being a member
+takes its color from that publisher, who is the one that sees it beside the
+others. A repository in two groups has one color per group, each in that
+group's publications; the copy in its `project.py` is the fallback, not the
+reference. Where the coordinator declares the colors — next to the register
+of the published views, in the format of its configuration — is a matter of
+the host, like ports and triggers. A member built on a host the coordinator
+does not configure keeps `ACCENT` aligned with the assigned color until that
+host receives it.
 
 The group service replaces those of the member repositories: a repository of
 the group does not also keep a port of its own. The port is a single one and

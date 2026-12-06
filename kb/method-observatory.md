@@ -115,8 +115,8 @@ On these sources the observatory compares, when a signal asks for it:
 
 The entry of a project is split between two acts. The coordinator of its group
 checks the local adoption, adds it to its members and publishes its view in
-the group site; `method` only records the territory entry in `world.md`, with
-an accent unique among all. Neither of the two governs the queue of the new
+the group site, with an accent it assigns; `method` only records the territory
+entry in `world.md`. Neither of the two governs the queue of the new
 repository. Reading an existing repository through the stages is the subject
 of `adoption`; the executable procedure lives in `o3/adopter-entry.md`;
 this node keeps its function and boundary.

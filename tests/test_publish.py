@@ -85,6 +85,27 @@ class PublishTest(unittest.TestCase):
         self.assertIn("contratto violato", status["error"])
         self.assertFalse([name for name in self.releases() if name.endswith(".partial")])
 
+    def test_assigned_accent_is_part_of_the_version(self) -> None:
+        def colored(source, out, sha, canon=None, accent=None):
+            fake_builder(source, out, sha, canon)
+            provenance = json.loads((out / "provenance.json").read_text(encoding="utf-8"))
+            provenance |= {"accent": accent} if accent else {}
+            (out / "provenance.json").write_text(json.dumps(provenance), encoding="utf-8")
+
+        original = publish.build_with_commit_builders
+        publish.build_with_commit_builders = colored
+        try:
+            commit(self.repo, "uno")
+            self.assertEqual(publish.publish(self.repo, self.dest, accent="#111111"), 0)
+            first = self.releases()
+            publish.publish(self.repo, self.dest, accent="#111111")
+            self.assertEqual(self.releases(), first)
+            publish.publish(self.repo, self.dest, accent="#222222")
+            self.assertEqual(len(self.releases()), 2)
+            self.assertEqual(publish.served_identity(self.dest)[2], "#222222")
+        finally:
+            publish.build_with_commit_builders = original
+
     def test_status_carries_date_and_marker(self) -> None:
         (self.repo / "i3").mkdir()
         (self.repo / "i3" / "method-alignment.md").write_text(

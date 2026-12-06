@@ -26,9 +26,10 @@ entry»).
 - Add the repo to `## Members` in your `world.md`, with checkout and host
   (`kb/view-publishing.md`, «Group site»), and check it can be read:
   `python3 <canon>/o3/adopters.py --root . status <name>`.
-- Choose a view accent with the adopter that is neither used already nor easily
-  confused at a glance with those in method's `world.md` (a nearby shade of the
-  same hue is not enough to distinguish it).
+- Assign the new member a view accent, unique in your group and not easily
+  confused at a glance with the other members' (a nearby shade of the same hue
+  is not enough), declare it where you configure publishing and pass it with
+  `--accent` (`kb/view-publishing.md`, «Accent of the group»).
 - Publish the new member's view and check `/<repo>/_status` on the group site.
 - If the group compares its members, establish a baseline with provenance in
   your `i2/`: count only what the surface allows measuring and say how; lack of
@@ -39,7 +40,7 @@ entry»).
 
 ## In `method`
 
-- Record name, profile, checkout and host, accent and view in `world.md` as a
+- Record name, profile, checkout and host and view in `world.md` as a
   territory entry: `method` does not read members of groups it does not
   coordinate.
 - Search the repository for current adopter enumerations and counts, such as

@@ -116,16 +116,25 @@ def run_build(script: Path, cwd: Path, *args: str) -> None:
         raise RuntimeError((result.stdout + result.stderr).strip() or "build failed")
 
 
-def build_with_commit_builders(source: Path, out: Path, commit: str, canon: str | None) -> None:
+def build_with_commit_builders(
+    source: Path, out: Path, commit: str, canon: str | None, accent: str | None = None
+) -> None:
     """Build from clean sources: full provenance.
 
     With the commit's own builders, if it carries them. Otherwise with those of
     the `method` commit `canon`, exported like the sources: neither comes from a
     working tree.
     """
+    extra = ("--accent", accent) if accent else ()
     if canon is None:
         run_build(
-            source / "o3" / "view" / "build.py", source, "--out", str(out), "--commit", commit
+            source / "o3" / "view" / "build.py",
+            source,
+            "--out",
+            str(out),
+            "--commit",
+            commit,
+            *extra,
         )
         return
     with tempfile.TemporaryDirectory(prefix="view-canon-") as tmp:
@@ -141,6 +150,7 @@ def build_with_commit_builders(source: Path, out: Path, commit: str, canon: str 
             commit,
             "--canon",
             canon,
+            *extra,
         )
 
 
@@ -168,10 +178,13 @@ def served_commit(dest: Path) -> str | None:
     return served_provenance(dest).get("commit")
 
 
-def served_identity(dest: Path) -> tuple[str | None, str | None]:
-    """Rendered commit and the canon commit that rendered it: together, the version."""
+def served_identity(dest: Path) -> tuple[str | None, str | None, str | None]:
+    """Rendered commit, canon commit that rendered it and assigned accent: the version.
+
+    A coordinator that changes a member's color makes the same commit rebuild.
+    """
     data = served_provenance(dest)
-    return data.get("commit"), data.get("canon")
+    return data.get("commit"), data.get("canon"), data.get("accent")
 
 
 # The adopter's marker: the last canon commit (or tag) adopted.
@@ -280,11 +293,21 @@ def prune(dest: Path, keep: set[str]) -> None:
             shutil.rmtree(path, ignore_errors=True)
 
 
-def publish_once(repo: Path, dest: Path, commit: str, canon: str | None, builder: Builder) -> str:
+def publish_once(
+    repo: Path,
+    dest: Path,
+    commit: str,
+    canon: str | None,
+    builder: Builder,
+    accent: str | None = None,
+) -> str:
     name = f"{datetime.now(UTC):%Y%m%dT%H%M%S}-{commit[:12]}"
     if canon:
         # The same commit rendered by a new canon is another version.
         name += f"-m{canon[:12]}"
+    if accent:
+        # So is the same commit in another color.
+        name += f"-a{accent.lstrip('#').lower()}"
     partial = dest / RELEASES / f"{name}.partial"
     with tempfile.TemporaryDirectory(prefix="view-src-") as tmp:
         source = Path(tmp)
@@ -302,9 +325,22 @@ def publish_once(repo: Path, dest: Path, commit: str, canon: str | None, builder
     return name
 
 
-def publish(repo: Path, dest: Path, rev: str = "HEAD", builder: Builder | None = None) -> int:
-    """Publish `rev` into `dest`; 0 if the served version is the requested one."""
-    builder = builder or build_with_commit_builders
+def publish(
+    repo: Path,
+    dest: Path,
+    rev: str = "HEAD",
+    builder: Builder | None = None,
+    accent: str | None = None,
+) -> int:
+    """Publish `rev` into `dest`; 0 if the served version is the requested one.
+
+    `accent` is the color the publisher assigns to the view (`--accent`).
+    """
+    if builder is None:
+
+        def builder(source: Path, out: Path, commit: str, canon: str | None) -> None:
+            build_with_commit_builders(source, out, commit, canon, accent)
+
     (dest / RELEASES).mkdir(parents=True, exist_ok=True)
     if not acquire(dest):
         (dest / PENDING).touch()
@@ -323,13 +359,13 @@ def publish(repo: Path, dest: Path, rev: str = "HEAD", builder: Builder | None =
                 write_status(dest, ok=False, requested=commit, error=str(error))
                 print(f"publish: {error}", file=sys.stderr)
                 return 1
-            if served_identity(dest) == (commit, canon):
+            if served_identity(dest) == (commit, canon, accent):
                 write_status(dest, ok=True, requested=commit)
                 print(f"publish: {commit[:12]} already served")
                 result = 0
             else:
                 try:
-                    name = publish_once(repo, dest, commit, canon, builder)
+                    name = publish_once(repo, dest, commit, canon, builder, accent)
                 except Exception as error:  # noqa: BLE001 — the error goes into the status, not lost
                     write_status(dest, ok=False, requested=commit, error=str(error))
                     print(

@@ -114,8 +114,9 @@ their stage: executable rather than narrative prescriptions.
     attempt, PID lock and queued request. Test:
     `python3 -m unittest discover -s tests -p 'test_publish.py'`.
   - `project.py` — the one file each repo keeps locally: code, language,
-    accent color (written to `view/assets/theme.css`), stage descriptions on
-    home, deck source, domain CSS and scope exclusions.
+    fallback accent color (the publisher's `--accent` prevails; written to
+    `view/assets/theme.css`), stage descriptions on home, deck source, domain
+    CSS and scope exclusions.
   - `sources.py` — shared library: plan, task and register parsing, plan × o2
     and i3 × goal contracts, Pandoc and deck rendering; not invoked directly.
     Plan contract tests: `test_direction.py` (`## Direction`),

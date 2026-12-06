@@ -8,10 +8,10 @@ The development World is the artifact that keeps the canon, centered on the
 on versioning: the adopters and the method artifact have a Git history.
 
 Adopters are listed with the surface from which their
-`i3/method-alignment.md` markers are read, view accent color and published view
-`host:port`. Each project's accent is unique ([view](kb/view.md)) and lives in
-its `o3/view/project.py`; a copy remains here because uniqueness is a property
-of the set. The `method` accent is `#4338ca`, with its view at `deck:8001`.
+`i3/method-alignment.md` markers are read and published view `host:port`. View
+accents are not kept here: the coordinator of each group assigns them, unique
+within the group, and the publisher assigns that of `method`, served by
+`nixos` at `deck:8001` (`kb/view-publishing.md`, «Accent of the group»).
 Addresses are copies of the `o3/presentations.nix` register in `nixos` and, for
 `danea2`, of `danea-auto`'s `world.md`: each group coordinator verifies what is
 actually served.
@@ -26,42 +26,42 @@ them (`kb/method-development.md`, «Versions»).
   configuration of home hosts (`deck`, `game`, `neve`) and, since 2026-11-23,
   coordinator of the home group (`salute`, `economia`), replacing the `casa`
   instance deleted that day; private since 2026-11-23 because the coordinator
-  writes to members — checkout `~/nixos` on `deck`; accent `#c2410c`; view
+  writes to members — checkout `~/nixos` on `deck`; view
   `deck:8002/nixos/`; the home group site at `deck:8002` runs from
   `~/nixos` (`nixos` `afd5e8d`; chat removed in `0d21610`).
 - **[nixos-lavoro](https://github.com/tt-sviluppo/nixos)** — Declarative NixOS
   configuration of the `svezia` server and `norvegia` development workstation,
   separated from the home repo on 2026-11-04 — checkout `~/nixos` on `svezia`;
-  accent `#a16207`; work group coordinator: group site at `svezia:8002`,
-  `nixos` instance (`nixos-lavoro` `86d23a5`).
+  work group coordinator: group site at `svezia:8002`, `nixos` instance
+  (`nixos-lavoro` `86d23a5`).
 - **[bi](https://github.com/tt-sviluppo/bi)** — Business intelligence and data
-  synchronization — checkout `~/bi` on `svezia`; accent `#0f766e`; view
+  synchronization — checkout `~/bi` on `svezia`; view
   `svezia:8002/bi/`, in the work group site.
 - **[economia](https://github.com/steledama/economia)** — Personal financial,
   asset and legal management — checkout `~/economia` on `deck` (two hops:
-  `ssh norvegia`, then `ssh deck`); accent `#15803d`; view
+  `ssh norvegia`, then `ssh deck`); view
   `deck:8002/economia/`, in the home group site.
 - **[salute](https://github.com/steledama/salute)** — Wellbeing, practice,
   philosophy and personal health — checkout `~/salute` on `deck` (two hops:
-  `ssh norvegia`, then `ssh deck`); accent `#be123c`; view `deck:8002/salute/`,
+  `ssh norvegia`, then `ssh deck`); view `deck:8002/salute/`,
   in the home group site.
 - **[sdr](https://github.com/steledama/sdr)** — Setup Decision Records, the
   reasons for the workstation of which `nixos` is the implementation; public,
   in English, adopted on 2026-11-29 (`sdr` `cb3c091`) — checkout `~/sdr` on
-  `deck`; accent `#a21caf`; view `deck:8002/sdr/`, in the home group site, to
+  `deck`; view `deck:8002/sdr/`, in the home group site, to
   be published (`nixos` `4c6f70c`).
 - **[danea-auto](https://github.com/tt-sviluppo/danea-auto)** — AHK/PowerShell
   automation of Danea Easyfatt on a production Windows workstation — checkout
-  `~/danea-auto` on `danea2`, where the runtime also runs; accent `#7e22ce`;
+  `~/danea-auto` on `danea2`, where the runtime also runs;
   view `danea2:8001`, listed in the work group site as unpublished.
 - **[baserow](https://github.com/tt-sviluppo/baserow)** — Stewardship of the
   company Baserow instance: backups, updates, server migration and contract
-  with `bi` — checkout `~/baserow` on `svezia`; accent `#0369a1`; view
+  with `bi` — checkout `~/baserow` on `svezia`; view
   `svezia:8002/baserow/`, in the work group site.
 - **[abbinatore](https://github.com/tt-sviluppo/abbinatore)** — Django app for
   compatibility between consumables and printer models, including rebrand
   equivalences, feeding the site and `bi`; inherited from Alessio, moving from
-  AWS to `svezia` — checkout `~/abbinatore` on `svezia`; accent `#475569`;
+  AWS to `svezia` — checkout `~/abbinatore` on `svezia`;
   view `svezia:8002/abbinatore/`, in the work group site.
 
 `crm` was retired on 2026-10-22 by custodian decision: it was being tested,
