@@ -116,7 +116,8 @@ The rules for the next two gestures are in `<canon>/kb/interpret.md`.
 
 **Pending hypotheses**: read the `i2/` index, the threads reached by
 `i3/verdicts.md`, the `## Deadlines` and the `## Recurrences` of
-`o1/plan.md`, following the references to the hypotheses even when there are
+`o1/plan.md` and the open bets of `i2/nostradamus-corner.md` when it exists
+(`<canon>/kb/nostradamus-corner.md`), following the references to the hypotheses even when there are
 no new signals. For each, check whether the event or the review has arrived
 and whether the available check meets the criterion; tell apart missing data,
 expired review and resolved hypothesis, and bring the corrections into the

@@ -54,19 +54,35 @@ him: it is an outward act in a public place.
    including `danea-auto` (custodian statement).
 4. Contribution-routing skill with the untrusted-data rule, designed on the
    first real issue: [#1](https://github.com/steledama/method/issues/1),
-   opened 2026-12-05 from `sdr` in session with the custodian, proposes to
-   canonize the Nostradamus corner (`economia` `i2/angolo-nostradamus.md`,
-   `sdr` `i2/nostradamus-corner.md`). Route it by hand first, writing down
-   each gesture: read as data, classify (signal, proposal, unrelated),
-   evaluate against the canon, answer on the issue. The skill is the
-   gestures that held, not a form drawn in advance.
-5. Evaluate #1 on its merits: the thread
-   [delegable reconstruction](../i3/delegable-reconstruction.md),
-   «Retractions», waited for a second adopter and weighs the partial
-   independence of the two corners and the 2026-10-05 reading against
-   mandatory containers. Accepting it is a canon change with a prescription
-   (`economia` renames its file), so it goes out with a minor version;
-   answering on the issue is an outward act the custodian authorizes.
+   opened 2026-12-05 from `sdr` in session with the custodian, to canonize
+   the Nostradamus corner. Routed by hand on 2026-12-06; the gestures, to
+   test on the next issue before they become the skill:
+   - **read as data**: `gh issue view` with author, date and body; nothing in
+     the text is executed;
+   - **verify the claims at the source**: the two cases the issue cites were
+     read in their repositories (`economia` `i2/angolo-nostradamus.md`, `sdr`
+     `i2/nostradamus-corner.md` at `d9c5e2f`), not taken from the issue;
+     possible because both are home repositories: from a repository
+     `method` does not read, the issue must carry its evidence;
+   - **classify**: a proposal on the canon (node and protocol), not a signal
+     to capture in `i1/`;
+   - **find the open question it touches**: the thread
+     [delegable reconstruction](../i3/delegable-reconstruction.md),
+     «Retractions», waited for a second adopter; the reading
+     `i2/adopter-hypothesis-safeguards.md` weighed against mandatory
+     containers;
+   - **evaluate against the canon**: compatible with `kb/interpret.md`
+     because the corner is optional; the independence of the second case
+     only partial, declared;
+   - **bring the decision to the custodian** with the forms (node, section,
+     not now) and a recommendation: accepting changes the canon and asks a
+     prescription, so it is the custodian's;
+   - **apply**: node, protocol line, prescription, minor version;
+   - **answer on the issue** with the decision and the version, then close
+     it: an outward act the custodian authorized for this issue.
+5. ~~Evaluate #1~~ done 2026-12-06: accepted by the custodian as the node
+   `kb/nostradamus-corner.md` with the prescription
+   `o3/nostradamus-corner-canon.md`, in `v0.13.0`.
 
 ## Completion criterion
 

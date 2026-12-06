@@ -94,6 +94,9 @@ demand. Counts and signals are regenerated with `o3/kb_tools.py audit`.
   signal
 - [interpret](interpret.md) — i2 interpretation before the judgment of
   stability
+- [nostradamus-corner](nostradamus-corner.md) — Optional register of signed,
+  falsifiable bets in `i2/`, reviewed every round, that measures calibration
+  and moves no decision
 - [specify](specify.md) — o2 specification that makes actions and constraints
   controllable
 - [perform](perform.md) — o3 act or prescription at the membrane of the World

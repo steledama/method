@@ -12,10 +12,13 @@ cover only a part of it, tying the method to a vendor. The messaging tools
 internal to the harness are therefore not used for this purpose, even when they
 are available.
 
-The protocol is stated by capabilities, what the channel must guarantee,
-not by commands. A tool is needed to exercise them, and naming it is a
-dependency: the node declares it as an explicit exception, with the place where
-it is decided, in [Current tool](#current-tool-exception).
+The node has two parts. The **general part**, up to «In the adopting
+repository», holds whatever tool carries the messages: the protocol is stated
+by capabilities, what the channel must guarantee, not by commands. The
+**instructions of the current tool** follow it, in [Current
+tool](#current-tool): a tool is needed to exercise the capabilities, and
+naming it is a dependency the node declares as an explicit exception, with the
+place where it is decided. Changing tool rewrites only that part.
 
 The message arrives as a prompt in the recipient's pane: it is text, not a
 structured object. The channel therefore serves to pass a piece of information
@@ -86,15 +89,29 @@ the home hosts and assessment of the effect of an update cadence on the server.
 The link crosses a host but does not move authority: the remote session keeps
 the rules and delegation of its own repository and its own host.
 
-## Current tool: exception
+## In the adopting repository
+
+`CLAUDE.md` keeps a short section that points to this node and adds the local
+clause: which delegations of the repository the link does not extend
+(production, releases, sends, hosts, other repositories). The protocol and the
+tool are not copied: they live here and are updated once.
+
+## Current tool
+
+What follows is specific to the tool the custodian currently judges best
+suited, and holds only as long as it is in use. The general part above stays
+the criterion: a tool that does not offer a capability of the protocol needs
+a declared workaround here, and the next tool is measured against the same
+list.
 
 The agnostic intent does not hold at the level of the tool: today the channel
 depends on one. It is **TUIOS** (0.13.3), decided by the custodian in `sdr`,
 record 0012 (`kb/0012-terminal-tuios.md`, commit `b4c4600`, 2026-12-05), which supersedes record 0006 (Herdr). The
 choice of multiplexer belongs to the custodian's workstation, not to the
 canon: this node follows it, and a change of tool is decided there and
-reported here. The capabilities above are the criterion the next tool is
-measured against.
+reported here.
+
+### TUIOS
 
 How TUIOS covers the protocol (`tuios --skill` for the current syntax):
 
@@ -150,13 +167,6 @@ In brief, for a session that still runs inside Herdr:
   characters because longer ones are truncated in blocks across SSH
   (2026-11-26, deck to svezia), and the end of the turn is derived by
   rereading the pane.
-
-## In the adopting repository
-
-`CLAUDE.md` keeps a short section that points to this node and adds the local
-clause: which delegations of the repository the link does not extend
-(production, releases, sends, hosts, other repositories). The protocol and the
-tool are not copied: they live here and are updated once.
 
 Connections:
 

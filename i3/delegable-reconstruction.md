@@ -43,20 +43,14 @@ generalizations covers every report the agent gives, with «only», «all» and
   reading caught it before any act, so the gap is in writing the report, not
   in checking before acting. One case: it does not refute the rule alone, and
   the review weighs it with the next ones.
-- **Retractions.** In `economia` a local artifact records wrong predictions as
-  an antidote to overconfidence (`i2/angolo-nostradamus.md`). The second
-  instance arrived: `sdr` `i2/nostradamus-corner.md` (`d9c5e2f`, 2026-12-05,
-  measured), with the proposal to canonize both as one register of falsifiable
-  bets (issue #1 on `steledama/method`, opened in session from `sdr`). The
-  condition «a second adopter develops it independently» is met only in part:
-  the two corners share the custodian, and the `sdr` one was probably written
-  knowing the `economia` one (derived: the issue opened from `sdr` cites
-  both; not checked in the `sdr` session). The 2026-10-05 reading weighs against a mandatory
-  container (`i2/adopter-hypothesis-safeguards.md`: separate containers were
-  not shown necessary); the proposal makes the corner optional, created with
-  the first bet. The evaluation belongs to the
-  [incoming channel](../o2/incoming-channel.md), whose routing skill is
-  designed on this issue.
+- **Retractions.** Resolved on 2026-12-06: the register of wrong predictions
+  of `economia` and the corner of `sdr` entered the canon as the optional
+  [Nostradamus corner](../kb/nostradamus-corner.md) (issue #1, custodian's
+  decision). The second instance shared the custodian and probably knew the
+  first (derived from the issue, which cites both), so the canon took it on
+  the custodian's judgment rather than on independent development. Whether
+  the corner keeps readings honest is open: it is read in the outcomes of
+  the bets of `economia` and `sdr`, reviewed by `interpret` every round.
 
 ## Relevance to delegation
 

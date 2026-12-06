@@ -54,6 +54,10 @@ about the datum. The typical case is a causal thesis written in a task as an
 obvious explanation and refuted by the datum of the next round, without either
 round recording it as an interpretation.
 
+A prediction can also be declared on purpose, as a bet that moves no decision:
+its place is the [Nostradamus corner](nostradamus-corner.md), which
+`interpret` reviews like the other pending hypotheses.
+
 Connections:
 
 - [input](input.md)
@@ -62,3 +66,4 @@ Connections:
 - [goal](goal.md)
 - [source-of-truth](source-of-truth.md)
 - [presentation](presentation.md)
+- [nostradamus-corner](nostradamus-corner.md)

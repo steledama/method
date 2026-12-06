@@ -33,7 +33,7 @@ customizes the **last mile** against its real state.
 
 Prescriptions adopted by all adopters leave the index; their history is in Git.
 
-None open since 2026-12-06.
+- [The Nostradamus corner under its canonical name](nostradamus-corner-canon.md) — for every adopter: a register of bets lives in `i2/nostradamus-corner.md`, which `eval interpret` reviews every round; `economia` renames its own, the others only record it.
 
 ## Procedures
 
