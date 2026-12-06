@@ -105,9 +105,9 @@ runtime cycle and the development meta-cycle
 - **`view/`** — the generated views, not versioned: `index.html` (the home of
   the system image), the 1:1 pages of registers and collections, the rendered
   deck and the assets. `python3 o3/view/build.py` generates them from the
-  checkout as a preview; `deck` publishes them from a clean commit on port
-  8001, to private networks only (a user service declared in the `nixos`
-  repository); `python3 o3/view/serve.py` serves the preview by hand on port
+  checkout as a preview; `deck` publishes them from a clean commit under
+  `/method/` of the home group site on port 8002, to private networks only
+  (`nixos` coordinates the group and declares the service since `ef0066d`); `python3 o3/view/serve.py` serves the preview by hand on port
   8000 from any host
 
 **Autonomy criteria** — [`autonomy.md`](autonomy.md) declares the delegated

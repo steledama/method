@@ -10,8 +10,9 @@ on versioning: the adopters and the method artifact have a Git history.
 Adopters are listed with the surface from which their
 `i3/method-alignment.md` markers are read and published view `host:port`. View
 accents are not kept here: the coordinator of each group assigns them, unique
-within the group, and the publisher assigns that of `method`, served by
-`nixos` at `deck:8001` (`kb/view-publishing.md`, «Accent of the group»).
+within the group (`kb/view-publishing.md`, «Accent of the group»). `method` is
+a member of the home group since `nixos` `ef0066d`, with its view at
+`deck:8002/method/`.
 Addresses are copies of the `o3/presentations.nix` register in `nixos` and, for
 `danea2`, of `danea-auto`'s `world.md`: each group coordinator verifies what is
 actually served.
@@ -24,10 +25,10 @@ them (`kb/method-development.md`, «Versions»).
 
 - **[nixos](https://github.com/steledama/nixos)** — Declarative NixOS
   configuration of home hosts (`deck`, `game`, `neve`) and, since 2026-11-23,
-  coordinator of the home group (`salute`, `economia`), replacing the `casa`
-  instance deleted that day; private since 2026-11-23 because the coordinator
-  writes to members — checkout `~/nixos` on `deck`; view
-  `deck:8002/nixos/`; the home group site at `deck:8002` runs from
+  coordinator of the home group, replacing the `casa` instance deleted that day
+  (members today `method`, `sdr`, `salute`, `economia`); private since
+  2026-11-23 because the coordinator writes to members — checkout `~/nixos` on
+  `deck`; view `deck:8002/nixos/`; the home group site at `deck:8002` runs from
   `~/nixos` (`nixos` `afd5e8d`; chat removed in `0d21610`).
 - **[nixos-lavoro](https://github.com/tt-sviluppo/nixos)** — Declarative NixOS
   configuration of the `svezia` server and `norvegia` development workstation,

@@ -14,7 +14,7 @@ LANGUAGE = "en"
 
 # Fallback accent color, for the preview: the published view takes the one
 # assigned by its publisher with --accent (kb/view-publishing.md, «Accent of
-# the group»). For method that is nixos, which serves it on deck:8001.
+# the group»). For method that is nixos, coordinator of the home group.
 ACCENT = "#4338ca"
 
 # Descriptions of the stages on the home, per slot (`o1`…`o3`, `i1`…`i3`): only

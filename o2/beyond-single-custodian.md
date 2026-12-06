@@ -16,9 +16,11 @@ and remains in Git with its point-by-point evaluation.
 On 2026-11-13 the custodian reconsidered it in session, starting from the need
 to show method's view at the office. A second view on `svezia` would have lagged
 behind `deck` or required a separate clone: the request to `nixos-lavoro` was
-canceled before any change. The view remains one, on `deck:8001`, reachable from
-`norvegia` by VPN; a temporary forward from `norvegia` suffices for the office,
-an act of `nixos-lavoro` when needed.
+canceled before any change. The view remains one, on `deck`, reachable from
+`norvegia` by VPN. Since 2026-12-06 it is served at `deck:8002/method/`, in the
+home group site (`nixos` `ef0066d`): the office reaches it only through the home
+VPN, with no port forward, because a forward of 8002 would expose the whole home
+site, by custodian decision.
 
 ## The question
 
