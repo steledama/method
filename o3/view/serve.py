@@ -24,13 +24,24 @@ group, `/<repo>/` the published version of that repository with its
 `/_status`. The list of members is reread at every request from the published
 version of the instance; without a valid version of the instance the server
 does not start, as with `--publish-root`.
+
+With `--password-file PATH` every route, `/_status` included, asks for HTTP
+Basic authentication: any user name, the password is the first line of the
+file, never a value in argv. With `--tls-cert` and `--tls-key` it serves HTTPS.
+A password on a non-loopback address without TLS is refused: on the LAN it
+would travel in clear. Behind a reverse proxy that terminates TLS the server
+listens on loopback (`kb/view-publishing.md`, «Authentication»).
 """
 
 from __future__ import annotations
 
 import argparse
+import base64
+import binascii
+import hmac
 import io
 import socket
+import ssl
 import sys
 from functools import partial
 from http import HTTPStatus
@@ -55,6 +66,35 @@ STATUS = "_status"
 
 
 class ViewHandler(SimpleHTTPRequestHandler):
+    # Set by `main` with --password-file: every request then needs it.
+    password: bytes | None = None
+
+    def do_GET(self):
+        if self.authorized():
+            super().do_GET()
+
+    def do_HEAD(self):
+        if self.authorized():
+            super().do_HEAD()
+
+    def authorized(self) -> bool:
+        """True if no password is set or the request carries it; else answers 401."""
+        if self.password is None:
+            return True
+        scheme, _, value = self.headers.get("Authorization", "").partition(" ")
+        if scheme.lower() == "basic":
+            try:
+                _, _, given = base64.b64decode(value.strip(), validate=True).partition(b":")
+            except (binascii.Error, ValueError):
+                given = b""
+            if hmac.compare_digest(given, self.password):
+                return True
+        self.send_response(HTTPStatus.UNAUTHORIZED)
+        self.send_header("WWW-Authenticate", 'Basic realm="views", charset="UTF-8"')
+        self.send_header("Content-Length", "0")
+        self.end_headers()
+        return False
+
     def send_head(self):
         path = unquote(urlsplit(self.path).path)
         if any(part.startswith(".") for part in path.split("/") if part):
@@ -165,6 +205,22 @@ def served_folder(root: Path) -> Path:
     raise SystemExit(NO_VALID_VERSION)
 
 
+def read_password(path: Path) -> bytes:
+    """The first line of the file; an empty or unreadable file stops the start."""
+    try:
+        lines = path.read_text(encoding="utf-8").splitlines()
+    except OSError as error:
+        raise SystemExit(f"serve: password file unreadable: {error}") from error
+    password = lines[0] if lines else ""
+    if not password:
+        raise SystemExit(f"serve: empty password in {path}")
+    return password.encode("utf-8")
+
+
+def loopback(bind: str) -> bool:
+    return bind in {"localhost", "::1"} or bind.startswith("127.")
+
+
 def lan_addresses() -> list[str]:
     """The addresses with which the other PCs reach this host."""
     addresses: set[str] = set()
@@ -202,6 +258,13 @@ def main() -> None:
     )
     parser.add_argument("--instance", help="with --group: the instance that declares the members")
     parser.add_argument(
+        "--password-file",
+        type=Path,
+        help="file whose first line is the password asked of every request (HTTP Basic)",
+    )
+    parser.add_argument("--tls-cert", type=Path, help="certificate (PEM) to serve HTTPS")
+    parser.add_argument("--tls-key", type=Path, help="private key (PEM) of --tls-cert")
+    parser.add_argument(
         "--check",
         action="store_true",
         help=f"with --publish-root: exits with 0 if a valid version exists, {NO_VALID_VERSION} if not",
@@ -214,6 +277,21 @@ def main() -> None:
         parser.error("--group and --publish-root are alternatives")
     if args.check and not (args.publish_root or args.group):
         parser.error("--check requires --publish-root or --group")
+    if bool(args.tls_cert) != bool(args.tls_key):
+        parser.error("--tls-cert and --tls-key go together")
+    if args.password_file and not args.tls_cert and not loopback(args.bind):
+        parser.error(
+            "--password-file on a non-loopback address requires --tls-cert and --tls-key:"
+            " the password would cross the network in clear"
+        )
+    context = None
+    if args.tls_cert:
+        context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+        try:
+            context.load_cert_chain(args.tls_cert, args.tls_key)
+        except (OSError, ssl.SSLError) as error:
+            raise SystemExit(f"serve: certificate or key unusable: {error}") from error
+    password = read_password(args.password_file) if args.password_file else None
     if args.group:
         base = args.group.resolve()
         folder = served_folder(base / args.instance)
@@ -224,7 +302,7 @@ def main() -> None:
         handler = type(
             "Handler",
             (GroupHandler,),
-            {"base": base, "instance": args.instance},
+            {"base": base, "instance": args.instance, "password": password},
         )
     elif args.publish_root:
         root = args.publish_root.resolve()
@@ -232,21 +310,30 @@ def main() -> None:
         if args.check:
             print(f"serve: valid version {folder.name}")
             return
-        handler = type("Handler", (PublishedHandler,), {"root": root})
+        handler = type("Handler", (PublishedHandler,), {"root": root, "password": password})
     else:
         folder = VIEW
         if not (VIEW / "index.html").exists():
             raise SystemExit("serve: view/index.html missing, run build.py first")
-        handler = partial(ViewHandler, directory=str(VIEW))
+        handler = partial(
+            type("Handler", (ViewHandler,), {"password": password}), directory=str(VIEW)
+        )
     with ThreadingHTTPServer((args.bind, args.port), handler) as server:
+        if context:
+            # The handshake happens in the request's thread, not in accept.
+            server.socket = context.wrap_socket(
+                server.socket, server_side=True, do_handshake_on_connect=False
+            )
+        scheme = "https" if context else "http"
         hosts = ["localhost"]
         if args.bind in {"0.0.0.0", ""}:
             hosts += lan_addresses() + [socket.gethostname()]
         elif args.bind not in {"127.0.0.1", "localhost"}:
             hosts = [args.bind]
-        print(f"Views from {folder} — Ctrl-C to close", flush=True)
+        lock = " (password required)" if password else ""
+        print(f"Views from {folder}{lock} — Ctrl-C to close", flush=True)
         for host in hosts:
-            print(f"  http://{host}:{args.port}/", flush=True)
+            print(f"  {scheme}://{host}:{args.port}/", flush=True)
         try:
             server.serve_forever()
         except KeyboardInterrupt:

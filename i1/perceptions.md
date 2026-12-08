@@ -22,6 +22,7 @@ removed with its row here; history remains in Git
 
 One row per signal: state and follow-up live in the capture.
 
+- [The group site serves health and finance views without authentication](group-site-auth-nixos-2026-12-08.md) — from `nixos`, one case: password and TLS in `serve.py`, rule in `view-publishing`.
 - [The plan stage satisfied step by step and left unexamined](plan-reevaluation-nixos-2026-12-08.md) — from `nixos`, one case: no task closed, `Next:` inherited; canon updated on the custodian's request.
 - [Delegation case: a perceive channel's parameter written in a task](delegation-case-salute-2026-12-07.md) — from `salute`, one case: the `eval → exec` order reads the task after the `perceive` act.
 - [Delegation case: a fork's content stated without reading the fork](delegation-case-method-2026-12-03.md) — from `method` itself, one case against `i3/delegable-reconstruction.md`.

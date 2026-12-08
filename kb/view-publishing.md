@@ -90,12 +90,40 @@ constraint of the autonomous artifact:
 - **publishing from a clean commit**, with the contract of the following
   section, and no copy maintained by hand: the builders and `serve.py` are
   those of the checkout, of the repository or of the canon;
-- **declared exposure**: an always-on server without authentication exposes
-  the views continuously. The adopter records it where it keeps its own
-  constraints on data — what enters the perimeter and who sees it.
+- **declared exposure**: an always-on server exposes the views continuously.
+  The adopter records it where it keeps its own constraints on data — what
+  enters the perimeter and who sees it — and authenticates it when the next
+  section requires it.
 
 Hosts, ports, service configuration and the publishing trigger (after a manual
 pull or an automatic update) are matters of the host, not of the canon.
+
+### Authentication
+
+The private networks protect from outside, not from the devices already
+inside: a child's PC, a guest on the Wi-Fi, every peer of the VPN. A site that
+serves more than one member, or views with sensitive data such as health or
+finances, is therefore **authenticated on the private networks too**, with a
+password and TLS. A single repository served by hand on port 8000 for a
+preview may stay open, its exposure declared (proposal from `nixos`, the home
+group site, 2026-12-08).
+
+`serve.py` covers it with the standard library:
+
+- `--password-file PATH`: every route asks for HTTP Basic authentication, any
+  user name, the password is the first line of the file. The value never
+  enters argv, where `ps` and the service manager would show it. `/_status`
+  is protected too: the coordinator's checks read the same file, and an
+  exemption for loopback would open it to everyone behind a reverse proxy;
+- `--tls-cert` and `--tls-key`: HTTPS with that certificate;
+- a password on a non-loopback address without TLS is refused at start,
+  because it would cross the LAN in clear. With a reverse proxy that
+  terminates TLS, `serve.py` listens on loopback and the proxy is the
+  exposed side.
+
+The password file, its place in the host's inventory of secrets, the
+certificate and its renewal are matters of the host. One password per site:
+access by person or by member is not a need declared today.
 
 ## Publishing
 
@@ -192,7 +220,8 @@ sentence that presents it, the link on the name of each entry as the URL of
 the repository, offered in every tile to whoever wants to know more, and under
 each entry a nested list of optional fields. `indirizzo` leads to a view
 served by another host, whose title, incipit and state the home reads at every
-request; `fuori metodo` marks a member of the group that does not adopt the
+request (a host that asks for a password, or a certificate the coordinator
+does not trust, reads as not reached); `fuori metodo` marks a member of the group that does not adopt the
 method, rendered as a static tile, without link or version; `descrizione` is
 the text of whoever does not publish a view, the members outside the method,
 and the fallback of a member that does not publish yet. The instance stays at
