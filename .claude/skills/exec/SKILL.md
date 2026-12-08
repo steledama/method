@@ -55,6 +55,13 @@ commit and push belong to `/commit`.
 
 ## `plan` — the queue
 
+**Purpose.** The stage yields fewer, sharper tasks in a reasoned order: the
+plan is the engine of the repository and re-evaluating it is where the round
+lands. Closing a task is the best outcome a round can have. Hygiene, lenses
+and the wide window are means to this end: a round can satisfy each step and
+still leave the plan unexamined, if no task closes that could and the order is
+inherited rather than re-derived (`nixos` round of 2026-12-08).
+
 **1. Gather the current context**
 
 Run in parallel:
@@ -88,11 +95,20 @@ line with an outcome and the key that moves it:
   constraint or a feedback stale: `specify` corrects it in this round
 - **to reorder** — priority or dependency moved: it enters step 3
 - **to close** — consumed or superseded: it enters step 2
+- **to confirm with the custodian** — the remaining step is the custodian's
+  (a manual check, a physical act, a choice, a purchase) or a constraint
+  depends on a choice of theirs that may have moved: it is a fact the
+  custodian holds, not a decision of the agent. In a session round (`/cycle`
+  always is) ask it during the round, before naming `Next:`; the answer moves
+  the task to another outcome. Without an answer the question heads the
+  report and the row keeps its place
 - **to question** — a verdict cracks its reason to exist or its objective:
   it goes to the custodian in the report, or back to `eval` if the missing
   link is a reading or a verdict (step 4, «Go up before going down»)
 
-A plan row without an `o2/` file is reread in its row. Steps 2-4 consume these
+A mostly-done task is a candidate to close, not a row that **holds**: name
+what is missing and who holds it. A plan row without an `o2/` file is reread
+in its row. Steps 2-4 consume these
 outcomes; the full list goes in the report, the non-`holds` lines in the body
 of the commit.
 
@@ -214,13 +230,22 @@ task, with action (add/change/remove), priority and reason:
 
 - **<task>** — <action>; priority <…>; <reason>
 
-If there are no changes to propose, say so explicitly. Close by naming the
-recommended task. Normally it is the first ready row of the plan (`Dep.` at
-`—`), because the order of the rows is the order of execution: the review
-starts from the queue, not from the previous round. A session may have put a
-row at the top without touching the trailer. If you recommend another row, the
-body of the commit names the skipped one and the reason (urgency,
-cost/opportunity, a lens of step 3b). Then compare the recommended task with
+If there are no changes to propose, say so explicitly.
+
+Then re-derive the whole order, not only the first row: one line per row on
+why it sits where it sits, against dated arrivals (a wait resolving in a few
+days), tasks that prepare others, cost of delay and the outcomes of step 1b:
+
+- **<row>** — <position reason>
+
+A ready row below waiting rows, a nearly-closed task below new work, or a row
+whose reason does not hold its position is a smell: resolve it by reordering
+`o1/plan.md`, or say why the position holds. The order you write is the
+order of execution, so the recommended task is its consequence, not its
+premise: normally the first ready row (`Dep.` at `—`) of the re-derived queue.
+A session may have put a row at the top without touching the trailer. If you
+recommend another row, the body of the commit names the skipped one and the
+reason (urgency, cost/opportunity, a lens of step 3b). Then compare the recommended task with
 the last `Next:` trailer of the history (the `Next:` line of
 `python3 <canon>/o3/last_round.py`; without a previous trailer it is a change, with
 cause «first trailer»):
@@ -258,7 +283,8 @@ exception to be justified, not an automatic second round.
 
 Minimum: `o1/plan.md`, `goal.md`, every live `o2/` file reread at step 1b, the
 last `Next:` trailer, the bodies of the rounds of the week of step 3c and `python3 <canon>/o3/view/build.py --check` (`--root .` in an adopter), where the
-repository has the generator.
+repository has the generator. Output: the step 1b list, the reasoned queue of
+step 4 and the questions put to the custodian.
 
 ## `specify` — the internal quality of the tasks
 

@@ -347,7 +347,9 @@ long paths. When decisions, constraints or several steps are needed, an `o2/`
 file is born.
 
 The `exec plan` skill checks consistency, priority and the task→objective
-relation, and closes with the next task, confirmed or changed, in the
+relation; its yield is fewer, sharper tasks in a reasoned order, with closing
+a task as the best outcome of a round. It re-derives the order row by row and
+closes with the next task, confirmed or changed, in the
 `Next:` trailer of the commit (`skill`); the generator checks the contract
 between table, index and `o2/` files.
 

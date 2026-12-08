@@ -46,5 +46,8 @@ of the session and the points reserved by `delegation-boundary` still apply.
 - Before the commit, reread every time, number and SHA of the report against
   the output of the tool that gave it, in the time zone and unit you write it
   in (`economia` and `salute` forks).
-- The final report gives the outcomes of the stages, the next task and the
-  points to signal to the custodian.
+- The plan is where the round lands: the final report gives the outcomes of
+  the stages, the reasoned queue of `exec plan` (row and position reason),
+  the questions put to the custodian during the round with their answers, the
+  next task and the points to signal to the custodian, so that the review of
+  priorities is visible and correctable.
