@@ -2,7 +2,8 @@
 
 The criterion lives in the `skill`, `skill-composition` and `agent-as-user`
 nodes; this tool produces evidence. Skills are read from
-`.claude/skills/*/SKILL.md` (other harnesses' wrappers point there);
+`.claude/skills/*/SKILL.md` (other harnesses' wrappers point there), with
+the skills each profile in `o3/skills/` names;
 permissions from `.claude/settings.json` (session). Commands and prohibitions
 are also collected from `CLAUDE.md` and `AGENTS.md`. The canon is found through
 the adopter's `method/` symlink; in `method` the canon is the repo itself.
@@ -26,6 +27,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 SKILLS = Path(".claude/skills")
+PROFILES = Path("o3/skills")
 SETTINGS = Path(".claude/settings.json")
 INSTRUCTIONS = (Path("CLAUDE.md"), Path("AGENTS.md"))
 GATE = Path("o3/commit_gate.py")
@@ -94,6 +96,7 @@ class Skill:
     lines: list[str]
     branches: list[tuple[str, list[str]]] = field(default_factory=list)
     composes: list[str] | None = None
+    profile: tuple[str, list[str]] | None = None
 
     @property
     def beside(self) -> int:
@@ -119,6 +122,21 @@ def composition(lines: list[str]) -> list[str] | None:
     return None
 
 
+def profile_of(root: Path, name: str) -> tuple[str, list[str]] | None:
+    """The skill's profile `o3/skills/<name>.md` as (label, lines), if present.
+
+    A profile adds the domain procedure the round invokes, such as the skills of
+    `cycle`'s «domain procedure»: the wrapper keeps the canonical `composes`,
+    and the profile carries the local part (`kb/skill.md`). Its calls are read
+    as the skill's, and a call with a verb there is a declared composition.
+    """
+    path = root / PROFILES / f"{name}.md"
+    if not path.is_file():
+        return None
+    lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
+    return (PROFILES / f"{name}.md").as_posix(), lines
+
+
 def read_skills(root: Path) -> list[Skill]:
     found = []
     for path in sorted((root / SKILLS).glob("*/SKILL.md")):
@@ -136,6 +154,7 @@ def read_skills(root: Path) -> list[Skill]:
         ]
         skill = Skill(path.parent.name, path, lines, branches)
         skill.composes = composition(lines)
+        skill.profile = profile_of(root, skill.name)
         found.append(skill)
     return found
 
@@ -204,13 +223,14 @@ def kind(command: str, line: str) -> str:
 def calls(skill: Skill, names: set[str]) -> tuple[list[tuple[str, str]], list[tuple[str, str]]]:
     """(where, named skill), split into calls with a verb and mentions without.
 
-    `line N` in SKILL.md, `skill/file:N` in a branch. The verb is searched in the
+    `line N` in SKILL.md, `skill/file:N` in a branch or in the profile. The verb is searched in the
     line and in the previous one: a paragraph may wrap before the name. A mention
     without a verb may describe the contract («`/commit` closes it») or be an
     imperative handoff («— `/exec plan`»): it stays a candidate to classify.
     """
     with_verb, without = [], []
-    for label, lines in skill.texts():
+    texts = skill.texts() + ([skill.profile] if skill.profile else [])
+    for label, lines in texts:
         for number, line in enumerate(lines, 1):
             previous = lines[number - 2] if number > 1 else ""
             where = f"line {number}" if label == skill.name else f"{label}:{number}"
@@ -435,19 +455,27 @@ def audit(root: Path) -> str:
     out.append("")
 
     out += ["### Composition", ""]
-    for s in skills:
-        if s.composes is not None:
-            out.append(f"- {s.name} composes: {', '.join(s.composes)}")
     found = 0
+    composite = False
     mentions = []
     for s in skills:
         listed, without = calls(s, names)
-        if s.composes is not None:
-            listed = [(w, name) for w, name in listed if name not in s.composes]
-            without = [(w, name) for w, name in without if name not in s.composes]
-            reason = "composite calling undeclared skills"
-        else:
-            reason = "base calling other skills"
+        declared = list(s.composes or [])
+        # A call with a verb in the profile declares the local part of the
+        # composition, the domain procedure the wrapper does not carry.
+        profile = f"{s.profile[0]}:" if s.profile else None
+        added = sorted(
+            {n for w, n in listed if profile and w.startswith(profile) and n not in declared}
+        )
+        declares = [f"composes: {', '.join(declared)}"] if s.composes is not None else []
+        declares += [f"via profile: {', '.join(added)}"] if added else []
+        if declares:
+            composite = True
+            out.append(f"- {s.name} " + "; ".join(declares))
+        declared += added
+        listed = [(w, n) for w, n in listed if n not in declared]
+        without = [(w, n) for w, n in without if n not in declared]
+        reason = "composite calling undeclared skills" if declares else "base calling other skills"
         if listed:
             found += 1
             where = ", ".join(f"{name} ({place})" for place, name in listed)
@@ -456,7 +484,7 @@ def audit(root: Path) -> str:
             mentions.append(
                 f"- {s.name}: " + ", ".join(f"{name} ({place})" for place, name in without)
             )
-    if not any(s.composes is not None for s in skills) and not found:
+    if not composite and not found:
         out.append("- no composite declared, no calls between skills")
     elif not found:
         out.append("- no call with a verb outside the declared compositions")

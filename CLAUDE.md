@@ -23,8 +23,8 @@ and other collections when needed. Collection items declare
 - Push the current branch to `origin` after each successful commit (see
   «Remote push»).
 - Pull the current branch from `origin` with `--ff-only` when the working tree
-  is clean, including the `method` checkout read by an adopter (see «Remote
-  pull»).
+  is clean, including the `method` checkout an adopter reads in `main` mode
+  (see «Remote pull»).
 
 ## Cycle delegation
 
@@ -149,5 +149,8 @@ Since 2026-10-09 the custodian authorizes pulling the current branch from
 finds the checkout behind. Use `git pull --ff-only` only with a clean working
 tree. With local changes or a divergent branch, do not merge or rebase on your
 own: stop and report. This applies to the repository where the agent works and
-the `method` checkout it reads, not to other repository checkouts where another
-session may be working: `fetch` and `origin` suffice to check those.
+the `method` checkout it reads in `main` mode, not to other repository
+checkouts where another session may be working: `fetch` and `origin` suffice
+to check those. A checkout adopted at a tag is never pulled: it moves only to
+a reviewed version, as `/method` says («Versions» in
+`kb/method-development.md`).

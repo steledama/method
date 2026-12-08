@@ -84,6 +84,26 @@ him: it is an outward act in a public place.
    `kb/nostradamus-corner.md` with the prescription
    `o3/nostradamus-corner-canon.md`, in `v0.13.0`.
 
+6. ~~Evaluate #3 and #4~~ done 2026-12-08, opened by the work group
+   (`tt-sviluppo`) and forwarded in session from the `nixos` work session at
+   the custodian's request. Routed by hand with the gestures of step 4; this
+   time the evidence lived in repositories `method` does not read, so the
+   issues carried it (the canon's own texts at `v0.2.0`, `v0.14.0` and `main`
+   were checked here). Both are proposals on the canon, decided by the
+   custodian in session:
+   - [#4](https://github.com/steledama/method/issues/4): `/method` branches
+     on a `version` section of the profile (`main`, or `tag` moved by `self`
+     or by the coordinator); the group's verified proposal accepted, without
+     its optional `tag --contains` check, redundant with an interval ending
+     at the tag. Prescription `o3/method-version-in-profile.md`;
+   - [#3](https://github.com/steledama/method/issues/3): a wrapper copies
+     `composes` unchanged; the round's own skills are called in the profile,
+     which `skill_tools.py audit` now reads. Prescription
+     `o3/composition-in-profile.md`.
+
+   Both in `v0.15.0`. A second real case confirms the gestures; the skill can
+   be designed on them.
+
 ## Completion criterion
 
 A work-group signal reaches `method` as an issue or PR, the skill routes it and

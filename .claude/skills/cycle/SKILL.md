@@ -22,7 +22,9 @@ by every repository that adopts the method.
 - **start**: what recognizing the host means here, such as the default
   target of the stages, and what the pull publishes;
 - **domain procedure**: the recurring procedure whose diagnosis is a channel
-  of `perceive` and whose acts live in `perform`;
+  of `perceive` and whose acts live in `perform`; its skills are called with
+  a verb («invoke `/<skill>`»), so that `skill_tools.py audit` lists them
+  beside `composes`, which the wrapper copies unchanged;
 - **report**: what the final report adds, such as the surfaces of the World
   it touched.
 

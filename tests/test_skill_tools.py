@@ -160,6 +160,32 @@ class AuditTests(unittest.TestCase):
         self.assertIn("exec/plan.md:2 — deny not found in the same spelling", report)
         self.assertIn("exec: base calling other skills → commit (exec/plan.md:3)", report)
 
+    def test_profile_names_domain_skills_beside_composition(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            write(
+                root,
+                ".claude/skills/cycle/SKILL.md",
+                "---\nmetadata:\n  composes: eval commit\n---\nSegui il protocollo.\n",
+            )
+            for name in ("eval", "commit", "categorize", "match", "unnamed"):
+                write(root, f".claude/skills/{name}/SKILL.md", "Fai.\n")
+            write(
+                root,
+                "o3/skills/cycle.md",
+                "## Domain procedure\n\nInvoca `/categorize` e usa `/match`, non `unnamed`.\n"
+                "Il `/eval all` resta il primo.\n",
+            )
+            write(root, "o3/skills/eval.md", "## Perceive\n\nUn canale lancia `/match dry`.\n")
+            write(root, "o3/skills/commit.md", "Lo `/match` scrive solo in perform.\n")
+            report = MODULE.audit(root)
+        section = report.split("### Composition")[1].split("### ")[0]
+        self.assertIn("- cycle composes: eval, commit; via profile: categorize, match", section)
+        self.assertIn("- eval via profile: match", section)
+        self.assertIn("- commit: match (o3/skills/commit.md:1)", section)
+        self.assertNotIn("unnamed", section)
+        self.assertIn("no call with a verb outside the declared compositions", section)
+
     def test_calls_mentions_and_instruction_surfaces(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

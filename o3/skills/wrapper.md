@@ -26,7 +26,11 @@ The description is copied from the canonical frontmatter, because the
 harness triggers the skill on it before reading anything; it changes only
 when the canon's does. `metadata` is copied too where the canon has it: a
 composite such as `cycle` declares there the skills it composes, and
-`skill_tools.py audit` reads it from the wrapper (`nixos` pilot). A new
+`skill_tools.py audit` reads it from the wrapper (`nixos` pilot). The
+repository's own skills that the round invokes, such as a domain procedure,
+are not added to `composes`: they go in the profile, called with a verb
+(«invoke `/<skill>`»), and the audit reads the profile beside the wrapper and
+lists them as `via profile` (issue #3, `v0.15.0`). A new
 wrapper may be seen only by a new Claude Code session; `nixos` and `economia`
 saw theirs in the same session.
 

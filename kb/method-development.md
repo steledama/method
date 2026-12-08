@@ -108,9 +108,11 @@ notes; as long as the canon is at `0.x`:
   version.
 
 An adopter maintained by others keeps the `method` checkout in detached HEAD
-on the tag it has reviewed: it fetches the tags, reviews with its own `/method`
-from its marker to the new tag and only then moves there, recording the
-version in the marker (`method_version`). Adopting a tag means adopting its
+on the tag it has reviewed: it reviews with its own `/method` from its marker
+to the new tag and only then moves there, recording the version in the marker
+(`method_version`). The steps live in the skill, which reads the mode from the
+`version` section of the adopter's profile: `tag`, moved by the adopter itself
+or, for a shared checkout, by its group coordinator (issue #4, `v0.15.0`). Adopting a tag means adopting its
 prescriptions: for an adopter maintained by others a prescription is taken as
 closed on the version it declares, because `method` does not read its
 repository. The custodian's repositories that do dogfooding read `main` via

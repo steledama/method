@@ -60,6 +60,13 @@ a verb stay candidates to classify: they describe the contract or are
 references to rewrite as handoffs. A harness that does not know the field
 ignores it without breaking anything.
 
+The frontmatter holds the canonical composition, which an adopter's wrapper
+copies unchanged. The repository's own part, such as the domain procedure a
+round invokes inside its stages, lives in the skill's local profile, called
+with a verb: the guardian reads the profile beside the skill and shows that
+part as declared there, so the composition read is the one the round performs
+without forking the frontmatter (issue #3 of the `bi` adopter, 2026-12-08).
+
 The canon is its instance. `cycle` is the composite: it composes `eval all`,
 `exec all` and `commit`, and passes to `commit` the per-stage outcomes that
 become trailers. `eval` and `exec` are bases: they close with their own outcome
