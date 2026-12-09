@@ -82,7 +82,7 @@ him: it is an outward act in a public place.
      it: an outward act the custodian authorized for this issue.
 5. ~~Evaluate #1~~ done 2026-12-06: accepted by the custodian as the node
    `kb/nostradamus-corner.md` with the prescription
-   `o3/nostradamus-corner-canon.md`, in `v0.13.0`.
+   `nostradamus-corner-canon` (closed 2026-12-09, in Git), in `v0.13.0`.
 
 6. ~~Evaluate #3 and #4~~ done 2026-12-08, opened by the work group
    (`tt-sviluppo`) and forwarded in session from the `nixos` work session at
@@ -103,6 +103,20 @@ him: it is an outward act in a public place.
 
    Both in `v0.15.0`. A second real case confirms the gestures; the skill can
    be designed on them.
+
+7. ~~Evaluate #2~~ done 2026-12-09: opened on 2026-12-06 from `sdr` in
+   session with the custodian, it waited three days: no round ran between
+   its opening and today, and the 2026-12-08 routing of #3 and #4 names only
+   the forwarded issues (derived from step 6, not confirmed by that session).
+   Hypothesis for the skill: it starts from `gh issue list`, not from the
+   issue a session forwards; refuted if a listing start still leaves an
+   open issue unrouted across a round. A proposal on
+   the canon (grey reserved for members outside the method), checked against
+   the home accents in `nixos` `o3/presentations.nix` (none grey); accepted
+   by the custodian into `kb/view-publishing.md`, «Accent of the group»,
+   without a prescription: the home accents comply (read here) and the work
+   coordinator already applies it on `svezia` (declared by the issue).
+8. Design the routing skill on the gestures of steps 4-7: next.
 
 ## Completion criterion
 

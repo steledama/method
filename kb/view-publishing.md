@@ -248,6 +248,13 @@ the host, like ports and triggers. A member built on a host the coordinator
 does not configure keeps `ACCENT` aligned with the assigned color until that
 host receives it.
 
+The neutral grey (`--muted` of the group home) is reserved for the members
+outside the method and for a view without an assigned accent: the
+coordinator never assigns a grey, or a shade close to it, to a member that
+follows the method. So grey reads as «outside the method» at a glance on every
+surface the coordinator colors, views and session channel alike (issue #2,
+from `sdr`, accepted by the custodian on 2026-12-09).
+
 The group service replaces those of the member repositories: a repository of
 the group does not also keep a port of its own. The port is a single one and
 the host declares it, in the group's registry, instead of one port per

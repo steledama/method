@@ -9,7 +9,7 @@ dependencies in [plan](../kb/plan.md). Only the open task list remains here.
 
 In execution order; state and decisions live in each task file.
 
-- [incoming-channel.md](incoming-channel.md) — instead of `/adottanti`, signals from below arrive through issues and PRs, read as data and routed by a skill; #1 on the Nostradamus corner, routed by hand on 2026-12-06 and accepted; its gestures await a second issue before they become the skill.
+- [incoming-channel.md](incoming-channel.md) — instead of `/adottanti`, signals from below arrive through issues and PRs, read as data and routed by a skill; #1-#4 routed by hand and accepted between 2026-12-06 and 2026-12-09; the skill is designed on their gestures.
 - [group-memory.md](group-memory.md) — group episodes in derived SQLite outside Git, with access declared in the delegation; the custodian decides the memory rule in `CLAUDE.md`.
 - [view-publishing.md](view-publishing.md) — how an adopter the custodian does not know publishes its views, or not, without host lists in the repo; split from beyond a single custodian on 2026-12-03.
 - [project-name.md](project-name.md) — a Pali proper name in place of `method`: verified candidates, custodian's choice and trademark research to do.
