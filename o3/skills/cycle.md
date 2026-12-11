@@ -11,3 +11,10 @@ The repository's own part of the canonical
 
 The canon's checkout lives on `deck`; the pull there also republishes the
 `method` view served on the private network.
+
+## Domain procedure
+
+The incoming channel: in `perceive`, invoke `/intake route` on the open issues
+and pull requests of `steledama/method`; in `perform`, after `compare` and
+`plan`, invoke `/intake answer <n>` for each item the custodian decided in the
+round.

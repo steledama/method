@@ -117,7 +117,13 @@ him: it is an outward act in a public place.
    by the custodian into `kb/view-publishing.md`, «Accent of the group»,
    without a prescription: the home accents comply (read here) and the work
    coordinator already applies it on `svezia` (declared by the issue).
-8. Design the routing skill on the gestures of steps 4-7: next.
+8. Design the routing skill on the gestures of steps 4-7: drafted on
+   2026-12-11 as `/intake` (custodian's name), in `method` only,
+   `.claude/skills/intake/SKILL.md` with the Codex wrapper. `route` reads,
+   verifies, classifies and proposes, a channel of `perceive`; `answer <n>`
+   applies the decision and answers on GitHub, an act of `perform`
+   (`o3/skills/cycle.md`, «Domain procedure»). The answer is sent with the
+   custodian's consent to its text. To test on the next real item.
 
 ## Completion criterion
 

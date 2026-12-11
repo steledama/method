@@ -68,9 +68,10 @@ is the canonical reference copy): `.claude/skills/`, with Codex wrappers in
 - `/commit` — filing-back gate before fixing changes in history.
 - `/method` — review of drift between an adopter and `method` commits.
 
-Domain skills: none since 2026-11-23. The `/adottanti` audit is retired because
-it assumed reading every adopter; the channel is being redesigned around
-incoming issues and PRs ([incoming channel](o2/incoming-channel.md)).
+Domain skill: `/intake [route|answer <n>]`, the incoming channel that replaced
+the retired `/adottanti` audit: open issues and PRs on `steledama/method` read
+as data, verified, classified and brought to the custodian; after the
+decision, the answer on GitHub ([incoming channel](o2/incoming-channel.md)).
 
 Skills are interfaces to versioned tools, not documentation: see
 [skill](kb/skill.md). Adopters replace their forks with a wrapper per harness
