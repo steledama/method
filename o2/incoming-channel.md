@@ -95,11 +95,12 @@ him: it is an outward act in a public place.
      on a `version` section of the profile (`main`, or `tag` moved by `self`
      or by the coordinator); the group's verified proposal accepted, without
      its optional `tag --contains` check, redundant with an interval ending
-     at the tag. Prescription `o3/method-version-in-profile.md`;
+     at the tag. Prescription `method-version-in-profile` (closed
+     2026-12-11, in Git);
    - [#3](https://github.com/steledama/method/issues/3): a wrapper copies
      `composes` unchanged; the round's own skills are called in the profile,
      which `skill_tools.py audit` now reads. Prescription
-     `o3/composition-in-profile.md`.
+     `composition-in-profile` (closed 2026-12-11, in Git).
 
    Both in `v0.15.0`. A second real case confirms the gestures; the skill can
    be designed on them.

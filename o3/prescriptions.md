@@ -33,8 +33,7 @@ customizes the **last mile** against its real state.
 
 Prescriptions adopted by all adopters leave the index; their history is in Git.
 
-- [The version mode in the profile of `/method`](method-version-in-profile.md) — for every adopter: `o3/skills/method.md` declares `mode: main | tag` and who moves a tag checkout, and drops its overrides of the update and marker steps; at a tag the marker carries `method_version`.
-- [The local composition lives in the profile](composition-in-profile.md) — for every adopter: a wrapper copies `composes` unchanged and the round's own skills are called in the profile; work only for `bi`.
+None open since 2026-12-11.
 
 ## Procedures
 
