@@ -231,29 +231,14 @@ instance, `LINGUA` of its `project.py`. The detailed contract is in
 
 ### Accent of the group
 
-Distinct colors are a property of the set: only who sees all the members can
-avoid two that are confused at a glance, and a nearby shade of the same hue is
-not enough. So the **coordinator** assigns the accent of every member, itself
-included, unique within the group, and uses it on what it configures: the
-views it publishes (`--accent`) and the session channel, when its current tool
-lets a session carry a color ([group communication](group-communication.md)).
-A repository that publishes alone is a group of one and assigns its own; a
-repository served by a host that coordinates it without its being a member
-takes its color from that publisher, who is the one that sees it beside the
-others. A repository in two groups has one color per group, each in that
-group's publications; the copy in its `project.py` is the fallback, not the
-reference. Where the coordinator declares the colors — next to the register
-of the published views, in the format of its configuration — is a matter of
-the host, like ports and triggers. A member built on a host the coordinator
-does not configure keeps `ACCENT` aligned with the assigned color until that
-host receives it.
-
-The neutral grey (`--muted` of the group home) is reserved for the members
-outside the method and for a view without an assigned accent: the
-coordinator never assigns a grey, or a shade close to it, to a member that
-follows the method. So grey reads as «outside the method» at a glance on every
-surface the coordinator colors, views and session channel alike (issue #2,
-from `sdr`, accepted by the custodian on 2026-12-09).
+The rule of the group's colors, the grey reserved for what is outside the
+method included, holds for every surface the coordinator colors and lives in
+[group communication](group-communication.md), «Accent of the group». On the
+views it takes this form: the coordinator passes each member's accent with
+`--accent`, the build writes it into `view/assets/theme.css`, `ACCENT` in a
+member's `project.py` is the fallback kept aligned with the assigned color,
+and the neutral grey is `--muted` of the group home, for the members outside
+the method and for a view without an assigned accent.
 
 The group service replaces those of the member repositories: a repository of
 the group does not also keep a port of its own. The port is a single one and

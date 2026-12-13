@@ -29,7 +29,7 @@ entry»).
 - Assign the new member a view accent, unique in your group and not easily
   confused at a glance with the other members' (a nearby shade of the same hue
   is not enough), declare it where you configure publishing and pass it with
-  `--accent` (`kb/view-publishing.md`, «Accent of the group»).
+  `--accent` (`kb/group-communication.md`, «Accent of the group»).
 - Publish the new member's view and check `/<repo>/_status` on the group site.
 - If the group compares its members, establish a baseline with provenance in
   your `i2/`: count only what the surface allows measuring and say how; lack of

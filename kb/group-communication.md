@@ -131,6 +131,37 @@ the home hosts and assessment of the effect of an update cadence on the server.
 The link crosses a host but does not move authority: the remote session keeps
 the rules and delegation of its own repository and its own host.
 
+## Accent of the group
+
+Distinct colors are a property of the set: only who sees all the members can
+avoid two that are confused at a glance, and a nearby shade of the same hue is
+not enough. So the **coordinator** assigns the accent of every member, itself
+included, unique within the group, and applies it on every surface it
+configures that can carry a color: the views it publishes
+([view-publishing](view-publishing.md), «Accent of the group») and the
+sessions of the channel, when the current tool lets a session carry one
+([Current tool](#current-tool)). A rule held only by the views leaves the
+channel uncolored: this is why it lives here, in the node of the whole group.
+
+A repository that publishes alone is a group of one and assigns its own; a
+repository served by a host that coordinates it without its being a member
+takes its color from that coordinator, who is the one that sees it beside the
+others. A repository in two groups has one color per group, each on that
+group's surfaces; the copy the repository keeps is the fallback, not the
+reference. Where the coordinator declares the colors, in the format of its
+configuration, is a matter of the host, like ports and triggers. A member
+built on a host the coordinator does not configure keeps its fallback aligned
+with the assigned color until that host receives it.
+
+A neutral grey is reserved for what is outside the method: the members that
+do not follow it, the sessions working in them, and a surface without an
+assigned accent. The coordinator declares that grey next to the accents and
+never assigns a grey, or a shade close to it, to a member that follows the
+method. So grey reads as «outside the method» at a glance on every surface
+the coordinator colors, views and sessions alike (issue #2, from `sdr`,
+accepted by the custodian on 2026-12-09; moved here from `view-publishing` on
+issue #5, accepted on 2026-12-13).
+
 ## In the adopting repository
 
 `CLAUDE.md` keeps a short section that points to this node and adds the local
@@ -158,12 +189,18 @@ is measured against the same list.
 - **Dependencies elsewhere in the canon**: the group site carries no chat of
   its own because the tool also reaches the sessions from the browser
   ([view-publishing](view-publishing.md), «Group site»).
+- **Session color**: the tool must let the coordinator give each session the
+  accent of its repository, and the grey to a session outside the method
+  ([Accent of the group](#accent-of-the-group)).
 
 ### TUIOS
 
 How TUIOS covers the protocol (`tuios --skill` for the current syntax):
 
 - environment: `test "${TUIOS_ENV:-}" = 1`, session in `$TUIOS_SESSION`;
+- session color: the coordinator's TUIOS configuration sets it with an
+  `after-new-window` hook, the accent of the repository the session is named
+  after and the grey for the others (`nixos` `6be01b5`, 2026-12-13);
 - recipient and state: `tuios list-agents -s "$TUIOS_SESSION"`; the states
   (`working`, `idle`, `needs_input`) come from the agents' hooks;
 - question: `tuios ask-agent -s "$TUIOS_SESSION" -w <pane> '<message>'` waits

@@ -10,7 +10,7 @@ on versioning: the adopters and the method artifact have a Git history.
 Adopters are listed with the surface from which their
 `i3/method-alignment.md` markers are read and published view `host:port`. View
 accents are not kept here: the coordinator of each group assigns them, unique
-within the group (`kb/view-publishing.md`, «Accent of the group»). `method` is
+within the group (`kb/group-communication.md`, «Accent of the group»). `method` is
 a member of the home group since `nixos` `ef0066d`, with its view at
 `deck:8002/method/`.
 Addresses are copies of the `o3/presentations.nix` register in `nixos` and, for
