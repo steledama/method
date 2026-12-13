@@ -66,6 +66,18 @@ versioned files; a home adopter's service keeps working unchanged.
   only.
 - Hosts, ports and triggers remain matters of the host, not of the canon.
 
+## Open question: where the group is defined
+
+The definition of group and coordinator lives in «Group site» of
+`kb/view-publishing.md`, while the group-wide rules have started to leave the
+node: «Accent of the group» moved to `kb/group-communication.md` on issue #5
+(`39cfd8e`, 2026-12-13), after a coordinator applied it to the views only. The
+definition stays where it is until a miss shows its placement misleads, as the
+accent did: no such case is known, and moving it would change a path adopters
+cite. Refuted, and the definition moves to `group-communication` or a group
+node, at the first case of a rule about the group not applied because it was
+read as a rule about views.
+
 Connections:
 
 - [view-publishing](../kb/view-publishing.md)
