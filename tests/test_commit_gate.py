@@ -160,7 +160,7 @@ class ScopeTests(unittest.TestCase):
         git = ["git", "-C", str(self.root), "-c", "user.name=P", "-c", "user.email=p@example.org"]
         subprocess.run([*git, "add", "-A"], check=True)
         subprocess.run([*git, "commit", "-q", "-m", "profile"], check=True)
-        (self.root / "mine.md").write_text("mine\n", encoding="utf-8")
+        (self.root / "mine.md").write_bytes(b"mine\n")
         environment = patch.dict(os.environ)
         environment.start()
         self.addCleanup(environment.stop)
@@ -177,7 +177,7 @@ class ScopeTests(unittest.TestCase):
             return MODULE.check(self.root)
 
     def test_foreign_file_stops_without_writing(self):
-        (self.root / "theirs.md").write_text("theirs\n", encoding="utf-8")
+        (self.root / "theirs.md").write_bytes(b"theirs\n")
         result, output = self.before(["mine.md"])
         self.assertEqual(result, MODULE.OUT_OF_SCOPE)
         self.assertIn("theirs.md", output)
