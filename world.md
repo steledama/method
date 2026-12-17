@@ -12,23 +12,23 @@ Adopters are listed with the surface from which their
 accents are not kept here: the coordinator of each group assigns them, unique
 within the group (`kb/group-communication.md`, «Accent of the group»). `method` is
 a member of the home group since `nixos` `ef0066d`, with its view at
-`deck:8002/method/`.
+`luna:8002/method/`.
 Addresses are copies of the `o3/presentations.nix` register in `nixos` and, for
 `danea2`, of `danea-auto`'s `world.md`: each group coordinator verifies what is
 actually served.
 
 Only home-repo checkouts (`method`, `nixos`, `economia`, `salute`, `sdr`) live
-on `deck`: they are the only ones `method` reads live. Work adopters are
+on `luna`, the home server: they are the only ones `method` reads live. Work adopters are
 territory, not checkouts to read: others maintain them, their coordinator
 `nixos-lavoro` reads them, and their declared canon version is authoritative for
 them (`kb/method-development.md`, «Versions»).
 
 - **[nixos](https://github.com/steledama/nixos)** — Declarative NixOS
-  configuration of home hosts (`deck`, `game`, `neve`) and, since 2026-11-23,
-  coordinator of the home group, replacing the `casa` instance deleted that day
+  configuration of home hosts (`luna`, `deck`, `game`, and `neve` until it
+  leaves the flake) and, since 2026-11-23, coordinator of the home group, replacing the `casa` instance deleted that day
   (members today `method`, `sdr`, `salute`, `economia`); private since
   2026-11-23 because the coordinator writes to members — checkout `~/nixos` on
-  `deck`; view `deck:8002/nixos/`; the home group site at `deck:8002` runs from
+  `luna`; view `luna:8002/nixos/`; the home group site at `luna:8002` runs from
   `~/nixos` (`nixos` `afd5e8d`; chat removed in `0d21610`).
 - **[nixos-lavoro](https://github.com/tt-sviluppo/nixos)** — Declarative NixOS
   configuration of the `svezia` server and `norvegia` development workstation,
@@ -39,18 +39,15 @@ them (`kb/method-development.md`, «Versions»).
   synchronization — checkout `~/bi` on `svezia`; view
   `svezia:8002/bi/`, in the work group site.
 - **[economia](https://github.com/steledama/economia)** — Personal financial,
-  asset and legal management — checkout `~/economia` on `deck` (two hops:
-  `ssh norvegia`, then `ssh deck`); view
-  `deck:8002/economia/`, in the home group site.
+  asset and legal management — checkout `~/economia` on `luna`; view
+  `luna:8002/economia/`, in the home group site.
 - **[salute](https://github.com/steledama/salute)** — Wellbeing, practice,
-  philosophy and personal health — checkout `~/salute` on `deck` (two hops:
-  `ssh norvegia`, then `ssh deck`); view `deck:8002/salute/`,
-  in the home group site.
+  philosophy and personal health — checkout `~/salute` on `luna`; view
+  `luna:8002/salute/`, in the home group site.
 - **[sdr](https://github.com/steledama/sdr)** — Setup Decision Records, the
   reasons for the workstation of which `nixos` is the implementation; public,
   in English, adopted on 2026-11-29 (`sdr` `cb3c091`) — checkout `~/sdr` on
-  `deck`; view `deck:8002/sdr/`, in the home group site, to
-  be published (`nixos` `4c6f70c`).
+  `luna`; view `luna:8002/sdr/`, in the home group site.
 - **[danea-auto](https://github.com/tt-sviluppo/danea-auto)** — AHK/PowerShell
   automation of Danea Easyfatt on a production Windows workstation — checkout
   `~/danea-auto` on `danea2`, where the runtime also runs;

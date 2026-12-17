@@ -16,11 +16,12 @@ and remains in Git with its point-by-point evaluation.
 On 2026-11-13 the custodian reconsidered it in session, starting from the need
 to show method's view at the office. A second view on `svezia` would have lagged
 behind `deck` or required a separate clone: the request to `nixos-lavoro` was
-canceled before any change. The view remains one, on `deck`, reachable from
-`norvegia` by VPN. Since 2026-12-06 it is served at `deck:8002/method/`, in the
-home group site (`nixos` `ef0066d`): the office reaches it only through the home
-VPN, with no port forward, because a forward of 8002 would expose the whole home
-site, by custodian decision.
+canceled before any change. The view remains one, on the home server. Since
+2026-12-06 it is served under `/method/` of the home group site (`nixos`
+`ef0066d`), today `luna:8002/method/`. By custodian decision the office does
+not reach it: no port forward, because a forward of 8002 would expose the
+whole home site, and `norvegia`, a home VPN peer limited to `luna` for TUIOS,
+finds the site's port closed (`nixos` `4ec6ec4`, 2026-12-17).
 
 ## The question
 
@@ -99,7 +100,7 @@ he does not control. The approach begins immediately:
 - **Versions instead of `main`**: the work group reads a fixed canon version,
   initially a Git tag at the `method` checkout on `svezia` (an act of
   `nixos-lavoro`); the versioned package (Distribution, point 1) comes later.
-- **Nothing changes on `deck`**: symlink and dogfooding remain the custodian's
+- **Nothing changes on the home server**: symlink and dogfooding remain the custodian's
   development mode.
 
 ## `sdr` adoption, 2026-11-29

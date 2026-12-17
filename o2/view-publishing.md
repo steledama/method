@@ -59,7 +59,7 @@ versioned files; a home adopter's service keeps working unchanged.
 
 ## Constraints
 
-- Nothing changes in the custodian's development mode on `deck` before step 4
+- Nothing changes in the custodian's development mode on the home server before step 4
   is decided.
 - Dialogue with the sessions is not on the site: it goes through the current tool of the session
   channel ([group communication](../kb/group-communication.md), «Current tool»); this task decides views

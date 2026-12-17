@@ -59,8 +59,10 @@ the next template change.
   slides without errors until someone updates the threshold in `build.py`.
   Checking that plugin paths actually exist would close the gap, but requires
   network access during build; do not do it until the case recurs.
-- The threshold is now one release away on the home host: on 2026-11-30 `deck`
-  runs pandoc 3.11 (measured, after the `nixos` update of 2026-11-29), `svezia`
-  still 3.7.0.2. The next pandoc minor on `deck` moves its builds to the
+- The threshold is now one release away on the home host: `deck` ran pandoc
+  3.11 on 2026-11-30 (measured, after the `nixos` update of 2026-11-29), and
+  `luna`, the home server that publishes the views since the move from `neve`,
+  runs 3.11 too (measured 2026-12-17); `svezia` still 3.7.0.2. The next pandoc
+  minor on `luna` moves its builds to the
   reveal 6 branch, so far exercised on Linux only by the mock test; the first
   real build after that update is the check to read.
