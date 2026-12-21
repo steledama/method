@@ -24,8 +24,8 @@ territory, not checkouts to read: others maintain them, their coordinator
 them (`kb/method-development.md`, «Versions»).
 
 - **[nixos](https://github.com/steledama/nixos)** — Declarative NixOS
-  configuration of home hosts (`luna`, `deck`, `game`, and `neve` until it
-  leaves the flake) and, since 2026-11-23, coordinator of the home group, replacing the `casa` instance deleted that day
+  configuration of home hosts (`luna`, `deck`, `game`; `neve` left the flake
+  on 2026-12-19, `nixos` `5f3436b`) and, since 2026-11-23, coordinator of the home group, replacing the `casa` instance deleted that day
   (members today `method`, `sdr`, `salute`, `economia`); private since
   2026-11-23 because the coordinator writes to members — checkout `~/nixos` on
   `luna`; view `luna:8002/nixos/`; the home group site at `luna:8002` runs from
