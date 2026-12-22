@@ -96,10 +96,14 @@ lives in `nixos`, one module per harness:
   `memories.use_memories` set to `false` in `~/.codex/config.toml`, written by
   `o3/modules/home/codex.nix` (`nixos` `ed43f24`, 2026-11-14).
 
-On a harness without a module to disable it, only this rule applies. Memory
-outside Git, governed by the method with declared access, is an open question
-in [group memory](o2/group-memory.md): until the custodian decides it,
-the rule remains in force.
+On a harness without a module to disable it, only this rule applies.
+
+Recollection is a different thing from harness memory: the group's episodes,
+derived outside Git and governed by the method. Since 2026-12-22 the custodian
+allows it in mode `on request` (`autonomy.md`, «Recollection»): the agent
+reads it, or the transcripts and mail it is built from, only in session when
+the custodian asks, and cites the episode it used. Form and tool are in
+[group memory](o2/group-memory.md).
 
 ## Tables versus lists
 

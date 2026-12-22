@@ -1,7 +1,6 @@
 ---
-summary: "A record of group episodes (conversations, cycles, denials) in SQLite outside Git, governed by the method with access declared in the delegation, distinct from versioned repository memory. The current CLAUDE.md rule excludes it; the custodian decides any canon change when its form is mature."
+summary: "A record of group episodes (sessions, rounds, messages) in SQLite outside Git, derived from transcripts and mail, distinct from versioned repository memory. Decided by the custodian on 2026-12-22: recollection enters, in mode on request (autonomy.md); the extractor and the first on-request query remain."
 cycle: dev
-decide: "Does recollection enter the canon, and at which first access mode: none, on request in session, or as a perceive channel?"
 ---
 
 # Group memory
@@ -94,7 +93,7 @@ becomes a versioned field; it does not stay in recollection.
 The same group already has its episodes on two hosts: that is the reason for
 the condition «one recollection per group, not per host».
 
-## Proposal (agent, 2026-12-22)
+## Form (proposed by the agent, decided 2026-12-22)
 
 **Schema**: one SQLite file derived from the sources, which can be rebuilt by
 reading them again:
@@ -116,35 +115,45 @@ from and when is the host's concern, declared in `nixos`.
 
 **Access modes**, written in `autonomy.md` and advanced one at a time:
 
-1. `none`: the current rule.
-2. `on request`: in session, when the custodian asks, the agent queries
+1. `none`: the rule until 2026-12-22.
+2. `on request`, the current mode since 2026-12-22: in session, when the custodian asks, the agent queries
    recollection and cites the episode id in its report.
 3. `perceive`: a round reads it as a channel, for example to count denials or
    to find an item routed without a trace.
 
 The agent never writes into recollection; only the extractor does.
 
-**Change to the `CLAUDE.md` «Memory» rule** (draft): harness memory stays
-excluded. Recollection is allowed at the access mode `autonomy.md` declares,
-as derived material outside Git. Every decision that uses an episode cites
-it, and a finding that has to last returns to the repository through
-`/commit`.
+The change to the `CLAUDE.md` «Memory» rule is applied (decision below).
+
+## Decision of 2026-12-22
+
+The custodian decides that recollection enters the method, in mode
+`on request`: criterion `recollection-access` in `autonomy.md`, «Recollection»,
+and the «Memory» rule of `CLAUDE.md` updated. Until the extractor exists, an
+on-request query reads the sources directly (transcripts, mail), read only.
+That is the agent's reading of «on request», written into the criterion.
 
 ## Steps
 
-1. ~~Gather from real episodes which questions recollection should make
-   answerable~~ done 2026-12-22, above.
-2. ~~Propose a schema, location on the coordinator host and access modes~~
-   done 2026-12-22, above.
-3. The custodian decides (`decide:`). If the answer is yes, the first mode and
-   the extractor follow; with `on request`, the first test is the #5 question
-   on the `deck` transcripts.
+1. ~~Questions from real episodes~~ done 2026-12-22, above.
+2. ~~Schema, location and access modes~~ done 2026-12-22, above.
+3. ~~Custodian's decision~~ done 2026-12-22: `on request`.
+4. Write the extractor as a canon tool in `o3/`: it reads Claude Code and
+   Codex transcripts and builds the SQLite file outside the checkout, for
+   one host first (`luna`). It writes only the file declared in the schema,
+   and a second run rebuilds the same file from the same sources.
+5. Collecting from the other hosts of the group (`deck`) is the host's
+   concern: a proposal to `nixos` through the session channel, at the
+   custodian's request.
+6. First query on request: whether `/intake` routed #5, on the `deck`
+   transcript of 2026-12-13. The answer closes or keeps open step 8 of
+   [incoming channel](incoming-channel.md).
 
 ## Completion criterion
 
-The custodian has decided whether recollection enters the canon and with which
-access modes, and the `CLAUDE.md` rule is updated accordingly; or has decided
-to retain it as-is, with the reason.
+Recollection answers an on-request question that Git cannot answer (step 6),
+with the episode cited in the report. The episode tables come from the
+extractor, and anything that has to last has returned to the repository.
 
 Connections:
 
