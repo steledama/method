@@ -1,6 +1,7 @@
 ---
 summary: "A record of group episodes (sessions, rounds, messages) in SQLite outside Git, derived from transcripts and mail, distinct from versioned repository memory. Decided by the custodian on 2026-12-22: recollection enters, in mode on request (autonomy.md); the extractor and the first on-request query remain."
 cycle: dev
+decide: "Does the canonical cycle report list the round's denied tool calls, so they reach the commit body (step 8)?"
 ---
 
 # Group memory
@@ -156,13 +157,23 @@ That is the agent's reading of «on request», written into the criterion.
    from five repositories and 1224 events. `refs 4fd755c` leads back to the
    episode that made that commit. Codex is not read: there was no Codex
    session on `luna` to check its format against.
-5. Declare the location of the file on `luna`, and when it is rebuilt, in
-   `nixos`: a proposal through the session channel, at the custodian's
-   request. Until then no file is kept: a query on request builds it in a
-   temporary folder and deletes it afterwards.
-6. Collecting from the other hosts of the group (`deck`) is the host's
-   concern: a proposal to `nixos` through the session channel, at the
-   custodian's request.
+5. ~~Declare the location on `luna`~~ done 2026-12-22 in `nixos` `676090b`
+   (read here): `~/.local/state/recollection/recollection.sqlite`, folder 0700
+   and file 0600, outside every checkout and the group site. The home command
+   `recollection build|search|episode|refs` wraps `o3/recollection.py` with
+   that `--db`, keeping the canon's names (`kb/language.md`). It rebuilds only
+   on request, with no timer. Transcripts are kept 365 days
+   (`cleanupPeriodDays` in `claude-code.nix`, the custodian's value), active on
+   `luna` and not yet applied on `deck` and `game`.
+6. Collecting from `deck`: `build` copies the `deck` transcripts into a
+   temporary folder through `ssh` and `tar`, read only, deletes the copy after
+   the build, and prints the hosts included and missing (declared by the
+   `nixos` session). Not done yet: `deck` does not answer (No route to host,
+   2026-12-22). The first build gave 25 episodes and 1269 events, with `deck`
+   missing. When `deck` is back, it has to be aligned to the 365 days first,
+   with `remoto allinea deck` in `nixos`. With the harness default the #5
+   transcript of 2026-12-13 would be deleted around 2027-01-12: derived by
+   the `nixos` session from a default the vendor declares, not measured.
 7. First query on request: whether `/intake` routed #5, on the `deck`
    transcript of 2026-12-13. The answer closes or keeps open step 8 of
    [incoming channel](incoming-channel.md).

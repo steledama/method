@@ -24,8 +24,8 @@ versioned package.
 
 | Cycle   | Obj. | Task                      | Dep.           |
 | ------- | ---- | ------------------------- | -------------- |
-| dev     | S    | Group memory              | —              |
 | dev     | S    | View publishing           | —              |
+| dev     | S    | Group memory              | w2             |
 | runtime | 3    | Incoming channel          | w1             |
 | dev     | S    | Project name              | p1             |
 | dev     | S    | Beyond a single custodian | ↳ Project name |
@@ -38,6 +38,12 @@ Wait (`w`) and pause (`p`) legend, with wake-up and review deadline
   whether `/intake` routed it is not recorded (`o2/incoming-channel.md`, step
   8), and no issue or pull request is open. arrival: an open issue or pull request on `steledama/method`,
   via `/intake route` in `perceive` every round; by: 2027-01-31
+- `w2` — 2026-12-22: the extractor and the `recollection` command on `luna`
+  are in place (`nixos` `676090b`); collecting from `deck` and the first query
+  on #5 wait for `deck`, which does not answer. arrival: `deck` reachable
+  again, through the custodian or `recollection build` printing it as
+  included; by: 2027-01-12, when the #5 transcript would be deleted unless
+  `deck` gets the 365 days first
 - `p1` — 2026-12-03: the custodian holds the name, with domain and logo, until
   judging the project mature enough to propose it with conviction; at the
   latest before the first publication of the versioned package, after which a
