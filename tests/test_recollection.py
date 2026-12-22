@@ -132,6 +132,16 @@ class RecollectionTests(unittest.TestCase):
             self.rows("SELECT actor FROM event WHERE kind = 'report'"), [("subagent",)]
         )
 
+    def test_source_of_another_host_keeps_its_name(self):
+        self.assertEqual(
+            MODULE.parse_source("deck=/x/projects", "luna"), ("deck", Path("/x/projects"))
+        )
+        self.assertEqual(MODULE.parse_source("/x/projects", "luna"), ("luna", Path("/x/projects")))
+        MODULE.build(self.db, [("deck", self.root / "projects")], "luna")
+        self.assertEqual(
+            self.rows("SELECT id, host FROM episode"), [("claude-code:deck:s1", "deck")]
+        )
+
     def test_excerpt_is_short(self):
         self.build()
         (longest,) = self.rows("SELECT max(length(excerpt)) FROM event")[0]

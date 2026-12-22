@@ -74,7 +74,8 @@ their stage: executable rather than narrative prescriptions.
   another one), without
   spellings to quote. Tests in `tests/test_last_round.py`.
 - `recollection.py` — the group's episodes in SQLite, derived from Claude
-  Code transcripts: `build` rebuilds the file at the `--db` the host declares
+  Code transcripts: `build` rebuilds the file at the `--db` the host declares,
+  from `--source DIR` or `HOST=DIR` for transcripts collected from another host
   (refused inside a Git working tree); `search`, `episode` and `refs` read it
   on request (`autonomy.md`, «Recollection»). Tests in
   `tests/test_recollection.py`.

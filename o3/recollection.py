@@ -177,20 +177,27 @@ def read_episode(source: Path, host: str):
     return row, events, refs
 
 
-def build(db: Path, sources: list[Path], host: str) -> tuple[int, int]:
+def parse_source(text: str, default_host: str) -> tuple[str, Path]:
+    """`DIR` or `HOST=DIR`: transcripts collected from another host keep its name."""
+    host, sep, directory = text.partition("=")
+    return (host, Path(directory)) if sep and host else (default_host, Path(text))
+
+
+def build(db: Path, sources: list[Path | tuple[str, Path]], host: str) -> tuple[int, int]:
     db = db.resolve()
     if inside_worktree(db):
         raise SystemExit(f"refused: {db} is inside a Git working tree")
     db.parent.mkdir(parents=True, exist_ok=True)
-    files = sorted(p for s in sources if s.is_dir() for p in s.glob("*/*.jsonl"))
+    pairs = [s if isinstance(s, tuple) else (host, s) for s in sources]
+    files = sorted((h, p) for h, s in pairs if s.is_dir() for p in s.glob("*/*.jsonl"))
     handle, temporary = tempfile.mkstemp(dir=db.parent, suffix=".tmp")
     os.close(handle)
     n_episodes = n_events = 0
     try:
         connection = sqlite3.connect(temporary)
         connection.executescript(SCHEMA)
-        for source in files:
-            row, events, refs = read_episode(source, host)
+        for source_host, source in files:
+            row, events, refs = read_episode(source, source_host)
             if not events:
                 continue
             connection.execute("INSERT INTO episode VALUES (?,?,?,?,?,?,?,?)", row)
@@ -225,7 +232,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--db", type=Path, required=True, help="the file the host declares")
     commands = parser.add_subparsers(dest="command", required=True)
     b = commands.add_parser("build", help="rebuild the file from the transcripts")
-    b.add_argument("--source", type=Path, action="append", help="default ~/.claude/projects")
+    b.add_argument(
+        "--source", action="append", help="DIR or HOST=DIR, repeatable; default ~/.claude/projects"
+    )
     b.add_argument("--host", default=socket.gethostname())
     s = commands.add_parser("search", help="events whose excerpt contains TEXT")
     s.add_argument("text")
@@ -238,7 +247,9 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     if args.command == "build":
-        sources = args.source or [Path.home() / ".claude" / "projects"]
+        sources = [parse_source(t, args.host) for t in args.source or []] or [
+            Path.home() / ".claude" / "projects"
+        ]
         episodes, events = build(args.db, sources, args.host)
         print(f"{episodes} episodes, {events} events -> {args.db}")
         return 0
