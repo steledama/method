@@ -19,6 +19,14 @@ across repositories follows two rules:
   sections of the plan and of the registers, table columns, commit trailers,
   configuration fields. A key has one spelling, so that one tool reads every
   repository and no parser carries two vocabularies;
+- **names of the canon stay as the canon spells them**, even when a host
+  wraps them: a method concept, a canon tool and its subcommands keep their
+  English name in a host's command, module or alias (`recollection build`,
+  not a translated `ricordi costruisci`). A concept has one name in every
+  repository, so whoever moves between the canon and an adopter does not map
+  two words onto one thing. A domain's own commands and skills, such as an
+  adopter's maintenance procedure, follow the repository's language (decided
+  by the custodian on 2026-12-22, on the `nixos` wrapper of `recollection`);
 - **labels follow the language of the repository** where a choice is
   possible: the names of the stages, the headings and the navigation of the
   views are rendered in the language the repository declares (`LANGUAGE` in
