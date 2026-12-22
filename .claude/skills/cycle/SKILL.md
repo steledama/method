@@ -53,3 +53,9 @@ of the session and the points reserved by `delegation-boundary` still apply.
   the questions put to the custodian during the round with their answers, the
   next task and the points to signal to the custodian, so that the review of
   priorities is visible and correctable.
+- The report also lists the tool calls denied in the round: the command or
+  tool, whether it was retried and how, and its class (intended constraint,
+  gap or harness friction, `<canon>/kb/agent-as-user.md`). The list goes in
+  the body of the round's commit, or says «no denial». A denial written
+  there can be counted with `git log` and needs no recollection («Git
+  first», `<canon>/autonomy.md`, «Recollection»; custodian, 2026-12-22).

@@ -1,7 +1,6 @@
 ---
 summary: "A record of group episodes (sessions, rounds, messages) in SQLite outside Git, derived from transcripts and mail, distinct from versioned repository memory. Decided by the custodian on 2026-12-22: recollection enters, in mode on request (autonomy.md); the extractor and the first on-request query remain."
 cycle: dev
-decide: "Does the canonical cycle report list the round's denied tool calls, so they reach the commit body (step 8)?"
 ---
 
 # Group memory
@@ -131,8 +130,7 @@ The change to the `CLAUDE.md` «Memory» rule is applied (decision below).
 Rereading the five questions against the fear of memory in host dotfiles: two
 are better answered in Git. The procedure that handled an item goes in the
 commit body (incoming channel, step 8). The denials of a round belong in the
-round's report and commit body. The canonical `cycle` protocol does not ask
-for them yet, and adding that changes the protocol for every adopter (step 8). Recollection keeps the other three, which by
+round's report and commit body. The canonical `cycle` protocol asks for them since 2026-12-22 (step 8). Recollection keeps the other three, which by
 nature do not reach a commit. The rule is in `autonomy.md`, «Recollection».
 
 ## Decision of 2026-12-22
@@ -177,9 +175,9 @@ That is the agent's reading of «on request», written into the criterion.
 7. First query on request: whether `/intake` routed #5, on the `deck`
    transcript of 2026-12-13. The answer closes or keeps open step 8 of
    [incoming channel](incoming-channel.md).
-8. Propose to the custodian the line of the canonical `cycle` report that
-   lists the denied tool calls of the round. It changes a protocol that
-   adopters read from `main`, so it waits for the custodian's decision.
+8. ~~Denials in the cycle report~~ done 2026-12-22, decided by the custodian:
+   the canonical `cycle` lists the round's denied tool calls in the report and
+   in the body of the round's commit.
 
 ## Completion criterion
 
