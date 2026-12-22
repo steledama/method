@@ -80,9 +80,15 @@ constraint of the autonomous artifact:
 
 - **real consumers**: people on the private networks who consult the state of
   the project without the checkout. Without them the service is not created;
-- **a single privileged host per project**, so that renderings of checkouts at
-  different versions do not circulate. If the host is a role (the production
-  of a pair of servers), the service follows the role;
+- **every rendering declares its version**: any host may serve a view,
+  provided the view states the commit it was built from and, when the
+  builders come from the canon, the canon's commit («Publishing»,
+  provenance). Renderings at different versions can then coexist without
+  deceiving: the reader sees which one is behind. Within a group the site
+  stays one, on the coordinator's host («Group site»). Until 2026-12-22 the
+  rule was a single privileged host per project. Across custodians it could
+  not be checked, because no one sees another custodian's hosts, and
+  provenance now does what it was for;
 - **user service**, manageable by an agent without privileges, available
   after reboot and without an interactive session;
 - **private networks only**: the ports are allowed by the host's firewall, the
@@ -97,6 +103,13 @@ constraint of the autonomous artifact:
 
 Hosts, ports, service configuration and the publishing trigger (after a manual
 pull or an automatic update) are matters of the host, not of the canon.
+**Whether to serve at all** is the host's choice too: the host declares it in
+its own configuration, in whatever form it has. The repository declares
+nothing, neither a host list nor a switch. A versioned switch would make every
+clone inherit someone else's choice, and a host name means nothing to whoever
+clones. What the host serves is read from the view itself, through its
+provenance and `/_status` (decided by the custodian on 2026-12-22; in the home
+group, `nixos` `o3/presentations.nix` is that configuration).
 
 ### Authentication
 
@@ -239,6 +252,16 @@ views it takes this form: the coordinator passes each member's accent with
 member's `project.py` is the fallback kept aligned with the assigned color,
 and the neutral grey is `--muted` of the group home, for the members outside
 the method and for a view without an assigned accent.
+
+Where the group is defined is an open question. The definition of group and
+coordinator lives here, in a node about views, while group-wide rules have
+started to leave it: the accent moved to `group-communication` after a
+coordinator applied it to the views only (issue #5, `39cfd8e`, 2026-12-13). The
+definition stays here until a miss shows that its placement misleads. That
+would be a rule about the group not applied because it was read as a rule
+about views; at the first such case the definition moves to
+`group-communication` or to a group node. Moving it earlier would change a
+path adopters cite.
 
 The group service replaces those of the member repositories: a repository of
 the group does not also keep a port of its own. The port is a single one and

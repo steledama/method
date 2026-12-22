@@ -1,5 +1,5 @@
 ---
-summary: "The method moves beyond a single custodian: on 2026-11-23 distribution became a project purpose. Versioned method can be adopted by people unknown to the custodian in repos he does not control; signals arrive through issues and PRs rather than audits. tt-sviluppo is the first adopter treated as external. View publishing became its own task on 2026-12-03; the versioned package remains, after the project name."
+summary: "The method moves beyond a single custodian: on 2026-11-23 distribution became a project purpose. Versioned method can be adopted by people unknown to the custodian in repos he does not control; signals arrive through issues and PRs rather than audits. tt-sviluppo is the first adopter treated as external. View publishing became its own task on 2026-12-03 and was decided on 2026-12-22; the versioned package remains, after the project name."
 cycle: dev
 ---
 
@@ -38,8 +38,9 @@ Two surfaces already show it:
 
 ## Findings on 2026-11-13
 
-The three findings on view publishing moved to
-[view publishing](view-publishing.md) on 2026-12-03.
+The three findings on view publishing moved on 2026-12-03 to the view
+publishing task, closed on 2026-12-22 (in Git): the decision is in
+[`kb/view-publishing.md`](../kb/view-publishing.md).
 
 - The production and standby roles of `nixos-lavoro`, on which the old task's
   evidence rested, no longer exist: `svezia` is the server, `norvegia` the
@@ -228,7 +229,7 @@ channel, a declared exception ([group communication](../kb/group-communication.m
 in this task. The dependency on [project name](project-name.md) holds for the versioned
 package only: a package published under a provisional name would make the
 rename reach registries and strangers (custodian, 2026-12-03). View publishing
-is its own task and does not wait for it. The English translation closed on
+was decided on 2026-12-22 without it (`kb/view-publishing.md`). The English translation closed on
 2026-11-30 (in Git).
 
 On 2026-11-14 the custodian set the group coordinator's direction: one site per
@@ -239,12 +240,11 @@ valid while there is one custodian; adoption by strangers remains here.
 
 Distribution became a purpose on 2026-11-23. The task closes when the three
 surfaces are divided into executable work: observation in the
-[incoming channel](incoming-channel.md), view publishing in
-[view publishing](view-publishing.md) since 2026-12-03; the versioned package
+[incoming channel](incoming-channel.md), view publishing
+decided on 2026-12-22 (`kb/view-publishing.md`); the versioned package
 remains, after the project name.
 
 Connections:
 
 - [view-publishing](../kb/view-publishing.md)
 - [method-observatory](../kb/method-observatory.md)
-- [view publishing](view-publishing.md)

@@ -109,7 +109,7 @@ disappear: it moves to where the view is read.
   safeguard must pass, but its output does not enter the commit and does not
   replace the published view.
 - **The published view** derives from a clean commit and exposes that commit
-  (`view-publishing`, «Pubblicazione»): its freshness is the distance between
+  (`view-publishing`, «Publishing»): its freshness is the distance between
   the served revision and the remote reference, measurable without opening a
   page.
 

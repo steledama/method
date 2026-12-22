@@ -24,7 +24,6 @@ versioned package.
 
 | Cycle   | Obj. | Task                      | Dep.           |
 | ------- | ---- | ------------------------- | -------------- |
-| dev     | S    | View publishing           | —              |
 | dev     | S    | Group memory              | w2             |
 | runtime | 3    | Incoming channel          | w1             |
 | dev     | S    | Project name              | p1             |
@@ -50,8 +49,8 @@ Wait (`w`) and pause (`p`) legend, with wake-up and review deadline
   rename reaches people and registries that cannot be recalled
   (`o2/project-name.md`); by: 2027-02-28
 
-Dependencies follow the specifications: the name blocks only the package, not
-view publishing.
+Dependencies follow the specifications: the name blocks only the versioned
+package.
 
 ## Recurrences
 
