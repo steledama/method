@@ -125,6 +125,15 @@ The agent never writes into recollection; only the extractor does.
 
 The change to the `CLAUDE.md` «Memory» rule is applied (decision below).
 
+## Git first (custodian, 2026-12-22)
+
+Rereading the five questions against the fear of memory in host dotfiles: two
+are better answered in Git. The procedure that handled an item goes in the
+commit body (incoming channel, step 8). The denials of a round belong in the
+round's report and commit body. The canonical `cycle` protocol does not ask
+for them yet, and adding that changes the protocol for every adopter (step 8). Recollection keeps the other three, which by
+nature do not reach a commit. The rule is in `autonomy.md`, «Recollection».
+
 ## Decision of 2026-12-22
 
 The custodian decides that recollection enters the method, in mode
@@ -138,16 +147,28 @@ That is the agent's reading of «on request», written into the criterion.
 1. ~~Questions from real episodes~~ done 2026-12-22, above.
 2. ~~Schema, location and access modes~~ done 2026-12-22, above.
 3. ~~Custodian's decision~~ done 2026-12-22: `on request`.
-4. Write the extractor as a canon tool in `o3/`: it reads Claude Code and
-   Codex transcripts and builds the SQLite file outside the checkout, for
-   one host first (`luna`). It writes only the file declared in the schema,
-   and a second run rebuilds the same file from the same sources.
-5. Collecting from the other hosts of the group (`deck`) is the host's
+4. ~~Write the extractor~~ done 2026-12-22 for Claude Code:
+   `o3/recollection.py`, tests in `tests/test_recollection.py`. It takes
+   `--db` with no default and refuses a path inside a Git working tree.
+   `build` drops and rebuilds the file; a second run gives the same rows.
+   `search`, `episode` and `refs` open the file read only. Measured on `luna`
+   on 2026-12-22, with the file in the session's scratch folder: 24 episodes
+   from five repositories and 1224 events. `refs 4fd755c` leads back to the
+   episode that made that commit. Codex is not read: there was no Codex
+   session on `luna` to check its format against.
+5. Declare the location of the file on `luna`, and when it is rebuilt, in
+   `nixos`: a proposal through the session channel, at the custodian's
+   request. Until then no file is kept: a query on request builds it in a
+   temporary folder and deletes it afterwards.
+6. Collecting from the other hosts of the group (`deck`) is the host's
    concern: a proposal to `nixos` through the session channel, at the
    custodian's request.
-6. First query on request: whether `/intake` routed #5, on the `deck`
+7. First query on request: whether `/intake` routed #5, on the `deck`
    transcript of 2026-12-13. The answer closes or keeps open step 8 of
    [incoming channel](incoming-channel.md).
+8. Propose to the custodian the line of the canonical `cycle` report that
+   lists the denied tool calls of the round. It changes a protocol that
+   adopters read from `main`, so it waits for the custodian's decision.
 
 ## Completion criterion
 

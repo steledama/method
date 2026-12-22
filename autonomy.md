@@ -88,6 +88,15 @@ does not read recollection as a channel: that would be the next mode,
 `perceive`, which the custodian has not granted. A finding that has to last
 returns to the repository through `/commit`.
 
+Git comes first, decided by Stefano on 2026-12-22. A question about episodes
+that comes back becomes a versioned field (a trailer, a line in the body of
+the round's commit, a step of the task), not a query asked again each time.
+Recollection keeps only what by nature does not reach a commit: what was said
+in chat, what a session saw, what passed between sessions. Its file lives
+where the host declares it, outside every checkout, and the tool
+(`o3/recollection.py`) is versioned. A dotfile on one host that the project
+does not declare is the failure this rule prevents.
+
 ## Oversight and further development
 
 The first check is the cycle report with inspectable diff and commit; frequent

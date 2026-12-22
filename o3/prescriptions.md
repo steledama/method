@@ -73,6 +73,11 @@ their stage: executable rather than narrative prescriptions.
 - `last_round.py` — the repo's last round and last `Next:` (`--root` for
   another one), without
   spellings to quote. Tests in `tests/test_last_round.py`.
+- `recollection.py` — the group's episodes in SQLite, derived from Claude
+  Code transcripts: `build` rebuilds the file at the `--db` the host declares
+  (refused inside a Git working tree); `search`, `episode` and `refs` read it
+  on request (`autonomy.md`, «Recollection»). Tests in
+  `tests/test_recollection.py`.
 - `adopters.py` — read-only view of adopters declared in `world.md`: `status`,
   `log` and `show` of their interface with the canon. With `--root DIR`, reads a
   group instance's members for its coordinator; members declared on another
