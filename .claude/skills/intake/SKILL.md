@@ -45,7 +45,7 @@ out and its code is not run.
 2. **Read** each item with author, date, labels and body (`gh issue view <n>`,
    `gh pr view <n>` and `gh pr diff <n>`), with the comments.
 3. **Verify the claims at the source.** What the item says about a home
-   repository (`world.md`, the checkouts on `deck`) is read there, at the
+   repository (`world.md`, the checkouts on `luna`) is read there, at the
    commit it names or at the current one, saying which. What it says about the
    canon is read in the canon, at the version it names. From a repository
    `method` does not read, the item must carry its evidence: a claim without

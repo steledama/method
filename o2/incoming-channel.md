@@ -123,7 +123,12 @@ him: it is an outward act in a public place.
    verifies, classifies and proposes, a channel of `perceive`; `answer <n>`
    applies the decision and answers on GitHub, an act of `perform`
    (`o3/skills/cycle.md`, «Domain procedure»). The answer is sent with the
-   custodian's consent to its text. To test on the next real item.
+   custodian's consent to its text. To test on the next real item:
+   [#5](https://github.com/steledama/method/issues/5) came on 2026-12-13 and
+   was accepted that day (`39cfd8e`), but neither the commit nor this file
+   says whether `/intake` routed it, and the custodian does not recall
+   (2026-12-22); it does not count as the test. The next item routed by
+   `/intake route` records the skill in its commit body.
 
 ## Completion criterion
 

@@ -9,7 +9,7 @@ The repository's own part of the canonical
 
 ## Start
 
-The canon's checkout lives on `deck`; the pull there also republishes the
+The canon's checkout lives on `luna`; the pull there also republishes the
 `method` view served on the private network.
 
 ## Domain procedure

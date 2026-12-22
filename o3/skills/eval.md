@@ -12,7 +12,7 @@ runtime World is the adopters, so its channels read them, not a domain.
 
 - **Adopters' markers**: `i3/method-alignment.md` in the home checkouts that
   `world.md` declares readable live (`method`, `nixos`, `economia`, `salute`,
-  `sdr` on `deck`), every round. Work adopters are territory, not checkouts to
+  `sdr` on `luna`), every round. Work adopters are territory, not checkouts to
   read: their declared canon version is authoritative for them.
 - **Issues and pull requests** on `steledama/method`, every round, through
   `/intake route` ([intake](../../.claude/skills/intake/SKILL.md)): their
