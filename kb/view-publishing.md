@@ -159,7 +159,7 @@ it. The contract is portable, independent of the host's system:
   makes the error consultable (`/_status`);
 - **the swap reloads the views, not the server**: the serving process keeps
   the code loaded at startup. A commit that changes `serve.py` or the local
-  modules it imports (today `repo_root` and `gruppo`) reaches operation only
+  modules it imports (today `repo_root` and `group`) reaches operation only
   after a restart, and the host's trigger must provide for it: for example a
   restart when the fingerprint of the `o3/view/` code changes with respect to
   the one loaded, including that of the canon's `o3/view/` if the server comes
@@ -215,19 +215,19 @@ home of the group already reads the rest: it changes with the README, without
 touching the instance.
 
 The `## Members` section declares only what the site cannot deduce: a
-`Titolo:` line for the name of the site, an `Introduzione:` line for the
+`Title:` line for the name of the site, an `Introduction:` line for the
 sentence that presents it, the link on the name of each entry as the URL of
 the repository, offered in every tile to whoever wants to know more, and under
-each entry a nested list of optional fields. `indirizzo` leads to a view
+each entry a nested list of optional fields. `address` leads to a view
 served by another host, whose title, incipit and state the home reads at every
 request (a host that asks for a password, or a certificate the coordinator
-does not trust, reads as not reached); `fuori metodo` marks a member of the group that does not adopt the
-method, rendered as a static tile, without link or version; `descrizione` is
+does not trust, reads as not reached); `outside method` marks a member of the group that does not adopt the
+method, rendered as a static tile, without link or version; `description` is
 the text of whoever does not publish a view, the members outside the method,
 and the fallback of a member that does not publish yet. The instance stays at
 the top, declared coordinator. The labels follow the language of the
-instance, `LINGUA` of its `project.py`. The detailed contract is in
-`o3/view/gruppo.py`.
+instance, `LANGUAGE` of its `project.py`. The detailed contract is in
+`o3/view/group.py`.
 
 ### Accent of the group
 
