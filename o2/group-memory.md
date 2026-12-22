@@ -1,6 +1,7 @@
 ---
 summary: "A record of group episodes (conversations, cycles, denials) in SQLite outside Git, governed by the method with access declared in the delegation, distinct from versioned repository memory. The current CLAUDE.md rule excludes it; the custodian decides any canon change when its form is mature."
 cycle: dev
+decide: "Does recollection enter the canon, and at which first access mode: none, on request in session, or as a perceive channel?"
 ---
 
 # Group memory
@@ -44,12 +45,100 @@ and Buzz (integration study closed 2026-11-24, in Git):
 - **provenance**: a decision using a recollection cites it in the report;
 - **one recollection per group, not per host**.
 
+## Questions from real episodes (2026-12-22)
+
+Each question below was asked in a real episode and Git could not answer it.
+What Git already answers stays out: what changed, who decided it (the
+`Autonomy:` trailer) and what each stage produced (`Outcomes:`).
+
+- **Which procedure handled an item?** Issue #5 (2026-12-13) was accepted in
+  `39cfd8e`, but neither the commit nor the task says whether `/intake` routed
+  it, and the custodian does not recall (2026-12-22). So the skill's first
+  real test cannot be counted ([incoming channel](incoming-channel.md),
+  step 8).
+- **What did a past session see, and what did it leave out?** Issue #2 waited
+  three days. That the 2026-12-08 routing named only the forwarded issues is
+  derived from step 6 of the same task and was not confirmed by that session.
+- **What did the agent claim in chat before an act?** The delegation case of
+  2026-12-03 ([capture](../i1/delegation-case-method-2026-12-03.md)): a chat
+  claim was wrong on two points out of three. The check in
+  [delegable reconstruction](../i3/delegable-reconstruction.md), «Does the rule
+  work in chat?», depends on sample reviews of reports outside the rounds,
+  and those reports leave no versioned trace.
+- **Which tool calls were denied, and were they retried?** The `nixos` round
+  of 2026-10-24 (`kb/agent-as-user.md`): a denied command was never retried,
+  and no other tool of the round could see what it would have shown.
+- **What passed between sessions, and at whose request?** A forward such as
+  the `nixos` mail of 2026-12-21 (`4fd755c`), or the deadlock between two
+  sessions in the `abbinatore` case of 2026-11-20.
+
+One case shows the opposite path: empty outcomes «returned in conversation and
+left no trace» until the `Outcomes:` trailer moved them into the repository
+([tripartite arms](../i3/tripartite-skill-arms.md)). That is the condition
+«what matters returns to the repo» at work. An episode that keeps recurring
+becomes a versioned field; it does not stay in recollection.
+
+### Where the episodes are now (measured on `luna`, 2026-12-22)
+
+- **Harness transcripts** are per host and per project directory. On `luna`,
+  `method` has two transcripts, the oldest from 2026-12-17, the day the home
+  checkouts moved from `deck`. Everything earlier, including the #5 session,
+  is on `deck` or lost. `deck` was not read. Retention is the harness default
+  because `cleanupPeriodDays` is not set in `~/.claude/settings.json`; that
+  default is declared by the vendor and was not measured here.
+- **Session-channel mail** reaches the pane's inbox (message #24 is still
+  readable there). TUIOS's saved session state (`~/.local/state/tuios/sessions/`)
+  does not contain the mail. Whether mail survives the pane or the daemon was
+  not checked.
+
+The same group already has its episodes on two hosts: that is the reason for
+the condition «one recollection per group, not per host».
+
+## Proposal (agent, 2026-12-22)
+
+**Schema**: one SQLite file derived from the sources, which can be rebuilt by
+reading them again:
+
+- `episode`: group, repository, host, harness, source reference (transcript
+  file and id, mail id), start, end, kind (`session`, `round`, `message`);
+- `event`: episode, time, kind (`skill`, `denial`, `message`, `question`,
+  `answer`, `claim`), actor, a short excerpt, never the whole transcript;
+- `ref`: event → commit SHA, issue or pull request, file. These links let a
+  commit lead back to its episode and an episode lead to its commits.
+
+**Location**: on the coordinator's host (`luna` for the home group), outside
+every checkout and never served by the group site. That site has no
+authentication of its own
+([capture](../i1/group-site-auth-nixos-2026-12-08.md)), and the episodes of
+`salute` and `economia` carry health and finance data. The extractor would be a
+canon tool with `--root`, like the coordinator's tools. Which hosts it collects
+from and when is the host's concern, declared in `nixos`.
+
+**Access modes**, written in `autonomy.md` and advanced one at a time:
+
+1. `none`: the current rule.
+2. `on request`: in session, when the custodian asks, the agent queries
+   recollection and cites the episode id in its report.
+3. `perceive`: a round reads it as a channel, for example to count denials or
+   to find an item routed without a trace.
+
+The agent never writes into recollection; only the extractor does.
+
+**Change to the `CLAUDE.md` «Memory» rule** (draft): harness memory stays
+excluded. Recollection is allowed at the access mode `autonomy.md` declares,
+as derived material outside Git. Every decision that uses an episode cites
+it, and a finding that has to last returns to the repository through
+`/commit`.
+
 ## Steps
 
-1. Gather from real episodes (sessions, messages, cycles) which questions
-   recollection should make answerable and which currently have no answer.
-2. Propose a schema, location on the coordinator host and access modes.
-3. Bring the proposed change to the `CLAUDE.md` «Memory» rule to the custodian.
+1. ~~Gather from real episodes which questions recollection should make
+   answerable~~ done 2026-12-22, above.
+2. ~~Propose a schema, location on the coordinator host and access modes~~
+   done 2026-12-22, above.
+3. The custodian decides (`decide:`). If the answer is yes, the first mode and
+   the extractor follow; with `on request`, the first test is the #5 question
+   on the `deck` transcripts.
 
 ## Completion criterion
 
