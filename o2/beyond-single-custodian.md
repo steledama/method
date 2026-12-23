@@ -145,8 +145,8 @@ shares.
 Acts outside this repository, left to the custodian and the work sessions:
 
 - ~~moving the `svezia` checkout from the detached tag to `main`~~ (done);
-- the push credentials used on `svezia`: `tt-sviluppo` lost write access on
-  2026-11-23, so the push needs an account with write access to `method`;
+- ~~the push credentials used on `svezia`~~ (done: the custodian gave
+  `tt-sviluppo` write access to `method` again, and the trial push passed);
 - ~~the work adopters' profiles changed from `tag` to `main` mode through their
   coordinator `nixos-lavoro`~~ (done; the `bi` exception above stays at a tag).
 
