@@ -149,11 +149,21 @@ report.
 
 ## Remote pull
 
+Since 2026-12-23 two checkouts of `method` are live and both commit and push
+to `main`: `luna` (home, serves the view at `luna:8002/method/`) and `svezia`
+(work, read by the work adopters beside it). Before the first act of a session
+and before every commit, run `hostname`, then `git pull --ff-only`: if the
+checkouts have diverged, stop and tell the custodian instead of merging. On
+`luna` a pull changes HEAD and so republishes the view, which is why the
+commit gate's view check runs on either host.
+
 Since 2026-10-09 the custodian authorizes pulling the current branch from
-`origin` without asking: at session start, before a round and when a comparison
-finds the checkout behind. Use `git pull --ff-only` only with a clean working
-tree. With local changes or a divergent branch, do not merge or rebase on your
-own: stop and report. This applies to the repository where the agent works and
+`origin` without asking: at session start, before a round, before every commit
+and when a comparison finds the checkout behind. Use `git pull --ff-only` with
+a clean working tree, except before a commit: there the changes to commit are
+in the tree, and Git refuses a pull that would overwrite them. If it refuses,
+or the branch has diverged, do not merge, rebase or stash on your own: stop and
+report. This applies to the repository where the agent works and
 the `method` checkout it reads in `main` mode, not to other repository
 checkouts where another session may be working: `fetch` and `origin` suffice
 to check those. A checkout adopted at a tag is never pulled: it moves only to

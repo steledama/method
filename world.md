@@ -19,9 +19,11 @@ actually served.
 
 Only home-repo checkouts (`method`, `nixos`, `economia`, `salute`, `sdr`) live
 on `luna`, the home server: they are the only ones `method` reads live. Work adopters are
-territory, not checkouts to read: others maintain them, their coordinator
-`nixos-lavoro` reads them, and their declared canon version is authoritative for
-them (`kb/method-development.md`, «Versions»).
+territory, not checkouts to read: their coordinator `nixos-lavoro` reads them.
+Since 2026-12-23 they read `method` at `main` from a live checkout on `svezia`,
+pulled like the one on `luna`, no longer at a tag: `method` is used only by the
+custodian, in two domains of his ([beyond a single
+custodian](o2/beyond-single-custodian.md), «Revision of 2026-12-23»).
 
 - **[nixos](https://github.com/steledama/nixos)** — Declarative NixOS
   configuration of home hosts (`luna`, `deck`, `game`; `neve` left the flake
@@ -80,8 +82,11 @@ home) in [world](kb/world.md).
 - Adopting repositories — local or remote checkouts declared in the territory
   above, not gathered in a root symlink called `world/`: the runtime channel is
   conceptual and operational and does not depend on that path name.
-- The **development** World is the method checkout: nodes, tools and the
-  surfaces that make them usable. Edits and commits change it; lint, audit and
+- The **development** World is the method checkout, two of them kept in step
+  through GitHub: `luna` at home, which serves the view, and `svezia` at work,
+  beside the work adopters; each commits to `main` after a fast-forward pull
+  ([CLAUDE.md](CLAUDE.md), «Remote pull»). Nodes, tools and the surfaces that
+  make them usable. Edits and commits change it; lint, audit and
   build check observable properties ([world](kb/world.md)).
 
 Adopter territory is indexed here and read by the observatory

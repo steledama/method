@@ -30,7 +30,9 @@ observation to reception.
 - **In the other direction, versions with a changelog**: the first `method` Git
   tag, where the `svezia` checkout stops instead of `main`. This is an act of
   `nixos-lavoro`; adoption via `/method` then reads the distance between two
-  versions, not two arbitrary commits.
+  versions, not two arbitrary commits. Deferred on 2026-12-23: `svezia` reads
+  `main` again ([beyond a single custodian](beyond-single-custodian.md),
+  «Revision of 2026-12-23»).
 
 ## Remaining cleanup
 

@@ -1,5 +1,5 @@
 ---
-summary: "The method moves beyond a single custodian: on 2026-11-23 distribution became a project purpose. Versioned method can be adopted by people unknown to the custodian in repos he does not control; signals arrive through issues and PRs rather than audits. tt-sviluppo is the first adopter treated as external. View publishing became its own task on 2026-12-03 and was decided on 2026-12-22; the versioned package remains, after the project name."
+summary: "The method moves beyond a single custodian: on 2026-11-23 distribution became a project purpose. Versioned method can be adopted by people unknown to the custodian in repos he does not control; signals arrive through issues and PRs rather than audits. tt-sviluppo is the first adopter treated as external. View publishing became its own task on 2026-12-03 and was decided on 2026-12-22; the versioned package remains, after the project name. On 2026-12-23 the custodian deferred the work group's tag and outsider role: method is his alone today, so luna and svezia are both live checkouts on main."
 cycle: dev
 ---
 
@@ -103,6 +103,45 @@ he does not control. The approach begins immediately:
   `nixos-lavoro`); the versioned package (Distribution, point 1) comes later.
 - **Nothing changes on the home server**: symlink and dogfooding remain the custodian's
   development mode.
+
+## Revision of 2026-12-23
+
+The custodian revises two points of the decision of 2026-11-23, reopened from
+the `sdr` session after `sdr` moved to two live checkouts (`sdr` `81f3d56`).
+His reason: `method` is still immature and today it is used only by him, in
+two domains of his own, home and work; for now practicality and immediacy
+come before the elegance of simulated outside adoption. He also set aside the
+middle way the `sdr` session proposed, a full checkout on `svezia` with
+changes from there through branch and PR.
+
+- **Two live checkouts**: `luna` and `svezia` both commit and push to `main`.
+  Before the first act of a session and before every commit, `hostname` and
+  `git pull --ff-only`; if the checkouts diverge, the agent stops and tells
+  the custodian instead of merging ([CLAUDE.md](../CLAUDE.md), «Remote pull»;
+  [world](../world.md)). It is the scheme `sdr` adopted for itself.
+- **Versions instead of `main`** is deferred: the `svezia` checkout reads
+  `main`, pulled, no longer a tag. Pulling also matters for the adopters beside
+  it: a work repository updated against a stale `method` can fail its audit.
+- **Write access**: sessions on `svezia` write to the canon directly instead of
+  opening issues and PRs. The incoming channel stays for adopters that are
+  not the custodian's ([incoming channel](incoming-channel.md)).
+
+Deferred, not canceled. The old choice had its reasons: changes from work
+passed through the incoming channel as a third party's would, and the only
+adopter at a tag kept the distribution path in use (`/method` in `tag` mode,
+the `method_version` marker, release notes as the list of prescriptions to
+adopt). Those parts stay in the canon (`kb/method-development.md`,
+«Versions») with no adopter exercising them until the condition returns: the
+first adopter outside the custodian, or a domain that is not his. Then the
+work group can go back to a tag, if it is still the closest test available.
+
+Acts outside this repository, left to the custodian and the work sessions:
+
+- moving the `svezia` checkout from the detached tag to `main`;
+- the push credentials used on `svezia`: `tt-sviluppo` lost write access on
+  2026-11-23, so the push needs an account with write access to `method`;
+- the work adopters' profiles, whose `version` section declares `tag` mode,
+  changed to `main` through their coordinator `nixos-lavoro`.
 
 ## `sdr` adoption, 2026-11-29
 
