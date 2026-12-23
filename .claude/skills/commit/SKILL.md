@@ -34,6 +34,17 @@ out without a new confirmation. Ask only for changes of purposes, territory or
 delegation, unauthorized acts or decisive uncertainties the sources cannot
 resolve. A suspended point does not block independent and verifiable changes.
 
+**0. Canon up to date** — The gate runs the canon's tools, so a stale canon
+judges the commit by rules that no longer hold: a commit to `method` from
+another host can land while this session is open. In an adopter whose `/method`
+profile declares `main` mode, `git fetch` the `<canon>` checkout first; if it
+is behind `origin` and its working tree is clean, `git pull --ff-only` it. A
+dirty canon tree means a `method` session is working there: do not pull, run
+the gate anyway and say in the report that the canon was behind. In `tag` mode
+the checkout moves only after a review: leave it. In the canon itself the
+repository's own pull before the commit covers it (its `CLAUDE.md`, «Remote
+pull»).
+
 **1. Deterministic checks** — Formatters, KB audit when `kb/` changes
 (frontmatter, `Connections:`, links and catalog), view check and tests are run
 by the gate at step 3 of the procedure. Resolve within the mandate what it
