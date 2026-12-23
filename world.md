@@ -21,8 +21,9 @@ Only home-repo checkouts (`method`, `nixos`, `economia`, `salute`, `sdr`) live
 on `luna`, the home server: they are the only ones `method` reads live. Work adopters are
 territory, not checkouts to read: their coordinator `nixos-lavoro` reads them.
 Since 2026-12-23 they read `method` at `main` from a live checkout on `svezia`,
-pulled like the one on `luna`, no longer at a tag: `method` is used only by the
-custodian, in two domains of his ([beyond a single
+pulled like the one on `luna`, no longer at a tag; the exception is the `bi`
+checkout of the only other person using the method, still at a tag. `method`
+is used mainly by the custodian, in two domains of his ([beyond a single
 custodian](o2/beyond-single-custodian.md), «Revision of 2026-12-23»).
 
 - **[nixos](https://github.com/steledama/nixos)** — Declarative NixOS

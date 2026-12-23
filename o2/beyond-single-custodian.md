@@ -131,17 +131,24 @@ passed through the incoming channel as a third party's would, and the only
 adopter at a tag kept the distribution path in use (`/method` in `tag` mode,
 the `method_version` marker, release notes as the list of prescriptions to
 adopt). Those parts stay in the canon (`kb/method-development.md`,
-«Versions») with no adopter exercising them until the condition returns: the
-first adopter outside the custodian, or a domain that is not his. Then the
-work group can go back to a tag, if it is still the closest test available.
+«Versions»), until the condition returns: the first adopter outside the
+custodian, or a domain that is not his. Then the work group can go back to a
+tag, if it is still the closest test available.
+
+Outcome, reported by `nixos-lavoro` to the custodian the same day: the `svezia`
+checkout and the work adopters moved from the tag to `main`. One checkout stays
+at a tag: the `bi` checkout of the only other real person who uses the method,
+on `svezia`. It keeps `tag` mode in use on the field, and it is the case to
+watch for the resume condition: an adopter not the custodian's, in a domain he
+shares.
 
 Acts outside this repository, left to the custodian and the work sessions:
 
-- moving the `svezia` checkout from the detached tag to `main`;
+- ~~moving the `svezia` checkout from the detached tag to `main`~~ (done);
 - the push credentials used on `svezia`: `tt-sviluppo` lost write access on
   2026-11-23, so the push needs an account with write access to `method`;
-- the work adopters' profiles, whose `version` section declares `tag` mode,
-  changed to `main` through their coordinator `nixos-lavoro`.
+- ~~the work adopters' profiles changed from `tag` to `main` mode through their
+  coordinator `nixos-lavoro`~~ (done; the `bi` exception above stays at a tag).
 
 ## `sdr` adoption, 2026-11-29
 
