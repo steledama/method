@@ -117,6 +117,46 @@ if the line is not read. A ban written without a constraint behind it, or an
 instruction that asks to work around a legitimate but denied gesture, is a
 sign and points to a gap to close on the tool.
 
+## The error is a perception
+
+What holds for the denial holds for every error, the custodian's or the
+agent's: it is a perception of the system, not a fault to absorb. Calling it
+«human error», or «agent error», closes the inquiry at the person and spares
+the system the question that matters: it happened, can it be kept from
+happening again, and at which level? For the agent the question is sharper,
+because it does not remember: a lesson it is only told is lost at the next
+session, and the same error comes back.
+
+What recurs is the class, not the instance: the answer is designed for the
+class. Three levels, in rising order of cost to build and falling order of
+cost at every run:
+
+- **sign**: a sentence in a skill or a ban in `CLAUDE.md`. Paid at every run,
+  it holds only while it is read and followed («The sign» above);
+- **procedure**: a step added to a protocol. It names the gesture but still
+  leaves it to attention, which is what failed;
+- **structure**: a constraint, a mapping or a feedback that makes the right
+  act the natural one, or the wrong one visible where it happens: a field the
+  tool reads, a check of the gate, a `probe:` a tool evaluates. It costs a
+  build and something more to read, but it is read when it is due, not at
+  every run.
+
+The level is chosen by recurrence and cost, not by reflex: a structure for
+every slip is the baroque complexity the method guards against
+([tripartite arms](../i3/tripartite-skill-arms.md)). An error caught by the
+custodian rather than by a stage is itself the signal that no structure
+covered it.
+
+Two cases of 2026-12-24 share one class, a wait checked by the agent's
+attention instead of by a structure. In `method`, a wait outlived the
+decision that removed who would produce its arrival: the decision lived in
+one task, the wait in the plan, and nothing mapped one onto the other. In
+`economia`, a wait whose arrival named a mail thread was read on the window
+of new mail, and the reply that fell outside it stayed unseen for five days.
+The structural candidates are a wait that names the actor or the object its
+arrival depends on, and an arrival written as a `probe:` a tool evaluates; two
+cases, a hypothesis until a third.
+
 ## Review criteria
 
 For skills, prompts, permissions and scripts:
@@ -145,6 +185,8 @@ For skills, prompts, permissions and scripts:
   agent loses: the `salute` round of 2026-10-28 read a `modified_at` in UTC as
   local time and wrote 2:00 instead of 3:00. The fix lies in the tool's
   output, not in an instruction that asks to convert.
+- is every error of the round, the custodian's or the agent's, answered at a
+  declared level (sign, procedure, structure), with the reason for the level?
 
 The review belongs to whoever designs the artifact, in session with the
 custodian when it touches permissions or prescriptions. The agent perceives
@@ -158,6 +200,10 @@ and proposes; it does not widen its own perimeter by itself.
   communicate; signifier and feedback. Ch. 4 «Knowing What to Do:
   Constraints, Discoverability, and Feedback». Provenance and limit of the
   local copy in the `world.md` register.
+- Donald Norman, _The Design of Everyday Things_, Revised and Expanded Edition
+  (Basic Books, 2013), Ch. 5 «Human Error? No, Bad Design»: error as a design
+  problem, the search for root causes. Cited from memory: the local copy is
+  not observable (`world.md`), verbatim verification suspended.
 
 Connections:
 

@@ -5,6 +5,13 @@ canon to adopters without micromanaging their queues**: human–LLM shared
 cognition supported by portable, model-independent, adaptable, self-correcting
 artifacts that are rigorous about sources.
 
+Its design stance is **agent-centered design**: Norman's human-centered design
+extended to every agent that acts in the artifact, human or AI (the
+theoretical register of [agent](kb/agent.md)). An error, whoever makes it, is
+read as a perception of the system and answered by designing conditions that
+make the right act natural, before adding rules
+([agent as user](kb/agent-as-user.md)).
+
 ## Runtime objectives
 
 ### 1. Steward a coherent canon faithful to its sources
