@@ -99,8 +99,9 @@ their stage: executable rather than narrative prescriptions.
   `python3 -m unittest discover -s tests -p 'test_commit_gate.py'`.
 - `skill_tools.py` — deterministic skill and permission measurements and
   checks, without judgment ([skill](../kb/skill.md)), reading each skill's
-  profile in `o3/skills/` beside it: `audit`, `rank`, and
-  `repeat` for verbatim repetition of nodes and other skills per section. Test:
+  profile in `o3/skills/` beside it: `audit`, `rank`,
+  `repeat` for verbatim repetition of nodes and other skills per section, and
+  `permissions` for allow and deny rule by rule (`--root`, repeatable). Test:
   `python3 -m unittest discover -s tests -p 'test_skill_tools.py'`.
 - `view/` — view builders launched from this checkout for each repo (canon,
   see [view](../kb/view.md)):

@@ -8,6 +8,12 @@ permissions from `.claude/settings.json` (session). Commands and prohibitions
 are also collected from `CLAUDE.md` and `AGENTS.md`. The canon is found through
 the adopter's `method/` symlink; in `method` the canon is the repo itself.
 
+`permissions` lists, rule by rule, the `deny` and `allow` of
+`.claude/settings.json` and of the host-local `.claude/settings.local.json`,
+grouped by tool and by the first word of a `Bash` command: a proposal on a
+repository's permissions cites these rules, never «the block»
+(`kb/agent-as-user.md`).
+
 Command extraction is heuristic: it reads code spans with at least one argument
 and the lines of code blocks whose first token is an executable. Candidates
 are to be classified, not blindly corrected.
@@ -29,6 +35,8 @@ from pathlib import Path
 SKILLS = Path(".claude/skills")
 PROFILES = Path("o3/skills")
 SETTINGS = Path(".claude/settings.json")
+LOCAL_SETTINGS = Path(".claude/settings.local.json")
+RULE = re.compile(r"^(\w[\w-]*)(?:\((.*)\))?$", re.DOTALL)
 INSTRUCTIONS = (Path("CLAUDE.md"), Path("AGENTS.md"))
 GATE = Path("o3/commit_gate.py")
 DAYS = 30
@@ -188,6 +196,50 @@ def denied_in(path: Path) -> list[str]:
         return []
     data = json.loads(path.read_text(encoding="utf-8")).get("permissions", {})
     return [v[5:-1] for v in data.get("deny", []) if v.startswith("Bash(") and v.endswith(")")]
+
+
+def group_of(rule: str) -> str:
+    """`Bash(git push *)` -> `Bash git`; `WebFetch(domain:x)` -> `WebFetch`."""
+    found = RULE.match(rule.strip())
+    if found is None:
+        return "unreadable"
+    tool, inside = found.groups()
+    if tool == "Bash" and inside:
+        return f"Bash {inside.split()[0]}"
+    return tool
+
+
+def permissions(roots: list[Path]) -> str:
+    """Every rule of the permissions, per file, list and group: evidence to cite."""
+    out: list[str] = []
+    for root in roots:
+        out.append(f"# {root.resolve().name}")
+        found = False
+        for rel in (SETTINGS, LOCAL_SETTINGS):
+            path = root / rel
+            if not path.exists():
+                continue
+            found = True
+            try:
+                data = json.loads(path.read_text(encoding="utf-8")).get("permissions", {})
+            except (OSError, json.JSONDecodeError) as error:
+                out += ["", f"## {rel.as_posix()}: unreadable ({error})"]
+                continue
+            for key in ("deny", "ask", "allow"):
+                rules = [r for r in data.get(key, []) if isinstance(r, str)]
+                if not rules and key == "ask":
+                    continue
+                out += ["", f"## {rel.as_posix()} — {key}: {len(rules)} rules"]
+                groups: dict[str, list[str]] = {}
+                for rule in rules:
+                    groups.setdefault(group_of(rule), []).append(rule)
+                for name in sorted(groups):
+                    out.append(f"- {name} ({len(groups[name])}):")
+                    out += [f"  - `{rule}`" for rule in groups[name]]
+        if not found:
+            out += ["", "no permission file"]
+        out.append("")
+    return "\n".join(out).rstrip() + "\n"
 
 
 def matches(command: str, pattern: str) -> bool:
@@ -598,9 +650,15 @@ def main(argv: list[str] | None = None) -> int:
     )
     p_repeat.add_argument("--root", type=Path, default=Path("."))
     p_repeat.add_argument("--skill", help="only this skill")
+    p_perm = sub.add_parser(
+        "permissions", help="allow and deny rule by rule, grouped by tool and command"
+    )
+    p_perm.add_argument("--root", type=Path, action="append", help="repeatable; default .")
     args = parser.parse_args(argv)
     if args.command == "audit":
         print(audit(args.root))
+    elif args.command == "permissions":
+        print(permissions(args.root or [Path(".")]), end="")
     elif args.command == "rank":
         print(rank(args.root))
     else:

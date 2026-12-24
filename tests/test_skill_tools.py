@@ -45,6 +45,45 @@ class PermissionTests(unittest.TestCase):
         self.assertEqual(MODULE.parts("git log | head"), ["git log", "head"])
 
 
+class PermissionListTests(unittest.TestCase):
+    """Every rule written out, per file, list and group: a proposal cites them."""
+
+    def test_groups_by_tool_and_command_root(self):
+        self.assertEqual(MODULE.group_of("Bash(git push --force*)"), "Bash git")
+        self.assertEqual(MODULE.group_of("Bash(gwscli gmail reply*)"), "Bash gwscli")
+        self.assertEqual(MODULE.group_of("WebFetch(domain:example.org)"), "WebFetch")
+        self.assertEqual(MODULE.group_of("Read"), "Read")
+
+    def test_deny_and_allow_are_never_mixed(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            settings = {
+                "permissions": {
+                    "deny": ["Bash(git reset*)", "Bash(gwscli gmail send_message*)"],
+                    "allow": ["Bash(git push)"],
+                }
+            }
+            write(root, ".claude/settings.json", json.dumps(settings))
+            write(
+                root,
+                ".claude/settings.local.json",
+                json.dumps({"permissions": {"allow": ["Read"]}}),
+            )
+            out = MODULE.permissions([root])
+        deny = out.split("— deny:")[1].split("## ")[0]
+        self.assertIn("- Bash git (1):", deny)
+        self.assertIn("`Bash(gwscli gmail send_message*)`", deny)
+        self.assertNotIn("git push", deny)
+        self.assertIn(".claude/settings.local.json — allow: 1 rules", out)
+
+    def test_missing_and_unreadable_files_are_said(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            self.assertIn("no permission file", MODULE.permissions([root]))
+            write(root, ".claude/settings.json", "{broken")
+            self.assertIn("unreadable", MODULE.permissions([root]))
+
+
 class ExtractionTests(unittest.TestCase):
     def test_spans_with_arguments_and_code_blocks(self):
         lines = [

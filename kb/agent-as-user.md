@@ -175,7 +175,10 @@ For skills, prompts, permissions and scripts:
   a read of the configuration (`method`, 2026-12-24). The irreversible acts
   it meant to guard, such as rewriting the published history, are guarded
   where they happen, on the remote or in a hook, not on the command's
-  spelling;
+  spelling. A proposal to change another repository's permissions cites
+  the rules it touches one by one, from `skill_tools.py permissions`, never
+  «the block»: a deny block mixes constraints of different kinds, such as git
+  and the ban on sending mail (`economia` and `salute`, 2026-12-24);
 - are the recorded denials classified, and is each one closed on the
   constraint or on the tool?
 - how much does the skill weigh at every run, and which branches can live in
