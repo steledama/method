@@ -125,6 +125,9 @@ demand. Counts and signals are regenerated with `o3/kb_tools.py audit`.
   group and their sessions communicate: principles and channels independent
   of the tool, session messages by capabilities, then the current tool,
   chosen in `sdr`, as the canon's only declared tool exception
+- [recollection](recollection.md) — The group's episodes derived from
+  transcripts outside Git, distinct from versioned memory: conditions, form,
+  access modes, and a host that leaves takes its episodes
 - [consent](consent.md) — Recognizing the authority already granted, asking
   for consent when it is missing and respecting its scope; twin on the
   verification side

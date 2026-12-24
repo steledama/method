@@ -79,7 +79,7 @@ record the decision and date in the body.
 Criterion `recollection-access`, decided on 2026-12-22 by Stefano: mode
 `on request`. Recollection records the group's episodes (sessions, rounds,
 messages between sessions). It is derived material outside Git, and its form
-is in [group memory](o2/group-memory.md). The agent reads it only in session
+is in [recollection](kb/recollection.md). The agent reads it only in session
 and only when the custodian asks. It reads the sources recollection is built
 from (harness transcripts, session-channel mail) the same way, read only. It
 cites the episode it used in its report, and it never writes into

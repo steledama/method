@@ -129,7 +129,10 @@ him: it is an outward act in a public place.
    [#5](https://github.com/steledama/method/issues/5) came on 2026-12-13 and
    was accepted that day (`39cfd8e`), but neither the commit nor this file
    says whether `/intake` routed it, and the custodian does not recall
-   (2026-12-22); it does not count as the test. The next item routed by
+   (2026-12-22); it does not count as the test. Recollection settled that
+   the answer is lost (2026-12-24, on request): the session ran on `neve`
+   (episodes `deck:4d74b8e1`, 10:31Z, and `luna:9320245f`), whose disks
+   were wiped on 2026-12-19 (episode `luna:5092b65e`). The next item routed by
    `/intake route` records the skill in its commit body.
 
 ## Completion criterion

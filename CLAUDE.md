@@ -103,7 +103,7 @@ derived outside Git and governed by the method. Since 2026-12-22 the custodian
 allows it in mode `on request` (`autonomy.md`, «Recollection»): the agent
 reads it, or the transcripts and mail it is built from, only in session when
 the custodian asks, and cites the episode it used. Form and tool are in
-[group memory](o2/group-memory.md).
+[recollection](kb/recollection.md).
 
 ## Tables versus lists
 

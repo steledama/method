@@ -4,7 +4,7 @@ The episodes of the sessions already exist outside the project: Claude Code
 keeps a transcript per session in `~/.claude/projects/`, on the host that ran
 it and with the harness's own retention. This tool is meant to bring them
 under the project's control, not to add one more copy of them in a hidden
-dotfile (`autonomy.md`, «Recollection»; `o2/group-memory.md`):
+dotfile (`autonomy.md`, «Recollection»; `kb/recollection.md`):
 
 - **derived, never a source**: `build` drops and rebuilds the whole file from
   the transcripts; deleting it loses nothing the transcripts do not have;

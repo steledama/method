@@ -241,3 +241,4 @@ Connections:
 - [tasks](tasks.md)
 - [verdict](verdict.md)
 - [agent-as-user](agent-as-user.md)
+- [recollection](recollection.md)
