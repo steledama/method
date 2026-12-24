@@ -170,7 +170,12 @@ For skills, prompts, permissions and scripts:
   sign disguised as a constraint: it is removed, and the guard goes where the
   gesture is decided. The case is full staging, denied as `git add -A` and
   granted as `git add` of a folder; the real check is the comparison of
-  `git status` before staging;
+  `git status` before staging. The opposite failure is a deny wider than the
+  gesture: `git merge*` denied the read-only `git merge-base` and `git config*`
+  a read of the configuration (`method`, 2026-12-24). The irreversible acts
+  it meant to guard, such as rewriting the published history, are guarded
+  where they happen, on the remote or in a hook, not on the command's
+  spelling;
 - are the recorded denials classified, and is each one closed on the
   constraint or on the tool?
 - how much does the skill weigh at every run, and which branches can live in
