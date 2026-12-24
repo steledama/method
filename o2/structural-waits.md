@@ -61,8 +61,11 @@ bodies and on the next delegation case of the class.
    `tests/test_deadlines.py`.
 2. `from:` on the waits of `method`: none today, the plan has only `p1`,
    held by the custodian; the first `w` born here declares it.
-3. Message to `economia`: the `thread` probe type, and the `from:` field
-   available with `/method`.
+3. ~~Message to `economia`~~ sent 2026-12-24 on the custodian's request
+   (session channel, message 36): the `thread` probe type on its read-only
+   mail tool, an act of that repository; `from:` and the list of arrivals
+   available with `/method`. The issue it had drafted was not opened, and it
+   marked its case acquired (`1d3ae0b`).
 
 ## Completion criterion
 
