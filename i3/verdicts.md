@@ -23,3 +23,4 @@ thread's question: state, dates and outcomes live in the file, updated in place.
 - [foundational-node-maturation.md](foundational-node-maturation.md) — canon hypotheses awaiting a decisive case.
 - [presentation-builder-toolchain.md](presentation-builder-toolchain.md) — how much of the host toolchain may the builders assume?
 - [delegable-reconstruction.md](delegable-reconstruction.md) — where is the boundary of reconstruction delegable to the agent?
+- [error-as-perception.md](error-as-perception.md) — do structural answers to errors hold better than rules?

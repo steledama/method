@@ -17,15 +17,17 @@ a dedicated entry point and group site, with dialogue delegated to the
 session channel's current tool (a declared exception, since 2026-12-05). The canon has been English only
 since `v0.9.0`, and since `v0.11.0` the skills are canonical protocols that
 adopters read with a local profile instead of forking; memory for groups is in
-place since 2026-12-24 ([recollection](../kb/recollection.md)); identity
-and distribution follow, namely a name and a versioned package.
+place since 2026-12-24 ([recollection](../kb/recollection.md)). Since
+2026-12-23 distribution waits: the method is used by its custodian alone, in
+two domains of his, and the work is making it hold there, with structural
+answers to the errors met in use rather than rules
+([error as perception](../i3/error-as-perception.md)); identity and
+distribution follow, namely a name and a versioned package, both paused.
 
 ## Tasks
 
 | Cycle | Obj. | Task                      | Dep.           |
 | ----- | ---- | ------------------------- | -------------- |
-| dev   | S    | Permissions by rule       | —              |
-| dev   | S    | Structural waits          | —              |
 | dev   | S    | Project name              | p1             |
 | dev   | S    | Beyond a single custodian | ↳ Project name |
 

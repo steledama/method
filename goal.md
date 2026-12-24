@@ -61,6 +61,7 @@ friction** (a lean compass, views that are easy to consult and reproduce from
 sources), a coherent reflective KB, and a propagation loop that closes.
 
 Signals: [delegable reconstruction](i3/delegable-reconstruction.md),
+[error as perception](i3/error-as-perception.md),
 [view toolchain](i3/presentation-builder-toolchain.md), audit and
 `o3/view/build.py --check`. The work is reachable from column `Obj. S` in the
 [plan](o1/plan.md).

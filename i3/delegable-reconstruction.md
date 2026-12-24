@@ -41,8 +41,15 @@ generalizations covers every report the agent gives, with «only», «all» and
   without reading it, and was wrong on two of three points
   ([capture](../i1/delegation-case-method-2026-12-03.md)). Its own later
   reading caught it before any act, so the gap is in writing the report, not
-  in checking before acting. One case: it does not refute the rule alone, and
-  the review weighs it with the next ones.
+  in checking before acting. **Second case, against** (2026-12-24): a
+  proposal to `economia` and `salute` counted their git denies with a grep
+  that also took `allow`, and attributed `method`'s `CLAUDE.md` rules to
+  them unread ([capture](../i1/delegation-case-method-2026-12-24-deny.md));
+  caught by the two adopters, not by the rule, before any wrong removal. Two
+  cases against and none for: the rule as written does not hold in chat. The
+  answer taken is structural, a tool that gives the rules to cite
+  ([error as perception](error-as-perception.md)); the review by
+  2027-01-31 weighs whether the rule itself should change.
 - **Retractions.** Resolved on 2026-12-06: the register of wrong predictions
   of `economia` and the corner of `sdr` entered the canon as the optional
   [Nostradamus corner](../kb/nostradamus-corner.md) (issue #1, custodian's
