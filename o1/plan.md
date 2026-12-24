@@ -37,12 +37,14 @@ Wait (`w`) and pause (`p`) legend, with wake-up and review deadline
   whether `/intake` routed it is not recorded (`o2/incoming-channel.md`, step
   8), and no issue or pull request is open. arrival: an open issue or pull request on `steledama/method`,
   via `/intake route` in `perceive` every round; by: 2027-01-31
-- `w2` — 2026-12-22: the extractor and the `recollection` command on `luna`
-  are in place (`nixos` `676090b`); collecting from `deck` and the first query
-  on #5 wait for `deck`, which does not answer. arrival: `deck` reachable
-  again, through the custodian or `recollection build` printing it as
-  included; by: 2027-01-12, when the #5 transcript would be deleted unless
-  `deck` gets the 365 days first
+- `w2` — 2026-12-24: the extractor and the `recollection` command on `luna`
+  are in place (`nixos` `676090b`) and `deck` keeps transcripts 365 days
+  since its alignment to `nixos` `30abc59` (declared in `nixos` `1a0c297`);
+  collecting from `deck` and the first query on #5 wait for `deck`, which
+  suspends and wakes only through the custodian. arrival: `deck` reachable,
+  through the custodian or `recollection build` printing it as included; by:
+  2027-01-31, review set by the custodian's choice to wait (2026-12-24); the
+  earlier 2027-01-12 deletion risk no longer applies
 - `p1` — 2026-12-03: the custodian holds the name, with domain and logo, until
   judging the project mature enough to propose it with conviction; at the
   latest before the first publication of the versioned package, after which a

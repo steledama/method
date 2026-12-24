@@ -162,16 +162,20 @@ That is the agent's reading of «on request», written into the criterion.
    that `--db`, keeping the canon's names (`kb/language.md`). It rebuilds only
    on request, with no timer. Transcripts are kept 365 days
    (`cleanupPeriodDays` in `claude-code.nix`, the custodian's value), active on
-   `luna` and not yet applied on `deck` and `game`.
+   `luna` and, since 2026-12-24, on `deck`: the `nixos` round `1a0c297`
+   declares `deck`'s system and home aligned to `nixos` `30abc59`, which
+   contains `676090b` (measured here). `game` is off and not aligned.
 6. Collecting from `deck`: `build` copies the `deck` transcripts into a
    temporary folder through `ssh` and `tar`, read only, deletes the copy after
    the build, and prints the hosts included and missing (declared by the
-   `nixos` session). Not done yet: `deck` does not answer (No route to host,
-   2026-12-22). The first build gave 25 episodes and 1269 events, with `deck`
-   missing. When `deck` is back, it has to be aligned to the 365 days first,
-   with `remoto allinea deck` in `nixos`. With the harness default the #5
-   transcript of 2026-12-13 would be deleted around 2027-01-12: derived by
-   the `nixos` session from a default the vendor declares, not measured.
+   `nixos` session). Not done yet: `deck` suspends and wakes only when the
+   custodian wakes it (No route to host on 2026-12-22 and again at the
+   2026-12-24 round; awake that morning per `nixos` `1a0c297`). The first
+   build gave 25 episodes and 1269 events, with `deck` missing. The deletion
+   of the #5 transcript expected around 2027-01-12 under the harness default
+   no longer applies once the 365 days are active on `deck` (derived from the
+   alignment above, not measured on `deck`). On 2026-12-24 the custodian
+   chose to leave the step waiting rather than wake `deck` in the round.
 7. First query on request: whether `/intake` routed #5, on the `deck`
    transcript of 2026-12-13. The answer closes or keeps open step 8 of
    [incoming channel](incoming-channel.md).
