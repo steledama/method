@@ -153,6 +153,23 @@ repeats. The legend is prose, and the formatter can wrap inside a condition:
 whoever extracts `probe:` and `by:` first joins the continuation lines of the
 gloss.
 
+`deadlines.py` lists the `arrival:` waits no probe evaluates, with their
+arrival, at every run, so that `perceive` starts from the list and not from a
+window over the channel: a reply that falls between two windows is otherwise
+never compared (`economia`, 2026-12-24). An arrival that names an object a tool
+can query, a thread, an issue, a file, is better written as a `probe:`.
+
+A `w` can also declare `from:`, the actors, hosts or people its arrival depends
+on, with the names of `world.md` (`from: tt-sviluppo`). The commit gate looks
+for each name in the lines a change adds or removes outside the plan, and
+prints the wait it touches: a decision that removes who would produce the
+arrival shows its wait at the moment it is written, not at the review
+(`method`, 2026-12-24). The names are proper: a common word such as «issue»
+appears in half the changes of a repository (`method`, 14 of 30 commits,
+measured on 2026-12-24) and the line would be skipped. The check is a signal,
+it sees only the decisions written in the same repository, and `from:` is
+optional.
+
 ## Window waits
 
 `Dep.` says what a task depends on, not how the cost of delay behaves, and

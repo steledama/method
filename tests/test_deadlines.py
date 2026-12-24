@@ -227,6 +227,42 @@ class WaitTests(unittest.TestCase):
         self.assertIn("- w1! — First", output)
 
 
+class SourceAndArrivalTests(unittest.TestCase):
+    """`from:` names what an arrival depends on; arrivals are listed for perceive."""
+
+    PLAN = (
+        "## Tasks\n\n"
+        "| Cycle | Obj. | Task   | Dep. |\n"
+        "| ----- | ---- | ------ | ---- |\n"
+        "| dev   | S    | First  | w1   |\n"
+        "| dev   | S    | Second | w2   |\n"
+        "| dev   | S    | Third  | p3   |\n\n"
+        "- `w1` — cause. arrival: a reply in the thread, via email; from:\n"
+        "  `tt-sviluppo`, issue; by: 2027-01-31\n"
+        "- `w2` — cause. probe: nixpkgs tuios >= 0.13.4; from: nixpkgs; by: 2027-02\n"
+        "- `p3` — held by the custodian; by: 2027-02-28\n"
+    )
+
+    def test_from_reads_names_across_continuations(self):
+        found = {wait.index: wait for wait in MODULE.waits(self.PLAN)}
+        self.assertEqual(found["w1"].sources, ("tt-sviluppo", "issue"))
+        self.assertEqual(found["w2"].sources, ("nixpkgs",))
+        self.assertEqual(found["p3"].sources, ())
+
+    def test_arrival_text_stops_at_the_next_field(self):
+        found = {wait.index: wait for wait in MODULE.waits(self.PLAN)}
+        self.assertEqual(found["w1"].arrival, "a reply in the thread, via email")
+        self.assertIsNone(found["w2"].arrival)
+        self.assertIsNone(found["w1"].finding())
+
+    def test_only_arrivals_without_probe_are_listed(self):
+        output, _ = MODULE.report(self.PLAN, PROFILE, date(2026, 12, 24), 45)
+        listed = output.split("Arrivals to read in perceive")[1]
+        self.assertIn("- w1 — First — a reply in the thread, via email", listed)
+        self.assertNotIn("w2", listed)
+        self.assertNotIn("p3", listed)
+
+
 class MainTests(unittest.TestCase):
     def run_main(self, plan, profile=None):
         with tempfile.TemporaryDirectory() as folder:

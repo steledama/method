@@ -24,6 +24,7 @@ and distribution follow, namely a name and a versioned package.
 
 | Cycle | Obj. | Task                      | Dep.           |
 | ----- | ---- | ------------------------- | -------------- |
+| dev   | S    | Structural waits          | —              |
 | dev   | S    | Project name              | p1             |
 | dev   | S    | Beyond a single custodian | ↳ Project name |
 

@@ -10,7 +10,14 @@ Reads `o1/plan.md` of the repository it is launched from and prints:
 - form findings: every entry of the two sections is an interpreted date or a
   finding with its text, never a silent discard;
 - window waits (`!`), at every run and without a distance condition;
-- reviews: the past `by:` terms of the glosses, which are not deadlines.
+- reviews: the past `by:` terms of the glosses, which are not deadlines;
+- arrivals to read: every `w` with `arrival:` and no `probe:`, with its task
+  and its arrival, so that `perceive` starts from this list and not from a
+  window over the channel (`kb/plan.md`, «Wake-up»).
+
+The `from:` of a gloss, the actors or channels its arrival depends on, is read
+here and used by `commit_gate.py before`, which looks for those names in the
+lines a change adds or removes.
 
 It is a signal, not a gate: it exits with 1 if something expired, with 2 if it
 cannot read plan or profile, otherwise with 0. It does not evaluate `probe:`
@@ -56,6 +63,8 @@ RECURRENCE_COLUMNS = 5
 NEXT = re.compile(r"(by )?(\d{4})-(\d{2})(?:-(\d{2}))?")
 LEGEND = re.compile(r"^\s*[-*]\s+[*`]*([wp]\d+)!?[*`]*\s*[—–:→·-]", re.MULTILINE)
 INDEX = re.compile(r"\b([wp]\d+)(!?)(?![\w])")
+FROM = re.compile(r"\bfrom:\s*(.+?)\s*(?:;|$)")
+ARRIVAL = re.compile(r"\barrival:\s*(.+?)\s*(?:;\s*(?:by|from|probe):|$)")
 BY = re.compile(r"\bby:(?:\*\*)?\s*(\d{4})-(\d{2})(?:-(\d{2}))?(?![\d-])")
 LINK = re.compile(r"\[([^\]]+)\]\([^)]*\)")
 DEADLINE = re.compile(
@@ -294,6 +303,9 @@ class Wait:
     by: date | None
     by_unreadable: bool
     wake_up: bool
+    sources: tuple[str, ...] = ()
+    arrival: str | None = None
+    probe: bool = False
 
     def finding(self) -> str | None:
         if self.index.startswith("w") and not self.wake_up:
@@ -314,6 +326,15 @@ def _by(body: str) -> tuple[date | None, bool]:
         return None, True
 
 
+def _sources(body: str) -> tuple[str, ...]:
+    """The names after `from:`, comma separated, without code marks."""
+    found = FROM.search(body)
+    if found is None:
+        return ()
+    names = (name.strip().strip("`*").strip() for name in found[1].split(","))
+    return tuple(name for name in names if name)
+
+
 def waits(text: str) -> list[Wait]:
     titles: dict[str, str] = {}
     for task, dependency in task_rows(text):
@@ -326,8 +347,20 @@ def waits(text: str) -> list[Wait]:
             continue
         index = gloss[1]
         by, unreadable = _by(line)
-        wake_up = "probe:" in line or "arrival:" in line
-        found.append(Wait(index, titles.get(index, "—"), by, unreadable, wake_up))
+        probe = "probe:" in line
+        arrival = ARRIVAL.search(line)
+        found.append(
+            Wait(
+                index,
+                titles.get(index, "—"),
+                by,
+                unreadable,
+                probe or arrival is not None,
+                _sources(line),
+                arrival[1] if arrival else None,
+                probe,
+            )
+        )
     return found
 
 
@@ -378,6 +411,14 @@ def report(text: str, profile: Profile, today: date, window: int) -> tuple[str, 
         elif wait.by is not None and wait.by < today:
             reviews.append(f"- REVIEW — {wait.index} — by {wait.by.isoformat()} — {wait.task}")
     output += _block("Waits to review, terms are not deadlines:", reviews)
+    output += _block(
+        "Arrivals to read in perceive, no probe evaluates them:",
+        [
+            f"- {wait.index} — {wait.task} — {wait.arrival}"
+            for wait in waits(text)
+            if wait.index.startswith("w") and wait.arrival and not wait.probe
+        ],
+    )
     output += (
         f"\nRead: {len(reading.entries)} dated entries, {reading.config} config, "
         f"{sum(kind == 'UNRECOGNIZED_ROW' for kind, _ in reading.findings)} unrecognized.\n"

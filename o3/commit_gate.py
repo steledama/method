@@ -7,7 +7,10 @@ harness, from a terminal or from a git hook (`kb/skill-composition.md`).
 - `before [--scope FILE...]`: formats the changed files and runs the checks of
   the profile. With the scope (the files of the session, globs too) it
   compares before writing: a file changed outside the scope exits with 3
-  without formatting anything, because it belongs to another session. At the
+  without formatting anything, because it belongs to another session. It
+  then prints the waits of `o1/plan.md` whose `from:` names an actor or a
+  channel that the change adds or removes outside the plan: feedback at the
+  moment of a decision, without failing (`kb/plan.md`, «Wake-up»). At the
   end it records the fingerprint of the working tree in
   `.git/commit-gate-fingerprint`;
 - `check`: right before staging, compares the working tree with the
@@ -28,6 +31,7 @@ from __future__ import annotations
 import argparse
 import fnmatch
 import hashlib
+import importlib.util
 import json
 import re
 import shutil
@@ -126,6 +130,65 @@ def check(root: Path) -> int:
     return 0
 
 
+def changed_lines(root: Path) -> dict[str, list[str]]:
+    """The lines the change adds or removes, per file: tracked against HEAD,
+    untracked whole."""
+    lines: dict[str, list[str]] = {}
+    diff = run(["git", "diff", "HEAD", "--unified=0", "--no-color", "--no-ext-diff"], root)
+    current = None
+    for line in diff.stdout.splitlines():
+        if line.startswith("diff --git "):
+            current = line.split(" b/", 1)[-1]
+        elif line.startswith(("+++", "---")):
+            continue
+        elif current and line[:1] in "+-":
+            lines.setdefault(current, []).append(line[1:])
+    untracked = run(["git", "ls-files", "--others", "--exclude-standard"], root).stdout
+    for path in untracked.splitlines():
+        file = root / path
+        try:
+            lines[path] = file.read_text(encoding="utf-8").splitlines()
+        except (OSError, UnicodeDecodeError):
+            continue
+    return lines
+
+
+def _deadlines():
+    """The plan reader lives beside this tool: the grammar of the waits is one."""
+    path = Path(__file__).with_name("deadlines.py")
+    spec = importlib.util.spec_from_file_location("deadlines", path)
+    if spec is None or not path.exists():
+        return None
+    module = importlib.util.module_from_spec(spec)
+    sys.modules.setdefault("deadlines", module)
+    spec.loader.exec_module(module)
+    return module
+
+
+def touched_waits(root: Path) -> list[str]:
+    """The waits whose `from:` names something the change adds or removes."""
+    plan = root / PLAN
+    reader = _deadlines()
+    if reader is None or not plan.exists():
+        return []
+    waits = [w for w in reader.waits(plan.read_text(encoding="utf-8")) if w.sources]
+    if not waits:
+        return []
+    lines = {p: ls for p, ls in changed_lines(root).items() if p != PLAN.as_posix()}
+    found = []
+    for wait in waits:
+        for name in wait.sources:
+            pattern = re.compile(rf"(?<![\w-]){re.escape(name)}(?![\w-])", re.IGNORECASE)
+            files = sorted(p for p, ls in lines.items() if any(pattern.search(x) for x in ls))
+            if files:
+                found.append(
+                    f"wait {wait.index} ({wait.task}) depends on {name}, named in this change: "
+                    + ", ".join(files)
+                    + " — can its arrival still happen?"
+                )
+    return found
+
+
 def profile(root: Path) -> dict:
     path = root / PROFILE
     return tomllib.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
@@ -141,6 +204,8 @@ def before(root: Path, scope: list[str] | None = None) -> int:
             # Before any write: those files belong to another session.
             print("files changed outside the scope, nothing formatted: " + ", ".join(outside))
             return OUT_OF_SCOPE
+    for line in touched_waits(root):
+        print(line)
     failed = 0
     if not conf:
         print(f"profile {PROFILE} missing: no formatter or check declared")

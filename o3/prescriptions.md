@@ -66,8 +66,8 @@ their stage: executable rather than narrative prescriptions.
   node size, maturity, exclusions and fingerprints; exits 1 for invalid
   states/frontmatter, 2 for unreadable corpus. Does not verify facts or
   sources. Test: `python3 -m unittest discover -s tests -p 'test_kb_profile.py'`.
-- `deadlines.py` — checks plan deadlines and recurrences, of another
-  repository with `--root`
+- `deadlines.py` — checks plan deadlines and recurrences, and lists the
+  `arrival:` waits no probe evaluates, of another repository with `--root`
   ([plan](../kb/plan.md), «Check of deadlines and recurrences»). Test:
   `python3 -m unittest discover -s tests -p 'test_deadlines.py'`.
 - `last_round.py` — the repo's last round and last `Next:` (`--root` for
@@ -94,7 +94,8 @@ their stage: executable rather than narrative prescriptions.
   Test: `python3 -m unittest discover -s tests -p 'test_canon.py'`.
 - `commit_gate.py` — deterministic `/commit` gate: `before` formats and runs
   checks in `commit_gate.toml`, `check` compares the working tree before
-  staging, `after` checks trailers. Test:
+  staging, `after` checks trailers; `before` also prints the waits whose
+  `from:` the change names. Test:
   `python3 -m unittest discover -s tests -p 'test_commit_gate.py'`.
 - `skill_tools.py` — deterministic skill and permission measurements and
   checks, without judgment ([skill](../kb/skill.md)), reading each skill's

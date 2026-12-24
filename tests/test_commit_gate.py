@@ -225,3 +225,57 @@ class ScopeEntryTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TouchedWaitTests(unittest.TestCase):
+    """A change that names what a wait's arrival depends on is shown at the gate."""
+
+    PLAN = (
+        "## Tasks\n\n"
+        "| Cycle | Obj. | Task    | Dep. |\n"
+        "| ----- | ---- | ------- | ---- |\n"
+        "| dev   | S    | Channel | w1   |\n\n"
+        "- `w1` — cause. arrival: an issue; from: tt-sviluppo; by: 2027-01-31\n"
+    )
+
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name)
+        subprocess.run(["git", "init", "-q", str(self.root)], check=True)
+        (self.root / "o1").mkdir()
+        (self.root / "o1" / "plan.md").write_text(self.PLAN, encoding="utf-8")
+        (self.root / "world.md").write_text("Work adopters open issues.\n", encoding="utf-8")
+        self.git = ["git", "-C", str(self.root), "-c", "user.name=P", "-c", "user.email=p@e.org"]
+        subprocess.run([*self.git, "add", "-A"], check=True)
+        subprocess.run([*self.git, "commit", "-q", "-m", "plan"], check=True)
+
+    def test_a_decision_naming_the_source_is_shown(self):
+        (self.root / "world.md").write_text(
+            "Work adopters open issues.\ntt-sviluppo writes to main directly.\n",
+            encoding="utf-8",
+        )
+        found = MODULE.touched_waits(self.root)
+        self.assertEqual(len(found), 1)
+        self.assertIn("w1 (Channel) depends on tt-sviluppo", found[0])
+        self.assertIn("world.md", found[0])
+
+    def test_a_removed_line_counts_and_case_is_ignored(self):
+        (self.root / "world.md").write_text("Nobody.\n", encoding="utf-8")
+        subprocess.run([*self.git, "commit", "-qam", "x"], check=True)
+        (self.root / "world.md").write_text("TT-Sviluppo is gone.\n", encoding="utf-8")
+        subprocess.run([*self.git, "commit", "-qam", "y"], check=True)
+        (self.root / "world.md").write_text("Nobody.\n", encoding="utf-8")
+        self.assertEqual(len(MODULE.touched_waits(self.root)), 1)
+
+    def test_untracked_file_counts_and_the_plan_does_not(self):
+        (self.root / "o1" / "plan.md").write_text(
+            self.PLAN + "- note on tt-sviluppo\n", encoding="utf-8"
+        )
+        self.assertEqual(MODULE.touched_waits(self.root), [])
+        (self.root / "decision.md").write_text("tt-sviluppo moves.\n", encoding="utf-8")
+        self.assertIn("decision.md", MODULE.touched_waits(self.root)[0])
+
+    def test_a_longer_word_is_not_a_match(self):
+        (self.root / "world.md").write_text("tt-sviluppo-old repo.\n", encoding="utf-8")
+        self.assertEqual(MODULE.touched_waits(self.root), [])
