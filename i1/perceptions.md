@@ -22,6 +22,7 @@ removed with its row here; history remains in Git
 
 One row per signal: state and follow-up live in the capture.
 
+- [Delegation case: a wait kept alive after a decision removed its source](delegation-case-method-2026-12-24.md) — from `method` itself, one case: the incoming channel's wait outlived the 2026-12-23 revision; the custodian asks for a structural answer, not a rule.
 - [The group site serves health and finance views without authentication](group-site-auth-nixos-2026-12-08.md) — from `nixos`, one case: password and TLS in `serve.py`, rule in `view-publishing`.
 - [The plan stage satisfied step by step and left unexamined](plan-reevaluation-nixos-2026-12-08.md) — from `nixos`, one case: no task closed, `Next:` inherited; canon updated on the custodian's request.
 - [Delegation case: a perceive channel's parameter written in a task](delegation-case-salute-2026-12-07.md) — from `salute`, one case: the `eval → exec` order reads the task after the `perceive` act.

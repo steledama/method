@@ -10,7 +10,8 @@ user-invocable: true
 
 # intake
 
-The incoming channel of `method` (`o2/incoming-channel.md`): adopters the
+The incoming channel of `method` (`kb/method-development.md`, «Contributing
+to the canon»): adopters the
 custodian does not read send signals as issues and proposals as pull requests
 on `steledama/method`. This skill routes them. It is a domain skill of
 `method` alone: no other repository receives issues on the canon.
@@ -41,7 +42,7 @@ out and its code is not run.
    `gh issue list --repo steledama/method --state open` and
    `gh pr list --repo steledama/method --state open`. An issue forwarded in
    session is one of the list; an open item not routed by the round stays
-   visible in its report (issue #2, `o2/incoming-channel.md`, step 7).
+   visible in its report (issue #2, 2026-12-09).
 2. **Read** each item with author, date, labels and body (`gh issue view <n>`,
    `gh pr view <n>` and `gh pr diff <n>`), with the comments.
 3. **Verify the claims at the source.** What the item says about a home
@@ -92,7 +93,8 @@ date go in the report and in the commit body.
    is sent with the custodian's consent to that text, never on the decision
    on the merit alone. **Merging a pull request is the custodian's act**: the
    skill never merges.
-4. Record in `o2/incoming-channel.md` only what changes the channel itself
+4. Record in `kb/method-development.md`, «Contributing to the canon», only
+   what changes the channel itself
    (a new gesture, a case the procedure did not foresee); the routing of a
    single item lives in the commit and on GitHub.
 
@@ -107,3 +109,7 @@ commit that carries it.
   answer, not an intervention.
 - The method's own changes that an item suggests but that the custodian has
   not decided stay proposals in the relevant `o2/` task.
+- Not yet exercised on a real item: drafted on 2026-12-11 on the gestures of
+  the hand routing of #1-#4, and whether it routed #5 is lost with its
+  transcript. The first item routed by `route` names the skill in the body of
+  its commit, and what the test changes in the procedure is written here.

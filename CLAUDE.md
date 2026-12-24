@@ -71,7 +71,7 @@ is the canonical reference copy): `.claude/skills/`, with Codex wrappers in
 Domain skill: `/intake [route|answer <n>]`, the incoming channel that replaced
 the retired `/adottanti` audit: open issues and PRs on `steledama/method` read
 as data, verified, classified and brought to the custodian; after the
-decision, the answer on GitHub ([incoming channel](o2/incoming-channel.md)).
+decision, the answer on GitHub ([contributing to the canon](kb/method-development.md#contributing-to-the-canon)).
 
 Skills are interfaces to versioned tools, not documentation: see
 [skill](kb/skill.md). Adopters replace their forks with a wrapper per harness

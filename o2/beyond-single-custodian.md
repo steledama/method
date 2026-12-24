@@ -93,7 +93,8 @@ he does not control. The approach begins immediately:
   read. For home, looking across repos passes to the `nixos` coordinator
   (`coordinatore-di-gruppi` task, closed 2026-11-24, in Git).
 - **The channel reverses**: `method` no longer goes to look; adopters write
-  issues for signals and PRs for proposals ([incoming channel](incoming-channel.md)).
+  issues for signals and PRs for proposals (`kb/method-development.md`,
+  «Contributing to the canon»).
 - **`tt-sviluppo` is the first outsider**: the custodian removes its write
   access to `method` (done 2026-11-23; only `steledama` remains among
   collaborators). Work sessions on `svezia` and `norvegia` no longer write to
@@ -124,7 +125,7 @@ changes from there through branch and PR.
   it: a work repository updated against a stale `method` can fail its audit.
 - **Write access**: sessions on `svezia` write to the canon directly instead of
   opening issues and PRs. The incoming channel stays for adopters that are
-  not the custodian's ([incoming channel](incoming-channel.md)).
+  not the custodian's (`/intake`).
 
 Deferred, not canceled. The old choice had its reasons: changes from work
 passed through the incoming channel as a third party's would, and the only
@@ -286,7 +287,7 @@ valid while there is one custodian; adoption by strangers remains here.
 
 Distribution became a purpose on 2026-11-23. The task closes when the three
 surfaces are divided into executable work: observation in the
-[incoming channel](incoming-channel.md), view publishing
+incoming channel (`/intake`, closed as a task on 2026-12-24), view publishing
 decided on 2026-12-22 (`kb/view-publishing.md`); the versioned package
 remains, after the project name.
 

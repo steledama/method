@@ -25,7 +25,8 @@ through their own `method`, without `method` managing their queues.
 - **Canon adopted by adopters** — signals: `i3/method-alignment.md` markers on
   the surfaces declared in [World](world.md). The aggregate verdict of the
   `/adottanti` audit was retired on 2026-11-23: with unknown adopters the signal
-  arrives through the [incoming channel](o2/incoming-channel.md).
+  arrives through issues and pull requests
+  ([contributing to the canon](kb/method-development.md#contributing-to-the-canon)).
 
 ### 3. Listen from below
 

@@ -22,20 +22,14 @@ and distribution follow, namely a name and a versioned package.
 
 ## Tasks
 
-| Cycle   | Obj. | Task                      | Dep.           |
-| ------- | ---- | ------------------------- | -------------- |
-| runtime | 3    | Incoming channel          | w1             |
-| dev     | S    | Project name              | p1             |
-| dev     | S    | Beyond a single custodian | ↳ Project name |
+| Cycle | Obj. | Task                      | Dep.           |
+| ----- | ---- | ------------------------- | -------------- |
+| dev   | S    | Project name              | p1             |
+| dev   | S    | Beyond a single custodian | ↳ Project name |
 
 Wait (`w`) and pause (`p`) legend, with wake-up and review deadline
 (`kb/plan.md`, «Wake-up»):
 
-- `w1` — 2026-12-22: `/intake` was drafted on 2026-12-11 and its only
-  remaining step is the test on a real item; whether it routed #5
-  (2026-12-13) will stay unknown, its transcript lost with `neve`
-  (`o2/incoming-channel.md`, step 8), and no issue or pull request is open. arrival: an open issue or pull request on `steledama/method`,
-  via `/intake route` in `perceive` every round; by: 2027-01-31
 - `p1` — 2026-12-03: the custodian holds the name, with domain and logo, until
   judging the project mature enough to propose it with conviction; at the
   latest before the first publication of the versioned package, after which a
