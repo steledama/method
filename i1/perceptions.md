@@ -22,6 +22,7 @@ removed with its row here; history remains in Git
 
 One row per signal: state and follow-up live in the capture.
 
+- [Delegation case: a wait read on the window of new mail, not on its object](delegation-case-economia-2026-12-24.md) — from `economia`, one case, same class as the method case of the same day: a wait checked by attention, not by a structure.
 - [Delegation case: a wait kept alive after a decision removed its source](delegation-case-method-2026-12-24.md) — from `method` itself, one case: the incoming channel's wait outlived the 2026-12-23 revision; the custodian asks for a structural answer, not a rule.
 - [The group site serves health and finance views without authentication](group-site-auth-nixos-2026-12-08.md) — from `nixos`, one case: password and TLS in `serve.py`, rule in `view-publishing`.
 - [The plan stage satisfied step by step and left unexamined](plan-reevaluation-nixos-2026-12-08.md) — from `nixos`, one case: no task closed, `Next:` inherited; canon updated on the custodian's request.
