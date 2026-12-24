@@ -65,7 +65,10 @@ bodies and on the next delegation case of the class.
    (session channel, message 36): the `thread` probe type on its read-only
    mail tool, an act of that repository; `from:` and the list of arrivals
    available with `/method`. The issue it had drafted was not opened, and it
-   marked its case acquired (`1d3ae0b`).
+   marked its case acquired (`1d3ae0b`). `economia` built the evaluator the same
+   day (`economia` `4bccf0b`, read here: `o3/probe.py` with the single type
+   `thread`, tests, a wait of its plan now a `probe:`, run first in its
+   `perceive`).
 
 ## Completion criterion
 
