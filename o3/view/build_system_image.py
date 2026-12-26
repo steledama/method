@@ -13,6 +13,7 @@ import html
 import re
 from pathlib import Path
 
+import group
 import project
 from sources import (
     goal_anchor,
@@ -59,6 +60,22 @@ def slot_description(key: str) -> str:
     if unknown:
         raise SystemExit(f"project.py: DESCRIPTIONS names unknown slots: {', '.join(unknown)}")
     return local.get(key, label(f"{key}-desc"))
+
+
+def home_pages() -> list[tuple[str, str]]:
+    """The domain pages the home links beside the deck: `HOME_PAGES` of `project.py`.
+
+    Each path must be a page of the view: `group.PAGE` refuses here URLs and
+    paths that leave it, and `check_closed` stops the build if the page is
+    missing. `getattr` copes with a `project.py` written before the field existed.
+    """
+    pages = list(getattr(project, "HOME_PAGES", []))
+    for text, page in pages:
+        if not text.strip():
+            raise SystemExit(f"project.py: HOME_PAGES has an empty label — «{page}»")
+        if not group.PAGE.fullmatch(page):
+            raise SystemExit(f"project.py: HOME_PAGES wants an .html page of the view — «{page}»")
+    return pages
 
 
 # --- Helpers ------------------------------------------------------------------
@@ -278,12 +295,16 @@ def render(root: Path, deck: bool, provenance: dict[str, str] | None = None) -> 
     )
     lead = f'\n      <p class="lead">{emphasis(inline_markdown(incipit))}</p>' if incipit else ""
     # The deck is the artifact's curated story, not a stage: the home links it
-    # as an entry of its own.
-    deck_link = (
-        f'\n      <p><a class="deck-link" href="presentation.html">{label("presentation")}</a></p>'
-        if deck
-        else ""
-    )
+    # as an entry of its own, and beside it the domain pages the repo declares.
+    # The group home reads these from here (`group._PAGE_LINK`).
+    entries = []
+    if deck:
+        entries.append(f'<a class="deck-link" href="presentation.html">{label("presentation")}</a>')
+    entries += [
+        f'<a class="deck-link page-link" href="{page}">{html.escape(text)}</a>'
+        for text, page in home_pages()
+    ]
+    deck_link = f"\n      <p>{' '.join(entries)}</p>" if entries else ""
     return f"""<!doctype html>
 <html lang="{project.LANGUAGE}">
   <head>

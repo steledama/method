@@ -38,8 +38,11 @@ views.
 The syntax of the links, the names of the pages and the navigation are local:
 one page per level and levels mounted in the same page are both allowed forms.
 The canon does not prescribe a common script. The operational domain pages
-outside the presentation stay local; a dedicated link in the canonical home
-waits for a second case, beyond that of `salute`.
+outside the presentation stay local in content and form; the repository
+declares in `HOME_PAGES` (`o3/view/project.py`) those the home links beside the
+presentation, and the group home repeats them on its tile. Custodian's decision
+of 2026-12-26, on `salute` alone: the page was not found a second time, and on
+the group tile no local workaround was possible.
 
 ## Fidelity to the sources
 

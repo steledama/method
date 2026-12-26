@@ -62,7 +62,8 @@ The keys the tools parse, with the Italian spelling they replace:
   `(confirmed)`, `(changed, was <task>; <cause>)` or `none (<reason>)`;
 - configuration: `o3/view/project.py` fields `CODE`, `LANGUAGE`, `ACCENT`,
   `DESCRIPTIONS`, `EXCLUDED`, `LOCAL_CSS`, `DECK`, `DECK_BUILDER`, were
-  `SIGLA`, `LINGUA`, `ACCENTO`, `DESCRIZIONI`, `ESCLUSE`, `CSS_LOCALI`;
+  `SIGLA`, `LINGUA`, `ACCENTO`, `DESCRIZIONI`, `ESCLUSE`, `CSS_LOCALI`, and
+  `HOME_PAGES`, added later;
   `o3/commit_gate.toml` with `[[formatter]]` and `[[check]]`, fields `glob`,
   `command`, `when`, `fails_if`, were `[[controllo]]`, `comando`, `quando`,
   `fallisce_se`; `o3/deadlines.toml` with `closing_markers` only, dates are

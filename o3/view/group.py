@@ -66,6 +66,8 @@ FIELDS = {"description", "address", "outside method"}
 # A remote view that does not answer must not stop the home.
 TIMEOUT = 2.0
 NAME = re.compile(r"[a-z0-9][a-z0-9._-]*")
+# A page inside a view: no scheme, no absolute path, no `..`.
+PAGE = re.compile(r"(?:[A-Za-z0-9_-][A-Za-z0-9._-]*/)*[A-Za-z0-9_-][A-Za-z0-9._-]*\.html")
 
 LABELS = {
     "it": {
@@ -291,6 +293,11 @@ _TITLE = re.compile(r"<title>(.*?)</title>", re.DOTALL)
 _ACCENT = re.compile(r"--accent:\s*(#[0-9a-fA-F]{6})")
 _INCIPIT = re.compile(r'<meta\s+name="description"\s+content="([^"]*)"')
 
+# The domain pages (`HOME_PAGES`), as the member's home links them.
+_PAGE_LINK = re.compile(
+    r'<a\s+class="deck-link page-link"\s+href="([^"]*)"\s*>(.*?)</a\s*>', re.DOTALL
+)
+
 
 @dataclass(frozen=True)
 class Card:
@@ -302,6 +309,7 @@ class Card:
     deck: bool = False
     status: dict | None = None
     reached: bool = True
+    pages: tuple[tuple[str, str], ...] = ()
 
 
 def _from_texts(index: str | None, theme: str | None) -> tuple[str | None, str | None, str | None]:
@@ -316,6 +324,15 @@ def _from_texts(index: str | None, theme: str | None) -> tuple[str | None, str |
     )
 
 
+def _pages(index: str) -> tuple[tuple[str, str], ...]:
+    """Label and path of the domain pages a published home links; foreign paths are dropped."""
+    return tuple(
+        (html.unescape(" ".join(text.split())), page)
+        for page, text in _PAGE_LINK.findall(index)
+        if PAGE.fullmatch(page)
+    )
+
+
 def _card(base: Path, name: str) -> Card:
     """Title, accent, deck and publishing status of a member served here."""
     try:
@@ -326,11 +343,13 @@ def _card(base: Path, name: str) -> Card:
     if folder is None:
         return Card(status=status)
     theme = folder / "assets" / "theme.css"
+    index = (folder / "index.html").read_text(encoding="utf-8")
     title, accent, incipit = _from_texts(
-        (folder / "index.html").read_text(encoding="utf-8"),
+        index,
         theme.read_text(encoding="utf-8") if theme.is_file() else None,
     )
-    return Card(title, accent, incipit, (folder / "presentation.html").is_file(), status)
+    deck = (folder / "presentation.html").is_file()
+    return Card(title, accent, incipit, deck, status, pages=_pages(index))
 
 
 def _get(url: str, method: str = "GET") -> str | None:
@@ -355,7 +374,8 @@ def _remote(address: str) -> Card:
         status = None
     title, accent, incipit = _from_texts(index, _get(root + "assets/theme.css"))
     deck = _get(root + "presentation.html", "HEAD") is not None
-    return Card(title, accent, incipit, deck, status if isinstance(status, dict) else None)
+    status = status if isinstance(status, dict) else None
+    return Card(title, accent, incipit, deck, status, pages=_pages(index))
 
 
 def _short(sha: object) -> str | None:
@@ -464,6 +484,10 @@ def home(base: Path, instance: str) -> str:
             anchors.append(
                 f'<a href="{href}presentation.html">{html.escape(labels["presentation"])}</a>'
             )
+        if card.title is not None:
+            anchors += [
+                f'<a href="{href}{page}">{html.escape(text)}</a>' for text, page in card.pages
+            ]
         if repo:
             anchors.append(repo)
         links = f"<p>{' · '.join(anchors)}</p>" if anchors else ""

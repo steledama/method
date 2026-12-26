@@ -13,7 +13,9 @@ from pathlib import Path
 BUILDERS = Path(__file__).resolve().parents[1] / "o3" / "view"
 sys.path.insert(0, str(BUILDERS))
 
+import build_system_image
 import group
+import project
 import serve
 
 WORLD = """# World
@@ -207,6 +209,46 @@ class SiteTests(unittest.TestCase):
         self.assertIn('href="casa/"', body)
         self.assertNotIn("nixos", body)
         self.assertEqual(self.get("/nixos/")[0], 404)
+
+
+class PageTests(unittest.TestCase):
+    """`HOME_PAGES`: from project.py to the home, and from there to the group tile."""
+
+    def declare(self, pages):
+        previous = getattr(project, "HOME_PAGES", [])
+        self.addCleanup(setattr, project, "HOME_PAGES", previous)
+        project.HOME_PAGES = pages
+
+    def test_tile_reads_what_the_home_renders(self):
+        self.declare([("Sleep & practice", "dashboard.html")])
+        index = build_system_image.render(BUILDERS.parents[1], True)
+        self.assertEqual(group._pages(index), (("Sleep & practice", "dashboard.html"),))
+
+    def test_no_pages_no_entries(self):
+        self.declare([])
+        self.assertNotIn("page-link", build_system_image.render(BUILDERS.parents[1], True))
+
+    def test_page_outside_the_view_refused(self):
+        for page in ("https://example.org/a.html", "../a.html", "/a.html", "a/../../b.html"):
+            self.declare([("Page", page)])
+            with self.subTest(page), self.assertRaises(SystemExit):
+                build_system_image.home_pages()
+
+    def test_tile_links_after_the_presentation(self):
+        # As prettier wraps a long link; a path leaving the view is dropped.
+        links = (
+            '<a class="deck-link page-link" href="dash.html"\n  >Dash &amp;\n  more</a\n>'
+            '<a class="deck-link page-link" href="javascript:x.html">Bad</a>'
+        )
+        with tempfile.TemporaryDirectory() as folder:
+            base = Path(folder)
+            publish(base, "nixos", "NixOS", deck=True, members=[])
+            index = base / "nixos" / "releases" / "r1" / "index.html"
+            index.write_text(index.read_text() + links)
+            body = group.home(base, "nixos")
+        self.assertIn('<a href="nixos/dash.html">Dash &amp; more</a>', body)
+        self.assertLess(body.index("nixos/presentation.html"), body.index("nixos/dash.html"))
+        self.assertNotIn("Bad", body)
 
 
 class CardTests(unittest.TestCase):

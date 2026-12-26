@@ -55,3 +55,10 @@ Read `origin/main` for `nixos`, `economia`, `salute` (local) and `bi`,
 Follow-up: on 2026-11-29 the custodian chose a shared contract for subdecks
 with local navigation; the home link for domain pages awaits a second case. The
 contract lives in [presentation](../kb/presentation.md).
+
+Reopened on 2026-12-26 by the `nixos` session at the custodian's request: they
+could not find the dashboard again, this time from the group home, whose tile
+had no hook for a link. It is the same repository and page, so not a second
+case; the custodian decided to stop waiting. The canon now has `HOME_PAGES` in
+`project.py`, rendered on the home and on the group tile. `salute` still has to
+declare its page and drop the link from `DESCRIPTIONS`.

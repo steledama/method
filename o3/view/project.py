@@ -34,6 +34,12 @@ DECK: str | None = "presentation/presentation.md"
 # page). Whoever starts from Markdown uses `sources.reveal_page`.
 DECK_BUILDER: str | None = None
 
+# Domain pages of the view linked on the home beside the presentation, and on
+# the repository's tile in the group home: pairs (label, page), for example
+# `("Dashboard", "dashboard.html")`. The domain builder writes the page; the
+# build stops if it is missing. Empty if the repository has none.
+HOME_PAGES: list[tuple[str, str]] = []
+
 # Domain CSS of the deck (diagrams, components), in `presentation/`, copied into
 # `view/assets/` and loaded after deck.css and theme.css. Empty if the deck uses
 # only the canon.

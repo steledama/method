@@ -141,6 +141,11 @@ a {
   text-decoration: none;
 }
 
+/* Wrapped on a narrow screen, the domain pages stay apart from the row above. */
+.page-link {
+  margin-top: 0.4rem;
+}
+
 .deck-link:hover {
   background: var(--soft);
 }

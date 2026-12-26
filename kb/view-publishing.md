@@ -207,7 +207,7 @@ under a common base; `serve.py --group BASE --instance NAME` routes:
 
 - `/` is the home of the group, composed at every request from the published
   list of the instance and from the published views of the members (title,
-  accent, presentation). A member without a valid version stays in the list,
+  accent, presentation, the domain pages of `HOME_PAGES`). A member without a valid version stays in the list,
   declared unpublished. Every tile carries the version actually served, read
   from the publishing state: the canon marker of the adopter, the commit
   served and its date, and highlighted a commit requested and not yet served
