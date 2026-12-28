@@ -50,9 +50,11 @@ that part.
 - **From the canon down: versions and prescriptions**: an adopter takes the
   canon at a version and its prescriptions with its own `/method`
   ([method-development](method-development.md), «Versions»).
-- **From below to the canon: issues and pull requests**: a signal becomes an
-  issue, a concrete proposal a pull request, written in the vocabulary of the
-  canon without domain data
+- **From below to the canon**: a repository the custodian maintains forwards
+  the case to a `method` session with a session message, and that session
+  writes; an adopter maintained by third parties opens an issue for a signal
+  and a pull request for a concrete proposal. Either way in the vocabulary of
+  the canon, without domain data
   ([method-development](method-development.md), «Contributing to the canon»).
 - **The group site**: the views of the members, read by people, with the
   version each one actually serves ([view-publishing](view-publishing.md),

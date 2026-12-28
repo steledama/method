@@ -136,7 +136,8 @@ verdicts). The bootstrap order is `README → CLAUDE → node`.
   [`kb/kb.md`](kb/kb.md).
 - **Cross-repo observatory** — the protocol lives in
   [`method-observatory`](kb/method-observatory.md): `method` receives
-  contributions through issues and pull requests
+  contributions, through issues and pull requests from third parties and
+  forwarded cases from the custodian's repositories
   ([contributing to the canon](kb/method-development.md#contributing-to-the-canon)) and the reports of the group
   coordinators, instead of reading every adopter.
 - **Common tools** — executors and runbooks are registered in

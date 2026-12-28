@@ -125,7 +125,10 @@ changes from there through branch and PR.
   it: a work repository updated against a stale `method` can fail its audit.
 - **Write access**: sessions on `svezia` write to the canon directly instead of
   opening issues and PRs. The incoming channel stays for adopters that are
-  not the custodian's (`/intake`).
+  not the custodian's (`/intake`). Made precise by the custodian on
+  2026-12-28: the session that writes is a `method` session, on `luna` or
+  `svezia`; a session of an adopter forwards the case to it
+  ([contributing to the canon](../kb/method-development.md#contributing-to-the-canon)).
 
 Deferred, not canceled. The old choice had its reasons: changes from work
 passed through the incoming channel as a third party's would, and the only

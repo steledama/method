@@ -133,10 +133,21 @@ under the new keys: a transient gap to state in the notes.
 ## Contributing to the canon
 
 The channel depends on ownership, not on `method/` being a writable symlink.
-In the repositories maintained directly by the custodian, an agent tasked by
-them can change the canon: the change goes through the normal review and
-commit gate of `method`, without a separate i1 ceremony. An adopter maintained
-by third parties does not write in the canon:
+Only a `method` session writes in the canon, on whichever checkout it runs.
+
+A repository maintained directly by the custodian opens no issue or pull
+request: its session captures the case in its own files and, at the
+custodian's request, forwards it through the session channel
+([group-communication](group-communication.md), «Session messages»). The
+`method` session verifies it at the source, changes the canon within its own
+rules and delegation, commits through its own gate and answers with the SHA,
+so that the sender can mark the case as acquired. The custodian decided on
+2026-12-24 that these repositories reach the canon locally (`1d3ae0b`), and on
+2026-12-28 that the writing stays with the `method` session: rules, gate and
+pull are kept in one place.
+
+An adopter maintained by third parties does not write in the canon either; its
+channel is public:
 
 - **a signal** (something that does not hold in use, a case of the delegation,
   a question for the method) becomes an issue, with the «Adopter signal»
@@ -165,3 +176,4 @@ Connections:
 - [readme](readme.md)
 - [design-principles](design-principles.md)
 - [adoption](adoption.md)
+- [group-communication](group-communication.md)
