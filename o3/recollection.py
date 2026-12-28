@@ -68,13 +68,33 @@ CREATE INDEX ref_value ON ref(value);
 DENIAL = ("Permission to use", "The user doesn't want to proceed")
 MESSAGE_SENT = re.compile(r"\btuios\s+(send-agent-message|ask-agent|ask-human)\b")
 MESSAGE_READ = re.compile(r"\btuios\s+read-agent-messages\b")
-COMMIT_CMD = re.compile(r"\bgit\s+commit\b")
-COMMIT_SHA = re.compile(r"^(?:\[\S+ (?:\(root-commit\) )?)?([0-9a-f]{7,12})\]? \S", re.M)
+COMMIT_CMD = re.compile(r"\bgit\s+(?:-C\s+\S+\s+)?commit\b")
+# `git commit -q` prints nothing: the SHA is then in what the same command
+# prints after it. The forms, one per line: `[main 4fd755c] x` or
+# `4fd755c x` (commit, log --oneline); `commit <40>` (log); a SHA alone
+# (rev-parse, --format=%h), where a short one needs a letter and a digit, not
+# to take a count or a word for a commit; the new end of a pushed range. A
+# range into `origin/` is a fetch: other people's commits.
+COMMIT_SHA = (
+    re.compile(r"^(?:\[\S+ (?:\(root-commit\) )?)?([0-9a-f]{7,12})\]? \S", re.M),
+    re.compile(r"^(?:commit )?([0-9a-f]{40})\b", re.M),
+    re.compile(r"^(?=\d*[a-f])(?=[a-f]*\d)([0-9a-f]{7,12})[ \t]*$", re.M),
+    re.compile(r"^[ \t+]*[0-9a-f]{7,40}\.{2,3}([0-9a-f]{7,40})[ \t]+\S+ -> (?!origin/)\S", re.M),
+)
 ISSUE = re.compile(r"(?:\bgh\s+(?:issue|pr)\s+\w+\s+|/(?:issues|pull)/)(\d+)\b")
 
 
 def excerpt(text: str) -> str:
     return " ".join(text.split())[:EXCERPT]
+
+
+def commit_shas(text: str) -> list[str]:
+    """The commits an output names, each once in its longest form."""
+    found: dict[str, str] = {}
+    for pattern in COMMIT_SHA:
+        for sha in pattern.findall(text):
+            found[sha[:7]] = max(found.get(sha[:7], ""), sha, key=len)
+    return list(found.values())
 
 
 def result_text(block: dict) -> str:
@@ -101,7 +121,7 @@ def read_episode(source: Path, host: str):
     def add(ts, kind, actor, text, ref_text=""):
         seq = len(events)
         events.append((seq, ts, kind, actor, excerpt(text)))
-        for sha in COMMIT_SHA.findall(ref_text) if kind == "commit" else []:
+        for sha in commit_shas(ref_text) if kind == "commit" else []:
             refs.append((seq, "commit", sha))
         for number in ISSUE.findall(ref_text or text):
             refs.append((seq, "issue", f"#{number}"))
@@ -160,7 +180,7 @@ def read_episode(source: Path, host: str):
                         add(ts, "answer", "custodian", text)
                     elif MESSAGE_READ.search(command):
                         add(ts, "message", "session", text)
-                    elif COMMIT_CMD.search(command) and COMMIT_SHA.search(text):
+                    elif COMMIT_CMD.search(command) and commit_shas(text):
                         add(ts, "commit", "agent", text, text)
     episode_id = f"claude-code:{host}:{source.stem}"
     repo = Path(cwd).name if cwd else None

@@ -132,6 +132,27 @@ class RecollectionTests(unittest.TestCase):
             self.rows("SELECT actor FROM event WHERE kind = 'report'"), [("subagent",)]
         )
 
+    def test_quiet_commit_is_found_in_what_follows(self):
+        full = "b8630bc7d20db102e855305321f0cef4b7aad01e"
+        cases = {
+            "[main 6fd6ee8] docs(kb): x\n 1 file changed": ["6fd6ee8"],
+            "[main (root-commit) 6fd6ee8] x": ["6fd6ee8"],
+            "trailers ok\n   3356d4c..23e1387  main -> main": ["23e1387"],
+            " + 3356d4c...23e1387 HEAD -> main (forced update)": ["23e1387"],
+            f"rc 0\n{full}\n{full}": [full],
+            f"commit {full}\nAuthor: x": [full],
+            f"   3356d4c..b8630bc  main -> main\n{full}": [full],
+            "after=0\n070d5cc1": ["070d5cc1"],
+            # not commits of this command
+            "   3356d4c..23e1387  main -> origin/main": [],
+            "1029005\ndefaced\ntrailers ok": [],
+            "a" * 64: [],
+        }
+        for text, expected in cases.items():
+            with self.subTest(text=text):
+                self.assertEqual(MODULE.commit_shas(text), expected)
+        self.assertTrue(MODULE.COMMIT_CMD.search("git -C /home/x/nixos commit -q -m x"))
+
     def test_source_of_another_host_keeps_its_name(self):
         self.assertEqual(
             MODULE.parse_source("deck=/x/projects", "luna"), ("deck", Path("/x/projects"))

@@ -74,9 +74,10 @@ command declared on `svezia` by the work `nixos`, which collects from
 per group. The mode holds for the repository that declares it: another member
 of the group declares its own.
 
-One limit of the tool, seen on 2026-12-28 in the work group: `refs` finds a
-commit only when the output of `git commit` shows its short SHA, so a commit
-made with `-q` may have no link to its episode.
+`git commit -q` prints no SHA, so the tool links a commit to its episode from
+what the same command prints next: a log line, the SHA alone, the range of a
+push. A commit whose command shows none of these, for example one pushed by a
+later command, has no link.
 
 Connections:
 
