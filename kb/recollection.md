@@ -67,6 +67,17 @@ format), mode `on request` since 2026-12-22 (`autonomy.md`, «Recollection»),
 file and `recollection` command declared on `luna` by `nixos`, which collects
 from `luna` and `deck`.
 
+In the work group: the same tool, mode `on request` since 2026-12-28
+(`autonomy.md` of the work `nixos`, «Recollection»), file and `recollection`
+command declared on `svezia` by the work `nixos`, which collects from
+`svezia` and `norvegia`. The two groups keep separate files, one recollection
+per group. The mode holds for the repository that declares it: another member
+of the group declares its own.
+
+One limit of the tool, seen on 2026-12-28 in the work group: `refs` finds a
+commit only when the output of `git commit` shows its short SHA, so a commit
+made with `-q` may have no link to its episode.
+
 Connections:
 
 - [group-communication](group-communication.md)
