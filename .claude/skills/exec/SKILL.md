@@ -145,13 +145,14 @@ the generator does not cover stays with judgment:
   removal); the state of the work stays in the plan and in the threads,
   without copying it into the register. The opposite direction
   (objective→signal/thread) belongs to `eval compare`
-- run `python3 <canon>/o3/deadlines.py` and do not redo the comparison of the dates by
-  hand: exit 1 says something expired, handled here without stopping the
-  commit. Its output, `## Recurrences`, `## Deadlines` and the glosses of the
-  waits are handled as `<canon>/kb/plan.md` says («Wake-up», «Recurrences», «Time and
-  sources»): form findings are corrected in the plan, a «by…» deadline without
-  the task that prepares it gets the task, a due `session` recurrence goes to
-  the custodian in the report, and recurrences are not candidates for `Next:`
+- run `python3 <canon>/o3/deadlines.py` and do not redo the comparison of the
+  dates by hand: exit 1 says something expired, handled here without stopping
+  the commit. Its output, `## Recurrences`, `## Deadlines` and the glosses of
+  the waits are handled as `<canon>/kb/recurrence.md`, `<canon>/kb/plan.md`
+  («Time and sources») and `<canon>/kb/wait.md` («Wake-up») say: form findings
+  are corrected in the plan, a «by…» deadline without the task that prepares it
+  gets the task, a due `session` recurrence goes to the custodian in the report,
+  and recurrences are not candidates for `Next:`
 
 **3. Reassess state, dependencies and priorities**
 
@@ -164,7 +165,7 @@ of the domain listed by the profile, and these, common to every repository:
 - the signal that reopens a `w` row has appeared among the captures -> the row
   goes back up among the ready ones and `Next:` changes with that signal as
   cause; a `p` row that waits only for an occurrence of the World becomes `w`
-  with its signal (`<canon>/kb/plan.md`)
+  with its signal (`<canon>/kb/wait.md`)
 - the `by:` of a `w` or of a `p` has passed -> send a reminder (for the `p`,
   resume), reclassify or renew the term with the reason in the gloss; the row
   is signaled to the custodian in the report
@@ -214,7 +215,7 @@ round»). Reread the wide window too:
   without a date, or missing on one side, is a finding of step 2
 - **channels of the waits**: an `arrival:` from a channel the round does not
   read for a missing permission or tool is not renewed silently: it is a gap
-  to propose (`<canon>/kb/plan.md`, «Wake-up»)
+  to propose (`<canon>/kb/wait.md`, «Wake-up»)
 - **trends**: where an objective declares a recurring signal and a threshold,
   read the series of the last two weeks, not the day. Which signals and which
   thresholds is said by the profile

@@ -133,7 +133,7 @@ slip is the baroque complexity the method guards against. An error caught by the
 custodian rather than by a stage is itself the signal that no structure covered
 it. A wait checked by the agent's attention is the typical class: the answer is
 a wait that names the actor its arrival depends on, or an arrival a tool can
-evaluate (`plan`, «Wake-up»).
+evaluate (`wait`, «Wake-up»).
 
 ## Review criteria
 
@@ -198,4 +198,4 @@ Connections:
 - [cognitive-system](cognitive-system.md)
 - [skill-composition](skill-composition.md)
 - [group-communication](group-communication.md)
-- [plan](plan.md)
+- [wait](wait.md)

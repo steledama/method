@@ -1,4 +1,4 @@
-"""Check of deadlines and recurrences: the contract of `kb/plan.md`, deterministic.
+"""Check of deadlines and recurrences: the contract of `kb/recurrence.md`.
 
 Reads `o1/plan.md` of the repository it is launched from and prints:
 
@@ -13,7 +13,7 @@ Reads `o1/plan.md` of the repository it is launched from and prints:
 - reviews: the past `by:` terms of the glosses, which are not deadlines;
 - arrivals to read: every `w` with `arrival:` and no `probe:`, with its task
   and its arrival, so that `perceive` starts from this list and not from a
-  window over the channel (`kb/plan.md`, «Wake-up»).
+  window over the channel (`kb/wait.md`, «Wake-up»).
 
 The `from:` of a gloss, the actors or channels its arrival depends on, is read
 here and used by `commit_gate.py before`, which looks for those names in the
@@ -79,7 +79,7 @@ class ProfileError(ValueError):
 
 
 def _day(year: int, month: int, day: int | None) -> date:
-    """The month alone counts as its last day (`kb/plan.md`)."""
+    """The month alone counts as its last day (`kb/recurrence.md`)."""
     return date(year, month, day or calendar.monthrange(year, month)[1])
 
 

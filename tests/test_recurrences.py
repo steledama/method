@@ -1,4 +1,4 @@
-"""Contract of the `## Recurrences` section of the plan (`kb/plan.md`)."""
+"""Contract of the `## Recurrences` section of the plan (`kb/recurrence.md`)."""
 
 import sys
 import tempfile

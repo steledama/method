@@ -32,7 +32,7 @@ distribution follow, namely a name and a versioned package, both paused.
 | dev   | S    | Beyond a single custodian | ↳ Project name |
 
 Wait (`w`) and pause (`p`) legend, with wake-up and review deadline
-(`kb/plan.md`, «Wake-up»):
+(`kb/wait.md`, «Wake-up»):
 
 - `p1` — 2026-12-03: the custodian holds the name, with domain and logo, until
   judging the project mature enough to propose it with conviction; at the

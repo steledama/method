@@ -178,7 +178,7 @@ def _index_titles(root: Path) -> dict[str, str]:
     return titles
 
 
-# The recurrences section has a table of its own (`kb/plan.md`, «Recurrences»).
+# The recurrences section has a table of its own (`kb/recurrence.md`, «Form»).
 _RECURRENCES = "## Recurrences"
 _RECURRENCE_COLUMNS = ["Next", "Cadence", "Executor", "Obj.", "Recurrence"]
 _CADENCES = {"daily", "weekly", "monthly", "quarterly", "semiannual", "yearly", "biennial"}
@@ -344,7 +344,7 @@ _DEPENDENCY_INDEX = re.compile(r"\b([wp]\d+)!?(?![\w])")
 
 def _check_legend(root: Path, rows: list[PlanRow]) -> list[str]:
     """`w`/`p` indexes of the `Dep.` column against the plan's legend
-    (`kb/plan.md`): a gloss without a row is the leftover of a closed task, an
+    (`kb/wait.md`): a gloss without a row is the leftover of a closed task, an
     index without a gloss is a wait without a cause."""
     text = (root / "o1" / "plan.md").read_text(encoding="utf-8")
     legend = set(_LEGEND_ENTRY.findall(text))
@@ -402,7 +402,7 @@ def _check_recurrence_row(root: Path, row: list[str], keys: set[str]) -> list[st
 
 
 def _check_recurrences(root: Path) -> list[str]:
-    """The form of the `## Recurrences` section (`kb/plan.md`); not the state of
+    """The form of the `## Recurrences` section (`kb/recurrence.md`); not the state of
     the dates: a due recurrence is a fact of the round, not a form error."""
     rows = _recurrence_rows((root / "o1" / "plan.md").read_text(encoding="utf-8"))
     if not rows:

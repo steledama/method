@@ -1,4 +1,4 @@
-"""Contract of the check of deadlines and recurrences (`kb/plan.md`)."""
+"""Contract of the check of deadlines and recurrences (`kb/recurrence.md`)."""
 
 import contextlib
 import importlib.util

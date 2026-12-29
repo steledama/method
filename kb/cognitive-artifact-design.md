@@ -87,7 +87,7 @@ Operational responsibilities have their own homes:
 - poles and arcs of the cycle in `goal`, `world`, `input`, `output` and
   `action-cycle`;
 - contracts of the registers in `goal-register` and `world-register`;
-- current work in `plan`, `tasks` and `verdict`;
+- current work in `plan`, `wait`, `recurrence`, `tasks` and `verdict`;
 - the actors and their authority in `agent` and `consent`, and the surface the
   agent works on in `agent-as-user`, `skill` and `skill-composition`;
 - what the human reads in `view`, `view-publishing` and `presentation`;
@@ -122,6 +122,8 @@ Connections:
 - [claude](claude.md)
 - [readme](readme.md)
 - [plan](plan.md)
+- [wait](wait.md)
+- [recurrence](recurrence.md)
 - [tasks](tasks.md)
 - [verdict](verdict.md)
 - [git-history](git-history.md)

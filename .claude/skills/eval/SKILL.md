@@ -66,7 +66,7 @@ Interpretation also suspends valence, keeping explanation and verdict apart.
    repository. Compare the incoming facts with
    the `arrival:` `w`s of the plan, using the declared channel as the map of
    the search; read the outcome of the `probe:`s from the tool of the
-   repository that evaluates them, if there is one (`<canon>/kb/plan.md`,
+   repository that evaluates them, if there is one (`<canon>/kb/wait.md`,
    «Wake-up»).
 2. Capture in `i1/` (item plus entry in `i1/perceptions.md`) **only** what is
    ephemeral or what for precision and duration asks for a stable reflex (cf.
@@ -219,7 +219,7 @@ task if they are operational context of execution. Same lens on the `o2/`
 tasks: session journals are pruned at closing. It is the twin of the
 «hygiene» step of `exec plan`, looked at from the opposite side.
 
-Run `python3 <canon>/o3/deadlines.py` (`<canon>/kb/plan.md`, «Check of deadlines and
+Run `python3 <canon>/o3/deadlines.py` (`<canon>/kb/recurrence.md`, «Check of deadlines and
 recurrences»): a row `skipped` several times, or that for many occurrences
 produces nothing, is a candidate for a lower cadence or for removal. The
 number in parentheses says how many occurrences it lost; the removal stays a

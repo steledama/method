@@ -4,13 +4,13 @@ cycle: runtime
 
 # The window-wait marker has never been exercised
 
-Since 2026-08-22 `kb/plan.md` has distinguished three wait behaviors: flat,
-costly and **windowed**, which does not become costlier but can close an
-option. To make it visible the dependency marker carries `!` (`w2!`):
-perishable, not urgent. The thread safeguarding it closed in the `5ea8204`
-pruning on 2026-10-02 and the rule remained in the node, which is mature for
-its other functions. The expected verification did not remain: the first real
-case exercising the marker.
+Since 2026-08-22 the canon (`kb/plan.md`, since 2026-12-29 `kb/wait.md`) has
+distinguished three wait behaviors: flat, costly and **windowed**, which does
+not become costlier but can close an option. To make it visible the dependency
+marker carries `!` (`w2!`): perishable, not urgent. The thread safeguarding it
+closed in the `5ea8204` pruning on 2026-10-02 and the rule remained in the node,
+which is mature for its other functions. The expected verification did not
+remain: the first real case exercising the marker.
 
 ## Measurement
 
@@ -32,7 +32,8 @@ candidate: counterparties and expiry belong to its domain.
 
 ## What depends on it
 
-The maturity of `kb/plan.md` says nothing about this part of the node. Until a
-real case appears, the perishable/urgent distinction is an inscribed hypothesis,
-not a rule proven under pressure. Review depended on the `/adottanti` audit,
-retired on 2026-11-23, or on an i1 signal from an adopter encountering a window.
+The maturity of `kb/wait.md` says nothing about «Window waits», which the node
+itself declares a hypothesis. Until a real case appears, the perishable/urgent
+distinction is an inscribed hypothesis, not a rule proven under pressure. Review
+depended on the `/adottanti` audit, retired on 2026-11-23, or on an i1 signal
+from an adopter encountering a window.

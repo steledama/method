@@ -68,7 +68,7 @@ their stage: executable rather than narrative prescriptions.
   sources. Test: `python3 -m unittest discover -s tests -p 'test_kb_profile.py'`.
 - `deadlines.py` — checks plan deadlines and recurrences, and lists the
   `arrival:` waits no probe evaluates, of another repository with `--root`
-  ([plan](../kb/plan.md), «Check of deadlines and recurrences»). Test:
+  ([recurrence](../kb/recurrence.md), «Check of deadlines and recurrences»). Test:
   `python3 -m unittest discover -s tests -p 'test_deadlines.py'`.
 - `last_round.py` — the repo's last round and last `Next:` (`--root` for
   another one), without

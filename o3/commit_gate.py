@@ -10,7 +10,7 @@ harness, from a terminal or from a git hook (`kb/skill-composition.md`).
   without formatting anything, because it belongs to another session. It
   then prints the waits of `o1/plan.md` whose `from:` names an actor or a
   channel that the change adds or removes outside the plan: feedback at the
-  moment of a decision, without failing (`kb/plan.md`, «Wake-up»). At the
+  moment of a decision, without failing (`kb/wait.md`, «Wake-up»). At the
   end it records the fingerprint of the working tree in
   `.git/commit-gate-fingerprint`;
 - `check`: right before staging, compares the working tree with the

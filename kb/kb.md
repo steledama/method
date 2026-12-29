@@ -140,6 +140,10 @@ demand. Counts and signals are regenerated with `o3/kb_tools.py audit`.
   it does not store; entry for human and LLM
 - [plan](plan.md) — Supervisable queue of future work: order, objectives and
   dependencies
+- [wait](wait.md) — What the plan waits for, who makes the next move and how
+  the wake-up is recognized and reviewed
+- [recurrence](recurrence.md) — Work that comes back: its table in the plan,
+  who closes an occurrence and the check of deadlines and recurrences
 - [tasks](tasks.md) — Temporary operational specifications of the substantial
   open tasks
 - [verdict](verdict.md) — Current judgment on the tensions open with respect
