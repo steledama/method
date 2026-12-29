@@ -148,7 +148,7 @@ def checkout(root: Path) -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, required=True, help="repository root")
-    parser.add_argument("--states", nargs="+", default=["draft", "initial", "mature"])
+    parser.add_argument("--states", nargs="+", default=["draft", "mature"])
     args = parser.parse_args()
     root = args.root.resolve()
     try:

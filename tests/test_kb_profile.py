@@ -10,7 +10,7 @@ SPEC = importlib.util.spec_from_file_location(
 )
 MODULE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(MODULE)
-STATES = {"draft", "initial", "mature"}
+STATES = {"draft", "mature"}
 
 
 class ProfileTests(unittest.TestCase):
@@ -25,7 +25,7 @@ class ProfileTests(unittest.TestCase):
         for header in ("status: unknown", "status: draft\nstatus: mature", "status: [mature]"):
             self.assertTrue(MODULE.maturity(f"---\n{header}\n---\n", STATES)[1])
         self.assertTrue(MODULE.maturity("---\nstatus: mature\n", STATES)[1])
-        self.assertTrue(MODULE.maturity("---\nstatus: initial\n---", {"draft", "mature"})[1])
+        self.assertTrue(MODULE.maturity("---\nstatus: initial\n---", STATES)[1])
 
     def test_corpus_excludes_catalog_hidden_and_symlinks(self):
         with tempfile.TemporaryDirectory() as folder:

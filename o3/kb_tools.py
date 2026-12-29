@@ -13,7 +13,7 @@ the core:
   `code_extensions`, `code_exclude`, additional `stopwords`, domain facets
   `[facets.<name>]` with `values` and `required`, and node structural keys:
   `[maturity]` with `key` and `values` (default `status`: `draft`,
-  `mature`, and the retired `initial`) and `connections` for the footer label
+  `mature`) and `connections` for the footer label
   (default `Connections`);
 - `o3/kb_domain.py`, code-based checks. It may expose `COMMANDS`, a dictionary
   `name -> function(root, core)` returning JSON-serializable data: new names
@@ -207,9 +207,7 @@ EXTENDED_FACETS: dict[str, Facet] = {}
 # place of maturity when it plays that role (`kb/node.md`), for example ADRs:
 # `status` with proposed, accepted, superseded.
 MATURITY_KEY = "status"
-# `initial` was retired on 2026-12-29 (`kb/node.md`). It is still accepted until
-# the adopters that use it have reclassified their nodes.
-MATURITY = Facet(frozenset({"draft", "initial", "mature"}), required=True)
+MATURITY = Facet(frozenset({"draft", "mature"}), required=True)
 CONNECTIONS = "Connections"
 CYCLE_FACET = Facet(frozenset({"dev", "runtime"}), required=True)
 
