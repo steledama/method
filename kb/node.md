@@ -43,9 +43,9 @@ Characteristics:
   context of the link matters to the reader (cf. `connection`)
 - explicit interface: the Connections section lists all the neighbors of the
   node, including those already linked in the body
-- minimal mandatory frontmatter: `status` (`draft`, `initial`, `mature`), or
-  the maturity field declared by the repository, with the extension mechanism
-  described below; dates live in Git
+- minimal mandatory frontmatter: `status` (`draft`, `mature`), or the maturity
+  field declared by the repository, with the extension mechanism described
+  below; dates live in Git
 - English file name, all lowercase with hyphens, singular as the canonical
   form
 - prose in English, like every structural key (cf. `language`)
@@ -70,7 +70,7 @@ Characteristics:
 
 ```yaml
 ---
-status: draft | initial | mature
+status: draft | mature
 ---
 ```
 
@@ -87,8 +87,8 @@ history it is redundant anyway.
 
 `status` indicates the maturity of the node:
 
-- `draft`: a useful but incomplete node, still to be expanded or connected;
-- `initial`: a node just set up or not yet stabilized;
+- `draft`: a useful but incomplete node, still to be expanded, connected or
+  stabilized;
 - `mature`: a stable node, autonomous and sufficiently connected.
 
 Do not add fields such as `updated`, `tags`, `owner`, `priority` or

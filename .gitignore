@@ -3,8 +3,8 @@
 # local tool caches (regenerated)
 cache/
 
-# derived views: generated with python3 o3/view/build.py, and the privileged
-# host publishes them from a clean commit (kb/view-publishing.md)
+# derived views: generated with python3 o3/view/build.py, and the hosts
+# that serve them publish from a clean commit (kb/view-publishing.md)
 /view/
 
 # legacy cache of the Python lint/format tool

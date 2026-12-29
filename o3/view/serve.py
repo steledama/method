@@ -2,9 +2,9 @@
 
 The same command in every repository: `python3 o3/view/serve.py`, on Windows
 `py o3\\view\\serve.py`, port 8000, Ctrl-C to close: it serves the preview
-generated in `view/` from the working tree. The permanent service of the
-privileged host launches this same script of the checkout with `--port` and
-`--publish-root` (`kb/view-publishing.md`, «Publishing»). Standard library
+generated in `view/` from the working tree. The permanent service of a host
+launches this same script of the checkout with `--port` and `--publish-root`
+(`kb/view-publishing.md`, «Publishing»). Standard library
 only, so it runs on Windows hosts too. It publishes only the served folder,
 which is closed on itself (`kb/view.md`, «Watertight compartment»): no
 dotfiles and no folder listings. The port must be allowed by the host's

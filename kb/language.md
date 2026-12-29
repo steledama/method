@@ -1,5 +1,5 @@
 ---
-status: initial
+status: mature
 ---
 
 # Language
@@ -39,9 +39,9 @@ custodian, which stays theirs.
 
 The keys the tools parse, with the Italian spelling they replace:
 
-- node frontmatter: `status` (`draft`, `initial`, `mature`), was `stato`
-  (`bozza`, `iniziale`, `maturo`); footer `Connections:`, was `Connessioni:`;
-  section `## References`, was `## Riferimenti`;
+- node frontmatter: `status` (`draft`, `mature`), was `stato` (`bozza`,
+  `maturo`; `iniziale` has no successor); footer `Connections:`, was
+  `Connessioni:`; section `## References`, was `## Riferimenti`;
 - collection items: `cycle: dev|runtime`, was `ciclo`; tasks `summary`, was
   `sintesi`, and `decide`, was `decidere`; threads `objective`, was
   `obiettivo`;

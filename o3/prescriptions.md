@@ -139,7 +139,7 @@ their stage: executable rather than narrative prescriptions.
   - `build_system_image.py` — minimalist static home: summarized registers, one
     primary link per stage and the deck as its own entry.
   - `serve.py` — serves only `../view/` on private networks:
-    `python3 o3/view/serve.py`, port 8000, Ctrl-C to stop; the privileged host's
+    `python3 o3/view/serve.py`, port 8000, Ctrl-C to stop; a host's
     permanent service launches the same script with `--port`. With
     `--publish-root DIR` it serves the published version and `/_status`, and
     exits 3 without a valid version (`--check` only checks); with `--group BASE
