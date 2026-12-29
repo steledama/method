@@ -124,11 +124,13 @@ says that the queue has been reexamined and holds.
 
 A canonical skill is a protocol shared by every repository that adopts the
 method; what belongs to one repository lives in its **profile**,
-`o3/skills/<skill>.md`, which the protocol reads before acting. An adopter
-does not fork the protocol: it keeps, for each harness, a short wrapper that
-names protocol and profile (`o3/skills/wrapper.md` in the canon). The canon
-itself reads its own profiles in the same way. The form was piloted in `sdr`
-and `nixos` and adopted on 2026-12-03 (prescription `skills-from-canon`, in Git); the
+`o3/skills/<skill>.md`, which the protocol reads before acting. An adopter does
+not fork the protocol: it keeps, for each harness, a short wrapper that names
+protocol and profile (`o3/skills/wrapper.md` in the canon). The canon itself
+reads its own profiles in the same way: it has a domain too, and its profile
+does not become universal. The form was piloted in `sdr` and `nixos` and adopted
+on 2026-12-03 (prescription `skills-from-canon`, in Git); an adopter on an
+earlier version keeps its forks operational until it adopts that one. The
 contract holds for every protocol:
 
 - **canon root**: the profile declares where the canon's tools and nodes are,
@@ -182,24 +184,10 @@ it belongs to (cf. `claude`, «Harness files»). Every skill declares scope,
 limits, authorizations and expected outcome, and prefers versioned scripts to
 fragile logic rewritten in the prompt.
 
-The agent rereads the skill at every invocation and does not remember the
-previous one: length is a recurring cost, and a short core with branches read
-only when due is the suitable form. Every gesture the skill requires must be
-granted in the context in which it runs; a denied gesture is closed on the
-permission or on the tool, not with an instruction that asks the agent to adapt
-(`agent-as-user`).
+Every gesture the skill requires must be granted in the context in which it
+runs; a denied gesture is closed on the permission or on the tool, not with an
+instruction that asks the agent to adapt (`agent-as-user`).
 
-A portable skill can separate a common protocol and a local profile. The first
-defines procedure, required evidence and form of the outcome; the second
-declares sources, checks, conventions and tests specific to the domain. The
-canonical repository has a domain too: its profile does not implicitly become
-universal. On 2026-11-29 the custodian chose to bring the common skills toward
-a shared canonical protocol and versioned local profiles, keeping the
-substantial extensions of the domain. After two pilots the
-custodian judged the form to hold (2026-12-03): each adopter replaces its
-forks following the prescription `skills-from-canon` of `v0.11.0` (closed
-for the readable adopters on 2026-12-06, in Git), and an adopter on an
-earlier version keeps its forks operational until it adopts that version.
 Conceptual criteria stay in the nodes, without becoming a second procedure.
 
 Connections:

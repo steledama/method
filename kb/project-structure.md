@@ -20,9 +20,9 @@ the same manner across projects; the content stays specific to the domain.
 - `kb/` — stable knowledge, cataloged in `kb/kb.md`;
 - `presentation/` — source of the deck, the curated account of the artifact,
   and its plates;
-- `view/` — home, pages generated from the sources and assets, closed on
-  itself; it is not versioned and the privileged host publishes it from a
-  clean commit;
+- `view/` — home, pages generated from the sources and assets, closed on itself;
+  it is not versioned, and a host that serves it publishes it from a clean
+  commit (`view-publishing`);
 - `i1/`, `i2/`, `i3/` — perceptions, interpretations and verdicts;
 - `o1/`, `o2/`, `o3/` — plan, operational specifications and
   prescriptions/executors.
@@ -36,15 +36,15 @@ The six collections of the cycle have an internal index:
 - `o2/tasks.md`;
 - `o3/prescriptions.md`.
 
-`goal.md` and `world.md` are registers, not collections: they summarize the
-two boundaries of the cycle and give the home their intros. `autonomy.md` is
-the register of authority: it is read before acting and adds no stage.
-Adopters read the canonical nodes at a published version of `method`; in the
-custodian's development repositories `method/` exposes them through a symlink
-on `main` (`method-development`, «Versioni»). Concrete external surfaces
-(`gdrive/`, mounts, sync, services) are declared in `world.md`, gitignored
-when local and called by what they are. The raw perception material with no
-meaning outside the cycle stays in `i1/` instead, gitignored (cf. `perceive`).
+`goal.md` and `world.md` are registers, not collections: they summarize the two
+boundaries of the cycle and give the home their intros. `autonomy.md` is the
+register of authority: it is read before acting and adds no stage. Adopters read
+the canonical nodes at a published version of `method`; in the custodian's
+development repositories `method/` exposes them through a symlink on `main`
+(`method-development`, «Versions»). Concrete external surfaces (`gdrive/`,
+mounts, sync, services) are declared in `world.md`, gitignored when local and
+called by what they are. The raw perception material with no meaning outside the
+cycle stays in `i1/` instead, gitignored (cf. `perceive`).
 
 Files that a harness reads from a path of its own (`.claude/`, `.codex/`) are
 bindings, not homes: the content lives in the stage it belongs to and the

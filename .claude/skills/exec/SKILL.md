@@ -217,7 +217,7 @@ round»). Reread the wide window too:
   to propose (`<canon>/kb/plan.md`, «Wake-up»)
 - **trends**: where an objective declares a recurring signal and a threshold,
   read the series of the last two weeks, not the day. Which signals and which
-  thresholds is said by the adopter's fork
+  thresholds is said by the profile
 
 What the wide window finds enters step 4 like any other fact, going up the
 chain (`<canon>/kb/action-cycle.md`). Which trends and which channels count is said

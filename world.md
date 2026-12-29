@@ -248,6 +248,12 @@ pdftotext "<file>.pdf" "<file>.txt"                      # PDF
   from attention. Cite the draft's opening without attributing the published
   edition's pagination to it. Its use as the method's telos and queue metrics
   are local interpretations, not Weiser's claims.
+- **LLM Wiki** — Andrej Karpathy, GitHub gist created on 4 April 2026.
+  [Author text](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f), read
+  in full on 2026-12-29 for `karpathy-pattern`: persistent wiki maintained by
+  the LLM, raw sources and schema, ingest, query, lint and answers filed back. A
+  gist can be edited: cite it with the date read. The human authorship kept by
+  the custodian is the method's choice, not Karpathy's.
 
 ### Sources cited without a local primary surface
 
@@ -261,10 +267,6 @@ pdftotext "<file>.pdf" "<file>.txt"                      # PDF
 - Herbert A. Simon (1981), formulation on problem representation reported by
   Norman in _Things That Make Us Smart_, ch. 3: mediated citation for
   `kb/cognitive-artifact.md`, not verified against a Simon original.
-- The public source behind the name `karpathy-pattern` has no primary surface
-  identified in the register yet. The node must therefore be read as a local
-  methodological formalization, not as a verified citation of an available
-  source.
 
 ### Foundational coverage
 

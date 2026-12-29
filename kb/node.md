@@ -52,9 +52,6 @@ Characteristics:
 - mandatory English H1, consistent with the file name and readable outside it
 - non-hierarchical sections: prefer text labels and first-level bullets to
   nested headings
-- `draft` state: a useful but incomplete node, to be expanded or better
-  connected
-- `mature` state: a stable node, connected and sufficiently autonomous
 - no operational history: tasks, temporary checklists and work plans live in
   `o2/`
 - permanent present: the KB describes current knowledge; Git keeps the

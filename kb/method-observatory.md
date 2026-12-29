@@ -23,19 +23,16 @@ will. The observatory makes these differences comparable without flattening
 them; who is in the territory at a given moment lives in the `world.md`
 register.
 
-The direction the observatory governs is the bottom-up movement (one of the
-two of `method-development`, and the one that protects from generalizing for
-imagined needs). One starts from a concrete need in an adopting repository,
-solves it there on its merits, then asks whether the local solution contains a
-general rule. Contribution follows the ownership defined in
-`method-development`: an agent tasked by the custodian can change the canon in
-the repositories the custodian maintains directly; a third-party adopter
-proposes a pull request, whose diff and rationale are the signal to evaluate.
-The other adopters take up the canon and its prescriptions, if any, applying
-locally what is relevant; `method` neither opens nor orders the tasks of their
-queues. The top-down movement — importing a theoretical frame and testing it
-against the real domains — does not go through this flow: it generates no
-tasks in the adopters, but rereads the set of their components to name what
+The direction the observatory governs is the bottom-up movement (one of the two
+of `method-development`, and the one that protects from generalizing for
+imagined needs). Contribution follows the ownership defined in
+`method-development`: only a `method` session writes in the canon, the
+custodian's repositories forward their cases to it and third-party adopters open
+issues and pull requests. The adopters take up the canon and its prescriptions,
+if any, applying locally what is relevant; `method` neither opens nor orders the
+tasks of their queues. The top-down movement, importing a theoretical frame and
+testing it against the real domains, does not go through this flow: it generates
+no tasks in the adopters, but rereads the set of their components to name what
 the comparison brings to the surface.
 
 The unit of analysis is not only the KB node. All the components of the
@@ -125,7 +122,9 @@ repository. Reading an existing repository through the stages is the subject
 of `adoption`; the executable procedure lives in `o3/adopter-entry.md`;
 this node keeps its function and boundary.
 
-The ideal form is a light cycle:
+## The cycle of a generalization
+
+The ideal form is light:
 
 1. start from a concrete problem in an adopting repository
 2. solve the problem on its merits, with local tasks, verdicts and nodes

@@ -23,7 +23,7 @@ criterion, count and date can already guard it. Before removing it, keep that
 safeguard in an explicit and reachable destination. Operational closure does
 not on its own confirm an explanation.
 
-The verdict cannot be more certain than the material:
+## The verdict cannot be more certain than the material
 
 - a relevant quantity declares whether it is measured, declared by third
   parties or derived;
@@ -54,9 +54,8 @@ lives:
 - a carved hypothesis waiting for use can stay in the relevant node or
   reading, with horizon, check with source and reachability by `eval`: the
   `status: draft` alone does not guard its review;
-- the follow-up of a prescription in the adopters is measured by the
-  alignment marker and the declared version (`method-development`,
-  «Versioni»);
+- the follow-up of a prescription in the adopters is measured by the alignment
+  marker and the declared version (`method-development`, «Versions»);
 - a decision still to be taken is a task.
 
 The **provenance** of the signal from which a thread arises is not its

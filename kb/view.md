@@ -58,13 +58,14 @@ expected by the parser destroys information silently.
 ## The contract is structural, not nominal
 
 The indexes of Perceive and Perform can have different editorial headings and
-hierarchies depending on the domain. A shared generator must not select
-content based on the vocabulary of its own repository: it renders the whole
-structure of the source in the declared order, keeping subsections and nesting
-too. The contract tells these free headings apart from the nominal keys
-explicitly agreed with a parser, such as the columns of the plan or the
-sections of a register. The agreed keys follow the language of the
-repository, and the parser accepts both the Italian and the English form.
+hierarchies depending on the domain. A shared generator must not select content
+based on the vocabulary of its own repository: it renders the whole structure of
+the source in the declared order, keeping subsections and nesting too. The
+contract tells these free headings apart from the nominal keys explicitly agreed
+with a parser, such as the columns of the plan or the sections of a register.
+The agreed keys are English in every repository, with one spelling each
+(`language`); the free headings and the prose follow the language of the
+repository.
 
 The supported language and its limits must be explicit. A generator can use an
 existing Markdown renderer or a declared subset; in the latter case it rejects
@@ -90,17 +91,18 @@ difference between a view with named sources and one that collects them with
 a glob. The remedy is to **regenerate**, and the price is almost nothing
 because generation is deterministic.
 
-Regenerating, however, does not require versioning the output. A versioned
-view carries a debt: it must be regenerated in the same act that touches its
-sources, its history doubles that of the sources with derived HTML, and the
-output depends on the host's toolchain, so a commit made elsewhere brings
-noise presented as freshness. And the gesture that was supposed to pay the
-debt did not hold: in `economia` an `exec` round changed plan and tasks
-without regenerating, and the versioned view, served on the private networks,
-kept showing a task already withdrawn. Views are therefore **not versioned**:
-`view/` is ignored by git, it is generated from the checkout with the build
-and published by the privileged host. The obligation of freshness does not
-disappear: it moves to where the view is read.
+Regenerating, however, does not require versioning the output. A versioned view
+carries a debt: it must be regenerated in the same act that touches its sources,
+its history doubles that of the sources with derived HTML, and the output
+depends on the host's toolchain, so a commit made elsewhere brings noise
+presented as freshness. And the gesture that was supposed to pay the debt did
+not hold: in `economia` an `exec` round changed plan and tasks without
+regenerating, and the versioned view, served on the private networks, kept
+showing a task already withdrawn. Views are therefore **not versioned**: `view/`
+is ignored by git, it is generated from the checkout with the build and
+published by the hosts that choose to serve it, each declaring the commit it
+renders (`view-publishing`). The obligation of freshness does not disappear: it
+moves to where the view is read.
 
 - **Locally** the build renders the working tree, changes and untracked files
   included, and the home declares it as a **preview**: it does not attribute
@@ -129,12 +131,12 @@ the notion of derived view, which can stay a synthesis or a chart when the
 question asks for it.
 
 The rendered perimeter is declared: the `goal.md` and `world.md` registers and
-the six collections of the cycle, indexes and items. Left out, for now in
-every repository, are the `kb/` nodes, the README and the instructions for the
-agents. What `.gitignore` keeps out of the repository stays out of `view/`
-too, symlinks are not followed and every repository can exclude by pattern
-what it does not want to expose (`ESCLUSE` in `o3/view/project.py`): views can
-be served, so the perimeter is also a decision about data.
+the six collections of the cycle, indexes and items. Left out, for now in every
+repository, are the `kb/` nodes, the README and the instructions for the agents.
+What `.gitignore` keeps out of the repository stays out of `view/` too, symlinks
+are not followed and every repository can exclude by pattern what it does not
+want to expose (`EXCLUDED` in `o3/view/project.py`): views can be served, so the
+perimeter is also a decision about data.
 
 The pages **mirror the paths of the repository**: `o1/plan.md` becomes
 `view/o1/plan.html`. So rewriting the links is mechanical — a link to a source
@@ -172,4 +174,5 @@ Connections:
 - [project-structure](project-structure.md)
 - [affordance-signifier](affordance-signifier.md)
 - [karpathy-pattern](karpathy-pattern.md)
+- [language](language.md)
 - [verdict](verdict.md)

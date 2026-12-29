@@ -136,8 +136,8 @@ anchors only the `cognitive-artifact-design.md` hub) and points where a local
 rule or tool really depends on that specification. There is no inventory of
 method paths to clean up with each rename: replicating one couples to the
 canon’s internal structure rather than its interface (see
-`kb/method-development.md`, «The canon↔adopter boundary: declare and be
-silent»).
+`kb/method-development.md`, «The canon↔adopter boundary: declare and keep
+quiet»).
 
 ## Remote push
 

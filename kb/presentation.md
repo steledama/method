@@ -46,12 +46,12 @@ the group tile no local workaround was possible.
 
 ## Fidelity to the sources
 
-The deck compresses: every slide chooses one tension and leaves others
-unsaid. Compression is legitimate as long as what it states stays traceable to
-a source of the repository — a node, a synthesis, a register — and does not
-introduce theses the canon does not support. A plate that simplifies a concept
-must simplify it in the direction of the node, not in the more tellable one
-(`verdict`, «Il verdetto non può essere più sicuro del materiale»). The deck
+The deck compresses: every slide chooses one tension and leaves others unsaid.
+Compression is legitimate as long as what it states stays traceable to a source
+of the repository — a node, a synthesis, a register — and does not introduce
+theses the canon does not support. A plate that simplifies a concept must
+simplify it in the direction of the node, not in the more tellable one
+(`verdict`, «The verdict cannot be more certain than the material»). The deck
 does not replace the sources: whoever wants the detail opens the pages.
 
 In the adopters the deck can be generated from the data of the repository by a
@@ -72,18 +72,18 @@ direction of the constraint is not.
 
 The deck has an exit, because no obvious gesture leads back to the views:
 Alt+arrows stay with the browser, Reveal gives up the fragment jump that the
-decks do not use, and a fixed «← viste» link is in every deck. It is a common
-fragment (`sources.deck_exit`) that a domain builder includes too, and the
-build breaks if it is missing.
+decks do not use, and a fixed link back to the views («← views», in the language
+of the repository) is in every deck. It is a common fragment
+(`sources.deck_exit`) that a domain builder includes too, and the build breaks
+if it is missing.
 
 Reveal, loaded from a CDN without installed dependencies: the HTML opens via
 `file://` and the network serves only the framework; for offline use Reveal is
-vendored. The deck has a canonical CSS, `deck.css`, the same in every
-repository — a clean base on the `white` theme, titles with an accent bar,
-cover, `hero` slide and plate —; domain classes live in a local CSS declared in
-`CSS_LOCALI`. Plates are cited as `assets/<name>`, have their source next to
-the deck and the build copies them into `view/assets/`; a missing plate breaks
-the build.
+vendored. The deck has a canonical CSS, `deck.css`, the same in every repository
+— a clean base on the `white` theme, titles with an accent bar, cover, `hero`
+slide and plate —; domain classes live in a local CSS declared in `LOCAL_CSS`.
+Plates are cited as `assets/<name>`, have their source next to the deck and the
+build copies them into `view/assets/`; a missing plate breaks the build.
 
 Native HTML and CSS are enough for layout and components; inline SVG when
 geometric control is needed. Diagram engines such as Mermaid introduce parsers

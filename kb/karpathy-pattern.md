@@ -4,12 +4,20 @@ status: mature
 
 # Karpathy pattern
 
-The Karpathy pattern is the operational name the method uses for the
-LLM-assisted maintenance of a persistent KB: sources are interpreted and
-integrated into nodes that correct and link themselves over time. The original
-provenance of the name does not yet have an identified primary source in the
-`world.md` register. This node therefore describes a local formalization; it
-does not attribute the single rules to Karpathy.
+The Karpathy pattern is the LLM-assisted maintenance of a persistent KB: sources
+are interpreted and integrated into nodes that correct and link themselves over
+time, instead of being retrieved from scratch at every question. Andrej Karpathy
+describes it in the «LLM Wiki» gist (April 2026): raw sources, a wiki of
+markdown files and a schema such as `CLAUDE.md` that instructs the agent, with
+three operations, ingest, query and lint, and good answers filed back into the
+wiki.
+
+The method departs from the source on **authorship**. In the gist the LLM owns
+the wiki and writes all of it, while the human curates sources and asks
+questions. Here the custodian remains the author, and the agent writes within
+the authority granted (`consent`). The placement by function and the split
+between deterministic checks and judgment are also the method's own; they are
+not attributed to Karpathy.
 
 The function of the pattern is to maintain the knowledge system. The method
 reads it in Engelbart's augmentation frame (`augmentation-system`), as a
@@ -60,6 +68,12 @@ Risks:
 - false precision of automatic checks: scripts find structural problems, they
   do not decide meaning
 
+## References
+
+- Andrej Karpathy, «LLM Wiki», GitHub gist `442a6bf555914893e9891c11519de94f`
+  (created 4 April 2026): the pattern, its three layers and operations. Read in
+  full on 2026-12-29; provenance in the `world.md` register.
+
 Connections:
 
 - [cognitive-artifact-design](cognitive-artifact-design.md)
@@ -73,3 +87,4 @@ Connections:
 - [output](output.md)
 - [view](view.md)
 - [action-cycle](action-cycle.md)
+- [consent](consent.md)

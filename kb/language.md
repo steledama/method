@@ -55,7 +55,7 @@ The keys the tools parse, with the Italian spelling they replace:
   executors `scheduler`, `round`, `session`, `task`; a term imposed by the
   World `by <date>`, was `entro <date>`;
 - registers: `## Development goal` in `goal.md`, was `## Goal di sviluppo`;
-  `## Members` in `world.md`, was `## Members`, with `Title:`,
+  `## Members` in `world.md`, was `## Membri`, with `Title:`,
   `Introduction:` and the fields `address`, `outside method`, `description`;
 - commit trailers: `Autonomy: agreed|agent`, `Impact: low|medium|high`,
   `Impact-reason:`, `Outcomes:` with `matter|empty` per stage, `Next:` with

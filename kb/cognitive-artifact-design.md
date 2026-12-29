@@ -38,10 +38,10 @@ explicit.
 
 The method reads together Engelbart's augmentation frame, the linked units of
 the Zettelkasten, Norman's cycle and the perspectives of Hutchins and Clark on
-distributed and extended cognition. The assisted maintenance known here as
-`karpathy-pattern` is a contemporary local practice of it. The distinctions
-between source, analogy and methodological choice live in
-`augmentation-system` and `cognitive-system`.
+distributed and extended cognition. LLM-assisted maintenance
+(`karpathy-pattern`) is a contemporary practice of it. The distinctions between
+source, analogy and methodological choice live in `augmentation-system` and
+`cognitive-system`.
 
 The central principle is that the artifact is neither a folder of notes nor an
 archive to query now and then. It is cumulative: every ingest, query, lint or
@@ -88,6 +88,11 @@ Operational responsibilities have their own homes:
   `action-cycle`;
 - contracts of the registers in `goal-register` and `world-register`;
 - current work in `plan`, `tasks` and `verdict`;
+- the actors and their authority in `agent` and `consent`, and the surface the
+  agent works on in `agent-as-user`, `skill` and `skill-composition`;
+- what the human reads in `view`, `view-publishing` and `presentation`;
+- how repositories and sessions talk in `group-communication`, and the record of
+  their episodes in `recollection`;
 - development and propagation in `method-development` and
   `method-observatory`;
 - semantic verification and sources in `cognitive-fidelity` and
@@ -132,3 +137,12 @@ Connections:
 - [action-cycle](action-cycle.md)
 - [goal-register](goal-register.md)
 - [adoption](adoption.md)
+- [agent](agent.md)
+- [consent](consent.md)
+- [agent-as-user](agent-as-user.md)
+- [skill-composition](skill-composition.md)
+- [view](view.md)
+- [view-publishing](view-publishing.md)
+- [presentation](presentation.md)
+- [group-communication](group-communication.md)
+- [recollection](recollection.md)

@@ -97,13 +97,14 @@ which have no fixed cadence but open on an event: a configuration
 set-and-review, a high-stakes decision, the signal from an adopter.
 
 Filling in the desired position _of each adopter_ stays its own work: `method`
-proposes the common dimensions. The desired position lives in the «Goal di
-sviluppo» section of the adopter's root `goal.md` register (`goal-register`),
-with the pointers to the signals that allow the comparison. The current
-snapshot lives in readings and reports; the verdict on the gap in the `i3/`
-threads, the work to reduce it in `o1/plan.md` and `o2/`. The register does
-not keep a second copy of it. The dimensions remain candidates until use in
-the domains confirms their sufficiency and boundaries.
+proposes the common dimensions. The desired position lives in the
+`## Development goal` section of the adopter's root `goal.md` register
+(`goal-register`), with the pointers to the signals that allow the comparison.
+The current snapshot lives in readings and reports; the verdict on the gap in
+the `i3/` threads, the work to reduce it in `o1/plan.md` and `o2/`. The register
+does not keep a second copy of it. The dimensions remain candidates: they fall
+short if adopters keep declaring a desired position none of them names, and one
+is superfluous if it separates no two adopters.
 
 ## References
 

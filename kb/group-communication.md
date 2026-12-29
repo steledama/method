@@ -27,9 +27,9 @@ that part.
   an `i3/` thread, an `i1/` capture, a marker. A message, an issue or a tile
   of the site points to the record; it does not replace it.
 - **Each repository writes its own files.** A repository reads another's
-  published state and asks; it does not write in it. The coordinator of a
-  group reads its members and declares them; it does not govern their queues
-  ([adoption](adoption.md)).
+  published state and asks; it does not write in it. The coordinator of a group
+  reads its members and declares them; it does not govern their queues
+  ([method-observatory](method-observatory.md), «Entry of an adopter»).
 - **Authority does not travel with the channel.** The recipient keeps the
   rules, authorizations and delegation of its own repository and host; being
   able to reach another repository grants the sender no permission there, and
@@ -235,7 +235,7 @@ Connections:
 
 - [view-publishing](view-publishing.md)
 - [method-development](method-development.md)
-- [adoption](adoption.md)
+- [method-observatory](method-observatory.md)
 - [agent](agent.md)
 - [consent](consent.md)
 - [claude](claude.md)

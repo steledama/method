@@ -17,7 +17,7 @@ among nodes.
 
 ## Open tensions
 
-Four experimental hypotheses, each with the case that would decide it:
+Six experimental hypotheses, each with the case that would decide it:
 
 - `kb-content-typology`: the fourth region, «machine norm», awaits a second
   independent external specimen.
@@ -32,6 +32,17 @@ Four experimental hypotheses, each with the case that would decide it:
   skills, no generic verb, collisions checked per harness, short aliases for
   old names. The two hypotheses come from the skill design task closed
   2026-11-12 (in Git).
+
+- `development-goal`, the three candidate dimensions. Reading of 2026-12-29 of
+  the `## Development goal` section in four `goal.md` (`nixos`, `salute`,
+  `economia`, `sdr`; work adopters not read): friction appears in all four, an
+  explicit cadence only in `economia`, and three (`nixos`, `salute`, `economia`)
+  also want fidelity or coherence of the KB, which no dimension names. A sign
+  that one may be missing, not yet a verdict. Check: the same sections. Horizon:
+  the next full `/kb review`.
+- `agent`, the population of agents by level. No case read yet. Check: a
+  repository of the group that assigns `o2/` tasks to agents of different
+  levels. Horizon: the next full `/kb review`.
 
 The extended-facet mechanism (`kb/node.md`, `EXTENDED_FACETS` in
 `kb_tools.py`) is no longer open: after `nixos` and the justified absence in

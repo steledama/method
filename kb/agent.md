@@ -36,10 +36,12 @@ project mostly from the persistent artifact, together with the current
 request, tools and signals from the World. The KB is its formalized core, not
 the whole model.
 
-The pair is a particular case of a population of agents. Machines can differ
-in capability, cost, locality and trust; an agent that plans and one that
-executes may need different surfaces even when they read the same KB. This
-articulation is a proposal of the method, to be stabilized in use.
+The pair is a particular case of a population of agents. Machines can differ in
+capability, cost, locality and trust; an agent that plans and one that executes
+may need different surfaces even when they read the same KB. This articulation
+is a hypothesis of the method: a repository that assigns work to agents of
+different levels, with different surfaces, would corroborate it; one that does
+so and finds the same surface enough would refute it.
 
 Recognizing the population of agents instead of the pair has a consequence for
 the method: the division of labor runs not only between human and LLM, but

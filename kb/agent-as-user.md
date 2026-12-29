@@ -53,19 +53,14 @@ denial is classified in one of three ways:
   the gesture safely;
 - harness friction: the gesture was legitimate, but the deny comes from the
   permission grammar of the harness, not from a rule of the repository, and no
-  allow opens it. The case is brace expansion, which Claude Code in `dontAsk`
-  mode denied even with the command among the allows (2.1.303); on 2.1.311 a
-  quoted brace passes (`nixos` `91f6ef2`): the friction follows the version,
-  and the class is rechecked when it changes. It is not an intended
-  constraint, because it protects nothing, nor a gap that can be closed on the
-  permission. It is recorded with its cost in turns: if the relaunch succeeds
-  at the first attempt the feedback of the denial is enough; if it recurs, a
-  signal at the point of use is legitimate, because there is a real
-  constraint behind it, or the dedicated tool makes superfluous the spelling
-  the harness stops. A recurrence verified after the adoption can ask for a
-  tool, not another sentence: the case is `o3/last_round.py`, born from the
-  unquoted parentheses in the `git log` calls that open the round, denied in
-  thirteen rounds of four repositories in one week of November 2026.
+  allow opens it, as with unquoted brace expansion in Claude Code (`nixos`
+  `91f6ef2`). It follows the version of the harness and is rechecked when that
+  changes. It protects nothing and cannot be closed on the permission, so it is
+  recorded with its cost in turns. If the relaunch succeeds at the first attempt
+  the feedback of the denial is enough; if it recurs, a signal at the point of
+  use is legitimate, because a real constraint stands behind it. If it recurs
+  even then, it asks for a tool, not another sentence: `o3/last_round.py` was
+  born this way.
 
 The class depends on the context, not on the command. Affordance is a relation
 between agent and artifact, and the same deny can be a constraint in one
@@ -74,29 +69,21 @@ agent can be the legitimate gesture of a session with the custodian.
 Classification is therefore done by context of use: session with the
 custodian, delegated cycle, executing agent.
 
-The class rests on an established cause, not an intuited one. The deny fires
-on a spelling, and the spelling the agent believes it used is not always the
-one that stopped the command: the check is the successful attempt that
-follows, and the difference between the denied command and the one that
-passed isolates the cause. The case is the nixos round of 2026-10-22: a denial
-recorded as «compound `cd`, agent's error» on a command without `cd`, in the
-same round in which a `cd … &&` had passed; the successful relaunch expanded
-the brace expansion `{eval,exec,…}` into the paths and dropped the final
-`cat`, which is among the allows. The isolated test with only the allows
-`wc *` and `cat *` (Claude Code 2.1.303, `dontAsk`) denied the two commands
-with braces and let the others pass, with or without `&& cat`: the cause is
-the brace, a harness friction. A class given on an intuited cause writes a
-false diagnosis into the task, which the next round reads as fact.
+The class rests on an established cause, not an intuited one. The deny fires on
+a spelling, and the spelling the agent believes it used is not always the one
+that stopped the command: the check is the successful attempt that follows, and
+the difference between the denied command and the one that passed isolates the
+cause. In a `nixos` round (2026-10-22) a denial recorded as a compound `cd` came
+from a brace expansion, as an isolated test showed. A class given on an intuited
+cause writes a false diagnosis into the task, which the next round reads as
+fact.
 
-An abandoned gesture has no successful attempt from which to read the cause:
-the agent takes the denial and gives up. If the gesture was legitimate, the
-loss is not the turn but the perception the gesture would have given, and the
-denial counts as a probable gap, with the cause as a declared hypothesis,
-until an isolated test establishes it: in the following round, which launches
-its pieces one at a time, or in session with the custodian. The case is the
-nixos round of 2026-10-24: `home-manager generations | head -2; cd … && jq …`
-denied and never retried, while the home on `deck` was one commit behind and
-no other tool of the round could see it.
+An abandoned gesture has no successful attempt from which to read the cause: the
+agent takes the denial and gives up. If the gesture was legitimate, the loss is
+not the turn but the perception the gesture would have given, and the denial
+counts as a probable gap, with the cause as a declared hypothesis, until an
+isolated test establishes it: in the following round, which launches its pieces
+one at a time, or in session with the custodian.
 
 The report of the round also classifies with these three classes, with the
 established cause or the hypothesis. A label outside the classes, such as «my
@@ -141,21 +128,12 @@ cost at every run:
   build and something more to read, but it is read when it is due, not at
   every run.
 
-The level is chosen by recurrence and cost, not by reflex: a structure for
-every slip is the baroque complexity the method guards against
-([tripartite arms](../i3/tripartite-skill-arms.md)). An error caught by the
-custodian rather than by a stage is itself the signal that no structure
-covered it.
-
-Two cases of 2026-12-24 share one class, a wait checked by the agent's
-attention instead of by a structure. In `method`, a wait outlived the
-decision that removed who would produce its arrival: the decision lived in
-one task, the wait in the plan, and nothing mapped one onto the other. In
-`economia`, a wait whose arrival named a mail thread was read on the window
-of new mail, and the reply that fell outside it stayed unseen for five days.
-The structural candidates are a wait that names the actor or the object its
-arrival depends on, and an arrival written as a `probe:` a tool evaluates; two
-cases, a hypothesis until a third.
+The level is chosen by recurrence and cost, not by reflex: a structure for every
+slip is the baroque complexity the method guards against. An error caught by the
+custodian rather than by a stage is itself the signal that no structure covered
+it. A wait checked by the agent's attention is the typical class: the answer is
+a wait that names the actor its arrival depends on, or an arrival a tool can
+evaluate (`plan`, «Wake-up»).
 
 ## Review criteria
 
@@ -165,20 +143,16 @@ For skills, prompts, permissions and scripts:
   which the skill runs?
 - does every written ban have a real constraint behind it, or does it cover a
   gap?
-- does the deny guard the gesture or only one of its spellings? If an
-  equivalent form passes, the deny costs denials without protecting and is a
-  sign disguised as a constraint: it is removed, and the guard goes where the
-  gesture is decided. The case is full staging, denied as `git add -A` and
-  granted as `git add` of a folder; the real check is the comparison of
-  `git status` before staging. The opposite failure is a deny wider than the
-  gesture: `git merge*` denied the read-only `git merge-base` and `git config*`
-  a read of the configuration (`method`, 2026-12-24). The irreversible acts
-  it meant to guard, such as rewriting the published history, are guarded
-  where they happen, on the remote or in a hook, not on the command's
-  spelling. A proposal to change another repository's permissions cites
-  the rules it touches one by one, from `skill_tools.py permissions`, never
-  «the block»: a deny block mixes constraints of different kinds, such as git
-  and the ban on sending mail (`economia` and `salute`, 2026-12-24);
+- does the deny guard the gesture or only one of its spellings? If an equivalent
+  form passes, as `git add` of a folder does beside a denied `git add -A`, the
+  deny costs denials without protecting and is a sign disguised as a constraint:
+  it is removed, and the guard goes where the gesture is decided. The opposite
+  failure is a deny wider than the gesture, such as `git merge*` that stops the
+  read-only `git merge-base`. Irreversible acts, such as rewriting the published
+  history, are guarded where they happen, on the remote or in a hook;
+- does a proposal to change another repository's permissions cite the rules it
+  touches one by one, from `skill_tools.py permissions`? A deny block mixes
+  constraints of different kinds;
 - are the recorded denials classified, and is each one closed on the
   constraint or on the tool?
 - how much does the skill weigh at every run, and which branches can live in
@@ -189,10 +163,9 @@ For skills, prompts, permissions and scripts:
 - does the feedback of an intended constraint tell the agent what to do
   instead?
 - does a tool that emits a time give it in the local time in which reports and
-  commits are written, alone or next to UTC? The final `Z` is a signal the
-  agent loses: the `salute` round of 2026-10-28 read a `modified_at` in UTC as
-  local time and wrote 2:00 instead of 3:00. The fix lies in the tool's
-  output, not in an instruction that asks to convert.
+  commits are written, alone or next to UTC? The final `Z` is a signal the agent
+  loses; the fix lies in the tool's output, not in an instruction that asks to
+  convert;
 - is every error of the round, the custodian's or the agent's, answered at a
   declared level (sign, procedure, structure), with the reason for the level?
 
@@ -225,3 +198,4 @@ Connections:
 - [cognitive-system](cognitive-system.md)
 - [skill-composition](skill-composition.md)
 - [group-communication](group-communication.md)
+- [plan](plan.md)

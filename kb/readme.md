@@ -31,7 +31,8 @@ detail.
 
 ## Method section in the adopters
 
-The `## Metodo` section declares the general dependency on the canon once:
+The `## Method` section, titled in the language of the repository, declares the
+general dependency on the canon once:
 
 - a short description of cognitive artifact design;
 - the canon at the adopted version: a published tag of `method`, with the link
@@ -39,10 +40,10 @@ The `## Metodo` section declares the general dependency on the canon once:
 - the stable hub `cognitive-artifact-design.md`;
 - the local registers `goal.md` and `world.md`.
 
-The `method/` symlink to `main` is the exception of the custodian's
-repositories that do dogfooding on the development host: it is added to the
-versioned reference without replacing it, and whoever is maintained by others
-reads a checkout fixed on the tag (cf. `method-development`, «Versioni»).
+The `method/` symlink to `main` is the exception of the custodian's repositories
+that do dogfooding on the development host: it is added to the versioned
+reference without replacing it, and whoever is maintained by others reads a
+checkout fixed on the tag (cf. `method-development`, «Versions»).
 
 The catalog of the nodes does not go into the section nor anywhere else in the
 README, not even for a small kb: it lives in the register of its stage, and

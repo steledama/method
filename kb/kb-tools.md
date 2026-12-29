@@ -61,22 +61,22 @@ the reading happened.
 the harness like the other tools: `audit` measures size, growth and share of
 references, compares the commands written with the session permissions, finds
 the prohibitions written with or without deny and the calls between skills,
-tests the `Next:` trailer examples of the skills against the
-`commit_gate.py` gate, flags prose that ties the reason for a confirmation to
-the trailer instead of the body, and measures the divergence of copies from
-the canon. `repeat` measures, per section, the share of six-word runs also
-found in the `kb/` nodes (the canon's too, in an adopter) and in the other
-skills: the verbatim repetition a streamlining starts from, while paraphrase
-stays to reading. Commands, prohibitions, calls and trailers are read also in the
-files next to `SKILL.md`: an extracted branch carries procedure, and outside
-the check the measure would improve by hiding the gestures. Commands and
-prohibitions are also listed in `CLAUDE.md` and `AGENTS.md`. Calls between
-skills are searched with a verb in the line or in the previous one; mentions
-without a verb come out as candidates, because an imperative referral may
-lack one. `rank` ranks the skills of `method` and of the adopters. It
-does not depend on the domain, so an adopter launches it from the canon's
-checkout instead of copying it. The judgment on atomicity and composition
-remains with the review (`skill-composition`).
+tests the `Next:` trailer examples of the skills against the `commit_gate.py`
+gate, flags prose that ties the reason for a confirmation to the trailer instead
+of the body, and measures the divergence of copies from the canon. `repeat`
+measures, per section, the share of six-word runs also found in the `kb/` nodes
+(the canon's too, in an adopter) and in the other skills: the verbatim
+repetition a streamlining starts from, while paraphrase stays to reading.
+Commands, prohibitions, calls and trailers are read also in the files next to
+`SKILL.md`: an extracted branch carries procedure, and outside the check the
+measure would improve by hiding the gestures. Commands and prohibitions are also
+listed in `CLAUDE.md` and `AGENTS.md`. Calls between skills are searched with a
+verb in the line or in the previous one; mentions without a verb come out as
+candidates, because an imperative referral may lack one. `rank` ranks the skills
+of `method` and of the adopters; `permissions` lists the permission rules one by
+one. The tool does not depend on the domain, so an adopter launches it from the
+canon's checkout instead of copying it. The judgment on atomicity and
+composition remains with the review (`skill-composition`).
 
 Every measure declares object, denominator and exclusions. The corpus profile,
 code coverage and source verification are different objects; fork counts are

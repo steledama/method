@@ -268,15 +268,16 @@ the group does not also keep a port of its own. The port is a single one and
 the host declares it, in the group's registry, instead of one port per
 repository.
 
-The group server depends only on the publication of the instance, which
-carries the list of members; the members publish on their own. Bringing the
+The group server depends only on the publication of the instance, which carries
+the list of members; the members publish on their own. Bringing the
 per-repository scheme to the group, a server that waits for its own publisher
 and a publisher that restarts the server at the end of its run, gives a server
-that waits for all the publishers: every end of publication restarts it while
-it is still activating, it pulls again the publishers already finished, and
-the service manager stops it for too many starts (report from `nixos-lavoro`
-on `svezia`, 2026-11-23). The canon is not a member of the groups: the
-instances adopt it, and its view stays on its own.
+that waits for all the publishers: every end of publication restarts it while it
+is still activating, it pulls again the publishers already finished, and the
+service manager stops it for too many starts (report from `nixos-lavoro` on
+`svezia`, 2026-11-23). The canon's repository can be a member like any other:
+`method` is in the home group, which serves its view under `/method/`;
+membership does not make it an adopter.
 
 The group site lists the repositories and their views; it does not hold the
 dialogue with the agents. That goes through the current tool of the

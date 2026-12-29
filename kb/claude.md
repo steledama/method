@@ -30,10 +30,10 @@ require an autonomous conceptual node.
 ## Harness files
 
 The files the harness looks for in `.claude/` are bindings, not the home of the
-content. `.claude/settings.json` stays where it is because the session's
-harness reads it only from there. An option specific to a harness is used only
-as an optimization: its absence must not break anything (`skill`, «Indipendenza
-dall'harness»).
+content. `.claude/settings.json` stays where it is because the session's harness
+reads it only from there. An option specific to a harness is used only as an
+optimization: its absence must not break anything (`skill`, «Independence from
+the harness»).
 
 `.claude/settings.local.json` is a transit area, not versioned and tied to the
 host. Periodically what is durable is promoted into `settings.json` and the rest

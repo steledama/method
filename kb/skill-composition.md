@@ -49,16 +49,16 @@ second-level composite nor ask for a third level `cycle → base → support`.
 
 A composite declares in its frontmatter the skills it composes, in the
 `metadata` field of the Agent Skills specification
-(`composes: eval exec commit`). Composition can then be read without inferring
-it from the text, where a name can also appear to exclude it; the guardian
-follows it in cascade and compares it with the calls written in SKILL.md and in
-the files next to it, flagging the composite that calls undeclared skills and
-the base that calls other skills. When a base needs another skill it does not
-call it: it returns the handoff in its own outcome («l'esito lo segnala per
-`/exec plan`»), and whoever composes or the custodian decides. Mentions without
-a verb stay candidates to classify: they describe the contract or are
-references to rewrite as handoffs. A harness that does not know the field
-ignores it without breaking anything.
+(`composes: eval exec commit`). Composition can then be read without inferring it from the text, where
+a name can also appear to exclude it; the guardian follows it in cascade and
+compares it with the calls written in SKILL.md and in the files next to it,
+flagging the composite that calls undeclared skills and the base that calls
+other skills. When a base needs another skill it does not call it: it returns
+the handoff in its own outcome («the outcome signals it for `/exec plan`»), and
+whoever composes or the custodian decides. Mentions without a verb stay
+candidates to classify: they describe the contract or are references to rewrite
+as handoffs. A harness that does not know the field ignores it without breaking
+anything.
 
 The frontmatter holds the canonical composition, which an adopter's wrapper
 copies unchanged. The repository's own part, such as the domain procedure a
