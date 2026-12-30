@@ -61,6 +61,14 @@ signal that stays on after the act teaches to skip it. It would also report
 windows on consecutive days, which leave no day uncovered; none is among the
 last six.
 
+**Second reading, 2026-12-30.** `economia` corrected the command (`e9c1283`):
+it reads every capture, accepts windows on consecutive days and counts the
+rereads, recorded in a field of their own, so a gap already read goes off. The
+October gap was then reread (`aeb7a55`): ten messages, one missed notice with a
+deadline already past. All three gaps hid matter, and `economia` declares no
+other gap left. The remedy holds in the adopter that built it; it is still one
+adopter.
+
 **Check**: a gap found in another repository that reads a channel by windows
 would support a rule in [perceive](../kb/perceive.md); the check in `economia`,
 if it reports only gaps already known, or read without a capture, would refute

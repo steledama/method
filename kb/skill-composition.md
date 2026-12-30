@@ -91,6 +91,15 @@ the agent reads per run; multiplying skills lengthens what it always reads.
 Atomicity is therefore balanced with very short descriptions and with branches,
 which cost nothing until they are needed.
 
+Dividing a base into supports helps only the runs that skip some of them: a run
+of every stage still reads everything, plus the routing and headings the split
+adds. Only cutting what is not procedure lightens the full run. So extraction
+comes before the split, and the two gains are measured apart. In the canon, on
+2026-12-30, `exec specify` went from 352 lines to 93, `exec all` only to 337. A
+base that almost always runs whole, like `commit`, is trimmed and not split.
+The files stay reachable from an adopter's wrapper that names only `SKILL.md`,
+if `SKILL.md` says which file to open and when.
+
 ## Measure
 
 The skill of an artifact is measured by how well it manages to isolate atomic
