@@ -35,8 +35,16 @@ adopter has run on it yet.
 - `eval perceive`: 106; `eval interpret`: 122; `eval compare`: 180;
 - `eval all`: 274 (words from 2668 to 2414, 10% less).
 
-Not tried in use yet. The core adds one rule: a domain scope opens the file its
-profile names and those of the stages it crosses.
+The core adds one rule: a domain scope opens the file its profile names and
+those of the stages it crosses. No round has tried it: `method` has no domain
+scope.
+
+One full `/cycle` ran on the new `eval` too, on 2026-12-30, in a session that
+had not written the files: each stage file was opened before its stage, read
+back from the transcript, and each minimum was performed, declared by the
+session. `interpret.md` and `compare.md` were opened together, in one command,
+and the session knew of the test from this task. The text removed from the old
+`eval`, reread in that round against the three files, shows no lost gesture.
 
 Lines of `SKILL.md` before the work, measured on 2026-12-30 with
 `skill_tools.py audit`:
@@ -76,15 +84,14 @@ What the numbers mean:
 
 ## Steps
 
-1. **Next**: run one full `/cycle` in a new session and check in its transcript
-   that each stage file of `eval` was opened before the stage and its minimum
-   performed, as done for `exec`.
-2. Read the first `/cycle` of an adopter on the new `eval` and `exec`: its
-   wrapper names only `SKILL.md`, so it is the test that the core sends to the
-   stage files. In `economia` or `salute`, also one domain scope.
-3. Judge `method`, `kb` and `commit` one by one: a skill that always runs whole
-   gains only from extraction.
-4. Decide with the custodian whether adopters need a version note.
+1. **Next**: read the first `/cycle` of an adopter on the new `eval` and
+   `exec`, started by the custodian in its session: its wrapper names only
+   `SKILL.md`, so it is the test that the core sends to the stage files. In
+   `economia` or `salute`, also one domain scope.
+2. Judge `method`, `kb` and `commit` one by one: a skill that always runs whole
+   gains only from extraction. The judgment does not wait for step 1; a
+   rewrite does, because the test can still change the form.
+3. Decide with the custodian whether adopters need a version note.
 
 ## Completion criterion
 
