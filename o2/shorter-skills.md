@@ -29,6 +29,15 @@ files were opened together with other reads, not before them, and the session
 knew of the test from this task. No round of an
 adopter has run on it yet.
 
+`eval` is rewritten in the same form: a core of 67 lines, `perceive.md` 39,
+`interpret.md` 55 and `compare.md` 113. Lines read per run, from 293:
+
+- `eval perceive`: 106; `eval interpret`: 122; `eval compare`: 180;
+- `eval all`: 274 (words from 2668 to 2414, 10% less).
+
+Not tried in use yet. The core adds one rule: a domain scope opens the file its
+profile names and those of the stages it crosses.
+
 Lines of `SKILL.md` before the work, measured on 2026-12-30 with
 `skill_tools.py audit`:
 
@@ -41,8 +50,7 @@ Lines of `SKILL.md` before the work, measured on 2026-12-30 with
 
 What the numbers mean:
 
-- `eval` is read whole even when one stage is invoked, and
-  the `audit` of `/kb` reads the text of the review too.
+- The `audit` of `/kb` reads the text of the review too.
 - The growth is not verbatim repetition: `skill_tools.py repeat` finds little
   shared with the nodes. The preambles of `eval` and `exec` share 39% and 37%
   of their runs with other skills. Dated cases told inside the procedure are
@@ -68,13 +76,15 @@ What the numbers mean:
 
 ## Steps
 
-1. **Next**: repeat on `eval`: first extract what is reason, dated case or
-   repetition (the heaviest part is `compare`), then move the stages to files.
-   Then judge `method`, `kb` and `commit` one by
-   one: a skill that always runs whole gains only from extraction.
-2. Read the first `/cycle` of an adopter on the new `exec`: its wrapper names
-   only `SKILL.md`, so it is the test that the core sends to the stage files.
-3. Decide with the custodian whether adopters need a version note.
+1. **Next**: run one full `/cycle` in a new session and check in its transcript
+   that each stage file of `eval` was opened before the stage and its minimum
+   performed, as done for `exec`.
+2. Read the first `/cycle` of an adopter on the new `eval` and `exec`: its
+   wrapper names only `SKILL.md`, so it is the test that the core sends to the
+   stage files. In `economia` or `salute`, also one domain scope.
+3. Judge `method`, `kb` and `commit` one by one: a skill that always runs whole
+   gains only from extraction.
+4. Decide with the custodian whether adopters need a version note.
 
 ## Completion criterion
 
