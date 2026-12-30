@@ -78,7 +78,7 @@ Official sources consulted on 2026-11-15:
 ## Canonical skills and stages
 
 The stage scopes correspond to the atoms of the cycle. The full procedure lives
-in their `SKILL.md`; the node keeps only the model and the boundaries. After an
+in their `SKILL.md` and in the stage files beside it; the node keeps only the model and the boundaries. After an
 event of the World the order is `eval` → `exec`: first what is true is updated,
 then what must be done. Within `delegated-cycle` the ordinary outcomes are
 applied without intermediate confirmations; the points reserved by the

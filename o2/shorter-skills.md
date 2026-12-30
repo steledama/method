@@ -15,7 +15,18 @@ The canonical skills go the other way.
 
 ## Current state
 
-Lines of `SKILL.md`, measured on 2026-12-30 with `skill_tools.py audit`:
+`exec` is rewritten: a core of 65 lines, `plan.md` 219, `specify.md` 28 and
+`perform.md` 25. Lines read per run, from 352:
+
+- `exec plan`: 284; `exec specify`: 93; `exec perform`: 90;
+- `exec all`: 337 (words from 3173 to 2941, 7% less). The stage files add their
+  own headings and the routing, so extraction gains less than the split.
+
+Tried on `exec specify`, by the session that wrote the files: weak evidence. No
+full `/cycle` has run on the new form yet.
+
+Lines of `SKILL.md` before the work, measured on 2026-12-30 with
+`skill_tools.py audit`:
 
 - `exec`: 352, from 292 thirty days before and 180 at birth;
 - `eval`: 293, from 266 and 162;
@@ -26,7 +37,7 @@ Lines of `SKILL.md`, measured on 2026-12-30 with `skill_tools.py audit`:
 
 What the numbers mean:
 
-- `eval` and `exec` are read whole even when one stage is invoked, and
+- `eval` is read whole even when one stage is invoked, and
   the `audit` of `/kb` reads the text of the review too.
 - The growth is not verbatim repetition: `skill_tools.py repeat` finds little
   shared with the nodes. The preambles of `eval` and `exec` share 39% and 37%
@@ -53,15 +64,14 @@ What the numbers mean:
 
 ## Steps
 
-1. Classify every section of `exec` and `eval`: procedure, reason that belongs
-   to a node, dated case, text common to the two arms.
-2. Extract from `exec`, the longest, and bring the outline to the custodian
-   before rewriting.
-3. Move its stages to files beside `SKILL.md`, read when the stage is due, and
-   try one single scope and one full `/cycle`.
-4. If it holds, repeat on `eval`, then judge `method`, `kb` and `commit` one by
+1. **Next**: run one full `/cycle` in a new session, which has not seen the
+   files being written, and check in its transcript that each stage file of
+   `exec` was opened before the stage and its minimum performed.
+2. If it holds, repeat on `eval`: first extract what is reason, dated case or
+   repetition (the heaviest part is `compare`), then move the stages to files.
+   Then judge `method`, `kb` and `commit` one by
    one: a skill that always runs whole gains only from extraction.
-5. Decide with the custodian whether adopters need a version note.
+3. Decide with the custodian whether adopters need a version note.
 
 ## Completion criterion
 
