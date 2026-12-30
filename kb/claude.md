@@ -45,6 +45,17 @@ already canon: it is an intended constraint. The adoption goes through the
 custodian, who leaves auto mode and grants the edit in session or does it
 themselves (`nixos` `723a1e7`, adoption of `fa46bdf`).
 
+## Harness memory
+
+The memory a harness keeps for itself, such as Claude Code's auto-memory, is
+not used for the project: it is bound to one host, opaque and not versioned, so
+another agent, host or harness does not see it. What must last goes to the
+repository, by function: stable knowledge in `kb/`, open tensions in `i3/`,
+future work in `o2/`. `CLAUDE.md` states the rule, because it must be read
+before the act; where the harness allows it, the feature is turned off in the
+host's configuration, which holds even if the line is not read. The record of
+episodes is something else (`recollection`).
+
 ## Review criteria
 
 - does every rule really change an action of the agent?
@@ -68,3 +79,4 @@ Connections:
 - [skill](skill.md)
 - [kb-tools](kb-tools.md)
 - [agent-as-user](agent-as-user.md)
+- [recollection](recollection.md)

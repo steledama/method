@@ -47,9 +47,9 @@ frame that gives form to practice. It is distinct from the top-down of the
 **runtime cycle**, in which `method` designs its own canon output (o3-runtime
 prescriptions, convergences) and the adopters take it up: that second top-down
 movement, with equal standing to the bottom-up that emerges from the adopters,
-lives in `cognitive-artifact-design` and `development-meta-cycle`. The two
-top-downs must not be confused: one shapes the method, the other shapes how
-the adopting artifacts should become.
+lives in `cognitive-artifact-design`. The two top-downs must not be confused:
+one shapes the method, the other shapes how the adopting artifacts should
+become.
 
 ## The canon↔adopter boundary: declare and keep quiet
 

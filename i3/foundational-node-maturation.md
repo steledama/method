@@ -33,16 +33,19 @@ Six experimental hypotheses, each with the case that would decide it:
   old names. The two hypotheses come from the skill design task closed
   2026-11-12 (in Git).
 
-- `development-goal`, the three candidate dimensions. Reading of 2026-12-29 of
-  the `## Development goal` section in four `goal.md` (`nixos`, `salute`,
-  `economia`, `sdr`; work adopters not read): friction appears in all four, an
-  explicit cadence only in `economia`, and three (`nixos`, `salute`, `economia`)
-  also want fidelity or coherence of the KB, which no dimension names. A sign
-  that one may be missing, not yet a verdict. Check: the same sections. Horizon:
-  the next full `/kb review`.
-- `agent`, the population of agents by level. No case read yet. Check: a
-  repository of the group that assigns `o2/` tasks to agents of different
-  levels. Horizon: the next full `/kb review`.
+- `development-goal`, the four candidate dimensions. Fidelity of the knowledge
+  entered on 2026-12-30 by the custodian's decision, after reading the
+  development Goal in five `goal.md` (`method`, `nixos`, `salute`, `economia`,
+  `sdr`; work adopters not read): four name it, `sdr` does not.
+  Friction appears in all five, an explicit cadence in few. Refuted as a
+  dimension if it separates no two adopters, or if adopters treat it as a
+  runtime objective instead. Check: the same sections. Horizon: the next full
+  `/kb review`.
+- `agent`, the population of agents by level. No case found at the `/kb review`
+  of 2026-12-30, on a search of the `o2/` tasks and the autonomy registers of
+  the home adopters. Check: a repository of the group that assigns `o2/` tasks
+  to agents of different levels. Horizon: the first such case, which arrives as
+  an `i1/` signal.
 
 The extended-facet mechanism (`kb/node.md`, `EXTENDED_FACETS` in
 `kb_tools.py`) is no longer open: after `nixos` and the justified absence in

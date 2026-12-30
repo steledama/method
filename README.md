@@ -57,7 +57,7 @@ In the **operational** vocabulary, who does what in the repository:
 
 This is the **canonical** repository of the method: it does not adopt it, it
 keeps it. Adopting repositories read the canon at a published version; the
-custodian's development repositories on the development host also read it from
+custodian's development repositories on the development hosts also read it from
 `main` through their `method/` symlink. Here the territory and the surfaces are
 declared in the [`world.md`](world.md) register, and the Drive surface of the
 sources lives as a gitignored `gdrive/`, not as `world/`. The entry hub is

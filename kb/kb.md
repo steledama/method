@@ -75,7 +75,7 @@ demand. Counts and signals are regenerated with `o3/kb_tools.py audit`.
 - [goal-register](goal-register.md) — Contract of the Goal pole in the root:
   objectives, pointers to signals, human custody and task→objective direction
 - [development-goal](development-goal.md) — The Goal pole of the development
-  cycle: common candidate dimensions (friction, autonomy, temporality) and
+  cycle: common candidate dimensions (friction, autonomy, temporality, fidelity) and
   desired position; the domain chooses the gradation, use tests the
   dimensions
 - [world](world.md) — The pole the cycle acts on, distinct from the versioning

@@ -6,8 +6,8 @@ status: draft
 
 The Goal pole of the **development cycle** (dev Goal) describes the desired
 form of the artifact. The method proposes common candidate dimensions —
-friction, autonomy and temporality — along which each project declares its own
-desired position. Use must check their applicability and sufficiency: the
+friction, autonomy, temporality and fidelity — along which each project declares
+its own desired position. Use must check their applicability and sufficiency: the
 domain chooses the gradation and can show that a dimension is missing or that
 one of those proposed does not discriminate useful cases.
 
@@ -31,7 +31,7 @@ articulates.
 
 ## The candidate dimensions
 
-Three candidate dimensions that emerged from the comparison between adopters
+Four candidate dimensions that emerged from the comparison between adopters
 — not a closed ontology. The `draft` state of the node signals precisely that
 use still has to confirm whether they are sufficient and whether the two
 families proposed below hold:
@@ -43,13 +43,19 @@ families proposed below hold:
   against _on-the-loop_ (supervising); it is the same spectrum of delegability
   as `goal` (encodable motive against non-outsourceable motive).
 - **temporality of the loop** — whether the runtime cycle is a loop or an
-  episodic act, and at what cadence.
+  episodic act, and at what cadence;
+- **fidelity of the knowledge** — how closely the KB must follow its sources
+  and stay coherent, and how much of that is checked. Entered last, on
+  2026-12-30: four of the five Goals read name it (`method`, `nixos`, `salute`,
+  `economia`; not `sdr`), in different forms, from the declared kept apart
+  from the verified to the agreement with authoritative sources.
 
-The three seem to group into **two families**, to be verified: the
+The first three seem to group into **two families**, to be verified: the
 **closure/friction** of the cycle (the gulfs) and **autonomy/automation** (the
 position of the human together with temporality). The first measures how
 smooth the cycle is; the second how far it can run without the human hand
-inside every round.
+inside every round. Fidelity fits neither: it concerns what the cycle relies on,
+not how it runs, and whether it is a family of its own is open.
 
 ## Define versus photograph: the gulf at macro scale
 

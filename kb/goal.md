@@ -38,7 +38,7 @@ The Goal pole also splits in the runtime/meta-cycle relation
 constitutive objectives of the domain (the purpose for which the artifact in
 operation exists), the Goal of the **development** cycle holds the desired
 position of the artifact along common candidate dimensions — friction,
-autonomy of the human, temporality of the loop. That articulation, and the
+autonomy of the human, temporality of the loop, fidelity of the knowledge. That articulation, and the
 resolution of the dev/runtime split, live in `development-goal`; here the Goal
 is treated in its general form, common to the two cycles.
 

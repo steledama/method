@@ -12,7 +12,7 @@ verdicts and stays versioned in the repository: `kb/` nodes, `i3/` threads,
 what was said in chat, what a session saw, what passed between sessions.
 
 Harness memory (an opaque store, bound to one host, without governance) is the
-anti-pattern the method rejects ([claude](claude.md)). Recollection differs
+anti-pattern the method rejects ([claude](claude.md), «Harness memory»). Recollection differs
 because the method governs it: its access is a criterion of the delegation,
 its tool is versioned, and its file can be rebuilt from the sources.
 

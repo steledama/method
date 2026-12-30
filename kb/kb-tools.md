@@ -37,8 +37,9 @@ it. The adopter declares what is its own in two optional files of its
 repository:
 
 - `o3/kb_tools.toml`, the profile: document folders, catalog, code extensions
-  and exclusions, local facets, and the structural keys of the nodes in the
-  repository's language (maturity field with its values, connections label);
+  and exclusions, local facets, and a different maturity field with its values
+  for a domain lifecycle (`node`). The structural keys stay in English
+  (`language`);
 - `o3/kb_domain.py`, the checks that are code, such as `facts` or `fidelity`
   when readable primary sources are available. The module adds subcommands,
   brings its own violations into the `audit` report and can replace

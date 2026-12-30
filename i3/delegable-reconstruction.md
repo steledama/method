@@ -5,7 +5,7 @@ objective: S
 
 # Verdicts drift toward a better story: where is the boundary of delegable reconstruction?
 
-The rule has been canon since 2026-07-31 (`kb/verdict.md`, «A verdict cannot
+The rule has been canon since 2026-07-31 (`kb/verdict.md`, «The verdict cannot
 be more certain than the material»): quantities carry provenance, a derived
 quantity alone does not support a conclusion, and home material (the `o2/`
 task, outgoing correspondence, source evaluation) is read first. The operating

@@ -7,8 +7,8 @@ cycle: runtime
 Permanent procedure for a project adopting the method. The group coordinator
 works on the new repo in its own repository and with its own custodian;
 `method` records only the territory entry. Entry does not authorize anyone to
-govern the new repository's queue (`kb/method-observatory.md`, «Adopter
-entry»).
+govern the new repository's queue (`kb/method-observatory.md`, «Entry of
+an adopter»).
 
 ## In the group coordinator
 

@@ -50,7 +50,7 @@ without duplicating it in the plan. Actual execution is checked in the logs.
 - `Obj.` holds as in the task table and cannot be empty: a recurrence never ends
   by itself, so it is the one that most needs to declare what it serves;
 - `Recurrence` is the title with the link to the procedure: a row without a
-  procedure is a finding, like an `by` without a task.
+  procedure is a finding, like a `by` without a task.
 
 The table does not take prose. The procedure lives where it would live anyway,
 in a skill, in `o3/` or in a `kb/` node, never in `o2/`, which is made of work

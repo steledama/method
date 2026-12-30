@@ -17,7 +17,8 @@ one needs to know exactly what changed, one goes back to the commit.
 Rules:
 
 - it is the source of truth for what changed
-- it does not replace the `i3/` threads as the memory of the why
+- it does not replace the memory of the why: `i3/` threads while the tension is
+  open, nodes once the decision has settled
 - it allows removing completed tasks without losing history
 - it makes audits on the versioned content rebuildable when the necessary
   tools and environment are also available; reports on external sources need

@@ -41,7 +41,7 @@ general dependency on the canon once:
 - the local registers `goal.md` and `world.md`.
 
 The `method/` symlink to `main` is the exception of the custodian's repositories
-that do dogfooding on the development host: it is added to the versioned
+that do dogfooding on the development hosts: it is added to the versioned
 reference without replacing it, and whoever is maintained by others reads a
 checkout fixed on the tag (cf. `method-development`, «Versions»).
 

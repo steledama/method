@@ -89,7 +89,8 @@ must be removed or relocated.
 - files recognized by name by tools or agents: `README.md`, `CLAUDE.md`,
   `AGENTS.md`;
 - structural names and registers in lowercase;
-- `kb/` nodes in English, lowercase, singular and hyphenated;
+- `kb/` nodes lowercase, singular and hyphenated, in the language of the
+  repository, English in the canon (`language`);
 - `kb/*.md` nodes: `status` frontmatter and `Connections:` footer;
 - collection items: `cycle: dev|runtime` frontmatter;
 - `o2/` tasks: `summary` and `cycle` frontmatter;

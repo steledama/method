@@ -58,7 +58,7 @@ The demonstration imagined in Sec. III also describes reading, decomposing and
 integrating sources into shared structures, together with processes of review
 and collaboration. The method recognizes affinities with ingest, evaluation
 and the memory of tensions. These correspondences help design, but do not
-prove that its six stages or typed links were already realized in the card
+prove that its six stages or linked nodes were already realized in the card
 system.
 
 ## References

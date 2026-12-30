@@ -46,10 +46,10 @@ Characteristics:
 - minimal mandatory frontmatter: `status` (`draft`, `mature`), or the maturity
   field declared by the repository, with the extension mechanism described
   below; dates live in Git
-- English file name, all lowercase with hyphens, singular as the canonical
-  form
-- prose in English, like every structural key (cf. `language`)
-- mandatory English H1, consistent with the file name and readable outside it
+- file name all lowercase with hyphens, singular as the canonical form
+- file name, H1 and prose in the language of the repository, English in the
+  canon; structural keys in English everywhere (cf. `language`)
+- mandatory H1, consistent with the file name and readable outside it
 - non-hierarchical sections: prefer text labels and first-level bullets to
   nested headings
 - no operational history: tasks, temporary checklists and work plans live in
@@ -138,8 +138,9 @@ as the maturity field, and `kb_tools` checks its presence and domain as for
 Frontmatter belongs to nodes, to operational tasks and to the items of the
 stage collections, not to compass, rules, registers or ordinary indexes.
 `README.md`, `CLAUDE.md`, `AGENTS.md`, `goal.md`, `world.md`, `kb/kb.md`,
-`i3/verdicts.md` and local files such as `stato.md` or `diario.md` must not
-have frontmatter. `o1/plan.md` is the exception: it is both the index of the
+`i3/verdicts.md` and the other collection indexes must not have frontmatter; a
+local file inside a collection, such as a journal in `i1/`, is an item and
+declares `cycle:`. `o1/plan.md` is the exception: it is both the index of the
 o1 stage and the current instance of the Plan, so it declares `cycle:`.
 
 Creation rules:

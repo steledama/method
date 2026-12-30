@@ -93,8 +93,10 @@ each with its own boundary:
   with `--root` on its instance and reports adopted versions, adoptions and
   frictions. For an adopter maintained by others, the version it declares is
   what counts;
-- **the custodian's repositories**, read live where the checkout sits on the
-  same host as `method`: this is dogfooding, and it applies only there.
+- **the custodian's repositories**, read live only where the `world.md`
+  register declares it: this is dogfooding. A checkout on the same host as
+  `method` is not enough: without that declaration it is the group's
+  coordinator that reads its members.
 
 On these sources the observatory compares, when a signal asks for it:
 

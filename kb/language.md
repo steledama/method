@@ -12,7 +12,7 @@ lags behind is a second source of truth in disguise. Git keeps the Italian
 history of the canon.
 
 An adopter chooses its own language for its own content. What is shared
-across repositories follows two rules:
+across repositories follows four rules:
 
 - **structural keys are always English**, in every repository: the names the
   tools parse — frontmatter fields and their values, the footer label,
@@ -27,6 +27,11 @@ across repositories follows two rules:
   two words onto one thing. A domain's own commands and skills, such as an
   adopter's maintenance procedure, follow the repository's language (decided
   by the custodian on 2026-12-22, on the `nixos` wrapper of `recollection`);
+- **domain facets follow the language of the repository**: the name and the
+  values of an attribute an adopter declares in its own profile (`node`), such
+  as `tipo: persona | immobile | successione` in `economia`, belong to its
+  domain. The tool reads them from the profile, so no parser carries two
+  vocabularies;
 - **labels follow the language of the repository** where a choice is
   possible: the names of the stages, the headings and the navigation of the
   views are rendered in the language the repository declares (`LANGUAGE` in

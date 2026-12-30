@@ -8,8 +8,8 @@ Principles that govern the architecture and development of the projects that
 adopt cognitive artifact design. Universal principles apply to any project
 regardless of the domain; code-based principles apply to projects with an
 active codebase. Each project can add specific principles in its own README —
-deviations from the universal principles must be justified in the `i3/`
-threads.
+a deviation from the universal principles is justified: in an `i3/` thread while
+it is an open tension, in the node or register that carries it once settled.
 
 ## Universal principles
 
