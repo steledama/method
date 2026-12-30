@@ -16,7 +16,9 @@ remain: the first real case exercising the marker.
 
 On 2026-10-05, in the `o1/plan.md` history of seven adopters, no commit
 introduced a marker of the form `w<n>!` or `p<n>!` (search `git log
--G'[wp][0-9]+!'`). In six weeks the marker never appeared.
+-G'[wp][0-9]+!'`). In six weeks the marker never appeared. The same search on
+2026-12-30 finds none in `method`, `nixos`, `economia`, `salute` and `sdr`
+either; the work adopters were not read again.
 
 ## Possible readings
 

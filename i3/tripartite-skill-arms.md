@@ -122,5 +122,8 @@ Without a date (2026-11-02 verdict), the reading applies at every reopening.
 Rounds counted through 2026-11-23 include unattended rounds, now retired: their
 fixed frequency may have inflated empty outcomes without proving stages
 unnecessary, and the limit is declared where the source does not distinguish
-them from in-session rounds. Check count integrity by comparing recognized
+them from in-session rounds. Count of 2026-12-30 on the 61 rounds since
+2026-11-24 in `method`, `nixos`, `economia`, `salute` and `sdr` (measured): one
+all-`empty` round (`economia` `b5b27c8`), and no stage `empty` throughout in
+every repository. Neither symptom of «too much» appears. Check count integrity by comparing recognized
 trailers and body lines, recovering the known `baserow` case without duplicates.

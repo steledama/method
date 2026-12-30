@@ -25,7 +25,8 @@ Three cases in one day, three structures, each with its check:
   `economia` and `salute` (`4eca608`, `economia` `a149293`, `salute`
   `9d1bf9c`); the irreversible acts guarded where they happen, GitHub rulesets
   on `method` and `sdr` and a `pre-push` hook on the home hosts (`nixos`
-  `5d76b74`, declared by its commit, not tested here).
+  `5d76b74`; tested on `luna` on 2026-12-30, on a throwaway repository: a
+  fast-forward push passes, a forced one to `main` is refused).
 - **A proposal written from a count**: `skill_tools.py permissions` lists
   rules one by one (`ef12e76`).
 
@@ -34,16 +35,17 @@ Three cases in one day, three structures, each with its check:
 - **The gate's `from:` lines are read, not skipped.** Refuted if commits or
   rounds routinely pass over them, or if a wait whose source changed in the
   same repository passes unflagged. Check: gate output quoted in commit bodies
-  and the next case of the class. Horizon: 2027-02-28.
+  and the next case of the class. Reading of 2026-12-30: no wait declares
+  `from:` in the plans of `method`, `nixos`, `economia`, `salute` and `sdr`, so
+  the lines had nothing to print and the hypothesis has not been exercised. If
+  the plans still carry none at the horizon, the answer is unused, not proven.
+  Horizon: 2027-02-28.
 - **The wait class recurs until structure covers it.** Two cases on one day;
   a third in a repository without `from:` or probe would confirm the class, a
   third despite them would crack the answer. Horizon: as above.
 - **The permissions tool replaces the count.** Corroborated when the next
   proposal on another repository's permissions quotes its output; refuted by a
   proposal that again names «the block». Horizon: the next such proposal.
-- **The `pre-push` hook guards the private repositories.** Declared by
-  `nixos`; not verified here. A refused non-fast-forward push to `main` on a
-  home host would corroborate it.
 
 The thread closes when the hypotheses are decided, or when the class has
 gone quiet long enough that the answers are plainly carrying it, with the

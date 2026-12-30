@@ -92,7 +92,9 @@ part of the contract:
   `serve.py` listens on loopback.
 
 There is one password per site: access by person or by member is not a need
-declared today. Its file and the certificate are matters of the host.
+declared today. Its file and the certificate are matters of the host. The home
+has no credentials for a member served elsewhere: a remote member behind a
+password reads as not reached.
 
 ## Publishing
 

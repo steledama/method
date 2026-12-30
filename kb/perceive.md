@@ -15,6 +15,15 @@ signals that need a stable reflex. When the signal has been interpreted and
 its content has gone up, the consumed copy is removed from the index and from
 the collection.
 
+A **register** is the second kind of capture: a skill or a tool keeps it
+current, and no verdict consumes it. It is legitimate in `i1/` when the source
+can change or disappear, or when several hosts have to share the state, and a
+series or a last reading serves the next perception (`nixos`, the versions
+`/manutenzione` compares; `salute`, the log of measurements). It stays
+valence-neutral, and its history is in Git, not in a file that grows as a
+chronicle. The index entry says that it is a register and why it lasts: that
+sentence is the classification, and the collections need no taxonomy of files.
+
 A capture that postpones promotion to a trend declares a countable threshold:
 N cases in M rounds or in an interval, with the source of the count (commit
 trailers, logs, other captures). Perceive counts it at every round and, once

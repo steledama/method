@@ -103,32 +103,28 @@ rereading, and `crm` pulled, which the custodian judged correct.
 
 ## Pending hypotheses
 
-- **Hypothesis**: on a served checkout, cycle delegation with named exceptions
-  suffices if host and checkout are recognized before the first act. The
-  custodian made it canon on 2026-10-10 ([consent](../kb/consent.md)), adopted
-  by all seven that day. Named exceptions: pull on request in `baserow`; code
-  push after green suite in `bi`; pull outside slots in `danea-auto`; push on
-  request in `nixos` only if an automatic cycle were to run from the checkout.
-  **Horizon**: the 2026-11-01 `/adottanti` audit. **Check**: cases forwarded by
-  that date and exceptions in the seven `autonomy.md` files on `origin`. It is
-  refuted by a cycle act on a served checkout that the custodian judges should
-  have been reserved without a named exception; strengthened by a month of
-  cycles without such a case. **Review** (2026-11-20 round, for the review due
-  November 1): the 2026-11-02 audit found no new cases since October 19
-  (`audit-adottanti` thread, «Delegation cases», retired 2026-11-23, in Git),
-  and later cases (`abbinatore`, November 20) do not concern a served checkout.
-  Strengthened on the case criterion; exceptions in the seven `autonomy.md`
-  files were not reread. Next review on contributions and coordinator feedback
-  by 2026-12-31: `/adottanti` was retired on 2026-11-23.
+- **Served checkout: corroborated, closed on 2026-12-30.** The hypothesis was
+  that cycle delegation with named exceptions suffices there if host and
+  checkout are recognized before the first act; it has been canon since
+  2026-10-10 ([consent](../kb/consent.md)). Its criterion was a month of cycles
+  without an act the custodian judges should have been reserved: none
+  of the captures since the 2026-11-20 review, which covered those from
+  2026-10-19, reports one, over the 51 rounds recorded since
+  2026-11-24 in `nixos`, `economia`, `salute` and `sdr` (measured on the
+  `Outcomes:` trailers). The served checkout is named in `autonomy.md` of
+  `nixos` and `salute`, in `CLAUDE.md` of `economia` and `sdr`. Limit: the
+  registers of the work adopters were not reread. A contrary case would arrive
+  as an `i1/` signal.
 - Review single-adopter themes on the same channels; without a second adopter
   they remain local adaptations.
 - **Authorized act and Goal not reread**: in the case reported by `nixos`
   ([capture](../i1/delegation-cases-nixos-2026-11-27.md), case 2), an
   explicitly authorized act contradicted a current objective; comparison came
   afterward. Checking the Goal before the act might catch the conflict, but one
-  case does not prove its effectiveness. A second case or contrary usage test
-  will reassess its usefulness by 2026-12-31, through contributions and
-  coordinator feedback.
+  case does not prove its effectiveness. Reviewed on 2026-12-30, the term of
+  the first horizon: no second case forwarded, so the canon does not change.
+  **Horizon**: the next external act that contradicts an objective, which
+  arrives as an `i1/` signal; the capture stays until then.
 - **A register's stop lost by a skill that does not write it**: in `nixos`
   on 2026-12-03 (`i1/delegation-case-nixos-2026-12-03.md`, consumed here, in
   Git), `autonomy.md` kept the confirmation gate of `/method`'s adoption, the
