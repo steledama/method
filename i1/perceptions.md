@@ -22,6 +22,7 @@ removed with its row here; history remains in Git
 
 One row per signal: state and follow-up live in the capture.
 
+- [Delegation case: a channel read by sender misses a known entity](delegation-case-economia-2026-12-30.md) — from `economia`, one case: whether a channel's perimeter is declared by entity besides by sender.
 - [Delegation case: a decision taken in a member's session reaches the coordinator by message](delegation-case-nixos-2026-12-28.md) — from `nixos`, one case: whether the member's `agreed` proves the decision elsewhere; a four-point rule kept as a hypothesis.
 - [Delegation case: a proposal on other repositories' permissions written from a count](delegation-case-method-2026-12-24-deny.md) — from `method` itself, one case: a grep count and a `CLAUDE.md` claim not read, caught by `economia` and `salute`.
 - [The plan stage satisfied step by step and left unexamined](plan-reevaluation-nixos-2026-12-08.md) — from `nixos`, one case: no task closed, `Next:` inherited; canon updated on the custodian's request.
