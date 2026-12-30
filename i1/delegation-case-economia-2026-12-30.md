@@ -49,7 +49,17 @@ an arrival nobody expected. Two cases, one adopter. The remedy is a hypothesis:
 the captures already declare their windows, so a check can compare them without
 new data.
 
+**First reading, 2026-12-30.** `economia` built it the same day (`d0e53a5`,
+`o3/google-workspace.md`): the window starts from the end of the last declared
+one, and a command prints the gaps. Its reread of 3-24 December found two more
+notices, one in each of the two December gaps (declared by `economia`, dates
+read in the capture): the gaps did hide matter. Two limits of the command,
+measured here on the 53 windows: it also reports windows on consecutive days,
+which leave no day uncovered, and it goes on reporting a gap that was read,
+because the reread changes no declared window. A signal that stays on after the
+act teaches to skip it.
+
 **Check**: a gap found in another repository that reads a channel by windows
-would support a rule in [perceive](../kb/perceive.md); a check in `economia`
-that reports only gaps already known, or read without a capture, would refute
-the remedy. **Horizon**: 2027-03-31.
+would support a rule in [perceive](../kb/perceive.md); the check in `economia`,
+if it reports only gaps already known, or read without a capture, would refute
+the remedy as built. **Horizon**: 2027-03-31.

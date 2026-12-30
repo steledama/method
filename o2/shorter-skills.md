@@ -22,8 +22,11 @@ The canonical skills go the other way.
 - `exec all`: 337 (words from 3173 to 2941, 7% less). The stage files add their
   own headings and the routing, so extraction gains less than the split.
 
-Tried on `exec specify`, by the session that wrote the files: weak evidence. No
-full `/cycle` has run on the new form yet.
+One full `/cycle` ran on the new form on 2026-12-30, in a session that had not
+seen the files being written: it opened each stage file before the stage and
+performed its minimum. Declared by that session, not read back from the
+transcript, and the session knew of the test from this task. No round of an
+adopter has run on it yet.
 
 Lines of `SKILL.md` before the work, measured on 2026-12-30 with
 `skill_tools.py audit`:
@@ -64,13 +67,12 @@ What the numbers mean:
 
 ## Steps
 
-1. **Next**: run one full `/cycle` in a new session, which has not seen the
-   files being written, and check in its transcript that each stage file of
-   `exec` was opened before the stage and its minimum performed.
-2. If it holds, repeat on `eval`: first extract what is reason, dated case or
+1. **Next**: repeat on `eval`: first extract what is reason, dated case or
    repetition (the heaviest part is `compare`), then move the stages to files.
    Then judge `method`, `kb` and `commit` one by
    one: a skill that always runs whole gains only from extraction.
+2. Read the first `/cycle` of an adopter on the new `exec`: its wrapper names
+   only `SKILL.md`, so it is the test that the core sends to the stage files.
 3. Decide with the custodian whether adopters need a version note.
 
 ## Completion criterion

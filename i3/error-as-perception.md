@@ -30,6 +30,14 @@ Three cases in one day, three structures, each with its check:
 - **A proposal written from a count**: `skill_tools.py permissions` lists
   rules one by one (`ef12e76`).
 
+## An answer built by an adopter
+
+**A gap between two mail windows** (`economia` `d0e53a5`, 2026-12-30): the rule
+was written and was not followed on 2026-12-18, so a command now prints the
+gaps. The hypothesis and its check live in the
+[capture](../i1/delegation-case-economia-2026-12-30.md). The answer is still a
+command someone has to run, a procedure more than a structure.
+
 ## Open hypotheses
 
 - **The gate's `from:` lines are read, not skipped.** Refuted if commits or

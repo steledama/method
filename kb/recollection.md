@@ -65,7 +65,11 @@ In `method` and the home group: tool `o3/recollection.py` (Claude Code
 transcripts only, since no Codex session was available to check that
 format), mode `on request` since 2026-12-22 (`autonomy.md`, «Recollection»),
 file and `recollection` command declared on `luna` by `nixos`, which collects
-from `luna` and `deck`.
+from `luna` and `deck`. Since 2026-12-30 the custodian leaves the sessions of
+`salute` out of the collection, because they carry health data (`nixos`
+`df783f9`): the build does not read them and every query names the excluded
+repository, so that zero results are not read as an answer about it. What
+sessions of other repositories quote of it stays in the file.
 
 In the work group: the same tool, mode `on request` since 2026-12-28
 (`autonomy.md` of the work `nixos`, «Recollection»), file and `recollection`
