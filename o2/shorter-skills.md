@@ -58,6 +58,10 @@ names only `SKILL.md`, it opened the six stage files of `eval` and `exec`.
 Not tried in use yet; the `tag` mode cannot be tried from the home adopters,
 which read `main`.
 
+`commit` is trimmed and not split: 156 lines from 181 (words from 1565 to 1286,
+18% less). Its final bans are unchanged, word for word. The commit that carries
+it was made by following the new text, in the session that wrote it.
+
 Lines of `SKILL.md` before the work, measured on 2026-12-30 with
 `skill_tools.py audit`:
 
@@ -95,14 +99,11 @@ What the numbers mean:
 
 ## Steps
 
-1. **Next**: trim `commit` without splitting it, because it almost always runs
-   whole: explanations, and the details of the trailers the gate already
-   checks. Every ban and every check stays, since this skill publishes. The
-   outline goes to the custodian before the rewrite.
-2. Read the first `/method` of `economia`, `salute` or `sdr` on the new form,
-   and one domain scope of `eval` in `economia` or `salute`, when the custodian
-   starts them.
-3. Decide with the custodian whether adopters need a version note.
+1. **Next**: read the first uses in the adopters, when the custodian starts
+   them: `/method` in `economia`, `salute` or `sdr`; one domain scope of `eval`
+   in `economia` or `salute`; a `/commit` in `sdr`, which has no
+   `commit_gate.toml` and runs its checks by hand.
+2. Decide with the custodian whether adopters need a version note, then close.
 
 `cycle` and `intake` stay as they are: short, and always read whole.
 
