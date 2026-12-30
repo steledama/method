@@ -28,6 +28,7 @@ distribution follow, namely a name and a versioned package, both paused.
 
 | Cycle | Obj. | Task                      | Dep.           |
 | ----- | ---- | ------------------------- | -------------- |
+| dev   | S    | Shorter skills            | —              |
 | dev   | S    | Project name              | p1             |
 | dev   | S    | Beyond a single custodian | ↳ Project name |
 
