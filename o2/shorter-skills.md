@@ -26,8 +26,7 @@ One full `/cycle` ran on the new form on 2026-12-30, in a session that had not
 seen the files being written: it opened each stage file before the stage and
 performed its minimum, read back from its transcript the same day. Two stage
 files were opened together with other reads, not before them, and the session
-knew of the test from this task. No round of an
-adopter has run on it yet.
+knew of the test from this task.
 
 `eval` is rewritten in the same form: a core of 67 lines, `perceive.md` 39,
 `interpret.md` 55 and `compare.md` 113. Lines read per run, from 293:
@@ -46,6 +45,19 @@ session. `interpret.md` and `compare.md` were opened together, in one command,
 and the session knew of the test from this task. The text removed from the old
 `eval`, reread in that round against the three files, shows no lost gesture.
 
+The first `/cycle` of an adopter, `nixos` `1f6681c` on 2026-12-30, read back
+from its transcript at the custodian's request: starting from a wrapper that
+names only `SKILL.md`, it opened the six stage files of `eval` and `exec`.
+
+`method` and `kb` keep in `SKILL.md` what every run needs. Lines read per run:
+
+- `/method`, from 262: 206 in `main` mode, 247 in `tag` mode (`tag.md`); 248 in
+  `main` mode without a current marker (`first-marker.md`);
+- `/kb audit`, from 227: 66; `/kb review`: 231 (`review.md`).
+
+Not tried in use yet; the `tag` mode cannot be tried from the home adopters,
+which read `main`.
+
 Lines of `SKILL.md` before the work, measured on 2026-12-30 with
 `skill_tools.py audit`:
 
@@ -58,7 +70,6 @@ Lines of `SKILL.md` before the work, measured on 2026-12-30 with
 
 What the numbers mean:
 
-- The `audit` of `/kb` reads the text of the review too.
 - The growth is not verbatim repetition: `skill_tools.py repeat` finds little
   shared with the nodes. The preambles of `eval` and `exec` share 39% and 37%
   of their runs with other skills. Dated cases told inside the procedure are
@@ -84,14 +95,16 @@ What the numbers mean:
 
 ## Steps
 
-1. **Next**: read the first `/cycle` of an adopter on the new `eval` and
-   `exec`, started by the custodian in its session: its wrapper names only
-   `SKILL.md`, so it is the test that the core sends to the stage files. In
-   `economia` or `salute`, also one domain scope.
-2. Judge `method`, `kb` and `commit` one by one: a skill that always runs whole
-   gains only from extraction. The judgment does not wait for step 1; a
-   rewrite does, because the test can still change the form.
+1. **Next**: trim `commit` without splitting it, because it almost always runs
+   whole: explanations, and the details of the trailers the gate already
+   checks. Every ban and every check stays, since this skill publishes. The
+   outline goes to the custodian before the rewrite.
+2. Read the first `/method` of `economia`, `salute` or `sdr` on the new form,
+   and one domain scope of `eval` in `economia` or `salute`, when the custodian
+   starts them.
 3. Decide with the custodian whether adopters need a version note.
+
+`cycle` and `intake` stay as they are: short, and always read whole.
 
 ## Completion criterion
 

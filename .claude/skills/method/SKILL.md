@@ -24,6 +24,14 @@ the canonical protocol; the adopter's part lives in its profile,
 A profile adds surfaces and checks and declares the version mode; it does
 not change the marker protocol.
 
+Two files beside this one hold the cases most reviews do not meet. Read the one
+that is due in full, before the step it changes:
+
+- `tag.md`: the version mode is `tag`, declared by the profile or inferred
+  (step 1);
+- `first-marker.md`: `i3/method-alignment.md` does not exist, or a marker with
+  a former name is found (step 2).
+
 The review compares the evolution of the method with the current local state.
 It is not a mechanical diff between repositories: methodological nodes normally
 arrive through a symlink, while README, CLAUDE, AGENTS, root registers, skills
@@ -40,41 +48,11 @@ and tools are local forks that require judgment.
 
 ## Versioned marker
 
-The marker lives in the adopter's `i3/method-alignment.md`, not in the root.
-The root hosts the `method` symlink to the canon (`../method/kb`); a similarly
-named marker beside it would be an ambiguous signifier, not an honest ledger
-(thread `i3/allineamento-marker-stadio.md` of the `method` repository, closed
-in `9e9e3be` and kept in Git). It is both a
-machine-readable cursor and a verdict, merged in one i3 file updated in place
-with the current state, not a log. It has `cycle: dev` because the relation to
-`method` concerns the adopter's artifact, not the runtime World it manages:
-
-```markdown
----
-cycle: dev
-method_commit: <full method SHA>
-reviewed_at: YYYY-MM-DD
-status: aligned
----
-
-# Alignment with method
-
-The frontmatter marker is the last method commit adopted. The body keeps the
-durable contract (divergences and adaptations the next review must not flag
-again) and the alignment verdict, updated in place; review history lives in Git.
-
-## Intentional adaptations
-
-- None.
-
-## Limits
-
-- Host configurations outside the repositories have not been verified.
-```
-
-In `tag` mode the frontmatter also carries `method_version: <tag>` after
-`method_commit`: the version adopted, which group tools show in place of the
-SHA. In `main` mode it is absent.
+The marker lives in the adopter's `i3/method-alignment.md`: machine-readable
+cursor and verdict in one file, updated in place with the current state, not a
+log. Its frontmatter has `cycle: dev`, `objective: S`, `method_commit` with the
+full method SHA, `reviewed_at` and `status`; the body keeps the intentional adaptations and the
+limits.
 
 Allowed `status` values:
 
@@ -88,10 +66,9 @@ Keep the marker even when it is `aligned` and no tensions remain: the cursor
 and contract are needed for the next review. Closing ordinary threads does not
 authorize its removal (the canon's `kb/verdict.md`). Intentional adaptations
 identify the surface, the reason and, where useful, the method commit behind the
-decision. Do not use the ledger as a changelog: review history lives in Git.
-The per-commit table is session output (step 6), never a section of the marker.
-Remove a divergence from the ledger when it is absorbed; the diff keeps its
-history.
+decision. The per-commit table is session output (step 6), never a section of
+the marker. Remove a divergence from the ledger when it is absorbed: review
+history lives in Git.
 
 ## Procedure
 
@@ -108,37 +85,18 @@ git -C "$method_repo" log -1 --format='%H %ad %s' --date=short
 ```
 
 Then fix the **target**, the canon commit the review goes up to, by the
-profile's version mode (`kb/method-development.md`, «Versions»):
+profile's version mode (`kb/method-development.md`, «Versions»). Without the
+profile's version, infer it and say so in the report: a detached `HEAD` exactly
+on a `v*` tag is `tag` moved by `self`, the branch `main` is `main`.
 
-- **`main`**: if clean, `git -C "$method_repo" pull --ff-only`; the target
-  is `HEAD`.
-- **`tag`, moved by `self`**: `git -C "$method_repo" fetch --tags`; the
-  target is the latest published version, never `main`:
+- **`main`**: if clean, `git -C "$method_repo" pull --ff-only`; the target is
+  `HEAD`. If the checkout is dirty or diverges from `origin`, review `HEAD` and
+  state the limitation, including uncommitted changes outside the interval.
+- **`tag`**: read `tag.md`, which sets the target.
 
-  ```bash
-  git -C "$method_repo" tag --list 'v*' --sort=-v:refname | head -1
-  ```
-
-  The checkout stays on the reviewed tag until step 7.
-
-- **`tag`, moved by the coordinator**: no fetch and no move, which belong to
-  the coordinator's session; the target is the tag the checkout is on:
-
-  ```bash
-  git -C "$method_repo" describe --tags --exact-match HEAD
-  ```
-
-  The symlink already shows the target's nodes while the marker is behind:
-  the report says so.
-
-Without the profile's version, infer it and say so in the report: a detached
-`HEAD` exactly on a `v*` tag is `tag` moved by `self`, the branch `main` is
-`main`. Fetching and pulling bring the canon and its prescriptions but apply
-nothing: adoption remains subject to this skill's confirmation gate. Never
-merge, rebase or force the checkout. In `main` mode, if it is dirty or
-diverges from `origin`, review `HEAD` and state the limitation, including
-uncommitted changes outside the interval. In `tag` mode, if it is dirty or not
-exactly on a tag, stop and report the state.
+Fetching and pulling bring the canon and its prescriptions but apply nothing:
+adoption remains subject to this skill's confirmation gate. Never merge, rebase
+or force the checkout.
 
 ### 2. Determine the interval
 
@@ -153,24 +111,16 @@ git -C "$method_repo" log --reverse --format='%H%x09%ad%x09%s' \
 
 For each relevant commit, use `git show --stat --oneline <SHA>` and
 `git show --format=fuller <SHA> -- <path>` only for the paths needed. Read the
-canon's files as they are at the target, `git show "<target>:<path>"`: in
-`tag` mode moved by `self` the checkout is still on the previous version.
+canon's files as they are at the target, `git show "<target>:<path>"`.
 
-For an adopter not yet migrated, read its existing
-`i3/allineamento-metodo.md` marker and rename it to
-`i3/method-alignment.md` as part of closing the review. If neither marker nor
-the legacy root `method-review.md` or `method.md` exists, do not silently
-invent a baseline. Reconstruct the last verifiable alignment from local and
-method history, propose the initial SHA to the user and create the marker only
-after confirmation. A local commit with the same subject or timestamp is a
-clue, not sufficient evidence by itself.
+If the marker does not exist, or only one with a former name does, do not invent
+a baseline: read `first-marker.md`.
 
 ### 3. Reread open prescriptions
 
-The commit delta is not enough: a prescription opened before the cursor and
-still open falls outside the interval, so advancing the marker would cover it
-without a review. Every round, read `## Contents` in method's
-`o3/prescriptions.md` and open each listed prescription:
+A prescription opened before the cursor and still open falls outside the
+interval. Every round, read `## Contents` in method's `o3/prescriptions.md` and
+open each listed prescription:
 
 ```bash
 git -C "$method_repo" show "<target>:o3/prescriptions.md" | sed -n '/^## Contents/,$p'
@@ -244,19 +194,13 @@ a commit in the interval or an open prescription, is:
 - assigned to an existing local task linked in the session summary.
 
 Update `i3/method-alignment.md` in place, keeping only the current state:
-`method_commit` is the target's full SHA (`git rev-parse "<target>^{commit}"`)
-and, in `tag` mode, `method_version` its tag. If a relevant item lacks one of
-these resolutions, set `status: action-required` and leave `method_commit`
-and `method_version` unchanged.
+`method_commit` is the target's full SHA (`git rev-parse "<target>^{commit}"`).
+If a relevant item lacks one of these resolutions, set
+`status: action-required` and leave `method_commit` unchanged. In `tag` mode,
+close as `tag.md` says.
 
-In `tag` mode moved by `self`, only an `aligned` marker moves the checkout to
-the reviewed version, after the confirmation gate:
-`git -C "$method_repo" checkout --detach "<tag>"`. With
-`action-required` the checkout stays where it was. Moved by the coordinator,
-the checkout is not touched. If the repository still has a root
-`method-review.md` or `method.md`, move it to `i3/method-alignment.md` as
-part of this closing, not as a separate item.
-
-Run the verification the profile declares before reporting. Report the version mode and whether it was inferred, the interval reviewed, open prescriptions and their outcomes, counts by
-outcome, changed files, local tasks created or updated, the new marker or why
-it stayed put, and the explicit limit on unverified host configurations.
+Run the verification the profile declares before reporting. Report the version
+mode and whether it was inferred, the interval reviewed, open prescriptions and
+their outcomes, counts by outcome, changed files, local tasks created or
+updated, the new marker or why it stayed put, and the explicit limit on
+unverified host configurations.
