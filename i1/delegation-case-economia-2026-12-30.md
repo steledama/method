@@ -53,11 +53,13 @@ new data.
 `o3/google-workspace.md`): the window starts from the end of the last declared
 one, and a command prints the gaps. Its reread of 3-24 December found two more
 notices, one in each of the two December gaps (declared by `economia`, dates
-read in the capture): the gaps did hide matter. Two limits of the command,
-measured here on the 53 windows: it also reports windows on consecutive days,
-which leave no day uncovered, and it goes on reporting a gap that was read,
-because the reread changes no declared window. A signal that stays on after the
-act teaches to skip it.
+read in the capture): the gaps did hide matter. Limits of the command, run here
+at `ad2525a`: it reads only the last six captures, so today it prints the two
+December gaps and not the one of October. A gap already read stays on until six
+later captures push it out, because the reread changes no declared window: a
+signal that stays on after the act teaches to skip it. It would also report
+windows on consecutive days, which leave no day uncovered; none is among the
+last six.
 
 **Check**: a gap found in another repository that reads a channel by windows
 would support a rule in [perceive](../kb/perceive.md); the check in `economia`,

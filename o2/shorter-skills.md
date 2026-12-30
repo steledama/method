@@ -24,8 +24,9 @@ The canonical skills go the other way.
 
 One full `/cycle` ran on the new form on 2026-12-30, in a session that had not
 seen the files being written: it opened each stage file before the stage and
-performed its minimum. Declared by that session, not read back from the
-transcript, and the session knew of the test from this task. No round of an
+performed its minimum, read back from its transcript the same day. Two stage
+files were opened together with other reads, not before them, and the session
+knew of the test from this task. No round of an
 adopter has run on it yet.
 
 Lines of `SKILL.md` before the work, measured on 2026-12-30 with
