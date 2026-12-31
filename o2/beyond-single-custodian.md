@@ -154,6 +154,26 @@ Acts outside this repository, left to the custodian and the work sessions:
 - ~~the work adopters' profiles changed from `tag` to `main` mode through their
   coordinator `nixos-lavoro`~~ (done; the `bi` exception above stays at a tag).
 
+## Revision of 2026-12-31
+
+The custodian removes the exceptions left by the revision of 2026-12-23:
+
+- **No adopter at a tag**: every repository that adopts the canon has a checkout
+  and reads `main` directly. `danea-auto`, with its own checkout on `danea2`,
+  moved with `4f6a474`; the clone of `method` read by the only other person
+  using it moved the same day, and `bi` `814374b1` fast-forwards it at the start
+  of that person's sessions, without touching it in any other state.
+- **In or out**: a repository adopts the method in full or keeps no link to it.
+  `manager` read nodes through a symlink without adopting: it wrote the rules it
+  used as its own and removed the link (`b9f6dfb`). `ecomm` entered (`e0924d0`).
+- **One owner per repository**: only the owner writes, colleagues read. The
+  partial write access to `bi` of its second user is a temporary exception,
+  until the task that needs it closes.
+
+The field test of `tag` mode ends with this: no repository exercises it now. The
+mode stays in the canon (`/method`, `kb/method-development.md`, «Versions») for
+the condition named on 2026-12-23, an adopter outside the custodian.
+
 ## `sdr` adoption, 2026-11-29
 
 The custodian has `sdr` (Setup Decision Records) adopt the method: a public

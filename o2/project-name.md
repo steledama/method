@@ -160,12 +160,10 @@ it; a project starting from zero needs its own name more.
 ## Cost of change
 
 `method` appears in the `/method` skill, the remote repository, the canonical
-references and every adopter: nine in `world.md` on 2026-12-03. Since
-2026-12-23 home and work adopters read `main` through their `method/` symlink,
-on two live checkouts, `luna` and `svezia`, so the rename touches both. The
-`bi` checkout of the only other person using the method stays at a tag
-([world](../world.md)): for that one the rename also needs a release whose
-notes carry the prescription. It should happen once, after the final choice.
+references and every adopter: ten in `world.md` on 2026-12-31. Since
+2026-12-31 every adopter reads `main` ([world](../world.md)), so the rename
+touches each live checkout: `luna`, `svezia`, `danea2` and the clone of the only
+other person using the method. It should happen once, after the final choice.
 
 ## Steps
 

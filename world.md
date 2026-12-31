@@ -1,6 +1,6 @@
 # World
 
-The runtime World of `method` has two faces: the **nine adopting projects**,
+The runtime World of `method` has two faces: the **ten adopting projects**,
 from which needs emerge from below and to which propagation returns, and the
 **theoretical sources on `gdrive/`**, from which the canon draws its foundation.
 The development World is the artifact that keeps the canon, centered on the
@@ -20,11 +20,13 @@ actually served.
 Only home-repo checkouts (`method`, `nixos`, `economia`, `salute`, `sdr`) live
 on `luna`, the home server: they are the only ones `method` reads live. Work adopters are
 territory, not checkouts to read: their coordinator `nixos-lavoro` reads them.
-Since 2026-12-23 they read `method` at `main` from a live checkout on `svezia`,
-pulled like the one on `luna`, no longer at a tag; the exception is the `bi`
-checkout of the only other person using the method, still at a tag. `method`
-is used mainly by the custodian, in two domains of his ([beyond a single
-custodian](o2/beyond-single-custodian.md), «Revision of 2026-12-23»).
+Every adopter reads `method` at `main`, from a live checkout pulled like the one
+on `luna`: the shared one on `svezia`, its own on `danea2` for `danea-auto`, and
+the clone read by the only other person using the method, on `svezia`. None
+stays at a tag since 2026-12-31. A repository of the group either adopts the
+method in full or keeps no link to it: `manager` and `work-hub` are outside.
+`method` is used mainly by the custodian, in two domains of his ([beyond a
+single custodian](o2/beyond-single-custodian.md), «Revision of 2026-12-31»).
 
 - **[nixos](https://github.com/steledama/nixos)** — Declarative NixOS
   configuration of home hosts (`luna`, `deck`, `game`; `neve` left the flake
@@ -64,6 +66,11 @@ custodian](o2/beyond-single-custodian.md), «Revision of 2026-12-23»).
   equivalences, feeding the site and `bi`; inherited from Alessio, moving from
   AWS to `svezia` — checkout `~/abbinatore` on `svezia`;
   view `svezia:8002/abbinatore/`, in the work group site.
+- **[ecomm](https://github.com/tt-sviluppo/ecomm)** — Development site of the
+  Toscana Trading shop, with its theme and the TT Import plugin that brings the
+  Danea catalog into WooCommerce; adopted on 2026-12-31 (`ecomm` `e0924d0`) —
+  checkout `~/ecomm` on `svezia`; view `svezia:8002/ecomm/`, in the work group
+  site once `nixos-lavoro` publishes it.
 
 `crm` was retired on 2026-10-22 by custodian decision: it was being tested,
 with no data to retain, and is being removed from all hosts, services and views.
