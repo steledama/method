@@ -69,8 +69,7 @@ single custodian](o2/beyond-single-custodian.md), «Revision of 2026-12-31»).
 - **[ecomm](https://github.com/tt-sviluppo/ecomm)** — Development site of the
   Toscana Trading shop, with its theme and the TT Import plugin that brings the
   Danea catalog into WooCommerce; adopted on 2026-12-31 (`ecomm` `e0924d0`) —
-  checkout `~/ecomm` on `svezia`; view `svezia:8002/ecomm/`, in the work group
-  site once `nixos-lavoro` publishes it.
+  checkout `~/ecomm` on `svezia`; view `svezia:8002/ecomm/`, in the work group site.
 
 `crm` was retired on 2026-10-22 by custodian decision: it was being tested,
 with no data to retain, and is being removed from all hosts, services and views.
